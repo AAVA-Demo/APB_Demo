@@ -1,0 +1,24 @@
+<div ng-if="$ctrl.exception" class="exception-banner alert" ng-class="$ctrl.getAlertClass()">
+  <button type="button" class="close" ng-click="$ctrl.exception = null">&times;</button>
+  <h4 ng-if="$ctrl.exception.exceptionType === 'delay'">Order Delayed</h4>
+  <h4 ng-if="$ctrl.exception.exceptionType === 'cancellation'">Order Cancelled</h4>
+  <h4 ng-if="$ctrl.exception.exceptionType === 'network'">Connection Issue</h4>
+  <p>{{ $ctrl.exception.message }}</p>
+  <div ng-if="$ctrl.exception.revisedETA">
+    <strong>New Estimated Arrival:</strong> {{ $ctrl.exception.revisedETA | date:'shortTime' }}
+  </div>
+  <div ng-if="$ctrl.exception.cancellationInfo" class="mt-2">
+    <p><strong>Refund Status:</strong> {{ $ctrl.exception.cancellationInfo.refundStatus }}</p>
+    <p><strong>Refund Amount:</strong> ${{ $ctrl.exception.cancellationInfo.refundAmount }}</p>
+    <div ng-if="$ctrl.exception.cancellationInfo.nextSteps.length">
+      <strong>Next Steps:</strong>
+      <ul>
+        <li ng-repeat="step in $ctrl.exception.cancellationInfo.nextSteps">{{ step }}</li>
+      </ul>
+    </div>
+  </div>
+  <div class="mt-2">
+    <button ng-if="$ctrl.exception.exceptionType === 'network'" class="btn btn-primary btn-sm" ng-click="$ctrl.onRetry()">Retry</button>
+    <button class="btn btn-default btn-sm" ng-click="$ctrl.onContactSupport()">Contact Support</button>
+  </div>
+</div>

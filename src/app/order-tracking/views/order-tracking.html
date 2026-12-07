@@ -1,0 +1,33 @@
+<div ng-if="vm.isLoading" class="text-center">
+  <div class="spinner">
+    <span class="glyphicon glyphicon-refresh glyphicon-spin" style="font-size:48px;"></span>
+    <p>Loading order status...</p>
+  </div>
+</div>
+<div ng-if="!vm.isLoading">
+  <exception-banner exception="vm.exception" on-contact-support="vm.contactSupport()" on-retry="vm.checkForExceptions()"></exception-banner>
+  <div class="panel panel-default">
+    <div class="panel-heading">
+      <h3 class="panel-title">Order #{{ vm.orderId }}</h3>
+    </div>
+    <div class="panel-body">
+      <div ng-if="vm.orderStatus">
+        <p><strong>Restaurant:</strong> {{ vm.orderStatus.restaurantName }}</p>
+        <p><strong>Current Status:</strong> <span class="label label-primary">{{ vm.orderStatus.currentStatus | uppercase }}</span></p>
+        <eta-display eta="vm.orderStatus.eta" label="Estimated Delivery"></eta-display>
+        <status-timeline stages="vm.timelineStages"></status-timeline>
+      </div>
+      <div ng-if="vm.partnerInfo" class="partner-info">
+        <img ng-src="{{ vm.partnerInfo.photoUrl }}" alt="{{ vm.partnerInfo.name }}" class="partner-photo">
+        <div class="partner-details">
+          <h4>{{ vm.partnerInfo.name }}</h4>
+          <p><strong>Status:</strong> {{ vm.partnerInfo.assignmentStatus | uppercase }}</p>
+          <div ng-if="vm.partnerInfo.contactOptions.length">
+            <button ng-repeat="option in vm.partnerInfo.contactOptions" class="btn btn-sm btn-default" style="margin-right:5px;">{{ option }}</button>
+          </div>
+        </div>
+      </div>
+      <live-map location="vm.partnerLocation" is-visible="vm.partnerInfo.assignmentStatus === 'picked_up'"></live-map>
+    </div>
+  </div>
+</div>

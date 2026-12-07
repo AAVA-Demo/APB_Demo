@@ -1,0 +1,15 @@
+<div class="status-timeline">
+  <div class="timeline-stage" ng-repeat="stage in $ctrl.stages">
+    <div ng-class="$ctrl.getIconClass(stage.status)">
+      <span ng-if="stage.status === 'completed'" class="glyphicon glyphicon-ok"></span>
+      <span ng-if="stage.status === 'current'" class="glyphicon glyphicon-time"></span>
+      <span ng-if="stage.status === 'upcoming'" class="glyphicon glyphicon-option-horizontal"></span>
+    </div>
+    <div class="timeline-content">
+      <strong>{{ stage.stageName }}</strong>
+      <div ng-if="stage.timestamp" class="text-muted small">
+        {{ stage.timestamp | date:'short' }}
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html ng-app="orderTrackingApp">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Delivery - Order Tracking</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <link rel="stylesheet" href="src/app/styles/app.css">
+</head>
+<body>
+  <div class="container" ng-controller="MainController as main">
+    <header class="page-header">
+      <h1>Order Tracking</h1>
+    </header>
+    <div ui-view></div>
+  </div>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/angular-ui-router/1.0.30/angular-ui-router.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.7.9/angular-cookies.min.js"></script>
+  <script src="src/app/app.module.js"></script>
+  <script src="src/app/app.config.js"></script>
+  <script src="src/app/services/auth.service.js"></script>
+  <script src="src/app/services/analytics.service.js"></script>
+  <script src="src/app/order-tracking/order-tracking.module.js"></script>
+  <script src="src/app/order-tracking/services/order-tracking.service.js"></script>
+  <script src="src/app/order-tracking/services/order-management.service.js"></script>
+  <script src="src/app/order-tracking/services/restaurant.service.js"></script>
+  <script src="src/app/order-tracking/services/realtime-event.service.js"></script>
+  <script src="src/app/order-tracking/services/delivery-partner.service.js"></script>
+  <script src="src/app/order-tracking/services/location-stream.service.js"></script>
+  <script src="src/app/order-tracking/services/eta.service.js"></script>
+  <script src="src/app/order-tracking/services/notification.service.js"></script>
+  <script src="src/app/order-tracking/services/support.service.js"></script>
+  <script src="src/app/order-tracking/controllers/order-status.controller.js"></script>
+  <script src="src/app/order-tracking/controllers/delivery-partner-tracking.controller.js"></script>
+  <script src="src/app/order-tracking/controllers/exception-handler.controller.js"></script>
+  <script src="src/app/order-tracking/controllers/main.controller.js"></script>
+  <script src="src/app/order-tracking/components/status-timeline.component.js"></script>
+  <script src="src/app/order-tracking/components/eta-display.component.js"></script>
+  <script src="src/app/order-tracking/components/exception-banner.component.js"></script>
+  <script src="src/app/order-tracking/directives/live-map.directive.js"></script>
+</body>
+</html>
