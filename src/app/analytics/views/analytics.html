@@ -1,0 +1,40 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Spending Analytics</h2>
+<button class="btn btn-default" ng-click="vm.refreshData()">Refresh</button>
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading analytics...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading">
+<ul class="nav nav-tabs">
+<li class="active"><a data-toggle="tab" href="#category">Category Breakdown</a></li>
+<li><a data-toggle="tab" href="#trends">Monthly Trends</a></li>
+</ul>
+<div class="tab-content">
+<div id="category" class="tab-pane fade in active">
+<div class="row" style="margin-top:20px">
+<div class="col-md-6">
+<h4>Category-wise Spending</h4>
+<spending-chart data="vm.categoryData" type="pie"></spending-chart>
+</div>
+<div class="col-md-6">
+<h4>Breakdown</h4>
+<category-breakdown categories="vm.categoryData"></category-breakdown>
+</div>
+</div>
+</div>
+<div id="trends" class="tab-pane fade">
+<div class="row" style="margin-top:20px">
+<div class="col-md-12">
+<h4>12-Month Spending Trend</h4>
+<spending-chart data="vm.trendData" type="line"></spending-chart>
+</div>
+</div>
+</div>
+</div>
+</div>
