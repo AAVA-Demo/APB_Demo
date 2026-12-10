@@ -1,0 +1,61 @@
+<div>
+  <h2>Spending Analytics</h2>
+  <div class="filter-panel">
+    <div class="row">
+      <div class="col-md-4">
+        <label>Time Period:</label>
+        <select class="form-control" ng-model="vm.analytics.selectedPeriod" ng-change="vm.loadAnalytics()">
+          <option value="last12months">Last 12 Months</option>
+          <option value="last6months">Last 6 Months</option>
+          <option value="last3months">Last 3 Months</option>
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label>Card:</label>
+        <select class="form-control" ng-model="vm.analytics.selectedCard" ng-change="vm.loadAnalytics()">
+          <option value="all">All Cards</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <div ng-if="vm.isLoading" class="loading-spinner">
+    <p>Loading analytics...</p>
+  </div>
+  <div ng-if="!vm.isLoading">
+    <div class="row">
+      <div class="col-md-6">
+        <div class="chart-container">
+          <h4>Category-wise Spending</h4>
+          <category-chart data="vm.analytics.categorySpending"></category-chart>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="chart-container">
+          <h4>Monthly Spend Trends</h4>
+          <trend-chart data="vm.analytics.monthlyTrends"></trend-chart>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <div class="chart-container">
+          <h4>Card-wise Spending Summary</h4>
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Card Name</th>
+                <th>Total Spend</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="card in vm.analytics.cardWiseSpending">
+                <td>{{card.cardName}}</td>
+                <td>{{card.totalSpend | currency}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
