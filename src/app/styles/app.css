@@ -1,0 +1,7 @@
+body { padding-top: 20px; font-family: Arial, sans-serif; }
+.navbar { margin-bottom: 20px; }
+.panel { margin-bottom: 20px; }
+.table { margin-top: 10px; }
+h2, h3 { color: #333; margin-bottom: 20px; }
+.btn-group { margin-bottom: 15px; }
+canvas { max-width: 100%; height: auto !important; }
