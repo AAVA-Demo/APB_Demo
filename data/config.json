@@ -1,0 +1,15 @@
+{
+  "baseUrl": "http://localhost:3000",
+  "apiUrl": "http://localhost:3000/api",
+  "timeout": 30000,
+  "headless": true,
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "testRail": {
+    "projectId": 5,
+    "suiteId": 5,
+    "sectionId": 292
+  }
+}

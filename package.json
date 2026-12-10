@@ -1,0 +1,23 @@
+{
+  "name": "credit-card-dashboard-automation",
+  "version": "1.0.0",
+  "description": "Playwright automation for Credit Card Analysis Dashboard",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report"
+  },
+  "keywords": ["playwright", "automation", "testing"],
+  "author": "DevOps Integration Engineer",
+  "license": "ISC",
+  "dependencies": {
+    "@playwright/test": "^1.40.0",
+    "winston": "^3.11.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0"
+  }
+}

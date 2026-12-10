@@ -1,0 +1,55 @@
+{
+  "users": {
+    "testUser": {
+      "username": "testuser@example.com",
+      "password": "SecurePass123"
+    },
+    "newUser": {
+      "username": "newuser@example.com",
+      "password": "SecurePass123"
+    }
+  },
+  "cards": {
+    "card1": {
+      "cardNumber": "**** **** **** 1234",
+      "availableCredit": 5000,
+      "creditLimit": 10000,
+      "status": "active"
+    },
+    "card2": {
+      "cardNumber": "**** **** **** 5678",
+      "availableCredit": 3500,
+      "creditLimit": 5000,
+      "status": "active"
+    },
+    "card3": {
+      "cardNumber": "**** **** **** 9012",
+      "availableCredit": 7200,
+      "creditLimit": 15000,
+      "status": "active"
+    },
+    "card4": {
+      "cardNumber": "**** **** **** 3456",
+      "availableCredit": 2800,
+      "creditLimit": 5000,
+      "status": "inactive"
+    },
+    "card5": {
+      "cardNumber": "**** **** **** 7890",
+      "availableCredit": 10000,
+      "creditLimit": 20000,
+      "status": "inactive"
+    }
+  },
+  "categories": [
+    "Food & Dining",
+    "Fuel",
+    "Shopping",
+    "Travel",
+    "Entertainment",
+    "Utilities",
+    "Healthcare",
+    "Education",
+    "Miscellaneous"
+  ]
+}
