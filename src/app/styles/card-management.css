@@ -1,0 +1,9 @@
+.card-management-container { padding: 20px; }
+.card-detail-container { padding: 20px; }
+.card-panel { cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; margin-bottom: 20px; }
+.card-panel:hover { transform: translateY(-5px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+.card-panel h4 { color: #337ab7; margin-top: 0; }
+.card-panel .progress { margin-top: 10px; margin-bottom: 10px; }
+@media (max-width: 768px) {
+  .card-panel { margin-bottom: 15px; }
+}

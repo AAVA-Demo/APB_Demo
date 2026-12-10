@@ -1,0 +1,7 @@
+.analytics-container { padding: 20px; }
+.analytics-container canvas { max-width: 100%; height: auto !important; }
+.analytics-container .panel { margin-bottom: 20px; }
+.analytics-container table { margin-top: 10px; }
+@media (max-width: 768px) {
+  .analytics-container canvas { height: 250px !important; }
+}
