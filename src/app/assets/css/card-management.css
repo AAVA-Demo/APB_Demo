@@ -1,0 +1,7 @@
+.card-management-container { padding: 20px; }
+.panel { transition: transform 0.2s; }
+.panel:hover { transform: scale(1.05); box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+.card-detail-container { padding: 20px; }
+@media (max-width: 768px) {
+  .col-sm-6 { margin-bottom: 15px; }
+}

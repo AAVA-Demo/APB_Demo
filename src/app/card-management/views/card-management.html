@@ -1,0 +1,37 @@
+<div class="card-management-container">
+  <h2>My Credit Cards</h2>
+  <div ng-if="vm.loading" class="alert alert-info">Loading cards...</div>
+  <div ng-if="vm.error" class="alert alert-danger">{{ vm.error }}</div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="form-inline">
+          <label>Sort by:</label>
+          <select class="form-control" ng-model="vm.sortBy">
+            <option value="cardName">Card Name</option>
+            <option value="monthlySpend">Monthly Spend</option>
+            <option value="creditLimit">Credit Limit</option>
+            <option value="utilizationRate">Utilization Rate</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="row" style="margin-top: 20px;">
+      <div class="col-md-4 col-sm-6" ng-repeat="card in vm.cards | orderBy:vm.sortBy">
+        <div class="panel panel-default" ng-click="vm.selectCard(card.cardId)" style="cursor: pointer;">
+          <div class="panel-heading">
+            <h4>{{ card.cardName || card.cardType }}</h4>
+          </div>
+          <div class="panel-body">
+            <p><strong>Card Number:</strong> {{ card.cardNumber }}</p>
+            <p><strong>Balance:</strong> ${{ card.balance | number:2 }}</p>
+            <p><strong>Credit Limit:</strong> ${{ card.creditLimit | number:2 }}</p>
+            <p><strong>Available Credit:</strong> ${{ card.availableCredit | number:2 }}</p>
+            <p><strong>Monthly Spend:</strong> ${{ card.monthlySpend | number:2 }}</p>
+            <p><strong>Utilization:</strong> {{ card.utilizationRate }}%</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

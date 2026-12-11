@@ -1,0 +1,41 @@
+<div class="card-detail-container">
+  <h2>Card Details</h2>
+  <div ng-if="vm.loading" class="alert alert-info">Loading card details...</div>
+  <div ng-if="vm.error" class="alert alert-danger">{{ vm.error }}</div>
+  <div ng-if="!vm.loading && !vm.error && vm.selectedCard">
+    <div class="panel panel-primary">
+      <div class="panel-heading">
+        <h3>{{ vm.selectedCard.cardName || vm.selectedCard.cardType }}</h3>
+      </div>
+      <div class="panel-body">
+        <div class="row">
+          <div class="col-md-6">
+            <p><strong>Card Number:</strong> {{ vm.selectedCard.cardNumber }}</p>
+            <p><strong>Card Type:</strong> {{ vm.selectedCard.cardType }}</p>
+            <p><strong>Expiry Date:</strong> {{ vm.selectedCard.expiryDate }}</p>
+            <p><strong>Status:</strong> {{ vm.selectedCard.isActive ? 'Active' : 'Inactive' }}</p>
+          </div>
+          <div class="col-md-6">
+            <p><strong>Balance:</strong> ${{ vm.selectedCard.balance | number:2 }}</p>
+            <p><strong>Credit Limit:</strong> ${{ vm.selectedCard.creditLimit | number:2 }}</p>
+            <p><strong>Available Credit:</strong> ${{ vm.selectedCard.availableCredit | number:2 }}</p>
+            <p><strong>Monthly Spend:</strong> ${{ vm.selectedCard.monthlySpend | number:2 }}</p>
+            <p><strong>Utilization Rate:</strong> {{ vm.selectedCard.utilizationRate }}%</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="panel panel-info" ng-if="vm.cardAnalysis">
+      <div class="panel-heading">
+        <h4>Card Analysis</h4>
+      </div>
+      <div class="panel-body">
+        <p><strong>Spend Trend:</strong> {{ vm.cardAnalysis.spendTrend }}</p>
+        <p><strong>Average Monthly Spend:</strong> ${{ vm.cardAnalysis.avgMonthlySpend | number:2 }}</p>
+        <p><strong>Utilization Trend:</strong> {{ vm.cardAnalysis.utilizationTrend }}</p>
+        <p><strong>Efficiency Score:</strong> {{ vm.cardAnalysis.efficiencyScore }}/100</p>
+      </div>
+    </div>
+    <button class="btn btn-default" ng-click="vm.selectCard(null)"><a href="#/cards">Back to Cards</a></button>
+  </div>
+</div>
