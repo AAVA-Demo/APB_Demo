@@ -1,0 +1,19 @@
+<div class="card-management-container">
+  <h2>My Credit Cards</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading credit cards...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger" role="alert">
+    {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="form-group">
+      <label for="sortSelect">Sort by:</label>
+      <select id="sortSelect" class="form-control" ng-model="vm.sortOption" ng-change="vm.setSortOption(vm.sortOption)">
+        <option value="lastUsedDate">Most Recent</option>
+        <option value="alphabetical">Alphabetical</option>
+      </select>
+    </div>
+    <card-list cards="vm.cards" sort-option="vm.sortOption"></card-list>
+  </div>
+</div>

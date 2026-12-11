@@ -1,0 +1,18 @@
+<div class="row">
+  <div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in getSortedCards() track by card.id">
+    <div class="card panel panel-default">
+      <div class="panel-heading">
+        <h4>{{card.cardType}} - {{card.issuer}}</h4>
+      </div>
+      <div class="panel-body">
+        <p><strong>Card Number:</strong> **** **** **** {{card.cardNumber}}</p>
+        <p><strong>Card Holder:</strong> {{card.cardHolderName}}</p>
+        <p><strong>Expiry:</strong> {{card.expiryDate}}</p>
+        <p><strong>Credit Limit:</strong> {{card.creditLimit | currency}}</p>
+        <p><strong>Current Balance:</strong> {{card.currentBalance | currency}}</p>
+        <p><strong>Available Credit:</strong> {{card.availableCredit | currency}}</p>
+        <p><strong>Last Used:</strong> {{card.lastUsedDate | date:'short'}}</p>
+      </div>
+    </div>
+  </div>
+</div>

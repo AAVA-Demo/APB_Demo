@@ -1,0 +1,6 @@
+.dashboard-container { padding: 20px; }
+.panel { margin-bottom: 20px; }
+.panel-body h2 { margin: 0; font-size: 2em; font-weight: bold; }
+@media (max-width: 768px) {
+  .panel-body h2 { font-size: 1.5em; }
+}

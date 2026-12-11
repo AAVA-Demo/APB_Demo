@@ -1,0 +1,7 @@
+.card-management-container { padding: 20px; }
+.card { margin-bottom: 20px; }
+.panel-heading h4 { margin: 0; }
+.panel-body p { margin: 5px 0; }
+@media (max-width: 768px) {
+  .card { margin-bottom: 15px; }
+}
