@@ -1,0 +1,23 @@
+<div responsive-layout>
+<div class="row">
+<div class="col-xs-12">
+<h1>Credit Card Dashboard</h1>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading&&!vm.error">
+<kpi-card title="Monthly Spend" value="{{vm.kpis.monthlySpend|currency}}" icon="dollar"></kpi-card>
+<kpi-card title="Total Credit Limit" value="{{vm.kpis.totalCreditLimit|currency}}" icon="credit-card"></kpi-card>
+<kpi-card title="Available Credit" value="{{vm.kpis.availableCredit|currency}}" icon="check"></kpi-card>
+<kpi-card title="Outstanding Amount" value="{{vm.kpis.outstandingAmount|currency}}" icon="exclamation"></kpi-card>
+</div>
+<div class="row" ng-if="vm.loading">
+<div class="col-xs-12 text-center">
+<p>Loading...</p>
+</div>
+</div>
+<div class="row" ng-if="vm.error">
+<div class="col-xs-12 alert alert-danger">
+<p>{{vm.error}}</p>
+</div>
+</div>
+</div>

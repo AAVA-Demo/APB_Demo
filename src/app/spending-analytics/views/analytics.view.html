@@ -1,0 +1,53 @@
+<div class="container">
+<div class="row">
+<div class="col-xs-12">
+<h1>Spending Analytics</h1>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading&&!vm.error">
+<div class="col-xs-12 col-md-6">
+<h2>Category-Wise Spending</h2>
+<spending-chart data="vm.categoryData" type="category" on-category-click="vm.onCategorySelected(category)"></spending-chart>
+</div>
+<div class="col-xs-12 col-md-6">
+<h2>Monthly Spend Trends</h2>
+<spending-chart data="vm.monthlyTrends" type="trend"></spending-chart>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading&&!vm.error&&vm.selectedCategory">
+<div class="col-xs-12">
+<h2>Transactions - {{vm.selectedCategory}}</h2>
+<button class="btn btn-default" ng-click="vm.onCategorySelected(null)">Clear Filter</button>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Date</th>
+<th>Merchant</th>
+<th>Category</th>
+<th>Amount</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="txn in vm.filteredTransactions track by txn.transactionId">
+<td>{{txn.date|date:'short'}}</td>
+<td>{{txn.merchant}}</td>
+<td>{{txn.category}}</td>
+<td>{{txn.amount|currency}}</td>
+<td>{{txn.description}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="row" ng-if="vm.loading">
+<div class="col-xs-12 text-center">
+<p>Loading analytics...</p>
+</div>
+</div>
+<div class="row" ng-if="vm.error">
+<div class="col-xs-12 alert alert-danger">
+<p>{{vm.error}}</p>
+</div>
+</div>
+</div>

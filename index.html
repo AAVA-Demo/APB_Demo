@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html ng-app="creditCardApp">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Credit Card Dashboard</title>
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+<link rel="stylesheet" href="src/app/assets/css/app.css">
+</head>
+<body>
+<div class="container-fluid">
+<div ng-view></div>
+</div>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular-route.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@2.9.4/dist/Chart.min.js"></script>
+<script src="src/app/app.module.js"></script>
+<script src="src/app/app.config.js"></script>
+<script src="src/app/services/authService.js"></script>
+<script src="src/app/services/kpiAggregationService.js"></script>
+<script src="src/app/services/cardManagementService.js"></script>
+<script src="src/app/services/userProfileService.js"></script>
+<script src="src/app/services/transactionDataService.js"></script>
+<script src="src/app/services/analyticsEngineService.js"></script>
+<script src="src/app/dashboard/dashboard.module.js"></script>
+<script src="src/app/dashboard/controllers/dashboardController.js"></script>
+<script src="src/app/dashboard/directives/kpiCardDirective.js"></script>
+<script src="src/app/dashboard/directives/responsiveLayoutDirective.js"></script>
+<script src="src/app/card-management/cardManagement.module.js"></script>
+<script src="src/app/card-management/controllers/cardListController.js"></script>
+<script src="src/app/card-management/controllers/cardDetailController.js"></script>
+<script src="src/app/card-management/factories/cardComparisonFactory.js"></script>
+<script src="src/app/card-management/directives/cardSwitcherDirective.js"></script>
+<script src="src/app/spending-analytics/spendingAnalytics.module.js"></script>
+<script src="src/app/spending-analytics/controllers/analyticsController.js"></script>
+<script src="src/app/spending-analytics/controllers/transactionListController.js"></script>
+<script src="src/app/spending-analytics/factories/categoryClassificationFactory.js"></script>
+<script src="src/app/spending-analytics/directives/spendingChartDirective.js"></script>
+</body>
+</html>
