@@ -1,0 +1,42 @@
+<div ng-cloak>
+  <div class="alert alert-danger" ng-if="vm.error">{{ vm.error }}</div>
+  <div class="text-center" ng-if="vm.loading">
+    <div class="spinner-border" role="status"><span class="sr-only">Loading...</span></div>
+  </div>
+  <div ng-if="!vm.loading && !vm.error && vm.card">
+    <div class="row mb-3">
+      <div class="col-12">
+        <a href="#!/cards" class="btn btn-secondary mb-3">&larr; Back to Cards</a>
+        <h2>Card Details</h2>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-6">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title">{{ vm.card.cardType }} - {{ vm.card.issuer }}</h5>
+            <p><strong>Card Number:</strong> {{ vm.card.cardNumber }}</p>
+            <p><strong>Credit Limit:</strong> ₹{{ vm.card.creditLimit | number:2 }}</p>
+            <p><strong>Available Credit:</strong> ₹{{ vm.card.availableCredit | number:2 }}</p>
+            <p><strong>Outstanding Amount:</strong> ₹{{ vm.card.outstandingAmount | number:2 }}</p>
+            <p><strong>Monthly Spend:</strong> ₹{{ vm.card.monthlySpend | number:2 }}</p>
+            <p><strong>Utilization:</strong> {{ vm.utilizationPercent }}%</p>
+            <p class="text-muted"><small>Last Updated: {{ vm.card.lastRefreshed | date:'short' }}</small></p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title">Spending Analysis</h5>
+            <div class="progress mb-2">
+              <div class="progress-bar" role="progressbar" style="width: {{ vm.utilizationPercent }}%" aria-valuenow="{{ vm.utilizationPercent }}" aria-valuemin="0" aria-valuemax="100">{{ vm.utilizationPercent }}%</div>
+            </div>
+            <p>You have used {{ vm.utilizationPercent }}% of your credit limit.</p>
+            <p ng-if="vm.utilizationPercent > 70" class="text-warning"><strong>Warning:</strong> High credit utilization may affect your credit score.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

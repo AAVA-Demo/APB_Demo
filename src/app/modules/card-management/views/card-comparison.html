@@ -1,0 +1,29 @@
+<div ng-cloak>
+  <div class="alert alert-danger" ng-if="vm.error">{{ vm.error }}</div>
+  <div class="text-center" ng-if="vm.loading">
+    <div class="spinner-border" role="status"><span class="sr-only">Loading...</span></div>
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row mb-3">
+      <div class="col-12">
+        <a href="#!/cards" class="btn btn-secondary mb-3">&larr; Back to Cards</a>
+        <h2>Card Comparison</h2>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-6" ng-repeat="metric in vm.comparisonMetrics">
+        <div class="card mb-3">
+          <div class="card-body">
+            <h5 class="card-title">{{ metric.cardType }} - {{ metric.cardNumber }}</h5>
+            <p><strong>Monthly Spend:</strong> ₹{{ metric.spend | number:0 }}</p>
+            <p><strong>Credit Limit:</strong> ₹{{ metric.limit | number:0 }}</p>
+            <p><strong>Utilization:</strong> {{ metric.utilization }}%</p>
+            <div class="progress">
+              <div class="progress-bar" role="progressbar" style="width: {{ metric.utilization }}%">{{ metric.utilization }}%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,8 @@
+.card { box-shadow: 0 2px 4px rgba(0,0,0,0.1); transition: transform 0.2s; }
+.card:hover { transform: translateY(-5px); }
+.card-body h3 { margin: 0; font-weight: bold; }
+.spinner-border { width: 3rem; height: 3rem; margin-top: 50px; }
+@media (max-width: 768px) {
+  .card-body h3 { font-size: 1.5rem; }
+  .card-body h5 { font-size: 1rem; }
+}

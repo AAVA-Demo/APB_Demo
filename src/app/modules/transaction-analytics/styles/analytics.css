@@ -1,0 +1,8 @@
+.nav-tabs .nav-link { cursor: pointer; }
+.nav-tabs .nav-link.active { font-weight: bold; }
+canvas { max-height: 300px; }
+.table { font-size: 0.9rem; }
+@media (max-width: 768px) {
+  canvas { max-height: 200px; }
+  .table { font-size: 0.8rem; }
+}

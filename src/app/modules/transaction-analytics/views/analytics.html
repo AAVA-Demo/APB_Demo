@@ -1,0 +1,96 @@
+<div ng-cloak>
+  <div class="alert alert-danger" ng-if="vm.error">{{ vm.error }}</div>
+  <div class="text-center" ng-if="vm.loading">
+    <div class="spinner-border" role="status"><span class="sr-only">Loading...</span></div>
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row mb-3">
+      <div class="col-md-8">
+        <h2>Transaction Analytics</h2>
+      </div>
+      <div class="col-md-4">
+        <select class="form-control" ng-model="vm.selectedCategory" ng-change="vm.applyFilter()">
+          <option ng-repeat="cat in vm.categories" value="{{cat}}">{{cat}}</option>
+        </select>
+      </div>
+    </div>
+    <ul class="nav nav-tabs mb-3">
+      <li class="nav-item">
+        <a class="nav-link" ng-class="{active: vm.activeTab === 'category'}" ng-click="vm.setActiveTab('category')">Category Breakdown</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" ng-class="{active: vm.activeTab === 'trends'}" ng-click="vm.setActiveTab('trends')">Monthly Trends</a>
+      </li>
+    </ul>
+    <div ng-if="vm.activeTab === 'category'">
+      <div class="row">
+        <div class="col-md-6">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">Category-Wise Spending</h5>
+              <spend-chart chart-data="vm.categorySpends" chart-type="pie"></spend-chart>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">Spending Details</h5>
+              <table class="table table-sm">
+                <thead>
+                  <tr>
+                    <th>Category</th>
+                    <th>Amount</th>
+                    <th>%</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr ng-repeat="cat in vm.categorySpends">
+                    <td>{{cat.category}}</td>
+                    <td>₹{{cat.totalSpend | number:0}}</td>
+                    <td>{{cat.percentage}}%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div ng-if="vm.activeTab === 'trends'">
+      <div class="row">
+        <div class="col-12">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">Monthly Spend Trends</h5>
+              <spend-chart chart-data="vm.monthlyTrends" chart-type="line"></spend-chart>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row mt-3">
+        <div class="col-12">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">Monthly Breakdown</h5>
+              <table class="table table-sm">
+                <thead>
+                  <tr>
+                    <th>Month</th>
+                    <th>Total Spend</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr ng-repeat="trend in vm.monthlyTrends">
+                    <td>{{trend.month}}</td>
+                    <td>₹{{trend.totalSpend | number:0}}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

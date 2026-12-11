@@ -1,0 +1,7 @@
+.card-tile { cursor: pointer; transition: all 0.3s; border: 2px solid transparent; }
+.card-tile:hover { box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+.card-tile.selected { border-color: #007bff; background-color: #e7f3ff; }
+.form-check-input { cursor: pointer; }
+@media (max-width: 768px) {
+  .card-tile { margin-bottom: 15px; }
+}

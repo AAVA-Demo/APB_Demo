@@ -1,0 +1,44 @@
+<div ng-cloak>
+  <div class="alert alert-danger" ng-if="vm.error">{{ vm.error }}</div>
+  <div class="text-center" ng-if="vm.loading">
+    <div class="spinner-border" role="status"><span class="sr-only">Loading...</span></div>
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row mb-3">
+      <div class="col-md-8">
+        <h2>My Credit Cards</h2>
+      </div>
+      <div class="col-md-4">
+        <input type="text" class="form-control" placeholder="Filter cards..." ng-model="vm.filterText">
+      </div>
+    </div>
+    <div class="row mb-3" ng-if="vm.selectedCards.length >= 2">
+      <div class="col-12">
+        <button class="btn btn-success" ng-click="vm.compareCards()">Compare Selected Cards ({{ vm.selectedCards.length }})</button>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-4 col-sm-6" ng-repeat="card in vm.getFilteredCards() track by card.cardId">
+        <div class="card card-tile mb-3" ng-class="{selected: vm.selectedCards.indexOf(card.cardId) > -1}">
+          <div class="card-body">
+            <div class="form-check">
+              <input type="checkbox" class="form-check-input" ng-checked="vm.selectedCards.indexOf(card.cardId) > -1" ng-click="vm.toggleCardSelection(card)">
+              <label class="form-check-label">Select for comparison</label>
+            </div>
+            <h5 class="card-title">{{ card.cardType }} - {{ card.issuer }}</h5>
+            <p class="card-text"><strong>{{ card.cardNumber }}</strong></p>
+            <p class="card-text">Limit: ₹{{ card.creditLimit | number:0 }}</p>
+            <p class="card-text">Available: ₹{{ card.availableCredit | number:0 }}</p>
+            <p class="card-text">Monthly Spend: ₹{{ card.monthlySpend | number:0 }}</p>
+            <button class="btn btn-sm btn-primary" ng-click="vm.viewCardDetail(card.cardId)">View Details</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row" ng-if="vm.getFilteredCards().length === 0">
+      <div class="col-12">
+        <div class="alert alert-info">No cards found matching your filter.</div>
+      </div>
+    </div>
+  </div>
+</div>
