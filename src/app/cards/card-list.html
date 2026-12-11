@@ -1,0 +1,40 @@
+<div class="cards-container">
+  <div class="alert alert-danger" ng-if="vm.error">{{ vm.error }}</div>
+  <div ng-if="vm.loading" class="text-center">
+    <h3>Loading Cards...</h3>
+  </div>
+  <div ng-if="!vm.loading">
+    <h2>My Credit Cards</h2>
+    <button class="btn btn-primary" ng-click="vm.compareCards()">Compare Cards</button>
+    <div class="row" style="margin-top: 20px;">
+      <div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.cards">
+        <card-detail-card card="card"></card-detail-card>
+      </div>
+    </div>
+    <div ng-if="vm.showComparison" style="margin-top: 30px;">
+      <h3>Card Comparison</h3>
+      <table class="table table-striped table-bordered">
+        <thead>
+          <tr>
+            <th>Card</th>
+            <th>Type</th>
+            <th>Credit Limit</th>
+            <th>Monthly Spend</th>
+            <th>Utilization Rate</th>
+            <th>Spend Rate</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="comp in vm.comparison">
+            <td>{{ comp.cardNumber }}</td>
+            <td>{{ comp.cardType }}</td>
+            <td>${{ comp.creditLimit | number:0 }}</td>
+            <td>${{ comp.monthlySpend | number:2 }}</td>
+            <td>{{ comp.utilizationRate }}%</td>
+            <td>{{ comp.spendRate }}%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

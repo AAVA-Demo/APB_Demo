@@ -1,0 +1,8 @@
+.cards-container { padding: 20px; }
+.card-detail { margin-bottom: 20px; transition: transform 0.2s; }
+.card-detail:hover { transform: scale(1.02); box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+.card-detail .panel-heading h4 { margin: 0; font-size: 1.2em; }
+.card-detail .panel-body p { margin: 5px 0; }
+@media (max-width: 576px) {
+  .card-detail { margin-bottom: 15px; }
+}

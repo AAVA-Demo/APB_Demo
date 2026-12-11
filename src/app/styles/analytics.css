@@ -1,0 +1,7 @@
+.analytics-container { padding: 20px; }
+canvas { max-width: 100%; height: auto !important; }
+.table { margin-top: 15px; }
+@media (max-width: 768px) {
+  .btn-sm { font-size: 0.8em; padding: 5px 10px; }
+  canvas { height: 250px !important; }
+}
