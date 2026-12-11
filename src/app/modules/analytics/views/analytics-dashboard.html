@@ -1,0 +1,63 @@
+<div class="analytics-container">
+<h2>Spending Analytics</h2>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading analytics...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading&&!vm.error">
+<div class="row">
+<div class="col-md-6">
+<div class="panel panel-primary">
+<div class="panel-heading">Category-wise Spending</div>
+<div class="panel-body" style="height:400px;">
+<spend-chart data="vm.analyticsData.currentMonthSpend" chart-type="category"></spend-chart>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="panel panel-info">
+<div class="panel-heading">Monthly Spend Trend</div>
+<div class="panel-body" style="height:400px;">
+<spend-chart data="vm.analyticsData.monthlyTrends" chart-type="trend"></spend-chart>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<div class="panel panel-default">
+<div class="panel-heading">Category Breakdown</div>
+<div class="panel-body">
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Total Spend</th>
+<th>Transactions</th>
+<th>Percentage</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.analyticsData.currentMonthSpend track by cat.category">
+<td>{{cat.category}}</td>
+<td>${{cat.totalSpend|number:2}}</td>
+<td>{{cat.transactionCount}}</td>
+<td>{{cat.percentage|number:1}}%</td>
+<td><button class="btn btn-xs btn-primary" ng-click="vm.filterByCategory(cat.category)">View</button></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-xs-12">
+<p class="text-muted">Last updated: {{vm.analyticsData.lastUpdated|date:'medium'}}</p>
+</div>
+</div>
+</div>
+</div>

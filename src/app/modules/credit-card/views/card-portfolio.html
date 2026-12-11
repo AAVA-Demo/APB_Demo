@@ -1,0 +1,31 @@
+<div class="card-portfolio-container">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading your cards...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading&&!vm.error" class="row">
+<div class="col-md-4">
+<div class="panel panel-default">
+<div class="panel-heading">Card List</div>
+<div class="list-group">
+<a ng-repeat="card in vm.cards track by card.cardId" ng-click="vm.selectCard(card)" class="list-group-item" ng-class="{'active':vm.selectedCard.cardId===card.cardId}">
+<h4 class="list-group-item-heading">{{card.cardType}}</h4>
+<p class="list-group-item-text">{{card.cardNumber}}</p>
+<p class="list-group-item-text"><small>{{card.issuer}}</small></p>
+</a>
+</div>
+</div>
+</div>
+<div class="col-md-8">
+<div class="panel panel-info">
+<div class="panel-heading">Card Details</div>
+<div class="panel-body">
+<card-details card="vm.selectedCard"></card-details>
+</div>
+</div>
+</div>
+</div>
+</div>
