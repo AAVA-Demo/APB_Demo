@@ -1,0 +1,39 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
+}
+.navbar {
+  margin-bottom: 20px;
+}
+.dashboard-container, .card-management-container, .card-detail-container, .analytics-container {
+  padding: 20px;
+}
+.panel {
+  margin-bottom: 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.huge {
+  font-size: 32px;
+  font-weight: bold;
+}
+kpi-card .panel-body {
+  min-height: 120px;
+}
+.text-center {
+  text-align: center;
+}
+.alert {
+  margin: 20px 0;
+}
+canvas {
+  max-width: 100%;
+  height: auto;
+}
+@media (max-width: 768px) {
+  .huge {
+    font-size: 24px;
+  }
+  kpi-card .panel-body {
+    min-height: 100px;
+  }
+}

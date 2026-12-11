@@ -1,0 +1,36 @@
+<div class="card-management-container">
+  <h2>My Credit Cards</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading cards...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row">
+      <div class="col-md-3">
+        <card-filter filter-criteria="vm.filterCriteria" on-apply="vm.applyFilter()" on-clear="vm.clearFilter()"></card-filter>
+      </div>
+      <div class="col-md-9">
+        <div class="row">
+          <div class="col-md-4 col-sm-6 col-xs-12" ng-repeat="card in vm.filteredCards">
+            <div class="panel panel-info" ng-click="vm.selectCard(card)" style="cursor:pointer;">
+              <div class="panel-heading">
+                <h4>{{card.cardName}}</h4>
+              </div>
+              <div class="panel-body">
+                <p><strong>{{card.maskedNumber}}</strong></p>
+                <p>Type: {{card.cardType}}</p>
+                <p>Credit Limit: {{card.creditLimit | currency:"₹":0}}</p>
+                <p>Available: {{card.availableCredit | currency:"₹":0}}</p>
+                <p>Outstanding: {{card.outstandingAmount | currency:"₹":0}}</p>
+                <p>Monthly Spend: {{card.monthlySpend | currency:"₹":0}}</p>
+                <span class="label" ng-class="{'label-success': card.status === 'active', 'label-danger': card.status === 'blocked', 'label-warning': card.status === 'expired'}">{{card.status | uppercase}}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
