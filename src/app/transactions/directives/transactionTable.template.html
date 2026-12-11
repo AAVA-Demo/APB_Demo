@@ -1,0 +1,29 @@
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+<thead>
+<tr>
+<th><a href="" ng-click="sortBy('transactionDate')">Date</a></th>
+<th><a href="" ng-click="sortBy('merchantName')">Merchant</a></th>
+<th><a href="" ng-click="sortBy('category')">Category</a></th>
+<th><a href="" ng-click="sortBy('amount')">Amount</a></th>
+<th>Card</th>
+<th>Status</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="txn in transactions|orderBy:sortField:sortReverse">
+<td>{{txn.transactionDate|date:'short'}}</td>
+<td>{{txn.merchantName}}</td>
+<td>{{txn.category}}</td>
+<td>${{txn.amount|number:2}}</td>
+<td>{{txn.cardId}}</td>
+<td><span class="label" ng-class="{'label-success':txn.status==='Completed','label-warning':txn.status==='Pending','label-danger':txn.status==='Failed'}">{{txn.status}}</span></td>
+<td>{{txn.description}}</td>
+</tr>
+<tr ng-if="transactions.length===0">
+<td colspan="7" class="text-center">No transactions found.</td>
+</tr>
+</tbody>
+</table>
+</div>

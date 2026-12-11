@@ -1,0 +1,84 @@
+<div class="dashboard-container">
+<div class="page-header">
+<h2>Credit Card Dashboard <button class="btn btn-sm btn-primary pull-right" ng-click="vm.refresh()">Refresh</button></h2>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading dashboard...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading&&!vm.error">
+<div class="row kpi-cards">
+<div class="col-xs-12 col-sm-6 col-md-3">
+<div class="panel panel-primary">
+<div class="panel-heading">Monthly Spend</div>
+<div class="panel-body">
+<h3>${{vm.kpis.totalMonthlySpend|number:2}}</h3>
+</div>
+</div>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<div class="panel panel-success">
+<div class="panel-heading">Total Credit Limit</div>
+<div class="panel-body">
+<h3>${{vm.kpis.totalCreditLimit|number:2}}</h3>
+</div>
+</div>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<div class="panel panel-info">
+<div class="panel-heading">Available Credit</div>
+<div class="panel-body">
+<h3>${{vm.kpis.totalAvailableCredit|number:2}}</h3>
+</div>
+</div>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<div class="panel panel-warning">
+<div class="panel-heading">Outstanding Amount</div>
+<div class="panel-body">
+<h3>${{vm.kpis.totalOutstandingAmount|number:2}}</h3>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-xs-12">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h4>Credit Utilization: {{vm.kpis.creditUtilizationPercent}}%</h4>
+</div>
+<div class="panel-body">
+<div class="progress">
+<div class="progress-bar" role="progressbar" ng-style="{'width':vm.kpis.creditUtilizationPercent+'%'}" aria-valuenow="{{vm.kpis.creditUtilizationPercent}}" aria-valuemin="0" aria-valuemax="100">
+{{vm.kpis.creditUtilizationPercent}}%
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-xs-12">
+<h3>Your Credit Cards ({{vm.kpis.cardCount}})</h3>
+</div>
+</div>
+<div class="row card-list">
+<div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.cards">
+<div class="panel panel-default">
+<div class="panel-heading">
+<strong>{{card.cardType}}</strong> - {{card.cardNumber}}
+</div>
+<div class="panel-body">
+<p><strong>Credit Limit:</strong> ${{card.creditLimit|number:2}}</p>
+<p><strong>Available Credit:</strong> ${{card.availableCredit|number:2}}</p>
+<p><strong>Outstanding:</strong> ${{card.outstandingAmount|number:2}}</p>
+<p><strong>Monthly Spend:</strong> ${{card.monthlySpend|number:2}}</p>
+<p><small>Last Updated: {{card.lastUpdated|date:'short'}}</small></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

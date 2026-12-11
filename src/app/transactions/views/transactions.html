@@ -1,0 +1,64 @@
+<div class="transactions-container">
+<div class="page-header">
+<h2>Transaction Management</h2>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading transactions...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading&&!vm.error">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h4>Search & Filter</h4>
+</div>
+<div class="panel-body">
+<form class="form-inline">
+<div class="form-group">
+<label>Search:</label>
+<input type="text" class="form-control" ng-model="vm.filters.searchTerm" placeholder="Merchant, description...">
+</div>
+<div class="form-group">
+<label>Card:</label>
+<select class="form-control" ng-model="vm.filters.cardId">
+<option value="">All Cards</option>
+<option ng-repeat="card in vm.cards" value="{{card.cardId}}">{{card.cardType}} - {{card.cardNumber}}</option>
+</select>
+</div>
+<div class="form-group">
+<label>Start Date:</label>
+<input type="date" class="form-control" ng-model="vm.filters.startDate">
+</div>
+<div class="form-group">
+<label>End Date:</label>
+<input type="date" class="form-control" ng-model="vm.filters.endDate">
+</div>
+<button type="button" class="btn btn-primary" ng-click="vm.applyFilters()">Apply</button>
+<button type="button" class="btn btn-default" ng-click="vm.clearFilters()">Clear</button>
+</form>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<h4>Transactions ({{vm.pagination.totalRecords}} total)</h4>
+</div>
+<transaction-table transactions="vm.transactions"></transaction-table>
+<div class="panel-footer">
+<nav>
+<ul class="pagination">
+<li ng-class="{disabled:vm.pagination.currentPage===1}">
+<a href="" ng-click="vm.changePage(vm.pagination.currentPage-1)">Previous</a>
+</li>
+<li ng-repeat="page in [].constructor(vm.pagination.totalPages) track by $index" ng-class="{active:vm.pagination.currentPage===($index+1)}">
+<a href="" ng-click="vm.changePage($index+1)">{{$index+1}}</a>
+</li>
+<li ng-class="{disabled:vm.pagination.currentPage===vm.pagination.totalPages}">
+<a href="" ng-click="vm.changePage(vm.pagination.currentPage+1)">Next</a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+</div>
