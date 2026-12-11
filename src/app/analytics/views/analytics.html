@@ -1,0 +1,70 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>Transaction Analytics</h2>
+    <p class="text-muted">Category-wise spending insights and transaction history</p>
+  </div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+  <i class="fa fa-spinner fa-spin fa-3x"></i>
+  <p>Loading analytics...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error">
+  <div class="row">
+    <div class="col-md-6">
+      <div class="chart-container">
+        <h4>Category-wise Spending Breakdown</h4>
+        <canvas id="categoryChart" width="400" height="300"></canvas>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="chart-container">
+        <h4>Spending Summary</h4>
+        <p><strong>Total Spend:</strong> ${{vm.analytics.totalSpend | number:2}}</p>
+        <table class="table table-condensed">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Amount</th>
+              <th>%</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="cat in vm.analytics.categoryBreakdown">
+              <td>{{cat.category}}</td>
+              <td>${{cat.totalAmount | number:2}}</td>
+              <td>{{cat.percentage}}%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="row" style="margin-top:20px;">
+    <div class="col-md-12">
+      <div class="chart-container">
+        <h4>Transaction History</h4>
+        <div class="category-filter">
+          <label>Filter by Category:</label>
+          <select class="form-control" ng-model="vm.selectedCategory" ng-change="vm.filterByCategory(vm.selectedCategory)">
+            <option ng-repeat="cat in vm.categories" value="{{cat === 'All' ? null : cat}}">{{cat}}</option>
+          </select>
+        </div>
+        <div ng-repeat="txn in vm.filteredTransactions" class="transaction-item">
+          <div class="row">
+            <div class="col-md-6">
+              <strong>{{txn.merchant}}</strong><br>
+              <small>{{txn.description}} | {{txn.category}}</small>
+            </div>
+            <div class="col-md-3">
+              <small>{{txn.date | date:'MMM dd, yyyy'}}</small>
+            </div>
+            <div class="col-md-3 text-right">
+              <strong>${{txn.amount | number:2}}</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
