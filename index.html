@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html ng-app="creditCardApp">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Credit Card Dashboard</title>
+  <link rel="stylesheet" href="src/app/assets/css/dashboard.css">
+  <link rel="stylesheet" href="src/app/assets/css/credit-card.css">
+  <link rel="stylesheet" href="src/app/assets/css/analytics.css">
+</head>
+<body>
+  <div class="app-container">
+    <nav class="main-nav">
+      <a href="#!/dashboard">Dashboard</a>
+      <a href="#!/cards">My Cards</a>
+      <a href="#!/analytics">Analytics</a>
+    </nav>
+    <div ng-view></div>
+  </div>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular-route.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@2.9.4/dist/Chart.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/angular-chart.js@1.1.1/dist/angular-chart.min.js"></script>
+  <script src="src/app/app.module.js"></script>
+  <script src="src/app/app.config.js"></script>
+  <script src="src/app/services/authService.js"></script>
+  <script src="src/app/services/httpInterceptor.js"></script>
+  <script src="src/app/services/cacheService.js"></script>
+  <script src="src/app/services/notificationService.js"></script>
+  <script src="src/app/dashboard/dashboardController.js"></script>
+  <script src="src/app/dashboard/dashboardService.js"></script>
+  <script src="src/app/dashboard/kpiCardDirective.js"></script>
+  <script src="src/app/dashboard/models/DashboardKPI.js"></script>
+  <script src="src/app/creditCard/cardListController.js"></script>
+  <script src="src/app/creditCard/cardDetailsController.js"></script>
+  <script src="src/app/creditCard/cardManagementService.js"></script>
+  <script src="src/app/creditCard/cardSelectorDirective.js"></script>
+  <script src="src/app/creditCard/models/CreditCard.js"></script>
+  <script src="src/app/analytics/analyticsController.js"></script>
+  <script src="src/app/analytics/analyticsService.js"></script>
+  <script src="src/app/analytics/spendingChartDirective.js"></script>
+  <script src="src/app/analytics/analyticsFilterComponent.js"></script>
+  <script src="src/app/analytics/models/Transaction.js"></script>
+</body>
+</html>

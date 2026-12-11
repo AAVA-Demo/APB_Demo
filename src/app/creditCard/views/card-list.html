@@ -1,0 +1,32 @@
+<div class="card-list-container">
+  <h1>My Credit Cards</h1>
+  <div class="loading" ng-if="vm.loading">Loading cards...</div>
+  <div class="card-grid" ng-if="!vm.loading">
+    <div class="card-item" ng-repeat="card in vm.cards" ng-click="vm.selectCard(card)">
+      <div class="card-header">
+        <span class="card-type">{{card.cardType}}</span>
+        <span class="card-status" ng-class="{active: card.isActive}">{{card.isActive ? 'Active' : 'Inactive'}}</span>
+      </div>
+      <div class="card-number">{{card.cardNumber}}</div>
+      <div class="card-holder">{{card.cardHolderName}}</div>
+      <div class="card-details">
+        <div class="detail-item">
+          <span class="label">Credit Limit:</span>
+          <span class="value">{{card.creditLimit | currency}}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Current Balance:</span>
+          <span class="value">{{card.currentBalance | currency}}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Available:</span>
+          <span class="value">{{vm.getAvailableCredit(card) | currency}}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Utilization:</span>
+          <span class="value">{{vm.getUtilization(card)}}%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

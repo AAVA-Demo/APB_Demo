@@ -1,0 +1,8 @@
+<div class="dashboard-container">
+  <h1>Credit Card Dashboard</h1>
+  <div class="last-updated" ng-if="vm.lastUpdated">Last updated: {{vm.lastUpdated | date:'short'}}</div>
+  <div class="loading" ng-if="vm.loading">Loading dashboard...</div>
+  <div class="kpi-grid" ng-if="!vm.loading">
+    <kpi-card ng-repeat="kpi in vm.kpiCards" kpi="kpi"></kpi-card>
+  </div>
+</div>

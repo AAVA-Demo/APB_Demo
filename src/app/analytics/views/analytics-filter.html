@@ -1,0 +1,21 @@
+<div class="analytics-filter">
+  <div class="filter-group">
+    <label>Start Date:</label>
+    <input type="date" ng-model="$ctrl.filters.startDate">
+  </div>
+  <div class="filter-group">
+    <label>End Date:</label>
+    <input type="date" ng-model="$ctrl.filters.endDate">
+  </div>
+  <div class="filter-group">
+    <label>Category:</label>
+    <select ng-model="$ctrl.filters.selectedCategory">
+      <option value="">All Categories</option>
+      <option ng-repeat="cat in $ctrl.categories" value="{{cat}}">{{cat}}</option>
+    </select>
+  </div>
+  <div class="filter-actions">
+    <button ng-click="$ctrl.apply()">Apply</button>
+    <button ng-click="$ctrl.reset()">Reset</button>
+  </div>
+</div>

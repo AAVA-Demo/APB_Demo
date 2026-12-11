@@ -1,0 +1,5 @@
+<div class="card-selector">
+  <select ng-model="selectedCardId" ng-change="selectCard(card)" ng-options="card.cardId as card.cardNumber for card in cards">
+    <option value="">Select a card</option>
+  </select>
+</div>

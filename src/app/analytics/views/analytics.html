@@ -1,0 +1,15 @@
+<div class="analytics-container">
+  <h1>Spending Analytics</h1>
+  <analytics-filter filters="vm.filters" categories="vm.categories" on-apply="vm.applyFilters()" on-reset="vm.resetFilters()"></analytics-filter>
+  <div class="loading" ng-if="vm.loading">Loading analytics...</div>
+  <div class="analytics-content" ng-if="!vm.loading">
+    <div class="chart-section">
+      <h2>Category-Wise Spending</h2>
+      <canvas id="categoryChart" class="chart" chart-type="'pie'" chart-data="vm.categoryChartData" chart-labels="vm.categoryChartLabels"></canvas>
+    </div>
+    <div class="chart-section">
+      <h2>Monthly Spend Trends</h2>
+      <canvas id="monthlyChart" class="chart" chart-type="'line'" chart-data="vm.monthlyChartData" chart-labels="vm.monthlyChartLabels" chart-series="vm.monthlyChartSeries"></canvas>
+    </div>
+  </div>
+</div>
