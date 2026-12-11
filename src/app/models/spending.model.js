@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').factory('SpendingModel',[function(){class SpendingModel{constructor(transactionId,cardId,amount,category,date,merchant){this.transactionId=transactionId;this.cardId=cardId;this.amount=amount;this.category=category;this.date=new Date(date);this.merchant=merchant;}}return SpendingModel;}]);})();

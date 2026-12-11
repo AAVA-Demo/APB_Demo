@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').factory('KPIModel',[function(){function KPIModel(monthlySpend,totalCreditLimit,availableCredit,outstandingAmount){this.monthlySpend=monthlySpend||0;this.totalCreditLimit=totalCreditLimit||0;this.availableCredit=availableCredit||0;this.outstandingAmount=outstandingAmount||0;}return KPIModel;}]);})();
