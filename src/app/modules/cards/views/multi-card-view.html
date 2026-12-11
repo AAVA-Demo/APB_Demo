@@ -1,0 +1,35 @@
+<div ng-controller="multiCardController as vm">
+  <h2>My Credit Cards</h2>
+  <div ng-if="vm.loading" class="loading">
+    <i class="glyphicon glyphicon-refresh glyphicon-spin" style="font-size:48px;"></i>
+    <p>Loading cards...</p>
+  </div>
+  <div ng-if="!vm.loading">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="kpi-card">
+          <div class="kpi-label">Total Credit Limit</div>
+          <div class="kpi-value">${{vm.portfolio.totalCreditLimit | number:0}}</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="kpi-card">
+          <div class="kpi-label">Available Credit</div>
+          <div class="kpi-value">${{vm.portfolio.totalAvailableCredit | number:0}}</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="kpi-card">
+          <div class="kpi-label">Outstanding</div>
+          <div class="kpi-value">${{vm.portfolio.totalOutstanding | number:0}}</div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <h3>Your Cards ({{vm.portfolio.activeCardCount}} active)</h3>
+        <card-list cards="vm.portfolio.cards" on-select="vm.selectCard(cardId)"></card-list>
+      </div>
+    </div>
+  </div>
+</div>

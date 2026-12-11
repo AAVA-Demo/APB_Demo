@@ -1,0 +1,50 @@
+<div ng-controller="cardDetailController as vm">
+  <h2>Card Details</h2>
+  <div ng-if="vm.loading" class="loading">
+    <i class="glyphicon glyphicon-refresh glyphicon-spin" style="font-size:48px;"></i>
+    <p>Loading card details...</p>
+  </div>
+  <div ng-if="!vm.loading">
+    <div class="kpi-card">
+      <h3>{{vm.card.cardNumber}}</h3>
+      <p><strong>Cardholder:</strong> {{vm.card.cardHolderName}}</p>
+      <p><strong>Type:</strong> {{vm.card.cardType}}</p>
+      <p><strong>Issuer:</strong> {{vm.card.issuer}}</p>
+      <p><strong>Status:</strong> <span class="label label-success">{{vm.card.status}}</span></p>
+    </div>
+    <div class="row">
+      <div class="col-md-3">
+        <div class="kpi-card">
+          <div class="kpi-label">Credit Limit</div>
+          <div class="kpi-value">${{vm.card.creditLimit | number:0}}</div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="kpi-card">
+          <div class="kpi-label">Current Balance</div>
+          <div class="kpi-value">${{vm.card.currentBalance | number:0}}</div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="kpi-card">
+          <div class="kpi-label">Available Credit</div>
+          <div class="kpi-value">${{vm.card.availableCredit | number:0}}</div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="kpi-card">
+          <div class="kpi-label">Outstanding</div>
+          <div class="kpi-value">${{vm.card.outstandingAmount | number:0}}</div>
+        </div>
+      </div>
+    </div>
+    <div class="kpi-card">
+      <p><strong>Monthly Spend:</strong> ${{vm.card.monthlySpend | number:2}}</p>
+      <p><strong>Due Date:</strong> {{vm.card.dueDate | date:'mediumDate'}}</p>
+      <p><strong>Last Updated:</strong> {{vm.card.lastUpdated | date:'medium'}}</p>
+    </div>
+    <div class="text-center">
+      <a href="#/cards" class="btn btn-primary">Back to All Cards</a>
+    </div>
+  </div>
+</div>

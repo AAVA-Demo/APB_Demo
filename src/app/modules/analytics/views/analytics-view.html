@@ -1,0 +1,51 @@
+<div ng-controller="analyticsController as vm">
+  <h2>Spending Analytics</h2>
+  <div ng-if="vm.loading" class="loading">
+    <i class="glyphicon glyphicon-refresh glyphicon-spin" style="font-size:48px;"></i>
+    <p>Loading analytics...</p>
+  </div>
+  <div ng-if="!vm.loading">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="kpi-card">
+          <div class="btn-group" role="group">
+            <button type="button" class="btn btn-default" ng-class="{active: vm.selectedPeriod === 3}" ng-click="vm.changePeriod(3)">3 Months</button>
+            <button type="button" class="btn btn-default" ng-class="{active: vm.selectedPeriod === 6}" ng-click="vm.changePeriod(6)">6 Months</button>
+            <button type="button" class="btn btn-default" ng-class="{active: vm.selectedPeriod === 12}" ng-click="vm.changePeriod(12)">12 Months</button>
+          </div>
+          <p style="margin-top:15px;"><strong>Total Spend:</strong> ${{vm.analytics.totalSpend | number:2}} | <strong>Transactions:</strong> {{vm.analytics.transactionCount}}</p>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-6">
+        <div class="chart-container">
+          <h4>Category Breakdown</h4>
+          <canvas id="categoryChart" class="chart chart-pie" chart-data="vm.chartData" chart-labels="vm.chartLabels" chart-colors="vm.chartColors"></canvas>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="chart-container">
+          <h4>Monthly Trends</h4>
+          <canvas id="trendChart" class="chart chart-line" chart-data="vm.trendData" chart-labels="vm.trendLabels" chart-series="['Spending']"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <div class="chart-container">
+          <h4>Spending by Category</h4>
+          <div class="category-item" ng-repeat="cat in vm.analytics.categoryBreakdown">
+            <div class="row">
+              <div class="col-xs-4"><strong>{{cat.category}}</strong></div>
+              <div class="col-xs-4">
+                <div class="category-bar" style="width: {{cat.percentage}}%; background-color: {{vm.categories[($index % vm.categories.length)].color}};"></div>
+              </div>
+              <div class="col-xs-4 text-right">${{cat.amount | number:2}} ({{cat.percentage}}%)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
