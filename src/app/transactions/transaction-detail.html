@@ -1,0 +1,73 @@
+<div class="transaction-detail-container">
+  <div ng-if="vm.loading" class="text-center">
+    <div class="spinner-border" role="status">
+      <span class="sr-only">Loading...</span>
+    </div>
+  </div>
+  
+  <div ng-if="vm.error" class="alert alert-danger alert-custom" role="alert">
+    {{ vm.error }}
+  </div>
+  
+  <div ng-if="!vm.loading && !vm.error && vm.transactionDetail">
+    <div class="row">
+      <div class="col-md-12">
+        <button class="btn btn-default" ng-click="vm.goBack()">
+          <span class="glyphicon glyphicon-arrow-left"></span> Back to Transactions
+        </button>
+        <h2>Transaction Details</h2>
+      </div>
+    </div>
+    
+    <div class="row" style="margin-top: 20px;">
+      <div class="col-md-8">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title">Transaction Information</h3>
+          </div>
+          <div class="panel-body">
+            <div class="row">
+              <div class="col-sm-6">
+                <dl>
+                  <dt>Transaction ID</dt>
+                  <dd>{{ vm.transactionDetail.transactionId }}</dd>
+                  <dt>Date</dt>
+                  <dd>{{ vm.transactionDetail.transactionDate | dateFormat }}</dd>
+                  <dt>Merchant</dt>
+                  <dd>{{ vm.transactionDetail.merchantName }}</dd>
+                  <dt>Merchant Address</dt>
+                  <dd>{{ vm.transactionDetail.merchantAddress }}</dd>
+                </dl>
+              </div>
+              <div class="col-sm-6">
+                <dl>
+                  <dt>Amount</dt>
+                  <dd><strong class="text-success" style="font-size: 24px;">{{ vm.formatCurrency(vm.transactionDetail.amount) }}</strong></dd>
+                  <dt>Currency</dt>
+                  <dd>{{ vm.transactionDetail.currency }}</dd>
+                  <dt>Status</dt>
+                  <dd><span class="label label-success">{{ vm.transactionDetail.status }}</span></dd>
+                  <dt>Category</dt>
+                  <dd><span class="label label-info">{{ vm.transactionDetail.category }}</span></dd>
+                </dl>
+              </div>
+            </div>
+            <hr>
+            <div class="row">
+              <div class="col-sm-12">
+                <dl>
+                  <dt>Card Used</dt>
+                  <dd>{{ vm.transactionDetail.cardNumber }} ({{ vm.transactionDetail.cardId }})</dd>
+                  <dt>Authorization Code</dt>
+                  <dd>{{ vm.transactionDetail.authorizationCode }}</dd>
+                  <dt>Description</dt>
+                  <dd>{{ vm.transactionDetail.description }}</dd>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

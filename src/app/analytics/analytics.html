@@ -1,0 +1,39 @@
+<div class="analytics-container">
+  <h2>Spending Analytics & Insights</h2>
+  
+  <div ng-if="vm.loading" class="text-center">
+    <div class="spinner-border" role="status">
+      <span class="sr-only">Loading...</span>
+    </div>
+  </div>
+  
+  <div ng-if="vm.error" class="alert alert-danger alert-custom" role="alert">
+    {{ vm.error }}
+  </div>
+  
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row">
+      <div class="col-lg-12">
+        <div class="chart-container">
+          <h3>Monthly Spending Trends</h3>
+          <canvas chart-directive chart-config="vm.monthlyChartConfig" chart-id="monthlyChart"></canvas>
+        </div>
+      </div>
+    </div>
+    
+    <div class="row">
+      <div class="col-lg-6 col-md-12">
+        <div class="chart-container">
+          <h3>Card-wise Spending</h3>
+          <canvas chart-directive chart-config="vm.cardWiseChartConfig" chart-id="cardWiseChart"></canvas>
+        </div>
+      </div>
+      <div class="col-lg-6 col-md-12">
+        <div class="chart-container">
+          <h3>Category-wise Spending</h3>
+          <canvas chart-directive chart-config="vm.categoryChartConfig" chart-id="categoryChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
