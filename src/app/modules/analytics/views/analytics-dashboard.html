@@ -1,0 +1,95 @@
+<div class="analytics-container">
+<div class="page-header">
+<h2>Spending Analytics & Insights</h2>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading analytics...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+<strong>Error:</strong> {{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row">
+<div class="col-xs-12">
+<div class="panel panel-default">
+<div class="panel-heading"><h4>Date Range Filter</h4></div>
+<div class="panel-body">
+<form class="form-inline">
+<div class="form-group">
+<label>Start Date:</label>
+<input type="date" class="form-control" ng-model="vm.dateRange.startDate">
+</div>
+<div class="form-group">
+<label>End Date:</label>
+<input type="date" class="form-control" ng-model="vm.dateRange.endDate">
+</div>
+<button type="button" class="btn btn-primary" ng-click="vm.updateDateRange()">Update</button>
+</form>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-xs-12">
+<div class="panel panel-primary">
+<div class="panel-heading"><h4>Monthly Spending Trends</h4></div>
+<div class="panel-body">
+<chart-directive data="vm.monthlyTrendData" type="line" options="{responsive: true, maintainAspectRatio: true}"></chart-directive>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-xs-12 col-md-6">
+<div class="panel panel-success">
+<div class="panel-heading"><h4>Category-Wise Spending Breakdown</h4></div>
+<div class="panel-body">
+<chart-directive data="vm.categoryData" type="pie" options="{responsive: true, maintainAspectRatio: true}"></chart-directive>
+<div class="table-responsive" style="margin-top: 20px;">
+<table class="table table-condensed">
+<thead>
+<tr>
+<th>Category</th>
+<th>Amount</th>
+<th>Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.categoryData track by cat.category">
+<td>{{cat.category}}</td>
+<td>{{cat.totalSpend | customCurrency}}</td>
+<td>{{cat.percentage | number:1}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="col-xs-12 col-md-6">
+<div class="panel panel-info">
+<div class="panel-heading"><h4>Card-Wise Spend Analysis</h4></div>
+<div class="panel-body">
+<chart-directive data="vm.cardWiseData" type="bar" options="{responsive: true, maintainAspectRatio: true}"></chart-directive>
+<div class="table-responsive" style="margin-top: 20px;">
+<table class="table table-condensed">
+<thead>
+<tr>
+<th>Card</th>
+<th>Total Spend</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="card in vm.cardWiseData track by card.cardId">
+<td>{{card.cardName}}</td>
+<td>{{card.totalSpend | customCurrency}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

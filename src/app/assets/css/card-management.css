@@ -1,0 +1,1 @@
+.card-management-container{padding:20px}.card-item{cursor:pointer;transition:all 0.3s ease;min-height:280px}.card-item:hover{box-shadow:0 4px 8px rgba(0,0,0,0.2);transform:translateY(-5px)}.card-item.panel-primary{border-color:#337ab7;border-width:2px}.card-item .panel-body p{margin:8px 0}@media(max-width:768px){.card-item{min-height:auto}}

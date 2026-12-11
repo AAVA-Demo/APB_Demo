@@ -1,0 +1,81 @@
+<div class="dashboard-container">
+<div class="page-header">
+<h2>Credit Card Dashboard</h2>
+<button class="btn btn-primary btn-sm" ng-click="vm.refreshData()" ng-disabled="vm.loading">Refresh</button>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading dashboard...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+<strong>Error:</strong> {{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row kpi-row">
+<div class="col-xs-12 col-sm-6 col-md-3">
+<div class="kpi-card panel panel-primary">
+<div class="panel-heading">Monthly Spend</div>
+<div class="panel-body">
+<h3 ng-bind="vm.kpis.monthlySpend | customCurrency"></h3>
+</div>
+</div>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<div class="kpi-card panel panel-success">
+<div class="panel-heading">Total Credit Limit</div>
+<div class="panel-body">
+<h3 ng-bind="vm.kpis.totalCreditLimit | customCurrency"></h3>
+</div>
+</div>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<div class="kpi-card panel panel-info">
+<div class="panel-heading">Available Credit</div>
+<div class="panel-body">
+<h3 ng-bind="vm.kpis.availableCredit | customCurrency"></h3>
+</div>
+</div>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<div class="kpi-card panel panel-warning">
+<div class="panel-heading">Outstanding Amount</div>
+<div class="panel-body">
+<h3 ng-bind="vm.kpis.outstandingAmount | customCurrency"></h3>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-xs-12">
+<div class="panel panel-default">
+<div class="panel-heading"><h4>Credit Cards Summary</h4></div>
+<div class="panel-body">
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+<thead>
+<tr>
+<th>Card Number</th>
+<th>Type</th>
+<th>Balance</th>
+<th>Credit Limit</th>
+<th>Available Credit</th>
+<th>Current Month Spend</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="card in vm.cards track by card.cardId">
+<td>{{card.cardNumber}}</td>
+<td>{{card.cardType}}</td>
+<td>{{card.balance | customCurrency}}</td>
+<td>{{card.creditLimit | customCurrency}}</td>
+<td>{{card.availableCredit | customCurrency}}</td>
+<td>{{card.currentMonthSpend | customCurrency}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

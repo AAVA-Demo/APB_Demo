@@ -1,0 +1,54 @@
+<div class="card-management-container">
+<div class="page-header">
+<h2>My Credit Cards</h2>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading your cards...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+<strong>Error:</strong> {{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row">
+<div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.cards track by card.cardId">
+<div class="card-item panel" ng-class="{'panel-primary': vm.isSelected(card), 'panel-default': !vm.isSelected(card)}" ng-click="vm.selectCard(card)">
+<div class="panel-heading">
+<h4>{{card.cardType}} {{card.cardNumber}}</h4>
+</div>
+<div class="panel-body">
+<p><strong>Cardholder:</strong> {{card.cardHolderName}}</p>
+<p><strong>Balance:</strong> {{card.balance | customCurrency}}</p>
+<p><strong>Credit Limit:</strong> {{card.creditLimit | customCurrency}}</p>
+<p><strong>Available Credit:</strong> {{card.availableCredit | customCurrency}}</p>
+<p><strong>Expiry:</strong> {{card.expiryDate}}</p>
+<p><strong>Status:</strong> <span class="label" ng-class="{'label-success': card.status === 'Active', 'label-danger': card.status !== 'Active'}">{{card.status}}</span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="row" ng-if="vm.selectedCard">
+<div class="col-xs-12">
+<div class="panel panel-info">
+<div class="panel-heading"><h4>Selected Card Details</h4></div>
+<div class="panel-body">
+<div class="row">
+<div class="col-sm-6">
+<p><strong>Card ID:</strong> {{vm.selectedCard.cardId}}</p>
+<p><strong>Card Number:</strong> {{vm.selectedCard.cardNumber}}</p>
+<p><strong>Card Type:</strong> {{vm.selectedCard.cardType}}</p>
+<p><strong>Cardholder Name:</strong> {{vm.selectedCard.cardHolderName}}</p>
+</div>
+<div class="col-sm-6">
+<p><strong>Current Balance:</strong> {{vm.selectedCard.balance | customCurrency}}</p>
+<p><strong>Credit Limit:</strong> {{vm.selectedCard.creditLimit | customCurrency}}</p>
+<p><strong>Available Credit:</strong> {{vm.selectedCard.availableCredit | customCurrency}}</p>
+<p><strong>Expiry Date:</strong> {{vm.selectedCard.expiryDate}}</p>
+<p><strong>Status:</strong> {{vm.selectedCard.status}}</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
