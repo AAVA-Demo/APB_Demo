@@ -1,0 +1,42 @@
+<div ng-controller="AnalyticsController as vm">
+<div class="loading-spinner" ng-if="vm.loading">
+<div class="spinner-border text-primary" role="status"><span class="sr-only">Loading...</span></div>
+</div>
+<div class="error-message" ng-if="vm.error">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error">
+<h2 class="mb-4">Spending Analytics</h2>
+<div class="row">
+<div class="col-md-6">
+<spending-chart chart-data="vm.categoryData" chart-type="category" chart-title="Category-Wise Spending"></spending-chart>
+</div>
+<div class="col-md-6">
+<spending-chart chart-data="vm.trendData" chart-type="trend" chart-title="Monthly Spend Trends"></spending-chart>
+</div>
+</div>
+<div class="row mt-4">
+<div class="col-12">
+<div class="chart-container">
+<h4>Category Breakdown</h4>
+<table class="table table-striped mt-3">
+<thead>
+<tr>
+<th>Category</th>
+<th>Total Amount</th>
+<th>Transactions</th>
+<th>Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.categoryData">
+<td>{{cat.category}}</td>
+<td>{{vm.formatCurrency(cat.totalAmount)}}</td>
+<td>{{cat.transactionCount}}</td>
+<td>{{cat.percentage.toFixed(1)}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>

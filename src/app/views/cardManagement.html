@@ -1,0 +1,52 @@
+<div ng-controller="CardManagementController as vm">
+<div class="loading-spinner" ng-if="vm.loading">
+<div class="spinner-border text-primary" role="status"><span class="sr-only">Loading...</span></div>
+</div>
+<div class="error-message" ng-if="vm.error">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error">
+<h2 class="mb-4">My Credit Cards</h2>
+<div class="row mb-3" ng-if="vm.aggregatedMetrics">
+<div class="col-md-4">
+<div class="kpi-card">
+<h3>Total Cards</h3>
+<div class="value">{{vm.aggregatedMetrics.totalCards}}</div>
+</div>
+</div>
+<div class="col-md-4">
+<div class="kpi-card">
+<h3>Total Monthly Spend</h3>
+<div class="value">{{vm.formatCurrency(vm.aggregatedMetrics.totalSpend)}}</div>
+</div>
+</div>
+<div class="col-md-4">
+<div class="kpi-card">
+<h3>Total Credit Limit</h3>
+<div class="value">{{vm.formatCurrency(vm.aggregatedMetrics.totalLimit)}}</div>
+</div>
+</div>
+</div>
+<div class="mb-3">
+<button class="btn btn-sm btn-outline-primary mr-2" ng-click="vm.applyFilter('all')" ng-class="{'btn-primary':vm.filterType==='all','btn-outline-primary':vm.filterType!=='all'}">All</button>
+<button class="btn btn-sm btn-outline-primary mr-2" ng-click="vm.applyFilter('Visa')" ng-class="{'btn-primary':vm.filterType==='Visa','btn-outline-primary':vm.filterType!=='Visa'}">Visa</button>
+<button class="btn btn-sm btn-outline-primary mr-2" ng-click="vm.applyFilter('MasterCard')" ng-class="{'btn-primary':vm.filterType==='MasterCard','btn-outline-primary':vm.filterType!=='MasterCard'}">MasterCard</button>
+</div>
+<div class="row">
+<div class="col-md-6" ng-repeat="card in vm.filteredCards track by card.cardId">
+<div class="card-item" ng-click="vm.selectCard(card)">
+<div class="row">
+<div class="col-8">
+<div class="card-number">{{vm.maskCardNumber(card.cardNumber)}}</div>
+<div class="mt-2"><strong>{{card.cardType}}</strong> - {{card.cardHolderName}}</div>
+<div class="mt-2">Monthly Spend: {{vm.formatCurrency(card.monthlySpend)}}</div>
+</div>
+<div class="col-4 text-right">
+<div>Limit: {{vm.formatCurrency(card.creditLimit)}}</div>
+<div class="mt-2">Available: {{vm.formatCurrency(card.availableCredit)}}</div>
+<div class="mt-2">Outstanding: {{vm.formatCurrency(card.outstandingAmount)}}</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
