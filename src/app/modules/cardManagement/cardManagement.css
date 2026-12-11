@@ -1,0 +1,26 @@
+.card-list-container, .card-detail-container {
+  padding: 20px;
+}
+.card-tile {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+  cursor: pointer;
+  transition: box-shadow 0.3s;
+}
+.card-tile:hover {
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+.card-tile h4 {
+  margin: 0 0 10px 0;
+  font-size: 18px;
+}
+.card-tile p {
+  margin: 5px 0;
+  color: #666;
+}
+.card-detail-content {
+  margin-top: 20px;
+}
