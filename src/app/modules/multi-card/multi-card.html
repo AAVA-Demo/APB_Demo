@@ -1,0 +1,14 @@
+<div class="multi-card-container">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="alert alert-info">Loading your cards...</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error">
+<card-selector cards="vm.cards" on-filter="vm.applyFilter()"></card-selector>
+<div class="row">
+<div class="col-md-4 col-sm-6" ng-repeat="card in vm.filteredCards track by card.cardId">
+<card-details-card card="card" on-select="vm.selectCard(card)"></card-details-card>
+</div>
+</div>
+<div ng-if="vm.filteredCards.length===0" class="alert alert-warning">No cards found matching your filter.</div>
+</div>
+</div>

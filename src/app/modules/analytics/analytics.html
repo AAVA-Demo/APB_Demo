@@ -1,0 +1,20 @@
+<div class="analytics-container">
+<h2>Spending Analytics</h2>
+<div ng-if="vm.loading" class="alert alert-info">Loading analytics...</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="vm.analytics">
+<div class="row">
+<div class="col-md-6">
+<category-spending-chart data="vm.analytics.categorySpending"></category-spending-chart>
+</div>
+<div class="col-md-6">
+<monthly-trends-chart data="vm.analytics.monthlyTrends"></monthly-trends-chart>
+</div>
+</div>
+<div class="row" style="margin-top:30px;">
+<div class="col-md-12">
+<transaction-history-table transactions="vm.filteredTransactions" on-filter="vm.applyFilter()"></transaction-history-table>
+</div>
+</div>
+</div>
+</div>

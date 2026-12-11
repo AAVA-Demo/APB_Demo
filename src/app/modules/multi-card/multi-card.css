@@ -1,0 +1,9 @@
+.multi-card-container{padding:20px;}
+.card-details-wrapper{margin-bottom:20px;}
+.card-details{background:#fff;border:1px solid #ddd;border-radius:4px;padding:15px;box-shadow:0 2px 4px rgba(0,0,0,0.1);cursor:pointer;transition:box-shadow 0.3s;}
+.card-details:hover{box-shadow:0 4px 8px rgba(0,0,0,0.2);}
+.card-details h5{margin-top:0;color:#007bff;}
+.card-details .card-number{font-size:16px;font-weight:bold;margin:10px 0;}
+.card-details .card-info{font-size:14px;color:#666;}
+.card-selector{margin-bottom:20px;}
+.card-selector input{width:100%;max-width:300px;}
