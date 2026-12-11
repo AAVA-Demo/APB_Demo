@@ -1,0 +1,111 @@
+<div class="card-management-container">
+<div class="page-header">
+<h2>My Credit Cards</h2>
+<button ng-if="vm.cards.length>=2" class="btn btn-primary pull-right" ng-click="vm.triggerComparison()">Compare Cards</button>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<div class="spinner"><i class="glyphicon glyphicon-refresh spinning"></i> Loading...</div>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+<strong>Error:</strong> {{vm.error}}
+</div>
+<div ng-if="!vm.loading&&!vm.error" class="row">
+<div class="col-md-4 col-sm-6" ng-repeat="card in vm.cards">
+<div class="card-tile">
+<div class="card-header">
+<h4>{{card.cardType}}</h4>
+<p class="card-number">{{card.cardNumber}}</p>
+</div>
+<div class="card-body">
+<div class="card-metric">
+<span class="label">Credit Limit:</span>
+<span class="value">₹{{card.creditLimit|number:2}}</span>
+</div>
+<div class="card-metric">
+<span class="label">Available Credit:</span>
+<span class="value">₹{{card.availableCredit|number:2}}</span>
+</div>
+<div class="card-metric">
+<span class="label">Outstanding:</span>
+<span class="value">₹{{card.outstandingBalance|number:2}}</span>
+</div>
+<div class="card-metric">
+<span class="label">Utilization:</span>
+<span class="value">{{card.utilizationRate}}%</span>
+</div>
+<div class="card-metric">
+<span class="label">Monthly Spend:</span>
+<span class="value">₹{{card.monthlySpend|number:2}}</span>
+</div>
+</div>
+<div class="card-footer">
+<a href="#/cards/{{card.cardId}}" class="btn btn-sm btn-info">View Details</a>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="vm.showComparison" class="comparison-panel">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h3>Card Comparison Summary
+<button class="btn btn-xs btn-default pull-right" ng-click="vm.closeComparison()">Close</button>
+</h3>
+</div>
+<div class="panel-body">
+<div class="row">
+<div class="col-md-3">
+<div class="comparison-metric">
+<h4>Total Credit Limit</h4>
+<p>₹{{vm.comparison.totalCreditLimit|number:2}}</p>
+</div>
+</div>
+<div class="col-md-3">
+<div class="comparison-metric">
+<h4>Total Outstanding</h4>
+<p>₹{{vm.comparison.totalOutstanding|number:2}}</p>
+</div>
+</div>
+<div class="col-md-3">
+<div class="comparison-metric">
+<h4>Total Monthly Spend</h4>
+<p>₹{{vm.comparison.totalMonthlySpend|number:2}}</p>
+</div>
+</div>
+<div class="col-md-3">
+<div class="comparison-metric">
+<h4>Average Utilization</h4>
+<p>{{vm.comparison.averageUtilization}}%</p>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<h4>Card-wise Comparison</h4>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Card Type</th>
+<th>Card Number</th>
+<th>Credit Limit</th>
+<th>Outstanding</th>
+<th>Utilization</th>
+<th>Monthly Spend</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="card in vm.comparison.cards">
+<td>{{card.cardType}}</td>
+<td>{{card.cardNumber}}</td>
+<td>₹{{card.creditLimit|number:2}}</td>
+<td>₹{{card.outstandingBalance|number:2}}</td>
+<td>{{card.utilizationRate}}%</td>
+<td>₹{{card.monthlySpend|number:2}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

@@ -1,0 +1,62 @@
+<div class="analytics-container">
+<div class="page-header">
+<h2>Transaction Analytics</h2>
+</div>
+<div class="analytics-controls">
+<div class="btn-group" role="group">
+<button type="button" class="btn btn-default" ng-class="{'active':vm.selectedView==='category'}" ng-click="vm.switchView('category')">Category Spending</button>
+<button type="button" class="btn btn-default" ng-class="{'active':vm.selectedView==='monthly'}" ng-click="vm.switchView('monthly')">Monthly Trends</button>
+</div>
+<div class="date-filter" ng-if="vm.selectedView==='category'">
+<label>Start Date:</label>
+<input type="date" class="form-control" ng-model="vm.dateRange.startDate" ng-change="vm.onDateRangeChange()">
+<label>End Date:</label>
+<input type="date" class="form-control" ng-model="vm.dateRange.endDate" ng-change="vm.onDateRangeChange()">
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<div class="spinner"><i class="glyphicon glyphicon-refresh spinning"></i> Loading...</div>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+<strong>Error:</strong> {{vm.error}}
+</div>
+<div ng-if="!vm.loading&&!vm.error" class="analytics-content">
+<div class="row" ng-if="vm.selectedView==='category'&&vm.categoryData">
+<div class="col-md-6">
+<div class="chart-container">
+<h4>Category-wise Spending Distribution</h4>
+<chart-directive data="vm.chartData" type="{{vm.chartType}}"></chart-directive>
+</div>
+</div>
+<div class="col-md-6">
+<h4>Category Breakdown</h4>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Total Amount</th>
+<th>Transactions</th>
+<th>Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.categoryData">
+<td>{{cat.category}}</td>
+<td>₹{{cat.totalAmount|number:2}}</td>
+<td>{{cat.transactionCount}}</td>
+<td>{{cat.percentage}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="row" ng-if="vm.selectedView==='monthly'&&vm.monthlyTrends">
+<div class="col-md-12">
+<div class="chart-container">
+<h4>Monthly Spending Trends</h4>
+<chart-directive data="vm.chartData" type="{{vm.chartType}}"></chart-directive>
+</div>
+</div>
+</div>
+</div>
+</div>

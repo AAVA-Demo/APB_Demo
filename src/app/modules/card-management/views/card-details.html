@@ -1,0 +1,78 @@
+<div class="card-details-container">
+<div class="page-header">
+<a href="#/cards" class="btn btn-default"><span class="glyphicon glyphicon-arrow-left"></span> Back to Cards</a>
+<h2>Card Details</h2>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<div class="spinner"><i class="glyphicon glyphicon-refresh spinning"></i> Loading...</div>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+<strong>Error:</strong> {{vm.error}}
+</div>
+<div ng-if="!vm.loading&&!vm.error&&vm.selectedCard" class="card-details">
+<div class="panel panel-primary">
+<div class="panel-heading">
+<h3>{{vm.selectedCard.cardType}} - {{vm.selectedCard.cardNumber}}</h3>
+</div>
+<div class="panel-body">
+<div class="row">
+<div class="col-md-6">
+<h4>Card Information</h4>
+<table class="table table-bordered">
+<tr>
+<td><strong>Card Holder Name:</strong></td>
+<td>{{vm.selectedCard.cardHolderName}}</td>
+</tr>
+<tr>
+<td><strong>Card Type:</strong></td>
+<td>{{vm.selectedCard.cardType}}</td>
+</tr>
+<tr>
+<td><strong>Card Number:</strong></td>
+<td>{{vm.selectedCard.cardNumber}}</td>
+</tr>
+<tr>
+<td><strong>Last Updated:</strong></td>
+<td>{{vm.selectedCard.lastUpdated|date:'medium'}}</td>
+</tr>
+</table>
+</div>
+<div class="col-md-6">
+<h4>Financial Summary</h4>
+<table class="table table-bordered">
+<tr>
+<td><strong>Credit Limit:</strong></td>
+<td>₹{{vm.selectedCard.creditLimit|number:2}}</td>
+</tr>
+<tr>
+<td><strong>Available Credit:</strong></td>
+<td>₹{{vm.selectedCard.availableCredit|number:2}}</td>
+</tr>
+<tr>
+<td><strong>Outstanding Balance:</strong></td>
+<td>₹{{vm.selectedCard.outstandingBalance|number:2}}</td>
+</tr>
+<tr>
+<td><strong>Utilization Rate:</strong></td>
+<td>{{vm.selectedCard.utilizationRate}}%</td>
+</tr>
+<tr>
+<td><strong>Monthly Spend:</strong></td>
+<td>₹{{vm.selectedCard.monthlySpend|number:2}}</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<div class="progress">
+<div class="progress-bar" ng-class="{'progress-bar-success':vm.selectedCard.utilizationRate<30,'progress-bar-warning':vm.selectedCard.utilizationRate>=30&&vm.selectedCard.utilizationRate<70,'progress-bar-danger':vm.selectedCard.utilizationRate>=70}" role="progressbar" style="width:{{vm.selectedCard.utilizationRate}}%">
+{{vm.selectedCard.utilizationRate}}% Utilized
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

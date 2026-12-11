@@ -1,0 +1,16 @@
+.card-management-container{padding:20px;}
+.card-tile{background:#fff;border-radius:8px;box-shadow:0 2px 4px rgba(0,0,0,0.1);padding:15px;margin-bottom:20px;transition:transform 0.2s;}
+.card-tile:hover{transform:translateY(-3px);box-shadow:0 4px 8px rgba(0,0,0,0.15);}
+.card-header h4{margin:0;color:#337ab7;}
+.card-number{color:#999;font-size:12px;margin:5px 0;}
+.card-body{margin-top:15px;}
+.card-metric{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee;}
+.card-metric .label{color:#666;font-weight:500;}
+.card-metric .value{color:#333;font-weight:bold;}
+.card-footer{margin-top:15px;text-align:center;}
+.comparison-panel{margin-top:30px;}
+.comparison-metric{text-align:center;padding:15px;background:#f9f9f9;border-radius:5px;margin-bottom:15px;}
+.comparison-metric h4{margin:0 0 10px 0;color:#666;font-size:14px;}
+.comparison-metric p{margin:0;font-size:24px;font-weight:bold;color:#337ab7;}
+.card-details-container{padding:20px;}
+.card-details{margin-top:20px;}
