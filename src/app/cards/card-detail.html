@@ -1,0 +1,43 @@
+<div>
+  <h2>Card Details</h2>
+  <a href="#!/cards" class="btn btn-default">Back to Cards</a>
+  <div ng-if="vm.selectedCard" style="margin-top: 20px;">
+    <div class="card-item">
+      <h3>{{vm.selectedCard.bankName}} {{vm.selectedCard.cardType}}</h3>
+      <div class="row">
+        <div class="col-md-6">
+          <p><strong>Card Number:</strong> {{vm.selectedCard.cardNumber}}</p>
+          <p><strong>Balance:</strong> {{vm.selectedCard.balance | currency}}</p>
+          <p><strong>Credit Limit:</strong> {{vm.selectedCard.creditLimit | currency}}</p>
+          <p><strong>Available Credit:</strong> {{vm.selectedCard.availableCredit | currency}}</p>
+          <p><strong>Status:</strong> <span ng-if="vm.selectedCard.isActive" class="text-success">Active</span></p>
+        </div>
+      </div>
+    </div>
+    <div ng-if="vm.spendAnalysis" style="margin-top: 30px;">
+      <h3>Spending Analysis</h3>
+      <div class="card-item">
+        <p><strong>Monthly Spend:</strong> {{vm.spendAnalysis.monthlySpend | currency}}</p>
+        <p><strong>Transaction Count:</strong> {{vm.spendAnalysis.transactionCount}}</p>
+        <h4>Category Breakdown</h4>
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="cat in vm.spendAnalysis.categoryBreakdown">
+              <td>{{cat.category}}</td>
+              <td>{{cat.amount | currency}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div ng-if="!vm.selectedCard && !vm.loading" class="alert alert-info">
+    No card selected
+  </div>
+</div>

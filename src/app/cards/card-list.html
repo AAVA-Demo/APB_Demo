@@ -1,0 +1,20 @@
+<div>
+  <h2>My Credit Cards</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading cards...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row">
+      <div class="col-md-6" ng-repeat="card in vm.cards track by card.cardId">
+        <div class="card-item" ng-class="{active: vm.isCardActive(card.cardId)}" ng-click="vm.goToCardDetail(card.cardId)">
+          <h4>{{card.bankName}} {{card.cardType}}</h4>
+          <p><strong>Card:</strong> {{card.cardNumber}}</p>
+          <p><strong>Balance:</strong> {{card.balance | currency}}</p>
+          <p><strong>Credit Limit:</strong> {{card.creditLimit | currency}}</p>
+          <p><strong>Available:</strong> {{card.availableCredit | currency}}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

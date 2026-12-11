@@ -1,0 +1,39 @@
+<div>
+  <h2>Spending Analytics</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading analytics...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row">
+      <div class="col-md-6">
+        <div class="chart-container">
+          <h3>Category-wise Spending</h3>
+          <canvas id="categoryChart" class="chart chart-pie" chart-data="vm.chartData" chart-labels="vm.chartLabels" chart-colors="vm.chartColors"></canvas>
+          <table class="table table-striped" style="margin-top: 20px;">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Amount</th>
+                <th>%</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="item in vm.categoryData">
+                <td>{{item.category}}</td>
+                <td>{{item.totalAmount | currency}}</td>
+                <td>{{item.percentage}}%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="chart-container">
+          <h3>Monthly Spend Trends</h3>
+          <canvas id="trendChart" class="chart chart-line" chart-data="vm.trendDataValues" chart-labels="vm.trendLabels" chart-series="vm.trendSeries"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
