@@ -1,0 +1,67 @@
+<div class="card-detail-container">
+<button class="btn btn-default" ng-click="vm.goBack()">← Back to Cards</button>
+<h2>Card Details</h2>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading card details...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error && vm.card">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h3 class="panel-title">{{vm.card.cardName}}</h3>
+</div>
+<div class="panel-body">
+<div class="row">
+<div class="col-md-6">
+<p><strong>Card Number:</strong> **** **** **** {{vm.card.cardNumber.slice(-4)}}</p>
+<p><strong>Card Type:</strong> {{vm.card.cardType}}</p>
+<p><strong>Issuer:</strong> {{vm.card.issuer}}</p>
+<p><strong>Status:</strong> <span class="label label-success">{{vm.card.status}}</span></p>
+</div>
+<div class="col-md-6">
+<p><strong>Credit Limit:</strong> ${{vm.card.creditLimit | number:2}}</p>
+<p><strong>Current Balance:</strong> ${{vm.card.currentBalance | number:2}}</p>
+<p><strong>Available Credit:</strong> ${{vm.card.availableCredit | number:2}}</p>
+<p><strong>Outstanding Amount:</strong> ${{vm.card.outstandingAmount | number:2}}</p>
+<p><strong>Last Transaction:</strong> {{vm.card.lastTransactionDate | date:'medium'}}</p>
+</div>
+</div>
+</div>
+</div>
+<div class="panel panel-default" ng-if="vm.spendSummary">
+<div class="panel-heading">
+<h3 class="panel-title">Spending Analysis</h3>
+</div>
+<div class="panel-body">
+<div class="row">
+<div class="col-md-3">
+<div class="kpi-card">
+<h4>Monthly Spend</h4>
+<div class="value">${{vm.spendSummary.monthlySpend | number:2}}</div>
+</div>
+</div>
+<div class="col-md-3">
+<div class="kpi-card">
+<h4>Total Transactions</h4>
+<div class="value">{{vm.spendSummary.totalTransactions}}</div>
+</div>
+</div>
+<div class="col-md-3">
+<div class="kpi-card">
+<h4>Avg Transaction</h4>
+<div class="value">${{vm.spendSummary.averageTransactionAmount | number:2}}</div>
+</div>
+</div>
+<div class="col-md-3">
+<div class="kpi-card">
+<h4>Top Category</h4>
+<div class="value" style="font-size:18px">{{vm.spendSummary.topCategory}}</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

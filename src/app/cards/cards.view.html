@@ -1,0 +1,32 @@
+<div class="cards-container">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading your credit cards...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error">
+<div card-filter filter-text="vm.filterText" sort-by="vm.sortBy"></div>
+<div ng-if="vm.cards.length===0" class="alert alert-info">
+No credit cards found. Please add a card to get started.
+</div>
+<div ng-repeat="card in vm.cards | filter:vm.filterText | orderBy:vm.sortBy" class="card-item" ng-class="{'selected':vm.selectedCard===card}" ng-click="vm.selectCard(card)">
+<div class="row">
+<div class="col-md-6">
+<h4>{{card.cardName}}</h4>
+<p class="card-number">**** **** **** {{card.cardNumber.slice(-4)}}</p>
+<span class="label label-info">{{card.cardType}}</span>
+<span class="label label-default">{{card.issuer}}</span>
+</div>
+<div class="col-md-6 text-right">
+<p><strong>Credit Limit:</strong> ${{card.creditLimit | number:2}}</p>
+<p><strong>Outstanding:</strong> ${{card.outstandingAmount | number:2}}</p>
+<p><strong>Available:</strong> ${{card.availableCredit | number:2}}</p>
+<p ng-if="vm.cardSummaries[card.cardId]"><strong>Monthly Spend:</strong> ${{vm.cardSummaries[card.cardId].monthlySpend | number:2}}</p>
+<button class="btn btn-sm btn-primary" ng-click="vm.viewCardDetail(card.cardId);$event.stopPropagation()">View Details</button>
+</div>
+</div>
+</div>
+</div>
+</div>

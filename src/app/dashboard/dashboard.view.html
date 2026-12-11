@@ -1,0 +1,45 @@
+<div class="dashboard-container">
+<h2>Dashboard</h2>
+<div kpi-refresh on-refresh="vm.refreshKPIs()"></div>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading dashboard...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+<div class="col-md-3 col-sm-6">
+<div class="kpi-card">
+<h3>Monthly Spend</h3>
+<div class="value">${{vm.kpis.monthlySpend | number:2}}</div>
+<small>Current Month</small>
+</div>
+</div>
+<div class="col-md-3 col-sm-6">
+<div class="kpi-card">
+<h3>Total Credit Limit</h3>
+<div class="value">${{vm.kpis.totalCreditLimit | number:2}}</div>
+<small>Across All Cards</small>
+</div>
+</div>
+<div class="col-md-3 col-sm-6">
+<div class="kpi-card" ng-class="{'warning':vm.kpis.availableCredit<vm.kpis.totalCreditLimit*0.2}">
+<h3>Available Credit</h3>
+<div class="value">${{vm.kpis.availableCredit | number:2}}</div>
+<small>Remaining Balance</small>
+</div>
+</div>
+<div class="col-md-3 col-sm-6">
+<div class="kpi-card" ng-class="{'danger':vm.kpis.outstandingAmount>vm.kpis.totalCreditLimit*0.8}">
+<h3>Outstanding Amount</h3>
+<div class="value">${{vm.kpis.outstandingAmount | number:2}}</div>
+<small>Total Due</small>
+</div>
+</div>
+</div>
+<div ng-if="!vm.loading" class="row">
+<div class="col-md-12">
+<p class="text-muted"><small>Last Updated: {{vm.kpis.lastUpdated | date:'medium'}}</small></p>
+</div>
+</div>
+</div>
