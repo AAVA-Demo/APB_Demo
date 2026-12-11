@@ -1,0 +1,44 @@
+<div class="row">
+<div class="col-xs-12">
+<h2>My Credit Cards</h2>
+<hr>
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading cards...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && vm.cards.length>0" class="row">
+<div class="col-xs-12 col-md-6" ng-repeat="card in vm.cards">
+<div class="card-item" ng-click="vm.viewCardDetail(card.cardId)">
+<h4>{{card.cardName}} <span class="label label-success pull-right">{{card.status}}</span></h4>
+<p><strong>{{card.cardType}}</strong> {{card.cardNumber}}</p>
+<div class="row">
+<div class="col-xs-6">
+<small class="text-muted">Credit Limit</small><br>
+<strong>{{vm.formatCurrency(card.creditLimit)}}</strong>
+</div>
+<div class="col-xs-6">
+<small class="text-muted">Available</small><br>
+<strong>{{vm.formatCurrency(card.availableCredit)}}</strong>
+</div>
+</div>
+<div class="row" style="margin-top:10px">
+<div class="col-xs-6">
+<small class="text-muted">Monthly Spend</small><br>
+<strong>{{vm.formatCurrency(card.monthlySpend)}}</strong>
+</div>
+<div class="col-xs-6">
+<small class="text-muted">Utilization</small><br>
+<strong>{{vm.getUtilization(card)}}%</strong>
+</div>
+</div>
+<div ng-if="card.spendSummary" style="margin-top:10px">
+<small class="text-muted">Top Category: <span class="label label-info">{{card.spendSummary.topCategory}}</span></small>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="!vm.loading && vm.cards.length===0" class="alert alert-info">
+No credit cards found.
+</div>

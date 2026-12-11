@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCard.management').factory('UserProfileFactory',UserProfileFactory);UserProfileFactory.$inject=['$http','$q'];function UserProfileFactory($http,$q){return{validateUser:function(userId){return $q.resolve({valid:true,userId:userId});}};}})();

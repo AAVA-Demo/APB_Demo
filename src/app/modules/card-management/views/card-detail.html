@@ -1,0 +1,69 @@
+<div class="row">
+<div class="col-xs-12">
+<button class="btn btn-default btn-sm" ng-click="vm.goBack()">
+<span class="glyphicon glyphicon-arrow-left"></span> Back to Cards
+</button>
+<h2>Card Details</h2>
+<hr>
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading card details...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && vm.card" class="row">
+<div class="col-xs-12 col-md-6">
+<div class="kpi-card">
+<h3>{{vm.card.cardName}} <span class="label label-success">{{vm.card.status}}</span></h3>
+<p><strong>{{vm.card.cardType}}</strong> {{vm.card.cardNumber}}</p>
+<p><small class="text-muted">Expires: {{vm.card.expiryDate | date:'MM/yyyy'}}</small></p>
+<hr>
+<div class="row">
+<div class="col-xs-6">
+<small class="text-muted">Credit Limit</small><br>
+<strong>{{vm.formatCurrency(vm.card.creditLimit)}}</strong>
+</div>
+<div class="col-xs-6">
+<small class="text-muted">Available Credit</small><br>
+<strong>{{vm.formatCurrency(vm.card.availableCredit)}}</strong>
+</div>
+</div>
+<div class="row" style="margin-top:15px">
+<div class="col-xs-6">
+<small class="text-muted">Outstanding</small><br>
+<strong>{{vm.formatCurrency(vm.card.outstandingAmount)}}</strong>
+</div>
+<div class="col-xs-6">
+<small class="text-muted">Monthly Spend</small><br>
+<strong>{{vm.formatCurrency(vm.card.monthlySpend)}}</strong>
+</div>
+</div>
+<div class="row" style="margin-top:15px">
+<div class="col-xs-12">
+<small class="text-muted">Utilization</small><br>
+<div class="progress">
+<div class="progress-bar" role="progressbar" ng-style="{'width': vm.getUtilization()+'%'}">{{vm.getUtilization()}}%</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-xs-12 col-md-6">
+<div class="kpi-card">
+<h4>Recent Transactions</h4>
+<div ng-if="vm.transactions.length===0" class="text-muted">No transactions found</div>
+<div ng-repeat="txn in vm.transactions" class="transaction-row">
+<div class="row">
+<div class="col-xs-8">
+<strong>{{txn.merchant}}</strong><br>
+<small class="text-muted">{{txn.date | date:'MMM dd, yyyy'}} | {{txn.category}}</small>
+</div>
+<div class="col-xs-4 text-right">
+<strong>{{vm.formatCurrency(txn.amount)}}</strong><br>
+<small class="label label-success">{{txn.status}}</small>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
