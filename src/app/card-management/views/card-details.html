@@ -1,0 +1,40 @@
+<div>
+  <h2>Card Details</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading card details...</p>
+  </div>
+  <div ng-if="vm.selectedCard" class="row">
+    <div class="col-md-6">
+      <div class="kpi-card">
+        <h3>{{vm.selectedCard.cardLabel}}</h3>
+        <div class="card-number">{{vm.selectedCard.cardNumber}}</div>
+        <div class="text-muted">{{vm.selectedCard.cardType}} - {{vm.selectedCard.issuer}}</div>
+        <hr>
+        <div><strong>Credit Limit:</strong> ${{vm.selectedCard.creditLimit | number:2}}</div>
+        <div><strong>Available Credit:</strong> ${{vm.selectedCard.availableCredit | number:2}}</div>
+        <div><strong>Outstanding Amount:</strong> ${{vm.selectedCard.outstandingAmount | number:2}}</div>
+        <div><strong>Monthly Spend:</strong> ${{vm.selectedCard.monthlySpend | number:2}}</div>
+        <div><strong>Expiry:</strong> {{vm.selectedCard.expiryDate}}</div>
+      </div>
+    </div>
+    <div class="col-md-6" ng-if="vm.spendAnalysis">
+      <div class="kpi-card">
+        <h4>Spending Analysis</h4>
+        <div><strong>Current Month:</strong> ${{vm.spendAnalysis.currentMonthSpend | number:2}}</div>
+        <div><strong>Previous Month:</strong> ${{vm.spendAnalysis.previousMonthSpend | number:2}}</div>
+        <hr>
+        <h5>Category Breakdown</h5>
+        <div ng-repeat="cat in vm.spendAnalysis.categoryBreakdown" class="category-item">
+          <span>{{cat.category}}</span>
+          <span>${{cat.amount | number:2}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div ng-if="!vm.selectedCard && !vm.loading" class="alert alert-info">
+    Please select a card from the list.
+  </div>
+  <div style="margin-top: 20px;">
+    <a href="#/cards" class="btn btn-default">Back to Card List</a>
+  </div>
+</div>

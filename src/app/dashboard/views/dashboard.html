@@ -1,0 +1,36 @@
+<div>
+  <h2>Financial Overview</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading dashboard...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="vm.kpiData && !vm.loading" class="row">
+    <div class="col-md-3 col-sm-6">
+      <div class="kpi-card">
+        <div class="kpi-value">${{vm.kpiData.monthlySpend | number:2}}</div>
+        <div class="kpi-label">Monthly Spend</div>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+      <div class="kpi-card">
+        <div class="kpi-value">${{vm.kpiData.totalCreditLimit | number:2}}</div>
+        <div class="kpi-label">Total Credit Limit</div>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+      <div class="kpi-card">
+        <div class="kpi-value">${{vm.kpiData.availableCredit | number:2}}</div>
+        <div class="kpi-label">Available Credit</div>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+      <div class="kpi-card">
+        <div class="kpi-value">${{vm.kpiData.outstandingAmount | number:2}}</div>
+        <div class="kpi-label">Outstanding Amount</div>
+      </div>
+    </div>
+  </div>
+  <div ng-if="vm.kpiData" class="text-muted" style="margin-top: 20px;">
+    <small>Last updated: {{vm.kpiData.lastRefreshed | date:'medium'}}</small>
+  </div>
+</div>
