@@ -1,0 +1,53 @@
+<div class="analytics-container">
+  <div class="alert alert-danger" ng-if="vm.error">{{vm.error}}</div>
+  <div ng-if="vm.loading" class="text-center"><h3>Loading analytics...</h3></div>
+  <div ng-if="!vm.loading && vm.analyticsData">
+    <div class="row">
+      <div class="col-md-12">
+        <h2>Spending Analytics and Insights</h2>
+        <button class="btn btn-primary" ng-click="vm.loadAnalytics()">Refresh</button>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <h3>Category-Wise Spending</h3>
+        <spending-chart chart-data="vm.analyticsData.categorySummaries" chart-type="pie"></spending-chart>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <h3>Monthly Spend Trends</h3>
+        <spending-chart chart-data="vm.analyticsData.monthlyTrends" chart-type="line"></spending-chart>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <h3>Card-Wise Spending</h3>
+        <spending-chart chart-data="vm.analyticsData.cardSpends" chart-type="bar"></spending-chart>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <h4>Category Breakdown</h4>
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Total Spend</th>
+              <th>Transaction Count</th>
+              <th>Percentage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="cat in vm.analyticsData.categorySummaries">
+              <td>{{cat.category}}</td>
+              <td>${{cat.totalSpend | number:2}}</td>
+              <td>{{cat.transactionCount}}</td>
+              <td>{{cat.percentage}}%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

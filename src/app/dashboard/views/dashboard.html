@@ -1,0 +1,36 @@
+<div class="dashboard-container">
+  <div class="alert alert-danger" ng-if="vm.error">{{vm.error}}</div>
+  <div ng-if="vm.loading" class="text-center"><h3>Loading KPI dashboard...</h3></div>
+  <div ng-if="!vm.loading && vm.kpiData">
+    <div class="row">
+      <div class="col-md-12"><h2>KPI Monitoring Dashboard</h2></div>
+    </div>
+    <div class="row">
+      <div class="col-lg-3 col-md-6 col-sm-12">
+        <kpi-widget title="Monthly Spend" value="${{vm.kpiData.monthlySpend | number:2}}" panel-class="panel-info"></kpi-widget>
+      </div>
+      <div class="col-lg-3 col-md-6 col-sm-12">
+        <kpi-widget title="Total Credit Limit" value="${{vm.kpiData.totalCreditLimit | number:2}}" panel-class="panel-success"></kpi-widget>
+      </div>
+      <div class="col-lg-3 col-md-6 col-sm-12">
+        <kpi-widget title="Available Credit" value="${{vm.kpiData.availableCredit | number:2}}" panel-class="panel-warning"></kpi-widget>
+      </div>
+      <div class="col-lg-3 col-md-6 col-sm-12">
+        <kpi-widget title="Outstanding Amount" value="${{vm.kpiData.outstandingAmount | number:2}}" panel-class="panel-danger"></kpi-widget>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <kpi-card title="Credit Utilization">
+          <h3>{{vm.kpiData.creditUtilization}}%</h3>
+          <div class="progress">
+            <div class="progress-bar" ng-class="{'progress-bar-success': vm.kpiData.creditUtilization < 30, 'progress-bar-warning': vm.kpiData.creditUtilization >= 30 && vm.kpiData.creditUtilization < 70, 'progress-bar-danger': vm.kpiData.creditUtilization >= 70}" role="progressbar" ng-style="{width: vm.kpiData.creditUtilization + '%'}">{{vm.kpiData.creditUtilization}}%</div>
+          </div>
+        </kpi-card>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12"><p class="text-muted">Last updated: {{vm.kpiData.lastUpdated | date:'medium'}}</p></div>
+    </div>
+  </div>
+</div>

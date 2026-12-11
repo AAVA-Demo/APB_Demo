@@ -1,0 +1,12 @@
+<div class="panel panel-default credit-card-tile">
+  <div class="panel-heading">
+    <h4>{{card.cardHolderName}}</h4>
+    <small>{{card.cardType}} - {{card.cardNumber}}</small>
+  </div>
+  <div class="panel-body">
+    <p><strong>Credit Limit:</strong> ${{card.creditLimit | number:2}}</p>
+    <p><strong>Available Credit:</strong> ${{card.availableCredit | number:2}}</p>
+    <p><strong>Outstanding Amount:</strong> ${{card.outstandingAmount | number:2}}</p>
+    <p><strong>Status:</strong> <span class="label label-success" ng-if="card.status === 'Active'">{{card.status}}</span><span class="label label-default" ng-if="card.status !== 'Active'">{{card.status}}</span></p>
+  </div>
+</div>

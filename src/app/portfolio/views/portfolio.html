@@ -1,0 +1,46 @@
+<div class="portfolio-container">
+  <div class="alert alert-danger" ng-if="vm.error">{{vm.error}}</div>
+  <div ng-if="vm.loading" class="text-center"><h3>Loading portfolio...</h3></div>
+  <div ng-if="!vm.loading && vm.portfolioSummary">
+    <div class="row">
+      <div class="col-md-12">
+        <h2>Credit Card Portfolio</h2>
+        <button class="btn btn-primary" ng-click="vm.refreshPortfolio()">Refresh</button>
+      </div>
+    </div>
+    <div class="row portfolio-summary">
+      <div class="col-md-3 col-sm-6">
+        <div class="panel panel-info">
+          <div class="panel-heading">Total Cards</div>
+          <div class="panel-body"><h3>{{vm.portfolioSummary.totalCards}}</h3></div>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6">
+        <div class="panel panel-success">
+          <div class="panel-heading">Total Credit Limit</div>
+          <div class="panel-body"><h3>${{vm.portfolioSummary.totalCreditLimit | number:2}}</h3></div>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6">
+        <div class="panel panel-warning">
+          <div class="panel-heading">Available Credit</div>
+          <div class="panel-body"><h3>${{vm.portfolioSummary.totalAvailableCredit | number:2}}</h3></div>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6">
+        <div class="panel panel-danger">
+          <div class="panel-heading">Outstanding Amount</div>
+          <div class="panel-body"><h3>${{vm.portfolioSummary.totalOutstandingAmount | number:2}}</h3></div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12"><h3>All Credit Cards</h3></div>
+    </div>
+    <div class="row">
+      <div class="col-lg-4 col-md-6 col-sm-12" ng-repeat="card in vm.portfolioSummary.cards">
+        <credit-card-tile card="card"></credit-card-tile>
+      </div>
+    </div>
+  </div>
+</div>
