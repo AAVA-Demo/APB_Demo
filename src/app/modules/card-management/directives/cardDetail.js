@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('cardManagement').directive('cardDetail',cardDetail);function cardDetail(){return{restrict:'E',scope:{card:'=',summary:'='},templateUrl:'src/app/modules/card-management/views/card-detail.html'};}})();

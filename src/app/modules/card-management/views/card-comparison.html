@@ -1,0 +1,27 @@
+<div class="panel panel-info">
+<div class="panel-heading"><h4>Card Comparison</h4></div>
+<div class="panel-body">
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Card</th>
+<th>Credit Limit</th>
+<th>Available</th>
+<th>Outstanding</th>
+<th>Monthly Spend</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="card in cards">
+<td>{{card.cardType}}<br><small>{{card.cardNumber}}</small></td>
+<td>{{card.creditLimit | currency}}</td>
+<td>{{card.availableCredit | currency}}</td>
+<td>{{card.outstandingAmount | currency}}</td>
+<td>{{card.currentMonthSpend | currency}}</td>
+<td><button class="btn btn-xs btn-danger" ng-click="$parent.removeFromComparison(card)">Remove</button></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>

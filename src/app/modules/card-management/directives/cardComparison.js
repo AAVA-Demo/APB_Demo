@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('cardManagement').directive('cardComparison',cardComparison);function cardComparison(){return{restrict:'E',scope:{cards:'='},templateUrl:'src/app/modules/card-management/views/card-comparison.html'};}})();

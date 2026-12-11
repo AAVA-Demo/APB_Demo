@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('cardManagement').service('UserProfileService',UserProfileService);UserProfileService.$inject=['ApiClient'];function UserProfileService(ApiClient){var self=this;self.getPreferences=getPreferences;function getPreferences(){return ApiClient.get('/user/preferences');}}})();

@@ -1,0 +1,34 @@
+<div class="card-management-container">
+<div class="page-header">
+<h2>My Credit Cards</h2>
+</div>
+<div ng-if="vm.loading" class="text-center"><p>Loading cards...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading" class="row">
+<div class="col-md-4">
+<div class="panel panel-default">
+<div class="panel-heading"><h4>Card List</h4></div>
+<div class="panel-body">
+<input type="text" class="form-control" placeholder="Search cards..." ng-model="vm.searchTerm">
+<ul class="list-group" style="margin-top:10px;">
+<li class="list-group-item" ng-repeat="card in vm.cards | cardFilter:vm.searchTerm" ng-click="vm.selectCard(card)" style="cursor:pointer;">
+<strong>{{card.cardType}}</strong><br>
+<small>{{card.cardNumber}}</small><br>
+<span class="label label-success" ng-if="card.cardStatus==='Active'">Active</span>
+<span class="label label-default" ng-if="card.cardStatus!=='Active'">Inactive</span>
+<button class="btn btn-xs btn-info pull-right" ng-click="vm.addToComparison(card);$event.stopPropagation();">Compare</button>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="col-md-8">
+<div ng-if="vm.selectedCard">
+<card-detail card="vm.selectedCard" summary="vm.spendSummary"></card-detail>
+</div>
+<div ng-if="vm.comparisonCards.length>0" style="margin-top:20px;">
+<card-comparison cards="vm.comparisonCards"></card-comparison>
+</div>
+</div>
+</div>
+</div>

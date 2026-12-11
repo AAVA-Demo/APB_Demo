@@ -1,0 +1,39 @@
+<div class="panel panel-primary">
+<div class="panel-heading"><h4>Card Details</h4></div>
+<div class="panel-body">
+<h4>{{card.cardType}} - {{card.cardNumber}}</h4>
+<table class="table table-bordered">
+<tr>
+<th>Credit Limit</th>
+<td>{{card.creditLimit | currency}}</td>
+</tr>
+<tr>
+<th>Available Credit</th>
+<td>{{card.availableCredit | currency}}</td>
+</tr>
+<tr>
+<th>Outstanding Amount</th>
+<td>{{card.outstandingAmount | currency}}</td>
+</tr>
+<tr>
+<th>Current Month Spend</th>
+<td>{{card.currentMonthSpend | currency}}</td>
+</tr>
+<tr>
+<th>Last Transaction</th>
+<td>{{card.lastTransactionDate | date:'short'}}</td>
+</tr>
+</table>
+<div ng-if="summary">
+<h5>Spending Summary</h5>
+<p><strong>Total Spend:</strong> {{summary.totalSpend | currency}}</p>
+<p><strong>Transaction Count:</strong> {{summary.transactionCount}}</p>
+<div ng-if="summary.topCategories.length>0">
+<h6>Top Categories:</h6>
+<ul>
+<li ng-repeat="cat in summary.topCategories">{{cat.category}}: {{cat.amount | currency}}</li>
+</ul>
+</div>
+</div>
+</div>
+</div>

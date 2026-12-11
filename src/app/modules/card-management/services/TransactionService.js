@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('cardManagement').service('TransactionService',TransactionService);TransactionService.$inject=['ApiClient'];function TransactionService(ApiClient){var self=this;self.getCardSpend=getCardSpend;function getCardSpend(cardId){return ApiClient.get('/transactions/summary',{cardId:cardId});}}})();
