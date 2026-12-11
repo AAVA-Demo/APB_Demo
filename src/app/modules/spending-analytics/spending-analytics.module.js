@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('spendingAnalyticsModule',['ngRoute','ui.bootstrap','chart.js']);})();
