@@ -1,0 +1,5 @@
+.card-management-container{padding:20px;}
+.card-item{cursor:pointer;transition:all 0.3s ease;}
+.card-item:hover{box-shadow:0 4px 8px rgba(0,0,0,0.2);transform:translateY(-2px);}
+.card-detail-section{margin-top:30px;padding:20px;border-top:2px solid #ddd;}
+.card-detail-panel{margin-top:15px;}

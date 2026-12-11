@@ -1,0 +1,31 @@
+<div class="card-management-container">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="alert alert-info">Loading your credit cards...</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="form-group">
+<input type="text" class="form-control" ng-model="vm.searchText" placeholder="Search cards...">
+</div>
+<div class="row">
+<div class="col-md-4 col-sm-6" ng-repeat="card in vm.cards | filter:vm.searchText track by card.cardId">
+<div class="panel panel-default card-item" ng-class="{'panel-primary':vm.selectedCard.cardId===card.cardId}" ng-click="vm.onCardSelect(card)">
+<div class="panel-heading">
+<strong>{{card.cardType}}</strong> {{card.cardNumber}}
+</div>
+<div class="panel-body">
+<p><strong>Credit Limit:</strong> {{card.creditLimit | currency}}</p>
+<p><strong>Balance:</strong> {{card.balance | currency}}</p>
+<p><strong>Available:</strong> {{card.availableCredit | currency}}</p>
+<p><strong>Utilization:</strong> {{card.utilizationRate}}%</p>
+<p><span class="label" ng-class="{'label-success':card.status==='Active','label-danger':card.status!=='Active'}">{{card.status}}</span></p>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="vm.selectedCard" class="card-detail-section">
+<h3>Card Details</h3>
+<button class="btn btn-default btn-sm" ng-click="vm.clearSelection()">Close Details</button>
+<card-detail card="vm.selectedCard" spending="vm.cardSpending"></card-detail>
+</div>
+</div>
+</div>

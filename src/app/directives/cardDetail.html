@@ -1,0 +1,24 @@
+<div class="card-detail-panel panel panel-info">
+<div class="panel-heading">{{card.cardType}} {{card.cardNumber}}</div>
+<div class="panel-body">
+<div class="row">
+<div class="col-md-6">
+<h4>Card Information</h4>
+<p><strong>Card ID:</strong> {{card.cardId}}</p>
+<p><strong>Status:</strong> <span class="label" ng-class="{'label-success':card.status==='Active','label-danger':card.status!=='Active'}">{{card.status}}</span></p>
+<p><strong>Credit Limit:</strong> {{card.creditLimit | currency}}</p>
+<p><strong>Current Balance:</strong> {{card.balance | currency}}</p>
+<p><strong>Available Credit:</strong> {{card.availableCredit | currency}}</p>
+<p><strong>Utilization Rate:</strong> {{card.utilizationRate}}%</p>
+</div>
+<div class="col-md-6" ng-if="spending">
+<h4>Spending Analysis</h4>
+<p><strong>Monthly Spend:</strong> {{spending.monthlySpend | currency}}</p>
+<h5>Category Breakdown:</h5>
+<ul>
+<li ng-repeat="cat in spending.categoryBreakdown">{{cat.category}}: {{cat.amount | currency}}</li>
+</ul>
+</div>
+</div>
+</div>
+</div>

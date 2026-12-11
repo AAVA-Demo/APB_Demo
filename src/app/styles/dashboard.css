@@ -1,0 +1,4 @@
+.dashboard-container{padding:20px;}
+.dashboard-container .panel{text-align:center;}
+.dashboard-container .panel-body h3{margin:10px 0;font-size:2em;}
+.dashboard-container .panel-heading{font-weight:bold;font-size:1.1em;}
