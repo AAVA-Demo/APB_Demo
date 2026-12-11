@@ -1,0 +1,49 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Credit Card Dashboard</h2>
+<p class="text-muted">Monitor your credit card portfolio at a glance</p>
+</div>
+</div>
+<div ng-if="vm.loading" class="row">
+<div class="col-md-12">
+<div class="alert alert-info">Loading KPI data...</div>
+</div>
+</div>
+<div ng-if="vm.error" class="row">
+<div class="col-md-12">
+<div class="alert alert-danger">{{vm.error}}</div>
+</div>
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+<div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+<div class="card-tile">
+<div class="kpi-value">₹{{vm.kpis.monthlySpend | number:0}}</div>
+<div class="kpi-label">Monthly Spend</div>
+</div>
+</div>
+<div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+<div class="card-tile">
+<div class="kpi-value">₹{{vm.kpis.totalCreditLimit | number:0}}</div>
+<div class="kpi-label">Total Credit Limit</div>
+</div>
+</div>
+<div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+<div class="card-tile">
+<div class="kpi-value">₹{{vm.kpis.totalAvailableCredit | number:0}}</div>
+<div class="kpi-label">Available Credit</div>
+</div>
+</div>
+<div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+<div class="card-tile">
+<div class="kpi-value">₹{{vm.kpis.totalOutstanding | number:0}}</div>
+<div class="kpi-label">Outstanding Amount</div>
+</div>
+</div>
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row" style="margin-top:30px;">
+<div class="col-md-12">
+<div class="alert alert-success">
+<strong>Real-time Updates:</strong> KPI data refreshes automatically every 60 seconds.
+</div>
+</div>
+</div>

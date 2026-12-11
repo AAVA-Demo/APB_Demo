@@ -1,0 +1,95 @@
+<div class="row">
+<div class="col-md-12">
+<h2>My Credit Cards</h2>
+<p class="text-muted">Manage and monitor all your credit cards in one place</p>
+</div>
+</div>
+<div ng-if="vm.loading" class="row">
+<div class="col-md-12">
+<div class="alert alert-info">Loading your credit cards...</div>
+</div>
+</div>
+<div ng-if="vm.error" class="row">
+<div class="col-md-12">
+<div class="alert alert-danger">{{vm.error}}</div>
+</div>
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+<div class="col-lg-8 col-md-7 col-sm-12">
+<div class="row">
+<div class="col-lg-4 col-md-6 col-sm-12" ng-repeat="card in vm.cards track by card.cardId">
+<div class="card-tile card-item" ng-class="{'selected-card':vm.isSelected(card)}" ng-click="vm.selectCard(card)">
+<h4>{{card.cardType}}</h4>
+<p><strong>{{card.cardNumber}}</strong></p>
+<p class="text-muted">{{card.issuer}}</p>
+<hr>
+<div class="metric-row">
+<span class="metric-label">Credit Limit:</span>
+<span class="metric-value">₹{{card.creditLimit | number:0}}</span>
+</div>
+<div class="metric-row">
+<span class="metric-label">Available:</span>
+<span class="metric-value">₹{{card.availableCredit | number:0}}</span>
+</div>
+<div class="metric-row">
+<span class="metric-label">Outstanding:</span>
+<span class="metric-value">₹{{card.outstandingBalance | number:0}}</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-lg-4 col-md-5 col-sm-12">
+<div class="detail-panel" ng-if="vm.selectedCard">
+<h3>Card Details</h3>
+<hr>
+<div class="metric-row">
+<span class="metric-label">Card Holder:</span>
+<span class="metric-value">{{vm.selectedCard.cardHolderName}}</span>
+</div>
+<div class="metric-row">
+<span class="metric-label">Card Type:</span>
+<span class="metric-value">{{vm.selectedCard.cardType}}</span>
+</div>
+<div class="metric-row">
+<span class="metric-label">Card Number:</span>
+<span class="metric-value">{{vm.selectedCard.cardNumber}}</span>
+</div>
+<div class="metric-row">
+<span class="metric-label">Issuer:</span>
+<span class="metric-value">{{vm.selectedCard.issuer}}</span>
+</div>
+<hr>
+<h4>Spending Metrics</h4>
+<div class="metric-row">
+<span class="metric-label">Credit Limit:</span>
+<span class="metric-value">₹{{vm.selectedCard.creditLimit | number:0}}</span>
+</div>
+<div class="metric-row">
+<span class="metric-label">Available Credit:</span>
+<span class="metric-value">₹{{vm.selectedCard.availableCredit | number:0}}</span>
+</div>
+<div class="metric-row">
+<span class="metric-label">Outstanding Balance:</span>
+<span class="metric-value">₹{{vm.selectedCard.outstandingBalance | number:0}}</span>
+</div>
+<div class="metric-row">
+<span class="metric-label">Monthly Spend:</span>
+<span class="metric-value">₹{{vm.selectedCard.monthlySpend | number:0}}</span>
+</div>
+<hr>
+<h4>Utilization Analysis</h4>
+<div class="metric-row">
+<span class="metric-label">Utilization Rate:</span>
+<span class="metric-value">{{vm.selectedCard.utilizationRate}}%</span>
+</div>
+<div class="metric-row">
+<span class="metric-label">Spend Rate:</span>
+<span class="metric-value">{{vm.selectedCard.spendRate}}%</span>
+</div>
+<div ng-if="vm.selectedCard.utilizationRate>70" class="alert alert-warning" style="margin-top:15px;">
+<strong>High Utilization:</strong> Consider paying down balance to improve credit score.
+</div>
+</div>
+</div>
+</div>
