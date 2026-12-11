@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp.analytics').factory('CategoryService',[function(){var service={getCategories:getCategories};var categories=['Food & Dining','Fuel','Shopping','Travel','Entertainment','Utilities','Healthcare','Education','Miscellaneous'];return service;function getCategories(){return categories;}}]);})();
