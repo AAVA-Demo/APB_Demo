@@ -1,0 +1,43 @@
+<div>
+  <h2>Transaction Analytics</h2>
+  <div ng-if="vm.loading" class="loading-spinner">
+    <div class="glyphicon glyphicon-refresh spinning"></div>
+    <p>Loading analytics...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger alert-custom">{{vm.error}}</div>
+  <div ng-if="!vm.loading">
+    <div class="category-filter">
+      <strong>Filter by Category:</strong>
+      <label ng-repeat="cat in vm.allCategories">
+        <input type="checkbox" ng-model="vm.selectedCategories" ng-click="vm.toggleCategory(cat)"> {{cat}}
+      </label>
+    </div>
+    <ul class="nav nav-tabs">
+      <li class="active"><a data-toggle="tab" href="#category-chart">Category-wise Spending</a></li>
+      <li><a data-toggle="tab" href="#monthly-trends">Monthly Trends</a></li>
+    </ul>
+    <div class="tab-content">
+      <div id="category-chart" class="tab-pane fade in active">
+        <spending-chart chart-type="bar"></spending-chart>
+      </div>
+      <div id="monthly-trends" class="tab-pane fade">
+        <div class="chart-container">
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Month</th>
+                <th>Total Spend</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="trend in vm.monthlyTrends">
+                <td>{{trend.month}}</td>
+                <td>₹{{trend.totalSpend | number}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
