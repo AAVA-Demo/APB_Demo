@@ -1,0 +1,17 @@
+<div class="card-tile panel panel-default" ng-click="selectCard()">
+<div class="panel-body">
+<div class="card-header">
+<h4>{{card.cardNumber}}</h4>
+<span class="card-type badge">{{card.cardType}}</span>
+</div>
+<div class="card-info">
+<p><strong>Credit Limit:</strong> {{card.creditLimit|currencyFormat}}</p>
+<p><strong>Available:</strong> {{card.availableCredit|currencyFormat}}</p>
+<p><strong>Balance:</strong> {{card.currentBalance|currencyFormat}}</p>
+<p><strong>Usage:</strong> {{card.usagePercentage}}%</p>
+</div>
+<div class="progress">
+<div class="progress-bar" role="progressbar" ng-style="{'width':card.usagePercentage+'%'}" aria-valuenow="{{card.usagePercentage}}" aria-valuemin="0" aria-valuemax="100"></div>
+</div>
+</div>
+</div>

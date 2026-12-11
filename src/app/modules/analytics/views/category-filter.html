@@ -1,0 +1,6 @@
+<div class="category-filter">
+<div class="btn-group" role="group">
+<button type="button" class="btn btn-default" ng-class="{'active':!selectedCategory}" ng-click="selectCategory(null)">All</button>
+<button type="button" class="btn btn-default" ng-repeat="cat in categories" ng-class="{'active':selectedCategory===cat}" ng-click="selectCategory(cat)">{{cat}}</button>
+</div>
+</div>

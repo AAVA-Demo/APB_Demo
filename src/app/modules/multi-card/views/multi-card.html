@@ -1,0 +1,62 @@
+<div class="multi-card-container">
+<div class="page-header">
+<h2>My Credit Cards</h2>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<div class="spinner"><i class="glyphicon glyphicon-refresh spinning"></i> Loading cards...</div>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+<strong>Error:</strong> {{vm.error}}
+</div>
+<div ng-if="!vm.loading&&vm.cards.length>0">
+<div class="row comparison-panel">
+<div class="col-md-12">
+<div class="panel panel-info">
+<div class="panel-heading"><h4>Portfolio Summary</h4></div>
+<div class="panel-body">
+<div class="row">
+<div class="col-sm-3"><strong>Total Credit Limit:</strong> {{vm.comparison.totalCreditLimit|currencyFormat}}</div>
+<div class="col-sm-3"><strong>Total Available:</strong> {{vm.comparison.totalAvailableCredit|currencyFormat}}</div>
+<div class="col-sm-3"><strong>Total Outstanding:</strong> {{vm.comparison.totalOutstanding|currencyFormat}}</div>
+<div class="col-sm-3"><strong>Highest Spend Card:</strong> {{vm.comparison.highestSpendCard.cardNumber}}</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row card-list">
+<div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.cards">
+<card-tile card="card" on-select="vm.selectCard(card)"></card-tile>
+</div>
+</div>
+<div ng-if="vm.selectedCard" class="row card-detail-panel">
+<div class="col-md-12">
+<div class="panel panel-primary">
+<div class="panel-heading">
+<h4>Card Details - {{vm.selectedCard.cardNumber}}
+<button class="btn btn-xs btn-default pull-right" ng-click="vm.clearSelection()">Close</button>
+</h4>
+</div>
+<div class="panel-body">
+<div class="row">
+<div class="col-sm-6"><strong>Cardholder:</strong> {{vm.selectedCard.cardHolderName}}</div>
+<div class="col-sm-6"><strong>Card Type:</strong> {{vm.selectedCard.cardType}}</div>
+</div>
+<div class="row">
+<div class="col-sm-6"><strong>Credit Limit:</strong> {{vm.selectedCard.creditLimit|currencyFormat}}</div>
+<div class="col-sm-6"><strong>Current Balance:</strong> {{vm.selectedCard.currentBalance|currencyFormat}}</div>
+</div>
+<div class="row">
+<div class="col-sm-6"><strong>Available Credit:</strong> {{vm.selectedCard.availableCredit|currencyFormat}}</div>
+<div class="col-sm-6"><strong>Monthly Spend:</strong> {{vm.selectedCard.monthlySpend|currencyFormat}}</div>
+</div>
+<div class="row">
+<div class="col-sm-6"><strong>Usage:</strong> {{vm.selectedCard.usagePercentage}}%</div>
+<div class="col-sm-6"><strong>Status:</strong> <span class="label label-success">{{vm.selectedCard.status}}</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

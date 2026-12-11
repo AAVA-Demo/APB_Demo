@@ -1,0 +1,27 @@
+<div class="dashboard-container">
+<div class="page-header">
+<h2>Credit Card Dashboard</h2>
+<p class="text-muted" ng-if="vm.lastUpdated">Last updated: {{vm.lastUpdated|date:'short'}}</p>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<div class="spinner"><i class="glyphicon glyphicon-refresh spinning"></i> Loading dashboard...</div>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+<strong>Error:</strong> {{vm.error}}
+<button class="btn btn-sm btn-primary" ng-click="vm.refreshKPIs()">Retry</button>
+</div>
+<div ng-if="!vm.loading&&vm.kpis" class="row kpi-row">
+<div class="col-xs-12 col-sm-6 col-md-3">
+<kpi-tile kpi="vm.kpis.monthlySpend" label="Monthly Spend" icon="glyphicon-credit-card"></kpi-tile>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<kpi-tile kpi="vm.kpis.totalCreditLimit" label="Total Credit Limit" icon="glyphicon-stats"></kpi-tile>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<kpi-tile kpi="vm.kpis.availableCredit" label="Available Credit" icon="glyphicon-ok-circle"></kpi-tile>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<kpi-tile kpi="vm.kpis.outstandingAmount" label="Outstanding Amount" icon="glyphicon-exclamation-sign"></kpi-tile>
+</div>
+</div>
+</div>

@@ -1,0 +1,51 @@
+<div class="analytics-container">
+<div class="page-header">
+<h2>Spending Analytics</h2>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<div class="spinner"><i class="glyphicon glyphicon-refresh spinning"></i> Loading analytics...</div>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+<strong>Error:</strong> {{vm.error}}
+</div>
+<div ng-if="!vm.loading&&vm.analytics">
+<div class="row">
+<div class="col-md-12">
+<category-filter categories="vm.categories" selected-category="vm.selectedCategory" on-select="vm.applyFilter(category)"></category-filter>
+</div>
+</div>
+<div class="row">
+<div class="col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading"><h4>Category-Wise Spending</h4></div>
+<div class="panel-body">
+<chart-directive data="vm.categoryChartData" type="pie" options="vm.categoryChartOptions"></chart-directive>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading"><h4>Monthly Spend Trends</h4></div>
+<div class="panel-body">
+<chart-directive data="vm.trendChartData" type="line" options="vm.trendChartOptions"></chart-directive>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<div class="panel panel-info">
+<div class="panel-heading"><h4>Summary</h4></div>
+<div class="panel-body">
+<div class="row">
+<div class="col-sm-3"><strong>Total Spend:</strong> {{vm.analytics.totalSpend|currency}}</div>
+<div class="col-sm-3"><strong>Top Category:</strong> {{vm.analytics.topCategory}}</div>
+<div class="col-sm-3"><strong>Savings Opportunity:</strong> {{vm.analytics.savingsOpportunity}}</div>
+<div class="col-sm-3"><strong>Date Range:</strong> {{vm.analytics.dateRange.start|date:'short'}} - {{vm.analytics.dateRange.end|date:'short'}}</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
