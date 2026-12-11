@@ -1,0 +1,31 @@
+<div ng-if="vm.loading" class="text-center"><p>Loading alert details...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error&&vm.alert">
+<h2>Fraud Alert Details</h2>
+<div class="alert-card" ng-class="vm.alert.severity.toLowerCase()">
+<div class="row">
+<div class="col-md-8">
+<h3>{{vm.alert.merchantName}}</h3>
+<p class="transaction-detail"><strong>Transaction ID:</strong> {{vm.alert.transactionId}}</p>
+<p class="transaction-detail"><strong>Amount:</strong> {{vm.alert.currency}} {{vm.alert.amount | number:2}}</p>
+<p class="transaction-detail"><strong>Date & Time:</strong> {{vm.alert.timestamp | date:'medium'}}</p>
+<p class="transaction-detail"><strong>Location:</strong> {{vm.alert.location}}</p>
+<p class="transaction-detail"><strong>Card:</strong> <span class="masked-card">{{vm.alert.maskedCardId}}</span></p>
+<p class="transaction-detail"><strong>Alert Created:</strong> {{vm.alert.createdAt | date:'medium'}}</p>
+<p class="transaction-detail"><strong>Expires:</strong> {{vm.alert.expiresAt | date:'medium'}}</p>
+</div>
+<div class="col-md-4">
+<span class="label label-lg" ng-class="{'label-danger':vm.alert.severity==='High','label-warning':vm.alert.severity==='Medium','label-info':vm.alert.severity==='Low'}">{{vm.alert.severity}} Risk</span>
+<p style="margin-top:15px"><strong>Status:</strong> {{vm.alert.status}}</p>
+</div>
+</div>
+<div class="alert alert-warning" style="margin-top:15px">
+<strong>Risk Alert:</strong> {{vm.alert.riskMessage}}
+</div>
+<div class="btn-group-response">
+<h4>Was this transaction made by you?</h4>
+<button class="btn btn-success btn-lg" ng-click="vm.confirmTransaction()" aria-label="Confirm this was me">Yes, this was me</button>
+<button class="btn btn-danger btn-lg" ng-click="vm.reportTransaction()" style="margin-left:15px" aria-label="Report unauthorized transaction">No, I don't recognize this</button>
+</div>
+</div>
+</div>

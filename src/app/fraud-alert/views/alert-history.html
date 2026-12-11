@@ -1,0 +1,20 @@
+<div ng-if="vm.loading" class="text-center"><p>Loading alert history...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error">
+<h2>Alert History</h2>
+<div class="form-group">
+<label for="statusFilter">Filter by Status:</label>
+<select id="statusFilter" class="form-control" ng-model="vm.filterStatus">
+<option value="">All</option>
+<option value="Created">Created</option>
+<option value="Delivered">Delivered</option>
+<option value="Viewed">Viewed</option>
+<option value="Confirmed">Confirmed</option>
+<option value="Reported">Reported</option>
+<option value="Resolved">Resolved</option>
+<option value="Expired">Expired</option>
+</select>
+</div>
+<div ng-if="vm.filterAlerts().length===0" class="alert alert-info">No alerts found.</div>
+<alert-card ng-repeat="alert in vm.filterAlerts()" alert="alert" on-view="vm.viewAlert(alertId)"></alert-card>
+</div>

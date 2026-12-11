@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('fraudAlertApp',['ngRoute','ngResource','fraudAlert','fraudProtection','fraudDetection']);})();

@@ -1,0 +1,14 @@
+<div ng-if="vm.loading" class="text-center"><p>Loading audit log...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error">
+<h2>Audit Log</h2>
+<p><strong>Entity ID:</strong> {{vm.entityId}}</p>
+<div ng-if="vm.auditLogs.length===0" class="alert alert-info">No audit records found.</div>
+<div class="audit-timeline" ng-if="vm.auditLogs.length>0">
+<div class="audit-entry" ng-repeat="log in vm.auditLogs">
+<p><strong>{{log.event}}</strong></p>
+<p><small>{{log.timestamp | date:'medium'}} by {{log.userId}}</small></p>
+<p ng-if="log.details">{{log.details | json}}</p>
+</div>
+</div>
+</div>

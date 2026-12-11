@@ -1,0 +1,12 @@
+<div ng-if="vm.loading" class="text-center"><p>Loading...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error&&vm.alert">
+<div class="alert alert-success">
+<h3>Thank You for Your Response</h3>
+<p>Your confirmation has been recorded. This transaction has been marked as legitimate.</p>
+<p><strong>Transaction:</strong> {{vm.alert.merchantName}} - {{vm.alert.currency}} {{vm.alert.amount | number:2}}</p>
+<p><strong>Status:</strong> {{vm.alert.status}}</p>
+<p>Your feedback helps us improve fraud detection accuracy and reduce false alerts in the future.</p>
+</div>
+<button class="btn btn-primary" ng-click="vm.backToAlerts()">Back to Alerts</button>
+</div>

@@ -1,0 +1,7 @@
+<div ng-if="vm.loading" class="text-center"><p>Loading alerts...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error">
+<h2>Active Fraud Alerts</h2>
+<div ng-if="vm.alerts.length===0" class="alert alert-info">No active alerts.</div>
+<alert-card ng-repeat="alert in vm.alerts" alert="alert" on-view="vm.viewAlert(alertId)"></alert-card>
+</div>

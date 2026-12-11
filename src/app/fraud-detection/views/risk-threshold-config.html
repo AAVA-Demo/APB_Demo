@@ -1,0 +1,19 @@
+<div ng-if="vm.loading" class="text-center"><p>Loading policy...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="vm.success" class="alert alert-success">{{vm.success}}</div>
+<div ng-if="!vm.loading&&!vm.error&&vm.policy">
+<h2>Configure Risk Threshold</h2>
+<div class="policy-config">
+<h4>{{vm.policy.policyName}}</h4>
+<p><strong>Risk Band:</strong> {{vm.policy.riskBand}}</p>
+<p><strong>Action:</strong> {{vm.policy.action}}</p>
+<div class="form-group">
+<label for="thresholdScore">Threshold Score (0-100):</label>
+<input type="number" id="thresholdScore" class="form-control" ng-model="vm.policy.thresholdScore" min="0" max="100" step="1">
+<input type="range" class="threshold-slider" ng-model="vm.policy.thresholdScore" min="0" max="100" step="1">
+<p class="help-block">Current value: {{vm.policy.thresholdScore}}</p>
+</div>
+<button class="btn btn-primary" ng-click="vm.updateThreshold()">Save Threshold</button>
+<button class="btn btn-default" ng-click="vm.cancel()" style="margin-left:10px">Cancel</button>
+</div>
+</div>

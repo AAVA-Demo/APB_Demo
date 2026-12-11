@@ -1,0 +1,36 @@
+<div ng-if="vm.loading" class="text-center"><p>Loading alert records...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error">
+<h2>Alert Records</h2>
+<div class="form-group">
+<label for="searchQuery">Search Alerts:</label>
+<input type="text" id="searchQuery" class="form-control" ng-model="vm.searchQuery" ng-change="vm.searchAlerts()" placeholder="Search by alert ID, transaction ID, or customer ID">
+</div>
+<div ng-if="vm.filteredAlerts.length===0" class="alert alert-info">No alert records found.</div>
+<table class="table table-striped" ng-if="vm.filteredAlerts.length>0">
+<thead>
+<tr>
+<th>Alert ID</th>
+<th>Transaction ID</th>
+<th>Customer ID</th>
+<th>Risk Score</th>
+<th>Risk Band</th>
+<th>Status</th>
+<th>Created</th>
+<th>Expires</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="alert in vm.filteredAlerts">
+<td>{{alert.alertId}}</td>
+<td>{{alert.transactionId}}</td>
+<td>{{alert.customerId}}</td>
+<td>{{alert.riskScore}}</td>
+<td><span class="label" ng-class="{'label-danger':alert.riskBand==='HIGH','label-warning':alert.riskBand==='MEDIUM','label-info':alert.riskBand==='LOW'}">{{alert.riskBand}}</span></td>
+<td>{{alert.status}}</td>
+<td>{{alert.createdAt | date:'short'}}</td>
+<td>{{alert.expiresAt | date:'short'}}</td>
+</tr>
+</tbody>
+</table>
+</div>

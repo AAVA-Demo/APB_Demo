@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html ng-app="fraudAlertApp">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Credit Card Fraud Alert System</title>
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+<style>
+.alert-card{border:1px solid #ddd;border-radius:4px;padding:15px;margin-bottom:15px;box-shadow:0 2px 4px rgba(0,0,0,0.1)}
+.alert-card.high{border-left:4px solid #d9534f}
+.alert-card.medium{border-left:4px solid #f0ad4e}
+.alert-card.low{border-left:4px solid #5bc0de}
+.transaction-detail{margin:10px 0}
+.masked-card{font-family:monospace;letter-spacing:2px}
+.btn-group-response{margin-top:15px}
+.audit-timeline{border-left:2px solid #ddd;padding-left:20px;margin-left:10px}
+.audit-entry{margin-bottom:15px;position:relative}
+.audit-entry:before{content:'';position:absolute;left:-26px;top:5px;width:10px;height:10px;border-radius:50%;background:#5bc0de;border:2px solid #fff}
+.ops-dashboard .metric-card{background:#f9f9f9;padding:15px;border-radius:4px;margin-bottom:15px}
+.policy-config{background:#fff;padding:20px;border:1px solid #ddd;border-radius:4px;margin-bottom:15px}
+.threshold-slider{width:100%;margin:10px 0}
+</style>
+</head>
+<body>
+<nav class="navbar navbar-default">
+<div class="container-fluid">
+<div class="navbar-header">
+<a class="navbar-brand" href="#/">Fraud Alert System</a>
+</div>
+<ul class="nav navbar-nav">
+<li><a href="#/alerts">My Alerts</a></li>
+<li><a href="#/history">Alert History</a></li>
+<li><a href="#/admin/policies">Policy Admin</a></li>
+<li><a href="#/admin/dashboard">Operations</a></li>
+</ul>
+</div>
+</nav>
+<div class="container" ng-view></div>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular-route.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular-resource.min.js"></script>
+<script src="src/app/app.module.js"></script>
+<script src="src/app/app.config.js"></script>
+<script src="src/app/services/auth.service.js"></script>
+<script src="src/app/services/auth.interceptor.js"></script>
+<script src="src/app/fraud-alert/fraud-alert.module.js"></script>
+<script src="src/app/fraud-alert/services/alert.service.js"></script>
+<script src="src/app/fraud-alert/services/response.service.js"></script>
+<script src="src/app/fraud-alert/services/alert-history.service.js"></script>
+<script src="src/app/fraud-alert/controllers/alert-view.controller.js"></script>
+<script src="src/app/fraud-alert/controllers/response.controller.js"></script>
+<script src="src/app/fraud-alert/controllers/alert-history.controller.js"></script>
+<script src="src/app/fraud-alert/directives/alert-card.directive.js"></script>
+<script src="src/app/fraud-protection/fraud-protection.module.js"></script>
+<script src="src/app/fraud-protection/services/unauthorized-response.service.js"></script>
+<script src="src/app/fraud-protection/services/case.service.js"></script>
+<script src="src/app/fraud-protection/services/step-up-auth.service.js"></script>
+<script src="src/app/fraud-protection/services/ops-dashboard.service.js"></script>
+<script src="src/app/fraud-protection/controllers/protection-workflow.controller.js"></script>
+<script src="src/app/fraud-protection/controllers/case-view.controller.js"></script>
+<script src="src/app/fraud-protection/controllers/ops-dashboard.controller.js"></script>
+<script src="src/app/fraud-detection/fraud-detection.module.js"></script>
+<script src="src/app/fraud-detection/services/policy.service.js"></script>
+<script src="src/app/fraud-detection/services/risk-threshold.service.js"></script>
+<script src="src/app/fraud-detection/services/alert-record.service.js"></script>
+<script src="src/app/fraud-detection/services/audit.service.js"></script>
+<script src="src/app/fraud-detection/controllers/policy-admin.controller.js"></script>
+<script src="src/app/fraud-detection/controllers/risk-threshold.controller.js"></script>
+<script src="src/app/fraud-detection/controllers/alert-record.controller.js"></script>
+<script src="src/app/fraud-detection/controllers/audit-view.controller.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<div ng-if="vm.loading" class="text-center"><p>Loading case details...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error&&vm.case">
+<h2>Fraud Case Details</h2>
+<div class="panel panel-default">
+<div class="panel-heading"><h4>Case Information</h4></div>
+<div class="panel-body">
+<p><strong>Case ID:</strong> {{vm.case.caseId}}</p>
+<p><strong>Alert ID:</strong> {{vm.case.alertId}}</p>
+<p><strong>Customer ID:</strong> {{vm.case.customerId}}</p>
+<p><strong>Case Type:</strong> {{vm.case.caseType}}</p>
+<p><strong>Protection Action:</strong> {{vm.case.protectionAction}}</p>
+<p><strong>Status:</strong> {{vm.case.status}}</p>
+<p><strong>Created:</strong> {{vm.case.createdAt | date:'medium'}}</p>
+<p><strong>Last Updated:</strong> {{vm.case.updatedAt | date:'medium'}}</p>
+<p><strong>Assigned Analyst:</strong> {{vm.case.assignedAnalyst||'Unassigned'}}</p>
+</div>
+</div>
+<div class="panel panel-default" ng-if="vm.case.notes">
+<div class="panel-heading"><h4>Investigation Notes</h4></div>
+<div class="panel-body">
+<p>{{vm.case.notes}}</p>
+</div>
+</div>
+<button class="btn btn-primary" ng-click="vm.backToDashboard()">Back to Dashboard</button>
+</div>

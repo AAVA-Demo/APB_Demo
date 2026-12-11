@@ -1,0 +1,35 @@
+<div ng-if="vm.loading" class="text-center"><p>{{vm.protectionStatus||'Processing...'}}</p><div class="spinner"></div></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="vm.stepUpRequired&&!vm.loading">
+<h2>Additional Authentication Required</h2>
+<div class="alert alert-warning">
+<p>For your security, we need to verify your identity before blocking your card.</p>
+</div>
+<div class="form-group">
+<label for="stepUpCode">Enter verification code sent to your registered device:</label>
+<input type="text" id="stepUpCode" class="form-control" ng-model="vm.stepUpCode" placeholder="Enter code">
+</div>
+<button class="btn btn-primary" ng-click="vm.submitStepUp()">Verify</button>
+<button class="btn btn-default" ng-click="vm.backToAlerts()" style="margin-left:10px">Cancel</button>
+</div>
+<div ng-if="!vm.loading&&!vm.error&&!vm.stepUpRequired&&vm.case">
+<div class="alert alert-success">
+<h3>Account Protection Complete</h3>
+<p><strong>{{vm.protectionStatus}}</strong></p>
+<p><strong>Case ID:</strong> {{vm.case.caseId}}</p>
+<p><strong>Protection Action:</strong> {{vm.case.protectionAction}}</p>
+<p><strong>Status:</strong> {{vm.case.status}}</p>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading"><h4>Next Steps</h4></div>
+<div class="panel-body">
+<ul>
+<li>Your card has been blocked to prevent further unauthorized transactions.</li>
+<li>A fraud case has been created and assigned to our investigation team.</li>
+<li>You will receive a replacement card within 5-7 business days.</li>
+<li>To initiate a dispute for this transaction, please contact customer support.</li>
+</ul>
+</div>
+</div>
+<button class="btn btn-primary" ng-click="vm.backToAlerts()">Back to Alerts</button>
+</div>

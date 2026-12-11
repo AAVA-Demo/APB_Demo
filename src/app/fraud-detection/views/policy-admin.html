@@ -1,0 +1,23 @@
+<div ng-if="vm.loading" class="text-center"><p>Loading policies...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error">
+<h2>Fraud Detection Policy Administration</h2>
+<button class="btn btn-success" ng-click="vm.createNewPolicy()" style="margin-bottom:15px">Create New Policy</button>
+<div ng-if="vm.policies.length===0" class="alert alert-info">No policies configured.</div>
+<div ng-repeat="policy in vm.policies" class="policy-config">
+<div class="row">
+<div class="col-md-8">
+<h4>{{policy.policyName}}</h4>
+<p><strong>Risk Band:</strong> {{policy.riskBand}}</p>
+<p><strong>Threshold Score:</strong> {{policy.thresholdScore}}</p>
+<p><strong>Action:</strong> {{policy.action}}</p>
+<p><strong>Status:</strong> <span ng-class="{'text-success':policy.enabled,'text-danger':!policy.enabled}">{{policy.enabled?'Enabled':'Disabled'}}</span></p>
+<p><strong>Created:</strong> {{policy.createdAt | date:'medium'}} by {{policy.createdBy}}</p>
+</div>
+<div class="col-md-4 text-right">
+<button class="btn btn-primary" ng-click="vm.editPolicy(policy.policyId)">Edit Threshold</button>
+<button class="btn btn-danger" ng-click="vm.deletePolicy(policy.policyId)" style="margin-top:10px">Delete</button>
+</div>
+</div>
+</div>
+</div>
