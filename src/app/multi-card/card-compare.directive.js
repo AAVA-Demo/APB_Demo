@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCard.multiCardModule').directive('cardCompare',function(){return{restrict:'E',scope:{cards:'='},templateUrl:'src/app/multi-card/card-compare.template.html'};});})();

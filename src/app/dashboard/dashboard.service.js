@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCard.dashboardModule').service('DashboardService',['DataAggregationService','$q',function(DataAggregationService,$q){this.getKPIs=function(userId){return DataAggregationService.aggregateKPIs(userId).then(function(kpis){return kpis;},function(error){return $q.reject(error);});};}]);})();

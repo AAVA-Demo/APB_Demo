@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCard.multiCardModule').service('MultiCardService',['CardAggregationService','$q',function(CardAggregationService,$q){this.getCardsForUser=function(userId){return CardAggregationService.fetchAllCards(userId).then(function(cards){return cards;},function(error){return $q.reject(error);});};}]);})();
