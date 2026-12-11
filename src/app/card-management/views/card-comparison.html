@@ -1,0 +1,36 @@
+<div ng-controller="CardComparisonController as vm">
+<h2>Card Comparison</h2>
+<div ng-if="vm.loading" class="loading">
+<i class="glyphicon glyphicon-refresh glyphicon-spin"></i> Loading comparison data...
+</div>
+<div ng-if="vm.error" class="error-message">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error">
+<table class="table comparison-table">
+<thead>
+<tr>
+<th>Card</th>
+<th>Card Type</th>
+<th>Credit Limit</th>
+<th>Available Credit</th>
+<th>Outstanding</th>
+<th>Monthly Spend</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="card in vm.cards">
+<td>{{card.cardNumber}}</td>
+<td>{{card.cardType}}</td>
+<td>{{card.creditLimit|currency}}</td>
+<td>{{card.availableCredit|currency}}</td>
+<td>{{card.outstandingAmount|currency}}</td>
+<td>{{(vm.spendData|filter:{cardId:card.cardId})[0].monthlySpend|currency}}</td>
+</tr>
+</tbody>
+</table>
+<div class="row">
+<div class="col-md-12">
+<a href="#!/cards" class="btn btn-default"><i class="glyphicon glyphicon-arrow-left"></i> Back to Cards</a>
+</div>
+</div>
+</div>
+</div>

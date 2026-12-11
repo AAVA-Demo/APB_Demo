@@ -1,0 +1,62 @@
+<div ng-controller="AnalyticsController as vm">
+<h2>Spending Analytics</h2>
+<div class="filter-panel">
+<div class="row">
+<div class="col-md-3">
+<label>From Date:</label>
+<input type="date" class="form-control" ng-model="vm.filters.dateRange.from">
+</div>
+<div class="col-md-3">
+<label>To Date:</label>
+<input type="date" class="form-control" ng-model="vm.filters.dateRange.to">
+</div>
+<div class="col-md-3">
+<label>Category:</label>
+<select class="form-control" ng-model="vm.filters.category">
+<option value="">All Categories</option>
+<option value="Food & Dining">Food & Dining</option>
+<option value="Fuel">Fuel</option>
+<option value="Shopping">Shopping</option>
+<option value="Travel">Travel</option>
+<option value="Entertainment">Entertainment</option>
+<option value="Utilities">Utilities</option>
+<option value="Healthcare">Healthcare</option>
+<option value="Education">Education</option>
+<option value="Miscellaneous">Miscellaneous</option>
+</select>
+</div>
+<div class="col-md-3" style="padding-top:25px">
+<button class="btn btn-primary" ng-click="vm.applyFilters()">Apply</button>
+<button class="btn btn-default" ng-click="vm.resetFilters()">Reset</button>
+</div>
+</div>
+</div>
+<div ng-if="vm.loading" class="loading">
+<i class="glyphicon glyphicon-refresh glyphicon-spin"></i> Loading analytics...
+</div>
+<div ng-if="vm.error" class="error-message">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error">
+<div class="row">
+<div class="col-md-12">
+<div class="chart-container">
+<h4>Monthly Spend Trend</h4>
+<spend-chart data="vm.trends" chart-type="line" label="Monthly Spend"></spend-chart>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-6">
+<div class="chart-container">
+<h4>Category Breakdown (Pie)</h4>
+<spend-chart data="vm.categoryData" chart-type="pie"></spend-chart>
+</div>
+</div>
+<div class="col-md-6">
+<div class="chart-container">
+<h4>Category Breakdown (Bar)</h4>
+<spend-chart data="vm.categoryData" chart-type="bar" label="Spend by Category"></spend-chart>
+</div>
+</div>
+</div>
+</div>
+</div>
