@@ -1,0 +1,59 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>Spending Analytics & Insights</h2>
+    <p class="text-muted">Analyze your spending patterns and trends</p>
+  </div>
+</div>
+<div ng-if="vm.loading" class="row">
+  <div class="col-md-12 text-center">
+    <p>Loading analytics...</p>
+  </div>
+</div>
+<div ng-if="vm.error" class="row">
+  <div class="col-md-12">
+    <div class="alert alert-danger">{{vm.error}}</div>
+  </div>
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+  <div class="col-md-6">
+    <div class="chart-container">
+      <h4>Category-Wise Spending</h4>
+      <chart-directive chart-data="vm.categoryChartData" chart-type="pie" chart-options="vm.categoryChartOptions" on-chart-click="vm.onCategoryClick(item)"></chart-directive>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="chart-container">
+      <h4>Monthly Spend Trends</h4>
+      <chart-directive chart-data="vm.trendChartData" chart-type="line" chart-options="vm.trendChartOptions"></chart-directive>
+    </div>
+  </div>
+</div>
+<div ng-if="vm.selectedCategory" class="row" style="margin-top: 30px;">
+  <div class="col-md-12">
+    <div class="panel panel-info">
+      <div class="panel-heading">
+        <h3 class="panel-title">Transactions in {{vm.selectedCategory}}</h3>
+      </div>
+      <div class="panel-body">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Merchant</th>
+              <th>Description</th>
+              <th>Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="txn in vm.filteredTransactions">
+              <td>{{txn.transactionDate | date:'short'}}</td>
+              <td>{{txn.merchant}}</td>
+              <td>{{txn.description}}</td>
+              <td>${{txn.amount | number:2}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
