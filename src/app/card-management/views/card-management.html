@@ -1,0 +1,42 @@
+<div class="card-management-container">
+<h2>Credit Card Management</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading credit cards...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error">
+<div class="filter-panel">
+<div class="row">
+<div class="col-xs-12 col-sm-4">
+<label>Status:</label>
+<select class="form-control" ng-model="vm.filter.status" ng-change="vm.applyFilter()">
+<option value="All">All</option>
+<option value="Active">Active</option>
+<option value="Inactive">Inactive</option>
+</select>
+</div>
+<div class="col-xs-12 col-sm-4">
+<label>Card Type:</label>
+<select class="form-control" ng-model="vm.filter.cardType" ng-change="vm.applyFilter()">
+<option value="All">All</option>
+<option value="Visa">Visa</option>
+<option value="MasterCard">MasterCard</option>
+<option value="Amex">Amex</option>
+</select>
+</div>
+<div class="col-xs-12 col-sm-4">
+<label>Sort By:</label>
+<select class="form-control" ng-model="vm.filter.sortBy" ng-change="vm.applyFilter()">
+<option value="monthlySpend">Monthly Spend</option>
+<option value="creditLimit">Credit Limit</option>
+<option value="utilizationPercentage">Utilization</option>
+</select>
+</div>
+</div>
+</div>
+<div class="cards-list">
+<card-list-item ng-repeat="card in vm.filteredCards track by card.cardId" card="card"></card-list-item>
+</div>
+<div ng-if="vm.filteredCards.length===0" class="text-center">
+<p>No cards match the selected filters.</p>
+</div>
+</div>
+</div>
