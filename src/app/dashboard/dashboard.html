@@ -1,0 +1,31 @@
+<div class="dashboard">
+<h2>Credit Card Dashboard</h2>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading dashboard...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+<div class="col-md-3 col-sm-6">
+<kpi-display label="Monthly Spend" value="vm.kpis.totalMonthlySpend" format="currency"></kpi-display>
+</div>
+<div class="col-md-3 col-sm-6">
+<kpi-display label="Total Credit Limit" value="vm.kpis.totalCreditLimit" format="currency"></kpi-display>
+</div>
+<div class="col-md-3 col-sm-6">
+<kpi-display label="Available Credit" value="vm.kpis.totalAvailableCredit" format="currency"></kpi-display>
+</div>
+<div class="col-md-3 col-sm-6">
+<kpi-display label="Outstanding Amount" value="vm.kpis.totalOutstandingAmount" format="currency"></kpi-display>
+</div>
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row" style="margin-top:20px;">
+<div class="col-md-12">
+<div class="kpi-card">
+<h3>Total Cards: {{vm.kpis.cardCount}}</h3>
+<p>Your credit card portfolio is being monitored in real-time. Data refreshes every 10 seconds.</p>
+</div>
+</div>
+</div>
+</div>

@@ -1,0 +1,32 @@
+<div class="card-details">
+<button class="btn btn-default" ng-click="vm.goBack()">Back to Cards</button>
+<h2>Card Details</h2>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading card details...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error && vm.card" class="row">
+<div class="col-md-6">
+<div class="kpi-card">
+<h3>{{vm.card.cardType}} - {{vm.card.cardNumber}}</h3>
+<p><strong>Bank:</strong> {{vm.card.bankName}}</p>
+<p><strong>Cardholder:</strong> {{vm.card.cardholderName}}</p>
+<p><strong>Status:</strong> {{vm.card.status}}</p>
+<p><strong>Expiry:</strong> {{vm.card.expiryDate}}</p>
+</div>
+</div>
+<div class="col-md-6">
+<div class="kpi-card">
+<h3>Financial Summary</h3>
+<p><strong>Credit Limit:</strong> ${{vm.card.creditLimit.toFixed(2)}}</p>
+<p><strong>Current Balance:</strong> ${{vm.card.currentBalance.toFixed(2)}}</p>
+<p><strong>Available Credit:</strong> ${{vm.card.availableCredit.toFixed(2)}}</p>
+<p><strong>Outstanding Amount:</strong> ${{vm.card.outstandingAmount.toFixed(2)}}</p>
+<p><strong>Monthly Spend:</strong> ${{vm.card.monthlySpend.toFixed(2)}}</p>
+<p><strong>Utilization:</strong> {{vm.card.utilizationPercentage}}%</p>
+</div>
+</div>
+</div>
+</div>
