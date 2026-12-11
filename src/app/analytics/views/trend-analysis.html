@@ -1,0 +1,38 @@
+<div class="trend-analysis-container">
+  <h2>Monthly Spend Trend Analysis</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <i class="glyphicon glyphicon-refresh spinning"></i> Loading trends...
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row">
+      <div class="col-md-12">
+        <spending-chart data="vm.trends" type="line"></spending-chart>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th>Total Spend</th>
+              <th>Top Category</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="trend in vm.trends">
+              <td>{{trend.month}}</td>
+              <td>{{trend.totalSpend | currency}}</td>
+              <td>
+                <span ng-if="trend.categoryBreakdown.length > 0">
+                  {{trend.categoryBreakdown[0].category}} ({{trend.categoryBreakdown[0].totalAmount | currency}})
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

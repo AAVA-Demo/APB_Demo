@@ -1,0 +1,31 @@
+<div class="card-management-container">
+  <h2>My Credit Cards</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <i class="glyphicon glyphicon-refresh spinning"></i> Loading cards...
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row">
+      <div class="col-md-12">
+        <button class="btn btn-primary" ng-click="vm.compareCards()" ng-disabled="vm.selectedCards.length < 2">
+          Compare Selected Cards ({{vm.selectedCards.length}})
+        </button>
+      </div>
+    </div>
+    <div class="row card-list">
+      <div class="col-md-4 col-sm-6" ng-repeat="card in vm.cards">
+        <div class="panel panel-default card-item" ng-class="{'selected': vm.isSelected(card)}" ng-click="vm.selectCard(card)">
+          <div class="panel-body">
+            <h4>{{card.cardType}} ****{{card.cardNumber.slice(-4)}}</h4>
+            <p><strong>{{card.cardHolderName}}</strong></p>
+            <p>Credit Limit: {{card.creditLimit | currency}}</p>
+            <p>Available: {{card.availableCredit | currency}}</p>
+            <p>Outstanding: {{card.outstandingBalance | currency}}</p>
+            <credit-utilization percentage="card.utilizationPercentage" label="Credit Utilization"></credit-utilization>
+            <p class="text-muted"><small>Expires: {{card.expiryDate}}</small></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

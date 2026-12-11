@@ -1,0 +1,37 @@
+<div class="analytics-dashboard-container">
+  <h2>Spending Analytics</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <i class="glyphicon glyphicon-refresh spinning"></i> Loading analytics...
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row">
+      <div class="col-md-6">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h4>Category-wise Spending</h4>
+          </div>
+          <div class="panel-body">
+            <spending-chart data="vm.categoryData" type="pie" on-drill-down="vm.viewCategoryDetails()"></spending-chart>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h4>Monthly Spend Trends</h4>
+          </div>
+          <div class="panel-body">
+            <spending-chart data="vm.trendData" type="line" on-drill-down="vm.viewTrendDetails()"></spending-chart>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <button class="btn btn-primary" ng-click="vm.viewCategoryDetails()">View Category Details</button>
+        <button class="btn btn-info" ng-click="vm.viewTrendDetails()">View Trend Analysis</button>
+      </div>
+    </div>
+  </div>
+</div>

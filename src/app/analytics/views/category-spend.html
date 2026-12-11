@@ -1,0 +1,56 @@
+<div class="category-spend-container">
+  <h2>Category-wise Spending Breakdown</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <i class="glyphicon glyphicon-refresh spinning"></i> Loading categories...
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row">
+      <div class="col-md-12">
+        <table class="table table-striped table-hover">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Total Amount</th>
+              <th>Transaction Count</th>
+              <th>Percentage</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="cat in vm.categories" ng-click="vm.selectCategory(cat)" style="cursor:pointer;">
+              <td>{{cat.category}}</td>
+              <td>{{cat.totalAmount | currency}}</td>
+              <td>{{cat.transactionCount}}</td>
+              <td>{{cat.percentage | number:1}}%</td>
+              <td><button class="btn btn-sm btn-info" ng-click="vm.selectCategory(cat)">View Details</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="row" ng-if="vm.selectedCategory">
+      <div class="col-md-12">
+        <h3>Transactions in {{vm.selectedCategory.category}}</h3>
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Merchant</th>
+              <th>Amount</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="txn in vm.filteredTransactions">
+              <td>{{txn.date | date:'short'}}</td>
+              <td>{{txn.merchantName}}</td>
+              <td>{{txn.amount | currency}}</td>
+              <td>{{txn.description}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

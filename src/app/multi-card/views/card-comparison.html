@@ -1,0 +1,28 @@
+<div class="card-comparison-container">
+  <h2>Card Comparison</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <i class="glyphicon glyphicon-refresh spinning"></i> Loading comparison...
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row">
+      <div class="col-md-6" ng-repeat="item in vm.comparisonData">
+        <div class="panel panel-info">
+          <div class="panel-heading">
+            <h4>{{item.card.cardType}} ****{{item.card.cardNumber.slice(-4)}}</h4>
+          </div>
+          <div class="panel-body">
+            <table class="table table-bordered">
+              <tr><td>Credit Limit</td><td>{{item.card.creditLimit | currency}}</td></tr>
+              <tr><td>Available Credit</td><td>{{item.card.availableCredit | currency}}</td></tr>
+              <tr><td>Outstanding</td><td>{{item.card.outstandingBalance | currency}}</td></tr>
+              <tr><td>Monthly Spend</td><td>{{item.spending.monthlySpend | currency}}</td></tr>
+              <tr><td>Total Transactions</td><td>{{item.spending.totalTransactions}}</td></tr>
+              <tr><td>Utilization</td><td>{{item.card.utilizationPercentage | number:1}}%</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
