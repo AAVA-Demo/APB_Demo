@@ -1,0 +1,70 @@
+<div>
+  <h2>Credit Card Dashboard</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading dashboard...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{ vm.error }}
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row">
+      <div class="col-md-3 col-sm-6 col-xs-12">
+        <div class="kpi-card">
+          <h3>Monthly Spend</h3>
+          <div class="value">{{ vm.kpis.totalMonthlySpend | currency }}</div>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6 col-xs-12">
+        <div class="kpi-card">
+          <h3>Total Credit Limit</h3>
+          <div class="value">{{ vm.kpis.totalCreditLimit | currency }}</div>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6 col-xs-12">
+        <div class="kpi-card">
+          <h3>Available Credit</h3>
+          <div class="value">{{ vm.kpis.totalAvailableCredit | currency }}</div>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6 col-xs-12">
+        <div class="kpi-card">
+          <h3>Outstanding Amount</h3>
+          <div class="value">{{ vm.kpis.totalOutstanding | currency }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xs-12">
+        <h3>Your Credit Cards</h3>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-6 col-sm-12" ng-repeat="card in vm.cards">
+        <div class="card-item">
+          <h4>{{ card.cardType }} - {{ card.cardNumber }}</h4>
+          <div class="row">
+            <div class="col-xs-6">
+              <strong>Credit Limit:</strong> {{ card.creditLimit | currency }}
+            </div>
+            <div class="col-xs-6">
+              <strong>Available:</strong> {{ card.availableCredit | currency }}
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-xs-6">
+              <strong>Current Balance:</strong> {{ card.currentBalance | currency }}
+            </div>
+            <div class="col-xs-6">
+              <strong>Outstanding:</strong> {{ card.outstandingAmount | currency }}
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-xs-12">
+              <strong>Monthly Spend:</strong> {{ card.monthlySpend | currency }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

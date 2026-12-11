@@ -1,0 +1,41 @@
+<div>
+  <h2>Spending Analytics and Insights</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading analytics...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{ vm.error }}
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="filter-panel">
+      <h4>Filter Analytics</h4>
+      <div class="row">
+        <div class="col-md-4 col-sm-6">
+          <label>Start Date</label>
+          <input type="date" class="form-control" ng-model="vm.filters.startDate">
+        </div>
+        <div class="col-md-4 col-sm-6">
+          <label>End Date</label>
+          <input type="date" class="form-control" ng-model="vm.filters.endDate">
+        </div>
+        <div class="col-md-4 col-sm-12" style="padding-top: 25px;">
+          <button class="btn btn-primary" ng-click="vm.applyFilters()">Apply</button>
+          <button class="btn btn-default" ng-click="vm.clearFilters()">Clear</button>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <chart-directive chart-data="vm.aggregatedData.monthlyTrends" chart-type="line" chart-title="Monthly Spend Trends"></chart-directive>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-6">
+        <chart-directive chart-data="vm.aggregatedData.cardWiseSpend" chart-type="bar" chart-title="Card-Wise Spend Analysis"></chart-directive>
+      </div>
+      <div class="col-md-6">
+        <chart-directive chart-data="vm.aggregatedData.categoryWiseSpend" chart-type="pie" chart-title="Category-Wise Spending"></chart-directive>
+      </div>
+    </div>
+  </div>
+</div>

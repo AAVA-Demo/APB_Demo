@@ -1,0 +1,33 @@
+<div>
+  <h2>Transaction Details</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading transaction details...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{ vm.error }}
+  </div>
+  <div ng-if="!vm.loading && !vm.error && vm.transactionDetail" class="transaction-table">
+    <button class="btn btn-default" ng-click="vm.goBack()">Back to List</button>
+    <div style="margin-top: 20px;">
+      <div class="row">
+        <div class="col-md-6">
+          <p><strong>Transaction ID:</strong> {{ vm.transactionDetail.transactionId }}</p>
+          <p><strong>Date:</strong> {{ vm.transactionDetail.date | date:'full' }}</p>
+          <p><strong>Merchant:</strong> {{ vm.transactionDetail.merchant }}</p>
+          <p><strong>Amount:</strong> {{ vm.transactionDetail.amount | currency }}</p>
+        </div>
+        <div class="col-md-6">
+          <p><strong>Card Number:</strong> {{ vm.transactionDetail.cardNumber }}</p>
+          <p><strong>Card ID:</strong> {{ vm.transactionDetail.cardId }}</p>
+          <p><strong>Category:</strong> {{ vm.transactionDetail.category }}</p>
+          <p><strong>Status:</strong> {{ vm.transactionDetail.status }}</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-xs-12">
+          <p><strong>Description:</strong> {{ vm.transactionDetail.description || 'N/A' }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
