@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').factory('AnalyticsProcessingFactory',['$http','API_BASE_URL',function($http,API_BASE_URL){var factory={};factory.getMonthlyTrends=function(){return $http.get(API_BASE_URL+'/api/analytics/trends').then(function(response){return response.data.trends;});};return factory;}]);})();

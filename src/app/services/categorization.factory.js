@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').factory('CategorizationFactory',['$http','API_BASE_URL',function($http,API_BASE_URL){var factory={};factory.getCategorizedData=function(){return $http.get(API_BASE_URL+'/api/analytics/categories').then(function(response){return response.data.categories;});};return factory;}]);})();

@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').factory('TransactionProcessingFactory',['$http','API_BASE_URL',function($http,API_BASE_URL){var factory={};factory.getMonthlySummary=function(){return $http.get(API_BASE_URL+'/api/transactions/summary').then(function(response){return response.data;});};return factory;}]);})();

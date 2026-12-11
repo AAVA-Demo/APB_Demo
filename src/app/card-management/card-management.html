@@ -1,0 +1,22 @@
+<div class="card-management-container">
+<h2>My Credit Cards</h2>
+<div class="row">
+<div class="col-xs-12">
+<button class="btn btn-primary" ng-click="vm.toggleComparisonMode()" ng-disabled="vm.selectedCards.length<2">
+<span ng-if="!vm.comparisonMode">Compare Cards ({{vm.selectedCards.length}} selected)</span>
+<span ng-if="vm.comparisonMode">Exit Comparison</span>
+</button>
+<button class="btn btn-default" ng-click="vm.refreshCards()">Refresh</button>
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center"><p>Loading cards...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error&&!vm.comparisonMode" class="row card-grid">
+<div class="col-md-4 col-sm-6 col-xs-12" ng-repeat="card in vm.cards track by card.cardId">
+<credit-card card="card" on-select="vm.toggleCardSelection(card)" is-selected="vm.isCardSelected(card)"></credit-card>
+</div>
+</div>
+<div ng-if="!vm.loading&&!vm.error&&vm.comparisonMode">
+<card-comparison cards="vm.selectedCards"></card-comparison>
+</div>
+</div>

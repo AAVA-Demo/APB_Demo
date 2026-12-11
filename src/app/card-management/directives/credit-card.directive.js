@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('cardManagementModule').directive('creditCard',function(){return{restrict:'E',scope:{card:'=',onSelect:'&',isSelected:'='},templateUrl:'src/app/card-management/directives/credit-card.html',link:function(scope){scope.selectCard=function(){scope.onSelect();};}};});})();

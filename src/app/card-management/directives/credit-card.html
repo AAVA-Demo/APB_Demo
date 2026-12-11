@@ -1,0 +1,35 @@
+<div class="credit-card panel" ng-class="{'panel-primary':isSelected,'panel-default':!isSelected}" ng-click="selectCard()">
+<div class="panel-body">
+<div class="card-header">
+<h4>{{card.cardType}}</h4>
+<p class="card-number">{{card.cardNumber}}</p>
+</div>
+<div class="card-details">
+<div class="row">
+<div class="col-xs-6">
+<strong>Balance:</strong>
+<p>{{card.balance|currency}}</p>
+</div>
+<div class="col-xs-6">
+<strong>Credit Limit:</strong>
+<p>{{card.creditLimit|currency}}</p>
+</div>
+</div>
+<div class="row">
+<div class="col-xs-6">
+<strong>Available:</strong>
+<p>{{card.availableCredit|currency}}</p>
+</div>
+<div class="col-xs-6">
+<strong>Monthly Spend:</strong>
+<p>{{card.monthlySpend|currency}}</p>
+</div>
+</div>
+<div class="row">
+<div class="col-xs-12">
+<small class="text-muted">Expires: {{card.expiryDate}}</small>
+</div>
+</div>
+</div>
+</div>
+</div>

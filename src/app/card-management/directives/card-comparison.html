@@ -1,0 +1,22 @@
+<div class="card-comparison-container">
+<h3>Card Comparison</h3>
+<div class="table-responsive">
+<table class="table table-bordered table-striped">
+<thead>
+<tr>
+<th>Metric</th>
+<th ng-repeat="card in cards track by card.cardId">{{card.cardType}}</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="metric in metrics">
+<td><strong>{{metric}}</strong></td>
+<td ng-repeat="card in cards track by card.cardId">
+<span ng-if="metric==='Balance'||metric==='Credit Limit'||metric==='Available Credit'||metric==='Monthly Spend'">{{getMetricValue(card,metric)|currency}}</span>
+<span ng-if="metric!=='Balance'&&metric!=='Credit Limit'&&metric!=='Available Credit'&&metric!=='Monthly Spend'">{{getMetricValue(card,metric)}}</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
