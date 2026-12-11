@@ -1,0 +1,39 @@
+<div class="dashboard-view">
+<h2>Credit Card Dashboard</h2>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading dashboard...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="vm.kpis" class="row">
+<div class="col-lg-3 col-md-6 col-sm-12">
+<div class="kpi-card">
+<h3>Monthly Spend</h3>
+<div class="kpi-value">₹{{vm.kpis.monthlySpend | number:0}}</div>
+<p class="text-muted">Current month total</p>
+</div>
+</div>
+<div class="col-lg-3 col-md-6 col-sm-12">
+<div class="kpi-card">
+<h3>Total Credit Limit</h3>
+<div class="kpi-value">₹{{vm.kpis.totalCreditLimit | number:0}}</div>
+<p class="text-muted">Across all cards</p>
+</div>
+</div>
+<div class="col-lg-3 col-md-6 col-sm-12">
+<div class="kpi-card">
+<h3>Available Credit</h3>
+<div class="kpi-value">₹{{vm.kpis.availableCredit | number:0}}</div>
+<p class="text-muted">Ready to use</p>
+</div>
+</div>
+<div class="col-lg-3 col-md-6 col-sm-12">
+<div class="kpi-card">
+<h3>Outstanding Amount</h3>
+<div class="kpi-value">₹{{vm.kpis.outstandingAmount | number:0}}</div>
+<p class="text-muted">Total due</p>
+</div>
+</div>
+</div>
+</div>

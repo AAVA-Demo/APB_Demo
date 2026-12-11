@@ -1,0 +1,44 @@
+<div class="card-detail-view">
+<button class="btn btn-default" ng-click="vm.goBack()">← Back to Cards</button>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading card details...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="vm.card">
+<h2>{{vm.card.cardType}} - {{vm.card.issuer}}</h2>
+<div class="row" style="margin-top:20px">
+<div class="col-md-6">
+<div class="kpi-card">
+<h3>Card Information</h3>
+<p><strong>Card Number:</strong> {{vm.card.cardNumber}}</p>
+<p><strong>Card Holder:</strong> {{vm.card.cardHolderName}}</p>
+<p><strong>Card Type:</strong> {{vm.card.cardType}}</p>
+<p><strong>Issuer:</strong> {{vm.card.issuer}}</p>
+<p><strong>Expiry Date:</strong> {{vm.card.expiryDate}}</p>
+<p><strong>Status:</strong> <span class="card-status" ng-class="{active:vm.card.status==='Active',blocked:vm.card.status==='Blocked'}">{{vm.card.status}}</span></p>
+</div>
+</div>
+<div class="col-md-6">
+<div class="kpi-card">
+<h3>Financial Details</h3>
+<p><strong>Credit Limit:</strong> ₹{{vm.card.creditLimit | number:0}}</p>
+<p><strong>Available Credit:</strong> ₹{{vm.card.availableCredit | number:0}}</p>
+<p><strong>Outstanding Amount:</strong> ₹{{vm.card.outstandingAmount | number:0}}</p>
+<p><strong>Monthly Spend:</strong> ₹{{vm.card.monthlySpend | number:0}}</p>
+<p><strong>Utilization:</strong> {{((vm.card.outstandingAmount/vm.card.creditLimit)*100).toFixed(1)}}%</p>
+</div>
+</div>
+</div>
+<div class="row" style="margin-top:20px">
+<div class="col-md-12">
+<div class="kpi-card">
+<h3>Card-wise Spending Analysis</h3>
+<p>Monthly spend for this card: <strong>₹{{vm.card.monthlySpend | number:0}}</strong></p>
+<p>This represents your spending activity on this specific card for the current month.</p>
+</div>
+</div>
+</div>
+</div>
+</div>

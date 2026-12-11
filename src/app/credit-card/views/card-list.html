@@ -1,0 +1,23 @@
+<div class="card-list-view">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading cards...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="vm.cards.length>0" class="row">
+<div class="col-md-4 col-sm-6 col-xs-12" ng-repeat="card in vm.cards track by card.cardId">
+<div class="card-item" ng-click="vm.selectCard(card.cardId)">
+<h4>{{card.cardType}} - {{card.issuer}}</h4>
+<div class="card-number">{{card.cardNumber}}</div>
+<p><strong>Card Holder:</strong> {{card.cardHolderName}}</p>
+<p><strong>Credit Limit:</strong> ₹{{card.creditLimit | number:0}}</p>
+<p><strong>Available:</strong> ₹{{card.availableCredit | number:0}}</p>
+<p><strong>Outstanding:</strong> ₹{{card.outstandingAmount | number:0}}</p>
+<p><strong>Expiry:</strong> {{card.expiryDate}}</p>
+<span class="card-status" ng-class="{active:card.status==='Active',blocked:card.status==='Blocked'}">{{card.status}}</span>
+</div>
+</div>
+</div>
+</div>
