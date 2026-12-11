@@ -1,0 +1,67 @@
+<div class="card-detail-container">
+  <div class="page-header">
+    <button class="btn btn-default" ng-click="vm.backToList()">&larr; Back to Cards</button>
+    <h1>Card Details</h1>
+  </div>
+  <div ng-if="vm.loading" class="text-center">
+    <div class="spinner">Loading...</div>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{ vm.error }}
+  </div>
+  <div ng-if="!vm.loading && vm.selectedCard" class="card-detail">
+    <div class="row">
+      <div class="col-md-6">
+        <div class="panel panel-primary">
+          <div class="panel-heading">
+            <h3 class="panel-title">Card Information</h3>
+          </div>
+          <div class="panel-body">
+            <dl class="dl-horizontal">
+              <dt>Card Type:</dt>
+              <dd>{{ vm.selectedCard.cardType }}</dd>
+              <dt>Card Number:</dt>
+              <dd>{{ vm.selectedCard.cardNumber }}</dd>
+              <dt>Card Holder:</dt>
+              <dd>{{ vm.selectedCard.cardHolderName }}</dd>
+              <dt>Credit Limit:</dt>
+              <dd>₹{{ vm.selectedCard.creditLimit | number:2 }}</dd>
+              <dt>Current Balance:</dt>
+              <dd>₹{{ vm.selectedCard.currentBalance | number:2 }}</dd>
+              <dt>Available Credit:</dt>
+              <dd>₹{{ vm.selectedCard.availableCredit | number:2 }}</dd>
+              <dt>Due Date:</dt>
+              <dd>{{ vm.selectedCard.dueDate | date:'dd MMM yyyy' }}</dd>
+              <dt>Minimum Due:</dt>
+              <dd>₹{{ vm.selectedCard.minimumDue | number:2 }}</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="panel panel-info">
+          <div class="panel-heading">
+            <h3 class="panel-title">Spending Analysis</h3>
+          </div>
+          <div class="panel-body" ng-if="vm.cardSummary">
+            <dl class="dl-horizontal">
+              <dt>Current Month:</dt>
+              <dd>₹{{ vm.cardSummary.currentMonthSpend | number:2 }}</dd>
+              <dt>Previous Month:</dt>
+              <dd>₹{{ vm.cardSummary.previousMonthSpend | number:2 }}</dd>
+              <dt>Utilization:</dt>
+              <dd>{{ vm.cardSummary.utilizationPercentage }}%</dd>
+              <dt>Top Category:</dt>
+              <dd>{{ vm.cardSummary.topCategory }}</dd>
+            </dl>
+            <div class="progress">
+              <div class="progress-bar" role="progressbar" ng-style="{width: vm.cardSummary.utilizationPercentage + '%'}">
+                {{ vm.cardSummary.utilizationPercentage }}%
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

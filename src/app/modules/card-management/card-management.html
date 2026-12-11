@@ -1,0 +1,48 @@
+<div class="card-management-container">
+  <div class="page-header">
+    <h1>My Credit Cards</h1>
+  </div>
+  <div ng-if="vm.loading" class="text-center">
+    <div class="spinner">Loading...</div>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{ vm.error }}
+  </div>
+  <div ng-if="!vm.loading && vm.cards.length > 0" class="cards-grid">
+    <div class="row">
+      <div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.cards track by card.cardId">
+        <div class="panel panel-default credit-card" ng-click="vm.selectCard(card.cardId)" style="cursor: pointer;">
+          <div class="panel-heading">
+            <h3 class="panel-title">{{ card.cardType }}</h3>
+          </div>
+          <div class="panel-body">
+            <p><strong>{{ card.cardNumber }}</strong></p>
+            <p>{{ card.cardHolderName }}</p>
+            <hr>
+            <div class="row">
+              <div class="col-xs-6">
+                <p class="text-muted">Credit Limit</p>
+                <p><strong>₹{{ card.creditLimit | number:0 }}</strong></p>
+              </div>
+              <div class="col-xs-6">
+                <p class="text-muted">Available</p>
+                <p><strong>₹{{ card.availableCredit | number:0 }}</strong></p>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-xs-6">
+                <p class="text-muted">Balance</p>
+                <p><strong>₹{{ card.currentBalance | number:0 }}</strong></p>
+              </div>
+              <div class="col-xs-6">
+                <p class="text-muted">Min Due</p>
+                <p><strong>₹{{ card.minimumDue | number:0 }}</strong></p>
+              </div>
+            </div>
+            <p class="text-muted"><small>Due Date: {{ card.dueDate | date:'dd MMM yyyy' }}</small></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
