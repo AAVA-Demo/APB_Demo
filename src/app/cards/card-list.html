@@ -1,0 +1,37 @@
+<div class="card-list-container">
+  <div class="page-header">
+    <h1>My Credit Cards</h1>
+    <p class="lead">View and manage all your credit cards</p>
+  </div>
+  <div ng-if="vm.loading" class="text-center">
+    <div class="spinner-border" role="status">
+      <span class="sr-only">Loading...</span>
+    </div>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger" role="alert">
+    {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && !vm.error" class="row">
+    <div class="col-md-4 col-sm-6" ng-repeat="card in vm.cards track by card.cardId">
+      <div class="panel panel-default card-panel">
+        <div class="panel-heading">
+          <h3 class="panel-title">{{card.cardType}} - {{card.issuer}}</h3>
+        </div>
+        <div class="panel-body">
+          <p><strong>Cardholder:</strong> {{card.cardholderName}}</p>
+          <p><strong>Card Number:</strong> {{card.cardNumber}}</p>
+          <p><strong>Expiry:</strong> {{card.expiryDate}}</p>
+          <p><strong>Credit Limit:</strong> ${{card.creditLimit | number:2}}</p>
+          <p><strong>Available Credit:</strong> ${{card.availableCredit | number:2}}</p>
+          <p><strong>Outstanding:</strong> ${{card.outstandingAmount | number:2}}</p>
+          <p><strong>Monthly Spend:</strong> ${{card.monthlySpend | number:2}}</p>
+          <p><strong>Status:</strong> <span class="label label-success" ng-if="card.status === 'active'">Active</span><span class="label label-default" ng-if="card.status !== 'active'">{{card.status}}</span></p>
+          <a href="#/cards/{{card.cardId}}" class="btn btn-primary btn-block">View Details</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div ng-if="!vm.loading && !vm.error && vm.cards.length === 0" class="alert alert-info">
+    No credit cards found. Please add a card to get started.
+  </div>
+</div>

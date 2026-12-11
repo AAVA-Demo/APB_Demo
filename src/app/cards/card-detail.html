@@ -1,0 +1,49 @@
+<div class="card-detail-container">
+  <div class="page-header">
+    <h1>Card Details</h1>
+    <a href="#/cards" class="btn btn-default">Back to Cards</a>
+  </div>
+  <div ng-if="vm.loading" class="text-center">
+    <div class="spinner-border" role="status">
+      <span class="sr-only">Loading...</span>
+    </div>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger" role="alert">
+    {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && !vm.error && vm.card" class="row">
+    <div class="col-md-6">
+      <div class="panel panel-primary">
+        <div class="panel-heading">
+          <h3 class="panel-title">Card Information</h3>
+        </div>
+        <div class="panel-body">
+          <table class="table table-bordered">
+            <tr><th>Card Type</th><td>{{vm.card.cardType}}</td></tr>
+            <tr><th>Issuer</th><td>{{vm.card.issuer}}</td></tr>
+            <tr><th>Cardholder Name</th><td>{{vm.card.cardholderName}}</td></tr>
+            <tr><th>Card Number</th><td>{{vm.card.cardNumber}}</td></tr>
+            <tr><th>Expiry Date</th><td>{{vm.card.expiryDate}}</td></tr>
+            <tr><th>Status</th><td><span class="label label-success" ng-if="vm.card.status === 'active'">Active</span><span class="label label-default" ng-if="vm.card.status !== 'active'">{{vm.card.status}}</span></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="panel panel-info">
+        <div class="panel-heading">
+          <h3 class="panel-title">Financial Summary</h3>
+        </div>
+        <div class="panel-body">
+          <table class="table table-bordered">
+            <tr><th>Credit Limit</th><td>${{vm.card.creditLimit | number:2}}</td></tr>
+            <tr><th>Available Credit</th><td>${{vm.card.availableCredit | number:2}}</td></tr>
+            <tr><th>Outstanding Amount</th><td>${{vm.card.outstandingAmount | number:2}}</td></tr>
+            <tr><th>Monthly Spend</th><td>${{vm.card.monthlySpend | number:2}}</td></tr>
+            <tr><th>Credit Utilization</th><td>{{(vm.card.outstandingAmount / vm.card.creditLimit * 100).toFixed(2)}}%</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

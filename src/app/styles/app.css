@@ -1,0 +1,11 @@
+body { padding-top: 70px; background-color: #f5f5f5; }
+.main-content { margin-top: 20px; }
+.kpi-cards .panel { margin-bottom: 20px; }
+.kpi-value { font-size: 2.5em; font-weight: bold; margin: 10px 0; }
+.card-summary { padding: 15px; border: 1px solid #ddd; border-radius: 5px; margin-bottom: 15px; background: #fff; }
+.card-panel { margin-bottom: 20px; }
+.card-detail-container, .dashboard-container, .card-list-container, .analytics-container { background: #fff; padding: 20px; border-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+.page-header { border-bottom: 2px solid #337ab7; padding-bottom: 10px; margin-bottom: 20px; }
+canvas { max-width: 100%; height: auto !important; }
+.spinner-border { width: 3rem; height: 3rem; border: 0.25em solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spinner-border 0.75s linear infinite; }
+@keyframes spinner-border { to { transform: rotate(360deg); } }
