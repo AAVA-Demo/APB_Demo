@@ -1,0 +1,71 @@
+<div class="analytics-container">
+  <div class="row" ng-if="vm.loading">
+    <div class="col-xs-12 text-center">
+      <p>Loading analytics...</p>
+    </div>
+  </div>
+  <div class="row" ng-if="vm.error">
+    <div class="col-xs-12">
+      <div class="alert alert-danger">{{ vm.error }}</div>
+    </div>
+  </div>
+  <div class="row" ng-if="!vm.loading && !vm.error">
+    <div class="col-xs-12">
+      <h3>Spending Analytics</h3>
+      <div class="filter-panel">
+        <form class="form-inline">
+          <div class="form-group">
+            <label>Start Date:</label>
+            <input type="date" class="form-control" ng-model="vm.filters.startDate">
+          </div>
+          <div class="form-group">
+            <label>End Date:</label>
+            <input type="date" class="form-control" ng-model="vm.filters.endDate">
+          </div>
+          <div class="form-group">
+            <label>Category:</label>
+            <select class="form-control" ng-model="vm.filters.category">
+              <option value="">All Categories</option>
+              <option ng-repeat="cat in vm.categories" ng-value="cat" ng-bind="cat"></option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-primary" ng-click="vm.applyFilter()">Apply</button>
+          <button type="button" class="btn btn-default" ng-click="vm.clearFilter()">Clear</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="row" ng-if="!vm.loading && !vm.error">
+    <div class="col-xs-12 col-md-6">
+      <h4>Monthly Spend Trends</h4>
+      <spend-chart data="vm.analyticsData.monthlyTrends"></spend-chart>
+    </div>
+    <div class="col-xs-12 col-md-6">
+      <h4>Category-Wise Spending</h4>
+      <category-chart data="vm.analyticsData.categoryBreakdown"></category-chart>
+    </div>
+  </div>
+  <div class="row" ng-if="!vm.loading && !vm.error">
+    <div class="col-xs-12">
+      <h4>Transaction History</h4>
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Merchant</th>
+            <th>Category</th>
+            <th>Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="txn in vm.analyticsData.transactions | limitTo:50">
+            <td ng-bind="txn.transactionDate | date:'short'"></td>
+            <td ng-bind="txn.merchant"></td>
+            <td ng-bind="txn.category"></td>
+            <td ng-bind="txn.amount | currency"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,57 @@
+<div class="card-management-container">
+  <div class="row" ng-if="vm.loading">
+    <div class="col-xs-12 text-center">
+      <p>Loading cards...</p>
+    </div>
+  </div>
+  <div class="row" ng-if="vm.error">
+    <div class="col-xs-12">
+      <div class="alert alert-danger">{{ vm.error }}</div>
+    </div>
+  </div>
+  <div class="row" ng-if="!vm.loading && !vm.error">
+    <div class="col-xs-12 col-md-4">
+      <h3>My Credit Cards</h3>
+      <div class="card-list">
+        <div class="card-item" ng-repeat="card in vm.cards track by card.cardId" ng-click="vm.selectCard(card)" ng-class="{'active': vm.selectedCard.cardId === card.cardId}">
+          <h4 ng-bind="card.cardHolderName"></h4>
+          <p ng-bind="card.cardNumber"></p>
+          <p><strong>Issuer:</strong> <span ng-bind="card.issuer"></span></p>
+          <p><strong>Status:</strong> <span ng-bind="card.status"></span></p>
+          <p><strong>Limit:</strong> <span ng-bind="card.creditLimit | currency"></span></p>
+        </div>
+      </div>
+    </div>
+    <div class="col-xs-12 col-md-8" ng-if="vm.selectedCard">
+      <h3>Card Details</h3>
+      <div class="card-details">
+        <div class="row">
+          <div class="col-xs-6">
+            <p><strong>Card Number:</strong> <span ng-bind="vm.selectedCard.cardNumber"></span></p>
+            <p><strong>Card Type:</strong> <span ng-bind="vm.selectedCard.cardType"></span></p>
+            <p><strong>Issuer:</strong> <span ng-bind="vm.selectedCard.issuer"></span></p>
+          </div>
+          <div class="col-xs-6">
+            <p><strong>Credit Limit:</strong> <span ng-bind="vm.selectedCard.creditLimit | currency"></span></p>
+            <p><strong>Available Credit:</strong> <span ng-bind="vm.selectedCard.availableCredit | currency"></span></p>
+            <p><strong>Outstanding:</strong> <span ng-bind="vm.selectedCard.outstandingAmount | currency"></span></p>
+          </div>
+        </div>
+        <hr>
+        <h4>Spend Analysis</h4>
+        <div ng-if="vm.loadingSpend">
+          <p>Loading spend analysis...</p>
+        </div>
+        <div ng-if="!vm.loadingSpend && vm.spendAnalysis">
+          <p><strong>Monthly Spend:</strong> <span ng-bind="vm.spendAnalysis.monthlySpend | currency"></span></p>
+          <h5>Category Breakdown</h5>
+          <ul>
+            <li ng-repeat="cat in vm.spendAnalysis.categoryBreakdown">
+              <strong ng-bind="cat.category"></strong>: <span ng-bind="cat.amount | currency"></span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
