@@ -1,0 +1,21 @@
+.multi-card-container { padding: 20px; }
+.card-display { border: 2px solid #ddd; border-radius: 8px; padding: 15px; margin-bottom: 20px; cursor: pointer; transition: all 0.3s; background: #fff; }
+.card-display:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.15); transform: translateY(-3px); }
+.card-display.card-selected { border-color: #337ab7; background: #f0f8ff; }
+.card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.card-header h4 { margin: 0; font-size: 1.2em; }
+.card-number { font-size: 1.1em; font-weight: bold; letter-spacing: 2px; margin: 10px 0; }
+.card-holder { font-size: 0.9em; color: #666; margin: 5px 0; }
+.card-details { margin: 15px 0; }
+.detail-row { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid #eee; }
+.detail-label { font-weight: 600; color: #555; }
+.detail-value { color: #333; }
+.card-expiry { font-size: 0.85em; color: #999; margin-top: 10px; }
+.card-footer { text-align: center; margin-top: 10px; }
+.comparison-section { margin-top: 30px; padding: 20px; background: #f9f9f9; border-radius: 8px; }
+.comparison-section h3 { margin-top: 0; }
+@media (max-width: 768px) {
+  .card-display { padding: 10px; }
+  .card-number { font-size: 1em; }
+  .detail-row { font-size: 0.85em; }
+}

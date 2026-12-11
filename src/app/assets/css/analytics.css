@@ -1,0 +1,9 @@
+.analytics-container { padding: 20px; }
+.analytics-container canvas { max-height: 300px; }
+.analytics-container .panel { margin-bottom: 20px; }
+.analytics-container table { font-size: 0.9em; }
+.pagination-info { margin: 0 15px; font-weight: bold; }
+@media (max-width: 768px) {
+  .analytics-container canvas { max-height: 200px; }
+  .analytics-container table { font-size: 0.8em; }
+}
