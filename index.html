@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html ng-app="creditCardApp">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Credit Card Management</title>
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+<link rel="stylesheet" href="src/app/styles/app.css">
+</head>
+<body>
+<nav class="navbar navbar-default">
+<div class="container-fluid">
+<div class="navbar-header">
+<a class="navbar-brand" href="#/">Credit Card Manager</a>
+</div>
+<ul class="nav navbar-nav">
+<li><a href="#/dashboard">Dashboard</a></li>
+<li><a href="#/multi-card">My Cards</a></li>
+<li><a href="#/analytics">Analytics</a></li>
+</ul>
+</div>
+</nav>
+<div class="container-fluid">
+<div ng-view></div>
+</div>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular-route.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.min.js"></script>
+<script src="src/app/app.module.js"></script>
+<script src="src/app/app.config.js"></script>
+<script src="src/app/services/authService.js"></script>
+<script src="src/app/services/creditCardDataService.js"></script>
+<script src="src/app/services/transactionDataService.js"></script>
+<script src="src/app/services/transactionProcessingService.js"></script>
+<script src="src/app/services/dataAggregationService.js"></script>
+<script src="src/app/services/analyticsProcessingService.js"></script>
+<script src="src/app/dashboard/dashboardController.js"></script>
+<script src="src/app/dashboard/kpiAggregationFactory.js"></script>
+<script src="src/app/dashboard/kpiCard.directive.js"></script>
+<script src="src/app/multiCard/multiCardController.js"></script>
+<script src="src/app/multiCard/cardSelector.directive.js"></script>
+<script src="src/app/multiCard/spendTrendChart.directive.js"></script>
+<script src="src/app/analytics/analyticsController.js"></script>
+<script src="src/app/analytics/categoryClassificationFactory.js"></script>
+<script src="src/app/analytics/categorySpendingChart.directive.js"></script>
+</body>
+</html>
