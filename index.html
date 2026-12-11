@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html ng-app="creditCardApp">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Credit Card Dashboard</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <style>
+    body{font-family:Arial,sans-serif;background:#f5f5f5;padding-top:20px}
+    .kpi-card{background:#fff;border-radius:8px;padding:20px;margin-bottom:20px;box-shadow:0 2px 4px rgba(0,0,0,0.1);text-align:center}
+    .kpi-value{font-size:32px;font-weight:bold;color:#2c3e50;margin:10px 0}
+    .kpi-label{font-size:14px;color:#7f8c8d;text-transform:uppercase}
+    .card-item{background:#fff;border-radius:8px;padding:15px;margin-bottom:15px;box-shadow:0 2px 4px rgba(0,0,0,0.1);cursor:pointer;transition:all 0.3s}
+    .card-item:hover{box-shadow:0 4px 8px rgba(0,0,0,0.2);transform:translateY(-2px)}
+    .card-item.active{border:2px solid #3498db}
+    .card-number{font-size:18px;font-weight:bold;letter-spacing:2px}
+    .card-status{display:inline-block;padding:4px 12px;border-radius:12px;font-size:12px;font-weight:bold}
+    .card-status.active{background:#2ecc71;color:#fff}
+    .card-status.inactive{background:#e74c3c;color:#fff}
+    .chart-container{background:#fff;border-radius:8px;padding:20px;margin-bottom:20px;box-shadow:0 2px 4px rgba(0,0,0,0.1)}
+    .nav-tabs{margin-bottom:20px}
+    @media(max-width:768px){.kpi-value{font-size:24px}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 class="text-center">Credit Card Management Portal</h1>
+    <ul class="nav nav-tabs">
+      <li class="active"><a data-toggle="tab" href="#dashboard">Dashboard</a></li>
+      <li><a data-toggle="tab" href="#cards">My Cards</a></li>
+      <li><a data-toggle="tab" href="#analytics">Analytics</a></li>
+    </ul>
+    <div class="tab-content">
+      <div id="dashboard" class="tab-pane fade in active" ng-controller="dashboardController">
+        <div class="row">
+          <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="kpi-card">
+              <div class="kpi-label">Monthly Spend</div>
+              <div class="kpi-value">{{kpis.monthlySpend | currency}}</div>
+            </div>
+          </div>
+          <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="kpi-card">
+              <div class="kpi-label">Total Credit Limit</div>
+              <div class="kpi-value">{{kpis.totalCreditLimit | currency}}</div>
+            </div>
+          </div>
+          <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="kpi-card">
+              <div class="kpi-label">Available Credit</div>
+              <div class="kpi-value">{{kpis.availableCredit | currency}}</div>
+            </div>
+          </div>
+          <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="kpi-card">
+              <div class="kpi-label">Outstanding Amount</div>
+              <div class="kpi-value">{{kpis.outstandingAmount | currency}}</div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-12">
+            <p class="text-muted text-center">Last Updated: {{kpis.lastUpdated | date:'medium'}}</p>
+          </div>
+        </div>
+      </div>
+      <div id="cards" class="tab-pane fade" ng-controller="cardManagementController">
+        <div class="row">
+          <div class="col-md-4" ng-repeat="card in cards track by card.cardId">
+            <div class="card-item" ng-class="{active: card.cardId === activeCard.cardId}" ng-click="selectCard(card)">
+              <div class="card-number">**** **** **** {{card.cardNumber.slice(-4)}}</div>
+              <div><strong>{{card.cardHolderName}}</strong></div>
+              <div>{{card.cardType}} - {{card.issuer}}</div>
+              <div class="card-status" ng-class="card.status.toLowerCase()">{{card.status}}</div>
+              <hr>
+              <div><small>Credit Limit:</small> <strong>{{card.creditLimit | currency}}</strong></div>
+              <div><small>Available:</small> <strong>{{card.availableCredit | currency}}</strong></div>
+              <div><small>Outstanding:</small> <strong>{{card.outstandingAmount | currency}}</strong></div>
+            </div>
+          </div>
+        </div>
+        <div class="row" ng-if="activeCard.cardId">
+          <div class="col-md-12">
+            <div class="chart-container">
+              <h3>Spending Analysis - {{activeCard.cardHolderName}}</h3>
+              <canvas id="cardSpendChart" width="400" height="150"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="analytics" class="tab-pane fade" ng-controller="analyticsController">
+        <div class="row">
+          <div class="col-md-12">
+            <div class="chart-container">
+              <h3>Monthly Spend Trend</h3>
+              <canvas id="monthlyTrendChart" width="400" height="150"></canvas>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6">
+            <div class="chart-container">
+              <h3>Category Breakdown</h3>
+              <canvas id="categoryPieChart" width="400" height="300"></canvas>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="chart-container">
+              <h3>Category Spending Details</h3>
+              <table class="table table-striped">
+                <thead>
+                  <tr>
+                    <th>Category</th>
+                    <th>Amount</th>
+                    <th>%</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr ng-repeat="cat in analytics.categoryBreakdown">
+                    <td>{{cat.category}}</td>
+                    <td>{{cat.amount | currency}}</td>
+                    <td>{{cat.percentage | number:2}}%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular-animate.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+  <script src="src/app/app.module.js"></script>
+  <script src="src/app/services/auth.service.js"></script>
+  <script src="src/app/services/creditcard.service.js"></script>
+  <script src="src/app/services/transaction.service.js"></script>
+  <script src="src/app/services/kpi-calculation.service.js"></script>
+  <script src="src/app/services/aggregation.service.js"></script>
+  <script src="src/app/services/category.service.js"></script>
+  <script src="src/app/controllers/dashboard.controller.js"></script>
+  <script src="src/app/controllers/card-management.controller.js"></script>
+  <script src="src/app/controllers/analytics.controller.js"></script>
+  <script src="src/app/directives/kpi-card.directive.js"></script>
+  <script src="src/app/directives/spend-chart.directive.js"></script>
+</body>
+</html>
