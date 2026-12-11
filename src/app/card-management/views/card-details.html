@@ -1,0 +1,52 @@
+<div class="card-details-container">
+  <div class="page-header">
+    <button class="btn btn-default" ng-click="vm.backToList()">
+      <i class="glyphicon glyphicon-arrow-left"></i> Back to Cards
+    </button>
+    <h1>Card Details <small ng-if="vm.selectedCard">{{vm.selectedCard.cardName}}</small></h1>
+  </div>
+  <div ng-if="vm.loading" class="text-center">
+    <div class="spinner">
+      <i class="glyphicon glyphicon-refresh spinning"></i> Loading card details...
+    </div>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    <strong>Error:</strong> {{vm.error}}
+    <button class="btn btn-sm btn-default pull-right" ng-click="vm.backToList()">Back</button>
+  </div>
+  <div ng-if="!vm.loading && !vm.error && vm.selectedCard" class="row">
+    <div class="col-xs-12 col-md-6">
+      <div class="panel panel-info">
+        <div class="panel-heading">
+          <h3 class="panel-title">Card Information</h3>
+        </div>
+        <div class="panel-body">
+          <table class="table table-striped">
+            <tr><th>Card Name</th><td>{{vm.selectedCard.cardName}}</td></tr>
+            <tr><th>Card Type</th><td>{{vm.selectedCard.cardType}}</td></tr>
+            <tr><th>Card Number</th><td>**** **** **** {{vm.selectedCard.lastFourDigits}}</td></tr>
+            <tr><th>Status</th><td><span class="label" ng-class="{'label-success': vm.selectedCard.status === 'Active', 'label-warning': vm.selectedCard.status === 'Inactive', 'label-danger': vm.selectedCard.status === 'Blocked'}">{{vm.selectedCard.status}}</span></td></tr>
+            <tr><th>Expiry Date</th><td>{{vm.selectedCard.expiryDate | date:'MM/yyyy'}}</td></tr>
+            <tr><th>Last Updated</th><td>{{vm.selectedCard.lastUpdated | date:'medium'}}</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="col-xs-12 col-md-6">
+      <div class="panel panel-success">
+        <div class="panel-heading">
+          <h3 class="panel-title">Financial Summary</h3>
+        </div>
+        <div class="panel-body">
+          <table class="table table-striped">
+            <tr><th>Credit Limit</th><td>${{vm.selectedCard.creditLimit | number:2}}</td></tr>
+            <tr><th>Available Credit</th><td>${{vm.selectedCard.availableCredit | number:2}}</td></tr>
+            <tr><th>Outstanding Amount</th><td>${{vm.selectedCard.outstandingAmount | number:2}}</td></tr>
+            <tr><th>Monthly Spend</th><td>${{vm.selectedCard.monthlySpend | number:2}}</td></tr>
+            <tr><th>Utilization Rate</th><td>{{vm.selectedCard.utilizationRate}}%</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
