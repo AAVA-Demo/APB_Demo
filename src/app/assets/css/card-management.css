@@ -1,0 +1,13 @@
+.card-management-container{padding:20px;}
+.card-widget{background:#fff;border:1px solid #ddd;border-radius:8px;padding:15px;margin-bottom:20px;cursor:pointer;transition:box-shadow 0.3s;}
+.card-widget:hover{box-shadow:0 4px 8px rgba(0,0,0,0.1);}
+.card-header{display:flex;justify-content:space-between;margin-bottom:10px;}
+.card-type{font-weight:bold;font-size:16px;}
+.card-status{padding:2px 8px;border-radius:4px;font-size:12px;}
+.status-active{background:#28a745;color:#fff;}
+.status-blocked{background:#dc3545;color:#fff;}
+.status-expired{background:#6c757d;color:#fff;}
+.card-number{font-size:18px;margin-bottom:5px;letter-spacing:2px;}
+.card-holder{font-size:14px;color:#6c757d;margin-bottom:15px;}
+.card-details .detail-row{display:flex;justify-content:space-between;margin-bottom:8px;font-size:14px;}
+.selected-card-details{background:#f8f9fa;padding:20px;border-radius:8px;}

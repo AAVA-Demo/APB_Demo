@@ -1,0 +1,59 @@
+<div class="analytics-container">
+<h2>Spending Analytics</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading analytics...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="vm.analyticsData && !vm.loading">
+<div class="row">
+<div class="col-md-6">
+<h3>Category-Wise Spending</h3>
+<spending-chart data="vm.analyticsData" on-category-click="vm.filterByCategory(category)"></spending-chart>
+</div>
+<div class="col-md-6">
+<h3>Monthly Trend</h3>
+<div ng-if="vm.analyticsData.monthlyTrend.length>0">
+<table class="table table-striped">
+<thead>
+<tr><th>Month</th><th>Total Spend</th></tr>
+</thead>
+<tbody>
+<tr ng-repeat="trend in vm.analyticsData.monthlyTrend track by trend.month">
+<td>{{trend.month}}</td>
+<td>{{trend.totalAmount | currency:'₹'}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div ng-if="vm.analyticsData.monthlyTrend.length===0">
+<p class="text-muted">No trend data available.</p>
+</div>
+</div>
+</div>
+<div class="row" style="margin-top:30px;">
+<div class="col-md-12">
+<h3>Category Breakdown</h3>
+<table class="table table-bordered">
+<thead>
+<tr><th>Category</th><th>Amount</th><th>Percentage</th><th>Transactions</th><th>Action</th></tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.analyticsData.categoryBreakdown track by cat.category">
+<td>{{cat.category}}</td>
+<td>{{cat.amount | currency:'₹'}}</td>
+<td>{{cat.percentage | number:2}}%</td>
+<td>{{cat.transactionCount}}</td>
+<td><button class="btn btn-sm btn-primary" ng-click="vm.filterByCategory(cat.category)">View</button></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div ng-if="vm.selectedCategory" class="row" style="margin-top:20px;">
+<div class="col-md-12">
+<h4>Filtered by: {{vm.selectedCategory}} <button class="btn btn-sm btn-default" ng-click="vm.clearFilter()">Clear</button></h4>
+<div ng-repeat="txn in vm.filteredTransactions">
+<p><strong>Category:</strong> {{txn.category}} | <strong>Amount:</strong> {{txn.amount | currency:'₹'}} | <strong>Count:</strong> {{txn.count}}</p>
+</div>
+</div>
+</div>
+</div>
+</div>
