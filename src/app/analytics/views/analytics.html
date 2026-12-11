@@ -1,0 +1,48 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>Spending Analytics</h2>
+    <p class="text-muted">Understand your spending patterns and trends</p>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading">
+  <div class="col-md-12">
+    <div class="btn-group" role="group">
+      <button type="button" class="btn btn-default" ng-class="{'btn-primary': vm.selectedCategory === 'All'}" ng-click="vm.applyFilter('All')">All</button>
+      <button type="button" class="btn btn-default" ng-class="{'btn-primary': vm.selectedCategory === 'Food & Dining'}" ng-click="vm.applyFilter('Food & Dining')">Food & Dining</button>
+      <button type="button" class="btn btn-default" ng-class="{'btn-primary': vm.selectedCategory === 'Fuel'}" ng-click="vm.applyFilter('Fuel')">Fuel</button>
+      <button type="button" class="btn btn-default" ng-class="{'btn-primary': vm.selectedCategory === 'Shopping'}" ng-click="vm.applyFilter('Shopping')">Shopping</button>
+      <button type="button" class="btn btn-default" ng-class="{'btn-primary': vm.selectedCategory === 'Travel'}" ng-click="vm.applyFilter('Travel')">Travel</button>
+      <button type="button" class="btn btn-default" ng-class="{'btn-primary': vm.selectedCategory === 'Entertainment'}" ng-click="vm.applyFilter('Entertainment')">Entertainment</button>
+    </div>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading" style="margin-top: 20px;">
+  <div class="col-md-6">
+    <div class="chart-container">
+      <h4>Monthly Spend Trends</h4>
+      <spending-chart chart-data="vm.trendChartData" chart-type="line"></spending-chart>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="chart-container">
+      <h4>Category Breakdown</h4>
+      <spending-chart chart-data="vm.categoryChartData" chart-type="pie"></spending-chart>
+    </div>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading">
+  <div class="col-md-12">
+    <div class="chart-container">
+      <h4>Category Details</h4>
+      <div ng-repeat="cat in vm.categorySpending track by cat.category" class="category-item">
+        <span><strong>{{cat.category}}</strong> ({{cat.transactionCount}} transactions)</span>
+        <span>₹{{cat.totalAmount | number:2}} ({{cat.percentage}}%)</span>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row" ng-if="vm.loading">
+  <div class="col-md-12 text-center">
+    <p>Loading analytics data...</p>
+  </div>
+</div>

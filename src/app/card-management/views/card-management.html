@@ -1,0 +1,64 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>Card Management</h2>
+    <p class="text-muted">Manage and analyze your credit cards</p>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading && !vm.comparisonMode">
+  <div class="col-md-12">
+    <button class="btn btn-primary" ng-click="vm.activateComparison()" ng-disabled="vm.selectedForComparison.length < 2">Compare Selected Cards ({{vm.selectedForComparison.length}})</button>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading && !vm.comparisonMode" style="margin-top: 20px;">
+  <div class="col-md-4 col-sm-6" ng-repeat="card in vm.cards track by card.cardId">
+    <div class="card-item" ng-class="{selected: vm.selectedCard && vm.selectedCard.cardId === card.cardId}" ng-click="vm.selectCard(card)">
+      <input type="checkbox" ng-click="vm.toggleComparisonSelect(card); $event.stopPropagation()" ng-checked="vm.isSelectedForComparison(card)" style="float:right;">
+      <h4>{{card.cardType}} - {{card.cardNumber}}</h4>
+      <p><strong>Issuer:</strong> {{card.issuer}}</p>
+      <p><strong>Credit Limit:</strong> ₹{{card.creditLimit | number:2}}</p>
+      <p><strong>Available:</strong> ₹{{card.availableCredit | number:2}}</p>
+      <p><strong>Outstanding:</strong> ₹{{card.outstandingBalance | number:2}}</p>
+    </div>
+  </div>
+</div>
+<div class="row" ng-if="vm.selectedCard && !vm.comparisonMode">
+  <div class="col-md-12">
+    <div class="chart-container">
+      <h3>Card Details: {{vm.selectedCard.cardType}} - {{vm.selectedCard.cardNumber}}</h3>
+      <card-details-card card="vm.selectedCard"></card-details-card>
+    </div>
+  </div>
+</div>
+<div class="row" ng-if="vm.comparisonMode">
+  <div class="col-md-12">
+    <button class="btn btn-default" ng-click="vm.clearComparison()">Back to Card List</button>
+    <h3>Card Comparison</h3>
+    <div class="comparison-table">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Card</th>
+            <th>Credit Limit</th>
+            <th>Available Credit</th>
+            <th>Outstanding Balance</th>
+            <th>Utilization Rate</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="comp in vm.comparisonResults track by comp.cardId">
+            <td>{{comp.cardType}} - {{comp.cardNumber}}</td>
+            <td>₹{{comp.creditLimit | number:2}}</td>
+            <td>₹{{comp.availableCredit | number:2}}</td>
+            <td>₹{{comp.outstandingBalance | number:2}}</td>
+            <td>{{comp.utilizationRate}}%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<div class="row" ng-if="vm.loading">
+  <div class="col-md-12 text-center">
+    <p>Loading card data...</p>
+  </div>
+</div>
