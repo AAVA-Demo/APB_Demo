@@ -1,0 +1,1 @@
+angular.module('creditCardApp',['ngRoute','dashboard.kpi','creditCard.management','analytics.spending']);

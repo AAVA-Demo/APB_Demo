@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html ng-app="creditCardApp">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Credit Card Analysis Dashboard</title>
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+<link rel="stylesheet" href="src/app/styles/app.css">
+</head>
+<body>
+<div class="container-fluid">
+<nav class="navbar navbar-default">
+<div class="container-fluid">
+<div class="navbar-header">
+<button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#mainNavbar">
+<span class="icon-bar"></span>
+<span class="icon-bar"></span>
+<span class="icon-bar"></span>
+</button>
+<a class="navbar-brand" href="#/dashboard">Credit Card Dashboard</a>
+</div>
+<div class="collapse navbar-collapse" id="mainNavbar">
+<ul class="nav navbar-nav">
+<li><a href="#/dashboard">Dashboard</a></li>
+<li><a href="#/cards">My Cards</a></li>
+<li><a href="#/analytics">Analytics</a></li>
+</ul>
+</div>
+</div>
+</nav>
+<div ng-view></div>
+</div>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular-route.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@2.9.4/dist/Chart.min.js"></script>
+<script src="src/app/app.module.js"></script>
+<script src="src/app/app.config.js"></script>
+<script src="src/app/services/auth.factory.js"></script>
+<script src="src/app/services/api-gateway.service.js"></script>
+<script src="src/app/services/cache.service.js"></script>
+<script src="src/app/dashboard/dashboard-kpi.service.js"></script>
+<script src="src/app/dashboard/dashboard.controller.js"></script>
+<script src="src/app/dashboard/kpi-widget.directive.js"></script>
+<script src="src/app/dashboard/responsive-layout.directive.js"></script>
+<script src="src/app/credit-card-management/user-profile.factory.js"></script>
+<script src="src/app/credit-card-management/card-data-aggregation.service.js"></script>
+<script src="src/app/credit-card-management/card-management.service.js"></script>
+<script src="src/app/credit-card-management/card-list.controller.js"></script>
+<script src="src/app/credit-card-management/card-comparison.controller.js"></script>
+<script src="src/app/credit-card-management/card-detail-widget.directive.js"></script>
+<script src="src/app/analytics/transaction-data.service.js"></script>
+<script src="src/app/analytics/analytics-api.service.js"></script>
+<script src="src/app/analytics/analytics.controller.js"></script>
+<script src="src/app/analytics/category-filter.controller.js"></script>
+<script src="src/app/analytics/spending-chart.directive.js"></script>
+<script src="src/app/analytics/monthly-trend.directive.js"></script>
+</body>
+</html>

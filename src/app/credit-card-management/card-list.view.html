@@ -1,0 +1,42 @@
+<div class="card-list-container">
+<div class="row" ng-if="vm.loading">
+<div class="col-xs-12">
+<div class="loading-spinner"></div>
+</div>
+</div>
+<div class="row" ng-if="vm.error">
+<div class="col-xs-12">
+<div class="error-message">{{vm.error}}</div>
+<button class="btn btn-primary" ng-click="vm.refresh()">Retry</button>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading && !vm.error">
+<div class="col-xs-12">
+<h2>My Credit Cards</h2>
+<p class="text-muted">Total Cards: {{vm.cards.length}}</p>
+<button class="btn btn-info" ng-click="vm.viewComparison()" ng-disabled="vm.cards.length<2">Compare Cards</button>
+<button class="btn btn-default" ng-click="vm.refresh()">Refresh</button>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading && !vm.error">
+<div class="col-xs-12 col-md-6" ng-repeat="card in vm.cards track by card.cardId">
+<card-detail-widget card="card" on-select="vm.selectCard(card)"></card-detail-widget>
+</div>
+</div>
+<div class="row" ng-if="vm.selectedCard">
+<div class="col-xs-12">
+<div class="panel panel-primary">
+<div class="panel-heading">Selected Card Details</div>
+<div class="panel-body">
+<h4>{{vm.selectedCard.cardNumber}}</h4>
+<p><strong>Card Holder:</strong> {{vm.selectedCard.cardHolderName}}</p>
+<p><strong>Card Type:</strong> {{vm.selectedCard.cardType}}</p>
+<p><strong>Credit Limit:</strong> ${{vm.selectedCard.creditLimit | number:2}}</p>
+<p><strong>Available Credit:</strong> ${{vm.selectedCard.availableCredit | number:2}}</p>
+<p><strong>Outstanding Balance:</strong> ${{vm.selectedCard.outstandingBalance | number:2}}</p>
+<p><strong>Monthly Spend:</strong> ${{vm.selectedCard.monthlySpend | number:2}}</p>
+</div>
+</div>
+</div>
+</div>
+</div>

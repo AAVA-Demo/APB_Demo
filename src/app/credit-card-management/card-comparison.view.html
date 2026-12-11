@@ -1,0 +1,40 @@
+<div class="comparison-container">
+<div class="row" ng-if="vm.loading">
+<div class="col-xs-12">
+<div class="loading-spinner"></div>
+</div>
+</div>
+<div class="row" ng-if="vm.error">
+<div class="col-xs-12">
+<div class="error-message">{{vm.error}}</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading && !vm.error">
+<div class="col-xs-12">
+<h2>Card Comparison</h2>
+<p class="text-muted">Select up to 4 cards to compare</p>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading && !vm.error">
+<div class="col-xs-12">
+<div class="btn-group" role="group">
+<button type="button" class="btn" ng-class="vm.isSelected(card.cardId)?'btn-primary':'btn-default'" ng-repeat="card in vm.cards" ng-click="vm.toggleCardSelection(card.cardId)">{{card.cardNumber}}</button>
+</div>
+</div>
+</div>
+<div class="row" ng-if="vm.comparisonData && vm.comparisonData.length>=2">
+<div class="col-xs-12 col-md-6" ng-repeat="card in vm.comparisonData">
+<div class="comparison-card">
+<h4>{{card.cardNumber}}</h4>
+<p><strong>Type:</strong> {{card.cardType}}</p>
+<table class="table table-condensed">
+<tr><td>Credit Limit</td><td>${{card.creditLimit | number:2}}</td></tr>
+<tr><td>Available Credit</td><td>${{card.availableCredit | number:2}}</td></tr>
+<tr><td>Outstanding Balance</td><td>${{card.outstandingBalance | number:2}}</td></tr>
+<tr><td>Monthly Spend</td><td>${{card.monthlySpend | number:2}}</td></tr>
+<tr><td>Utilization Rate</td><td>{{(card.outstandingBalance/card.creditLimit*100) | number:1}}%</td></tr>
+</table>
+</div>
+</div>
+</div>
+</div>
