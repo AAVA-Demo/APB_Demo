@@ -1,0 +1,62 @@
+<div class="analytics">
+  <h2>Transaction Analytics & Spending Insights</h2>
+  <div ng-if="vm.loading" class="loading">
+    <p>Loading analytics...</p>
+  </div>
+  <div ng-if="vm.error" class="error-message">
+    {{ vm.error }}
+  </div>
+  <div ng-if="!vm.loading && vm.categoryData.length > 0">
+    <div class="analytics-section">
+      <h3>Category-wise Spending</h3>
+      <spending-chart chart-data="vm.categoryData" chart-type="pie"></spending-chart>
+      <div class="category-table">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Total Amount</th>
+              <th>Transactions</th>
+              <th>% of Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="cat in vm.categoryData">
+              <td>{{ cat.category }}</td>
+              <td>₹{{ cat.totalAmount | number:2 }}</td>
+              <td>{{ cat.transactionCount }}</td>
+              <td>{{ cat.percentageOfTotal }}%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="analytics-section" ng-if="vm.trendData.length > 0">
+      <h3>Monthly Spending Trends</h3>
+      <spending-chart chart-data="vm.trendData" chart-type="line"></spending-chart>
+      <div class="trend-table">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th>Total Spend</th>
+              <th>Change from Previous</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="trend in vm.trendData">
+              <td>{{ trend.month }}</td>
+              <td>₹{{ trend.totalSpend | number:2 }}</td>
+              <td ng-class="{'text-success': trend.changeFromPrevious < 0, 'text-danger': trend.changeFromPrevious > 0}">
+                {{ trend.changeFromPrevious > 0 ? '+' : '' }}{{ trend.changeFromPrevious }}%
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div ng-if="!vm.loading && vm.categoryData.length === 0" class="alert alert-info">
+    No transaction data available for analytics.
+  </div>
+</div>

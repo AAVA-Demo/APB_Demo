@@ -1,0 +1,62 @@
+<div class="card-details">
+  <div class="header-actions">
+    <button class="btn btn-default" ng-click="vm.goBack()">← Back to Cards</button>
+  </div>
+  <div ng-if="vm.loading" class="loading">
+    <p>Loading card details...</p>
+  </div>
+  <div ng-if="vm.error" class="error-message">
+    {{ vm.error }}
+  </div>
+  <div ng-if="!vm.loading && vm.card">
+    <h2>Card Details</h2>
+    <card-details-card card="vm.card"></card-details-card>
+    <div ng-if="vm.spendSummary" class="spend-summary">
+      <h3>Spending Analysis</h3>
+      <div class="row">
+        <div class="col-md-3 col-sm-6">
+          <div class="summary-item">
+            <div class="summary-label">Current Month</div>
+            <div class="summary-value">₹{{ vm.spendSummary.currentMonthSpend | number:2 }}</div>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="summary-item">
+            <div class="summary-label">Last Month</div>
+            <div class="summary-value">₹{{ vm.spendSummary.lastMonthSpend | number:2 }}</div>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="summary-item">
+            <div class="summary-label">Year to Date</div>
+            <div class="summary-value">₹{{ vm.spendSummary.yearToDateSpend | number:2 }}</div>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6" ng-if="vm.spendSummary.largestTransaction">
+          <div class="summary-item">
+            <div class="summary-label">Largest Transaction</div>
+            <div class="summary-value">₹{{ vm.spendSummary.largestTransaction.amount | number:2 }}</div>
+            <div class="summary-detail">{{ vm.spendSummary.largestTransaction.merchant }}</div>
+          </div>
+        </div>
+      </div>
+      <div ng-if="vm.spendSummary.categoryBreakdown && vm.spendSummary.categoryBreakdown.length > 0" class="category-breakdown">
+        <h4>Category Breakdown</h4>
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="cat in vm.spendSummary.categoryBreakdown">
+              <td>{{ cat.category }}</td>
+              <td>₹{{ cat.amount | number:2 }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

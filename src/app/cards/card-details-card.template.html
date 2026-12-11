@@ -1,0 +1,34 @@
+<div class="card-details-card">
+  <div class="card-visual">
+    <div class="card-type-badge">{{ card.cardType }}</div>
+    <div class="card-number-display">{{ card.maskedCardNumber }}</div>
+    <div class="card-holder-name">{{ card.cardHolderName }}</div>
+    <div class="card-expiry">Exp: {{ card.expiryDate }}</div>
+  </div>
+  <div class="card-info-grid">
+    <div class="info-item">
+      <span class="info-label">Credit Limit</span>
+      <span class="info-value">₹{{ card.creditLimit | number:2 }}</span>
+    </div>
+    <div class="info-item">
+      <span class="info-label">Available Credit</span>
+      <span class="info-value">₹{{ card.availableCredit | number:2 }}</span>
+    </div>
+    <div class="info-item">
+      <span class="info-label">Outstanding Balance</span>
+      <span class="info-value">₹{{ card.outstandingBalance | number:2 }}</span>
+    </div>
+    <div class="info-item">
+      <span class="info-label">Current Month Spend</span>
+      <span class="info-value">₹{{ card.currentMonthSpend | number:2 }}</span>
+    </div>
+    <div class="info-item">
+      <span class="info-label">Status</span>
+      <span class="info-value" ng-class="{'text-success': card.status === 'Active', 'text-danger': card.status === 'Blocked'}">{{ card.status }}</span>
+    </div>
+    <div class="info-item">
+      <span class="info-label">Issuer</span>
+      <span class="info-value">{{ card.issuer }}</span>
+    </div>
+  </div>
+</div>

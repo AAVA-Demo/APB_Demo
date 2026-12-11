@@ -1,0 +1,38 @@
+<div class="card-list">
+  <h2>My Credit Cards</h2>
+  <div ng-if="vm.loading" class="loading">
+    <p>Loading cards...</p>
+  </div>
+  <div ng-if="vm.error" class="error-message">
+    {{ vm.error }}
+  </div>
+  <div ng-if="!vm.loading && vm.cards.length === 0" class="alert alert-info">
+    No credit cards found.
+  </div>
+  <div ng-if="!vm.loading && vm.cards.length > 0" class="row">
+    <div class="col-md-4 col-sm-6" ng-repeat="card in vm.cards">
+      <div class="card-item" ng-click="vm.selectCard(card.cardId)">
+        <div class="card-header">
+          <span class="card-type">{{ card.cardType }}</span>
+          <span class="card-status" ng-class="{'status-active': card.status === 'Active', 'status-blocked': card.status === 'Blocked'}">{{ card.status }}</span>
+        </div>
+        <div class="card-number">{{ card.maskedCardNumber }}</div>
+        <div class="card-holder">{{ card.cardHolderName }}</div>
+        <div class="card-details">
+          <div class="detail-item">
+            <span class="detail-label">Credit Limit:</span>
+            <span class="detail-value">₹{{ card.creditLimit | number:2 }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Available:</span>
+            <span class="detail-value">₹{{ card.availableCredit | number:2 }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Outstanding:</span>
+            <span class="detail-value">₹{{ card.outstandingBalance | number:2 }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
