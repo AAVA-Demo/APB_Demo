@@ -1,0 +1,38 @@
+<div class="card-management-container">
+  <h2>My Credit Cards</h2>
+  <div class="alert alert-danger" ng-if="vm.error">{{vm.error}}</div>
+  <div class="alert alert-info" ng-if="vm.loading">Loading cards...</div>
+  <div class="row" ng-if="!vm.loading">
+    <div class="col-xs-12">
+      <div class="btn-group" role="group">
+        <button type="button" class="btn btn-default" ng-click="vm.sortCards('creditLimit')">Sort by Credit Limit</button>
+        <button type="button" class="btn btn-default" ng-click="vm.sortCards('balance')">Sort by Balance</button>
+      </div>
+    </div>
+  </div>
+  <div class="row" ng-if="!vm.loading">
+    <div class="col-md-4 col-sm-6 col-xs-12" ng-repeat="card in vm.cards">
+      <card-list-item card="card" on-select="vm.selectCard(card)"></card-list-item>
+    </div>
+  </div>
+  <div class="row" ng-if="vm.selectedCard">
+    <div class="col-xs-12">
+      <div class="panel panel-default">
+        <div class="panel-heading"><h4>Card Details: {{vm.selectedCard.cardName}}</h4></div>
+        <div class="panel-body">
+          <table class="table">
+            <tr><th>Card Number</th><td>{{vm.selectedCard.cardNumber}}</td></tr>
+            <tr><th>Card Type</th><td>{{vm.selectedCard.cardType}}</td></tr>
+            <tr><th>Credit Limit</th><td>₹{{vm.selectedCard.creditLimit | number:2}}</td></tr>
+            <tr><th>Current Balance</th><td>₹{{vm.selectedCard.currentBalance | number:2}}</td></tr>
+            <tr><th>Available Credit</th><td>₹{{vm.selectedCard.availableCredit | number:2}}</td></tr>
+            <tr><th>Outstanding Amount</th><td>₹{{vm.selectedCard.outstandingAmount | number:2}}</td></tr>
+            <tr><th>Status</th><td><span class="label label-success">{{vm.selectedCard.status}}</span></td></tr>
+            <tr><th>Expiry Date</th><td>{{vm.selectedCard.expiryDate}}</td></tr>
+            <tr><th>Monthly Spend</th><td>₹{{vm.selectedCard.monthlySpend | number:2}}</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
