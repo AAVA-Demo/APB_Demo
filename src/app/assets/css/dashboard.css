@@ -1,0 +1,6 @@
+.dashboard-container { padding: 20px; }
+.dashboard-container .panel { margin-bottom: 20px; }
+.dashboard-container .panel-body h2 { margin: 0; font-size: 2em; color: #333; }
+.card-item { border: 1px solid #ddd; padding: 15px; margin-bottom: 15px; border-radius: 5px; background: #f9f9f9; }
+.card-item h4 { margin-top: 0; color: #337ab7; }
+.card-item p { margin: 5px 0; }

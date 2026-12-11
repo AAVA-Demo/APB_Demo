@@ -1,0 +1,87 @@
+<div class="analytics-container">
+  <h2>Spending Analytics and Insights</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading analytics...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{ vm.error }}
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row">
+      <div class="col-xs-12 col-md-6">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title">Monthly Spend Trend</h3>
+          </div>
+          <div class="panel-body">
+            <canvas id="monthlyTrendChart" chart-directive chart-type="line" chart-data="vm.monthlyTrend"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="col-xs-12 col-md-6">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title">Category-Wise Spending</h3>
+          </div>
+          <div class="panel-body">
+            <canvas id="categorySpendChart" chart-directive chart-type="pie" chart-data="vm.categorySpend" on-click="vm.onCategoryClick"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row" ng-if="vm.selectedCategory">
+      <div class="col-xs-12">
+        <div class="panel panel-info">
+          <div class="panel-heading">
+            <h3 class="panel-title">Transactions in {{ vm.selectedCategory }} <button class="btn btn-xs btn-default pull-right" ng-click="vm.clearFilter()">Clear</button></h3>
+          </div>
+          <div class="panel-body">
+            <table class="table table-striped">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Description</th>
+                  <th>Amount</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr ng-repeat="txn in vm.filteredTransactions track by txn.transactionId">
+                  <td>{{ txn.date | date:'short' }}</td>
+                  <td>{{ txn.description }}</td>
+                  <td>${{ txn.amount | number:2 }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xs-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title">Category Summary</h3>
+          </div>
+          <div class="panel-body">
+            <table class="table table-hover">
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Total Amount</th>
+                  <th>Percentage</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr ng-repeat="cat in vm.categorySpend track by cat.category" ng-click="vm.onCategoryClick(cat.category)" style="cursor:pointer;">
+                  <td>{{ cat.category }}</td>
+                  <td>${{ cat.totalAmount | number:2 }}</td>
+                  <td>{{ cat.percentage }}%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
