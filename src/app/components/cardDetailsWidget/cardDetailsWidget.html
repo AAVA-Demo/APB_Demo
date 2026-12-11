@@ -1,0 +1,22 @@
+<div class="card-details" ng-if="card">
+<h3>Card Details</h3>
+<div class="row">
+<div class="col-md-6">
+<p><strong>Card Number:</strong> {{ card.cardNumber }}</p>
+<p><strong>Card Holder:</strong> {{ card.cardHolderName }}</p>
+<p><strong>Issuer:</strong> {{ card.issuer }}</p>
+</div>
+<div class="col-md-6">
+<p><strong>Credit Limit:</strong> ${{ card.creditLimit | number:2 }}</p>
+<p><strong>Current Balance:</strong> ${{ card.currentBalance | number:2 }}</p>
+<p><strong>Available Credit:</strong> ${{ card.availableCredit | number:2 }}</p>
+<p><strong>Outstanding Amount:</strong> ${{ card.outstandingAmount | number:2 }}</p>
+</div>
+</div>
+<div ng-if="usage">
+<h4>Usage Pattern</h4>
+<p><strong>Monthly Avg Spend:</strong> ${{ usage.monthlyAvgSpend | number:2 }}</p>
+<p><strong>Utilization Rate:</strong> {{ usage.utilizationRate }}%</p>
+<p><strong>Transaction Count:</strong> {{ usage.transactionCount }}</p>
+</div>
+</div>

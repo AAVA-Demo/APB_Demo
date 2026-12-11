@@ -1,0 +1,9 @@
+<div class="card-selector">
+<h4>Select a Card</h4>
+<ul class="card-list">
+<li ng-repeat="card in cards track by card.cardId" class="card-item" ng-class="{active: isSelected(card)}" ng-click="selectCard(card.cardId)">
+<strong>{{ card.cardType }} - {{ card.cardNumber }}</strong><br>
+<small>{{ card.issuer }}</small>
+</li>
+</ul>
+</div>
