@@ -1,0 +1,42 @@
+<div>
+<h2>Spending Analytics</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading analytics...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error">
+<div class="filter-bar">
+<label>Time Period:</label>
+<button class="btn btn-sm" ng-class="{'btn-primary':vm.selectedMonths===3,'btn-default':vm.selectedMonths!==3}" ng-click="vm.filterByMonths(3)">3 Months</button>
+<button class="btn btn-sm" ng-class="{'btn-primary':vm.selectedMonths===6,'btn-default':vm.selectedMonths!==6}" ng-click="vm.filterByMonths(6)">6 Months</button>
+<button class="btn btn-sm" ng-class="{'btn-primary':vm.selectedMonths===12,'btn-default':vm.selectedMonths!==12}" ng-click="vm.filterByMonths(12)">12 Months</button>
+</div>
+<div class="row">
+<div class="col-md-6">
+<div class="chart-container">
+<h4>Category-Wise Spending</h4>
+<spending-chart chart-data="vm.categoryData" chart-type="category"></spending-chart>
+</div>
+</div>
+<div class="col-md-6">
+<div class="chart-container">
+<h4>Monthly Spend Trend</h4>
+<spending-chart chart-data="vm.trendData" chart-type="trend"></spending-chart>
+</div>
+</div>
+</div>
+<div class="chart-container">
+<h4>Category Breakdown</h4>
+<table class="table table-striped">
+<thead><tr><th>Category</th><th>Total Amount</th><th>Transactions</th><th>Percentage</th></tr></thead>
+<tbody>
+<tr ng-repeat="cat in vm.categoryData">
+<td>{{cat.category}}</td>
+<td>{{cat.totalAmount|currency}}</td>
+<td>{{cat.transactionCount}}</td>
+<td>{{cat.percentage}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="text-center" style="margin-top:20px"><a href="#/dashboard" class="btn btn-default">Back to Dashboard</a></div>
+</div>

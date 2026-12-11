@@ -1,0 +1,17 @@
+<div>
+<div ng-if="vm.loading" class="text-center"><p>Loading dashboard...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}<button class="btn btn-sm btn-primary" ng-click="vm.refresh()">Retry</button></div>
+<div ng-if="!vm.loading&&!vm.error">
+<div class="row">
+<div class="col-md-3 col-sm-6 col-xs-12"><kpi-card label="Monthly Spend" value="vm.kpiData.monthlySpend" icon="💳"></kpi-card></div>
+<div class="col-md-3 col-sm-6 col-xs-12"><kpi-card label="Total Credit Limit" value="vm.kpiData.totalCreditLimit" icon="💰"></kpi-card></div>
+<div class="col-md-3 col-sm-6 col-xs-12"><kpi-card label="Available Credit" value="vm.kpiData.availableCredit" icon="✅"></kpi-card></div>
+<div class="col-md-3 col-sm-6 col-xs-12"><kpi-card label="Outstanding Amount" value="vm.kpiData.outstandingAmount" icon="⚠️"></kpi-card></div>
+</div>
+<div class="text-center" style="margin-top:20px">
+<a href="#/cards" class="btn btn-primary">Manage Cards</a>
+<a href="#/analytics" class="btn btn-success">View Analytics</a>
+<button class="btn btn-default" ng-click="vm.refresh()">Refresh Data</button>
+</div>
+</div>
+</div>

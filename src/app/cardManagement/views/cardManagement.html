@@ -1,0 +1,52 @@
+<div>
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading cards...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error">
+<div class="row">
+<div class="col-md-4">
+<h4>Card List</h4>
+<div ng-repeat="card in vm.cards" class="card-item" ng-class="{selected:vm.isSelected(card.cardId)}" ng-click="vm.selectCard(card.cardId)">
+<div class="card-number">{{card.cardType}} ****{{card.cardNumber}}</div>
+<div>{{card.cardHolderName}}</div>
+<div class="card-balance">Balance: {{card.outstandingBalance|currency}}</div>
+<div>Limit: {{card.creditLimit|currency}}</div>
+</div>
+</div>
+<div class="col-md-8">
+<div ng-if="!vm.selectedCard" class="text-center" style="padding:50px"><p>Select a card to view details</p></div>
+<div ng-if="vm.selectedCard">
+<h4>Card Details</h4>
+<div class="kpi-card">
+<p><strong>Card:</strong> {{vm.selectedCard.cardType}} ****{{vm.selectedCard.cardNumber}}</p>
+<p><strong>Holder:</strong> {{vm.selectedCard.cardHolderName}}</p>
+<p><strong>Expiry:</strong> {{vm.selectedCard.expiryDate}}</p>
+<p><strong>Credit Limit:</strong> {{vm.selectedCard.creditLimit|currency}}</p>
+<p><strong>Available Credit:</strong> {{vm.selectedCard.availableCredit|currency}}</p>
+<p><strong>Outstanding:</strong> {{vm.selectedCard.outstandingBalance|currency}}</p>
+<p><strong>Status:</strong> {{vm.selectedCard.status}}</p>
+</div>
+<div ng-if="vm.spendSummary" class="kpi-card">
+<h5>Spend Summary</h5>
+<p><strong>Monthly Spend:</strong> {{vm.spendSummary.monthlySpend|currency}}</p>
+<p><strong>Transactions:</strong> {{vm.spendSummary.transactionCount}}</p>
+<p><strong>Top Category:</strong> {{vm.spendSummary.topCategory}}</p>
+<p><strong>Last Transaction:</strong> {{vm.spendSummary.lastTransactionDate|date}}</p>
+</div>
+<h4>Transactions</h4>
+<div class="transaction-list">
+<div ng-if="vm.transactions.length===0"><p>No transactions found</p></div>
+<div ng-repeat="txn in vm.transactions" class="transaction-item">
+<div class="row">
+<div class="col-xs-8"><strong>{{txn.merchantName}}</strong><br><small>{{txn.category}} - {{txn.transactionDate|date}}</small></div>
+<div class="col-xs-4 text-right"><strong>{{txn.amount|currency}}</strong><br><small>{{txn.status}}</small></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="text-center" style="margin-top:20px"><a href="#/dashboard" class="btn btn-default">Back to Dashboard</a></div>
+</div>
+</div>
