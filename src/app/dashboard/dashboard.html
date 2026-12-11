@@ -1,0 +1,13 @@
+<div ng-controller="DashboardController as vm">
+<h2>Dashboard</h2>
+<div ng-if="vm.isLoading" class="text-center"><p>Loading...</p></div>
+<div ng-if="!vm.isLoading">
+<div class="row">
+<div class="col-xs-12 col-sm-6 col-md-3"><kpi-card kpi-value="vm.kpiData.monthlySpend" kpi-label="Monthly Spend"></kpi-card></div>
+<div class="col-xs-12 col-sm-6 col-md-3"><kpi-card kpi-value="vm.kpiData.totalCreditLimit" kpi-label="Total Credit Limit"></kpi-card></div>
+<div class="col-xs-12 col-sm-6 col-md-3"><kpi-card kpi-value="vm.kpiData.availableCredit" kpi-label="Available Credit"></kpi-card></div>
+<div class="col-xs-12 col-sm-6 col-md-3"><kpi-card kpi-value="vm.kpiData.outstandingAmount" kpi-label="Outstanding Amount"></kpi-card></div>
+</div>
+<div class="last-updated">Last Updated: {{vm.lastUpdated|date:'short'}}</div>
+</div>
+</div>

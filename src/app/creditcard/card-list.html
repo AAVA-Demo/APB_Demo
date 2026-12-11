@@ -1,0 +1,10 @@
+<div ng-controller="CardManagementController as vm">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.isLoading" class="text-center"><p>Loading...</p></div>
+<div ng-if="!vm.isLoading">
+<div class="row">
+<div class="col-md-6"><h4>All Cards</h4><card-list cards="vm.cards" selected-card="vm.selectedCard" on-select="vm.selectCard(card)"></card-list></div>
+<div class="col-md-6"><card-details card="vm.selectedCard"></card-details></div>
+</div>
+</div>
+</div>
