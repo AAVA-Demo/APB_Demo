@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('analyticsModule').service('creditCardService',['$http','authService','mockDataService',function($http,authService,mockDataService){const self=this;self.getCreditCards=function(){return mockDataService.getCreditCards();};}]);})();
