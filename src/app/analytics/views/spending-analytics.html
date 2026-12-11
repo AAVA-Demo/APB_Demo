@@ -1,0 +1,48 @@
+<div ng-controller="spendingAnalyticsController as vm">
+  <div class="row">
+    <div class="col-md-12">
+      <h2>Spending Analytics</h2>
+      <p class="text-muted">Analyze your spending patterns and trends</p>
+    </div>
+  </div>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading analytics...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="vm.analytics">
+    <div class="row">
+      <div class="col-md-6">
+        <spending-chart chart-type="'pie'" data="vm.analytics.categoryBreakdown" title="'Category-wise Spending'"></spending-chart>
+      </div>
+      <div class="col-md-6">
+        <spending-chart chart-type="'line'" data="vm.analytics.monthlyTrends" title="'Monthly Spending Trends'"></spending-chart>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <div class="chart-container">
+          <h3>Spending Summary</h3>
+          <p><strong>Total Spend:</strong> ${{vm.analytics.totalSpend | number:2}}</p>
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Amount</th>
+                <th>Transactions</th>
+                <th>Percentage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="cat in vm.analytics.categoryBreakdown">
+                <td>{{cat.category}}</td>
+                <td>${{cat.totalAmount | number:2}}</td>
+                <td>{{cat.transactionCount}}</td>
+                <td>{{cat.percentageOfTotal}}%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

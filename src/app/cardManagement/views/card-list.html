@@ -1,0 +1,33 @@
+<div ng-controller="cardManagementController as vm">
+  <div class="row">
+    <div class="col-md-12">
+      <h2>My Credit Cards</h2>
+      <p class="text-muted">Manage and view all your registered credit cards</p>
+    </div>
+  </div>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading cards...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && vm.cards.length > 0">
+    <div class="row">
+      <div class="col-md-12">
+        <button class="btn btn-primary" ng-click="vm.compareCards()" ng-disabled="vm.selectedCards.length < 2">Compare Selected Cards ({{vm.selectedCards.length}})</button>
+      </div>
+    </div>
+    <div class="row" style="margin-top: 20px;">
+      <card-list cards="vm.cards" on-select="vm.toggleCardSelection(card)" is-selected="vm.isCardSelected(card)" on-view-details="vm.viewCardDetails(card.cardId)"></card-list>
+    </div>
+    <div ng-if="vm.selectedCardAnalytics" class="row" style="margin-top: 20px;">
+      <div class="col-md-12">
+        <div class="chart-container">
+          <h3>Card Analytics</h3>
+          <p><strong>Monthly Spend:</strong> ${{vm.selectedCardAnalytics.monthlySpend | number:2}}</p>
+          <p><strong>Average Transaction:</strong> ${{vm.selectedCardAnalytics.averageTransactionAmount | number:2}}</p>
+          <p><strong>Transaction Count:</strong> {{vm.selectedCardAnalytics.transactionCount}}</p>
+          <p><strong>Top Category:</strong> {{vm.selectedCardAnalytics.topSpendingCategory}}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
