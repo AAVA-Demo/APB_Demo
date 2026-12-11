@@ -1,0 +1,11 @@
+.dashboard-container{padding:20px;}
+.kpi-row{margin-top:20px;}
+.kpi-card{margin-bottom:20px;cursor:default;transition:transform 0.2s;}
+.kpi-card:hover{transform:translateY(-5px);box-shadow:0 4px 8px rgba(0,0,0,0.2);}
+.kpi-value{font-size:2.5em;font-weight:bold;margin:10px 0;color:#333;}
+.kpi-label{font-size:0.9em;color:#666;margin:0;}
+.spinning{animation:spin 1s linear infinite;}
+@keyframes spin{0%{transform:rotate(0deg);}100%{transform:rotate(360deg);}}
+@media(max-width:768px){
+.kpi-value{font-size:2em;}
+}

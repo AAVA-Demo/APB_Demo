@@ -1,0 +1,60 @@
+<div class="card-detail-container">
+<div class="page-header">
+<button class="btn btn-default" ng-click="vm.backToList()" aria-label="Back to card list"><span class="glyphicon glyphicon-arrow-left"></span> Back</button>
+<h1>Card Details</h1>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<p><span class="glyphicon glyphicon-refresh spinning"></span> Loading card details...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger" role="alert">
+<strong>Error:</strong> {{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error && vm.selectedCard" class="row">
+<div class="col-md-8 col-md-offset-2">
+<div class="panel panel-primary">
+<div class="panel-heading">
+<h3 class="panel-title">{{vm.selectedCard.cardType}} - {{vm.selectedCard.cardHolderName}}</h3>
+</div>
+<div class="panel-body">
+<div class="row">
+<div class="col-sm-6">
+<h4>Card Information</h4>
+<dl class="dl-horizontal">
+<dt>Card Number:</dt>
+<dd>{{vm.selectedCard.cardNumber}}</dd>
+<dt>Card Holder:</dt>
+<dd>{{vm.selectedCard.cardHolderName}}</dd>
+<dt>Card Type:</dt>
+<dd>{{vm.selectedCard.cardType}}</dd>
+<dt>Expiry Date:</dt>
+<dd>{{vm.selectedCard.expiryDate}}</dd>
+</dl>
+</div>
+<div class="col-sm-6">
+<h4>Financial Details</h4>
+<dl class="dl-horizontal">
+<dt>Credit Limit:</dt>
+<dd>₹{{vm.selectedCard.creditLimit | number:0}}</dd>
+<dt>Current Balance:</dt>
+<dd>₹{{vm.selectedCard.currentBalance | number:0}}</dd>
+<dt>Available Credit:</dt>
+<dd>₹{{vm.selectedCard.availableCredit | number:0}}</dd>
+<dt>Last Updated:</dt>
+<dd>{{vm.selectedCard.lastUpdated | date:'medium'}}</dd>
+</dl>
+</div>
+</div>
+<div class="row" style="margin-top:20px;">
+<div class="col-xs-12">
+<div class="progress">
+<div class="progress-bar progress-bar-info" role="progressbar" aria-valuenow="{{(vm.selectedCard.currentBalance/vm.selectedCard.creditLimit)*100}}" aria-valuemin="0" aria-valuemax="100" style="width:{{(vm.selectedCard.currentBalance/vm.selectedCard.creditLimit)*100}}%">
+{{(vm.selectedCard.currentBalance/vm.selectedCard.creditLimit)*100 | number:1}}% Utilized
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

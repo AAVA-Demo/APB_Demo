@@ -1,0 +1,6 @@
+.analytics-container{padding:20px;}
+.panel-body canvas{max-height:300px;}
+.table-responsive{max-height:400px;overflow-y:auto;}
+@media(max-width:768px){
+.panel-body canvas{max-height:250px;}
+}

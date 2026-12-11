@@ -1,0 +1,49 @@
+(function(){
+'use strict';
+angular.module('cardManagement').controller('CardManagementController',['$scope','$routeParams','$location','CardRepositoryService',function($scope,$routeParams,$location,CardRepositoryService){
+var vm=this;
+vm.cards=[];
+vm.selectedCard=null;
+vm.loading=true;
+vm.error=null;
+vm.isDetailView=false;
+vm.loadCards=function(){
+vm.loading=true;
+vm.error=null;
+CardRepositoryService.getUserCards().then(function(cards){
+vm.cards=cards;
+vm.loading=false;
+if($routeParams.cardId){
+vm.loadCardDetail($routeParams.cardId);
+}
+},function(error){
+vm.error='Failed to load credit cards';
+vm.loading=false;
+});
+};
+vm.loadCardDetail=function(cardId){
+vm.isDetailView=true;
+CardRepositoryService.getCardById(cardId).then(function(card){
+vm.selectedCard=card;
+},function(error){
+vm.error='Card not found';
+});
+};
+vm.navigateToDetail=function(cardId){
+$location.path('/cards/'+cardId);
+};
+vm.backToList=function(){
+vm.isDetailView=false;
+vm.selectedCard=null;
+$location.path('/cards');
+};
+vm.refresh=function(){
+vm.loadCards();
+};
+CardRepositoryService.startAutoRefresh();
+$scope.$on('$destroy',function(){
+CardRepositoryService.stopAutoRefresh();
+});
+vm.loadCards();
+}]);
+})();
