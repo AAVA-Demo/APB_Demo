@@ -1,0 +1,39 @@
+<div class="analytics-container">
+<div class="page-header">
+<h1>Spending Analytics <small>Insights</small></h1>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<div class="spinner"><i class="glyphicon glyphicon-refresh spinning"></i> Loading...</div>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row">
+<div class="col-md-12">
+<div class="panel panel-default">
+<div class="panel-heading"><h3 class="panel-title">Monthly Spend Trends</h3></div>
+<div class="panel-body" style="height: 300px;">
+<line-chart data="vm.chartData.monthly"></line-chart>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading"><h3 class="panel-title">Category-wise Spending</h3></div>
+<div class="panel-body" style="height: 300px;">
+<pie-chart data="vm.chartData.categoryWise"></pie-chart>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading"><h3 class="panel-title">Card-wise Spend Analysis</h3></div>
+<div class="panel-body" style="height: 300px;">
+<bar-chart data="vm.chartData.cardWise"></bar-chart>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
