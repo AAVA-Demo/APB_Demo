@@ -1,0 +1,33 @@
+<div class="trends">
+<div class="row">
+<div class="col-md-12">
+<h2>Monthly Spend Trends & Card-wise Analysis</h2>
+</div>
+</div>
+<div class="row" ng-if="vm.loading">
+<div class="col-md-12 text-center">
+<p>Loading trends...</p>
+</div>
+</div>
+<div ng-if="!vm.loading">
+<div class="row">
+<div class="col-md-12">
+<div class="filter-bar">
+<label>Time Range:</label>
+<button class="btn btn-sm" ng-class="vm.timeRange === 6 ? 'btn-primary' : 'btn-default'" ng-click="vm.changeTimeRange(6)">6 Months</button>
+<button class="btn btn-sm" ng-class="vm.timeRange === 12 ? 'btn-primary' : 'btn-default'" ng-click="vm.changeTimeRange(12)">12 Months</button>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<trend-chart data="vm.monthlyTrends"></trend-chart>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<card-comparison-table data="vm.cardSummaries"></card-comparison-table>
+</div>
+</div>
+</div>
+</div>
