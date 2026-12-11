@@ -1,0 +1,89 @@
+<div class="row">
+<div class="col-md-12">
+<a href="#/cards" class="btn btn-default">&larr; Back to Cards</a>
+</div>
+</div>
+<div class="row" style="margin-top:20px">
+<div class="col-md-12">
+<div class="card-detail-header">
+<h2>{{vm.card.cardType}} Card</h2>
+<div class="card-number" style="font-size:24px;margin-top:10px">**** **** **** {{vm.card.lastFourDigits}}</div>
+<div style="margin-top:10px">{{vm.card.cardholderName}}</div>
+<div style="margin-top:5px"><small>Expires: {{vm.card.expiryDate}}</small></div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-xs-12 col-sm-6 col-md-3">
+<div class="stat-box">
+<small>Credit Limit</small><br>
+<h4>${{vm.card.creditLimit|number:2}}</h4>
+</div>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<div class="stat-box">
+<small>Available Credit</small><br>
+<h4>${{vm.card.availableCredit|number:2}}</h4>
+</div>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<div class="stat-box">
+<small>Outstanding Balance</small><br>
+<h4>${{vm.card.outstandingBalance|number:2}}</h4>
+</div>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<div class="stat-box">
+<small>Card Network</small><br>
+<h4>{{vm.card.cardNetwork}}</h4>
+</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading&&vm.spendAnalysis">
+<div class="col-md-12">
+<h3>Spend Analysis</h3>
+<div class="chart-container">
+<div class="row">
+<div class="col-xs-12 col-sm-6 col-md-3">
+<div class="stat-box">
+<small>Monthly Spend</small><br>
+<h4>${{vm.spendAnalysis.monthlySpend|number:2}}</h4>
+</div>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<div class="stat-box">
+<small>Utilization</small><br>
+<h4>{{vm.spendAnalysis.utilizationPercentage|number:1}}%</h4>
+</div>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<div class="stat-box">
+<small>Transactions</small><br>
+<h4>{{vm.spendAnalysis.transactionCount}}</h4>
+</div>
+</div>
+</div>
+<h4>Category Breakdown</h4>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.spendAnalysis.categoryBreakdown">
+<td>{{cat.category}}</td>
+<td>${{cat.amount|number:2}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading spend analysis...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>

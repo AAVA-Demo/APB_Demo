@@ -1,0 +1,51 @@
+<div class="row">
+<div class="col-md-12">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading cards...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-md-12">
+<div class="filter-section">
+<label>Filter by Card Type:</label>
+<select ng-model="vm.filterType" ng-change="vm.applyFilter()" class="form-control" style="width:200px;display:inline-block;margin-left:10px">
+<option value="">All Cards</option>
+<option value="Credit">Credit</option>
+<option value="Debit">Debit</option>
+<option value="Prepaid">Prepaid</option>
+</select>
+</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.filteredCards track by card.cardId">
+<div class="card-item" ng-click="vm.goToCard(card.cardId)">
+<div class="card-type">{{card.cardType}} - {{card.cardNetwork}}</div>
+<div class="card-number">**** **** **** {{card.lastFourDigits}}</div>
+<div style="margin-top:10px"><small>{{card.cardholderName}}</small></div>
+<hr>
+<div class="row">
+<div class="col-xs-4">
+<small>Limit</small><br>
+<strong>${{card.creditLimit|number:0}}</strong>
+</div>
+<div class="col-xs-4">
+<small>Available</small><br>
+<strong>${{card.availableCredit|number:0}}</strong>
+</div>
+<div class="col-xs-4">
+<small>Outstanding</small><br>
+<strong>${{card.outstandingBalance|number:0}}</strong>
+</div>
+</div>
+<div style="margin-top:10px">
+<span class="label" ng-class="card.isActive?'label-success':'label-default'">{{card.isActive?'Active':'Inactive'}}</span>
+</div>
+</div>
+</div>
+</div>
