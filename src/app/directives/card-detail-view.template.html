@@ -1,0 +1,41 @@
+<div class="panel panel-primary card-detail-box">
+<div class="panel-heading">
+<h3 class="panel-title">{{card.issuerName}} {{card.cardType}} - {{card.cardBrand}}</h3>
+</div>
+<div class="panel-body">
+<div class="row">
+<div class="col-xs-6"><strong>Card Number:</strong></div>
+<div class="col-xs-6">{{card.cardNumber}}</div>
+</div>
+<div class="row">
+<div class="col-xs-6"><strong>Card Holder:</strong></div>
+<div class="col-xs-6">{{card.cardHolderName}}</div>
+</div>
+<div class="row">
+<div class="col-xs-6"><strong>Expiry Date:</strong></div>
+<div class="col-xs-6">{{card.expiryDate}}</div>
+</div>
+<hr>
+<div class="row">
+<div class="col-xs-6"><strong>Credit Limit:</strong></div>
+<div class="col-xs-6">${{card.creditLimit | number:2}}</div>
+</div>
+<div class="row">
+<div class="col-xs-6"><strong>Available Credit:</strong></div>
+<div class="col-xs-6">${{card.availableCredit | number:2}}</div>
+</div>
+<div class="row">
+<div class="col-xs-6"><strong>Current Balance:</strong></div>
+<div class="col-xs-6">${{card.currentBalance | number:2}}</div>
+</div>
+<div class="row">
+<div class="col-xs-6"><strong>Outstanding Amount:</strong></div>
+<div class="col-xs-6">${{card.outstandingAmount | number:2}}</div>
+</div>
+<hr>
+<div class="row">
+<div class="col-xs-6"><strong>Status:</strong></div>
+<div class="col-xs-6"><span class="label" ng-class="{'label-success':card.status==='Active','label-danger':card.status==='Blocked','label-warning':card.status==='Expired'}">{{card.status}}</span></div>
+</div>
+</div>
+</div>

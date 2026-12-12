@@ -1,0 +1,62 @@
+<div class="analytics-container">
+<div class="page-header">
+<h2>Spending Analytics & Insights</h2>
+</div>
+<div ng-if="vm.loading" class="text-center"><h4>Loading analytics...</h4></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row filter-section">
+<div class="col-xs-12">
+<div class="panel panel-default">
+<div class="panel-body">
+<form class="form-inline">
+<div class="form-group">
+<label>Start Date:</label>
+<input type="date" class="form-control" ng-model="vm.dateRange.start">
+</div>
+<div class="form-group">
+<label>End Date:</label>
+<input type="date" class="form-control" ng-model="vm.dateRange.end">
+</div>
+<button type="button" class="btn btn-primary" ng-click="vm.filterByDateRange()">Apply Filter</button>
+<div class="btn-group" role="group">
+<button type="button" class="btn btn-default" ng-click="vm.setDateRange(1)">1 Month</button>
+<button type="button" class="btn btn-default" ng-click="vm.setDateRange(3)">3 Months</button>
+<button type="button" class="btn btn-default" ng-click="vm.setDateRange(6)">6 Months</button>
+<button type="button" class="btn btn-default" ng-click="vm.setDateRange(12)">12 Months</button>
+</div>
+</form>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-xs-12 col-md-6">
+<div class="panel panel-primary">
+<div class="panel-heading"><h4>Category-wise Spending</h4></div>
+<div class="panel-body">
+<canvas category-spend-chart chart-data="vm.categoryData" width="400" height="300"></canvas>
+</div>
+</div>
+</div>
+<div class="col-xs-12 col-md-6">
+<div class="panel panel-success">
+<div class="panel-heading"><h4>Monthly Spend Trends</h4></div>
+<div class="panel-body">
+<canvas monthly-trend-chart chart-data="vm.trendData" width="400" height="300"></canvas>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-xs-12">
+<div class="panel panel-info">
+<div class="panel-heading"><h4>Card-wise Spending</h4></div>
+<div class="panel-body">
+<canvas card-spend-chart chart-data="vm.cardData" width="800" height="300"></canvas>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

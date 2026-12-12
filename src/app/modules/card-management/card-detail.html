@@ -1,0 +1,9 @@
+<div class="card-detail-container">
+<div class="page-header">
+<button class="btn btn-default" ng-click="vm.goBack()"><span class="glyphicon glyphicon-arrow-left"></span> Back to Cards</button>
+<h2>Card Details</h2>
+</div>
+<div ng-if="vm.loading" class="text-center"><h4>Loading card details...</h4></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error && vm.card" card-detail-view card="vm.card"></div>
+</div>

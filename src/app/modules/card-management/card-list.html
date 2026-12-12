@@ -1,0 +1,25 @@
+<div class="card-management-container">
+<div class="page-header">
+<h2>My Credit Cards <button class="btn btn-sm btn-primary pull-right" ng-click="vm.refresh()"><span class="glyphicon glyphicon-refresh"></span> Refresh</button></h2>
+</div>
+<div ng-if="vm.loading" class="text-center"><h4>Loading credit cards...</h4></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row">
+<div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.cards track by card.cardId">
+<div class="panel panel-default card-item" ng-click="vm.selectCard(card.cardId)">
+<div class="panel-body">
+<h4>{{card.issuerName}} {{card.cardType}}</h4>
+<p><strong>Card Number:</strong> {{card.cardNumber}}</p>
+<p><strong>Holder:</strong> {{card.cardHolderName}}</p>
+<p><strong>Expiry:</strong> {{card.expiryDate}}</p>
+<p><strong>Credit Limit:</strong> ${{card.creditLimit | number:2}}</p>
+<p><strong>Available Credit:</strong> ${{card.availableCredit | number:2}}</p>
+<p><strong>Current Balance:</strong> ${{card.currentBalance | number:2}}</p>
+<p><strong>Status:</strong> <span class="label" ng-class="{'label-success':card.status==='Active','label-danger':card.status==='Blocked','label-warning':card.status==='Expired'}">{{card.status}}</span></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

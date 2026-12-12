@@ -1,0 +1,68 @@
+<div class="dashboard-container">
+<div class="page-header">
+<h2>Credit Card Dashboard <button class="btn btn-sm btn-primary pull-right" ng-click="vm.refresh()"><span class="glyphicon glyphicon-refresh"></span> Refresh</button></h2>
+</div>
+<div ng-if="vm.loading" class="text-center"><h4>Loading dashboard...</h4></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row kpi-cards">
+<div class="col-xs-12 col-md-3">
+<div class="panel panel-primary">
+<div class="panel-heading">Monthly Spend</div>
+<div class="panel-body">
+<h3>${{vm.kpiData.monthlySpend | number:2}}</h3>
+</div>
+</div>
+</div>
+<div class="col-xs-12 col-md-3">
+<div class="panel panel-success">
+<div class="panel-heading">Total Credit Limit</div>
+<div class="panel-body">
+<h3>${{vm.kpiData.totalCreditLimit | number:2}}</h3>
+</div>
+</div>
+</div>
+<div class="col-xs-12 col-md-3">
+<div class="panel panel-info">
+<div class="panel-heading">Available Credit</div>
+<div class="panel-body">
+<h3>${{vm.kpiData.totalAvailableCredit | number:2}}</h3>
+</div>
+</div>
+</div>
+<div class="col-xs-12 col-md-3">
+<div class="panel panel-warning">
+<div class="panel-heading">Outstanding Amount</div>
+<div class="panel-body">
+<h3>${{vm.kpiData.totalOutstanding | number:2}}</h3>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-xs-12">
+<h3>My Credit Cards</h3>
+<div class="row">
+<div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.cards track by card.cardId">
+<div class="panel panel-default card-panel">
+<div class="panel-body">
+<h4>{{card.issuerName}} {{card.cardType}}</h4>
+<p><strong>Card:</strong> {{card.cardNumber}}</p>
+<p><strong>Credit Limit:</strong> ${{card.creditLimit | number:2}}</p>
+<p><strong>Available:</strong> ${{card.availableCredit | number:2}}</p>
+<p><strong>Outstanding:</strong> ${{card.outstandingAmount | number:2}}</p>
+<a href="#/cards/{{card.cardId}}" class="btn btn-sm btn-primary">View Details</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row" ng-if="vm.kpiData.lastUpdated">
+<div class="col-xs-12">
+<p class="text-muted text-right"><small>Last updated: {{vm.kpiData.lastUpdated | date:'medium'}}</small></p>
+</div>
+</div>
+</div>
+</div>

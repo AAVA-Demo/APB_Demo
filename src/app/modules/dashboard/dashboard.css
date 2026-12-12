@@ -1,0 +1,4 @@
+.dashboard-container{padding:20px;}
+.kpi-cards .panel-body h3{margin:0;font-size:28px;font-weight:bold;}
+.card-panel{margin-bottom:15px;transition:transform 0.2s;}
+.card-panel:hover{transform:translateY(-5px);box-shadow:0 4px 8px rgba(0,0,0,0.2);}
