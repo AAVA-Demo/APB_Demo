@@ -1,0 +1,24 @@
+<div ng-controller="CardManagementController as vm">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="loading-spinner">
+<span class="glyphicon glyphicon-refresh spinning"></span> Loading cards...
+</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error">
+<div class="row">
+<div class="col-md-12">
+<div class="alert alert-info">
+<strong>Total Cards:</strong> {{vm.portfolio.cardCount}} | 
+<strong>Total Credit Limit:</strong> {{vm.portfolio.totalCreditLimit|currency:'₹':0}} | 
+<strong>Total Available:</strong> {{vm.portfolio.totalAvailableCredit|currency:'₹':0}} | 
+<strong>Total Outstanding:</strong> {{vm.portfolio.totalOutstanding|currency:'₹':0}}
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-6" ng-repeat="card in vm.portfolio.cards">
+<card-list-item card="card" on-click="vm.navigateToCardDetail(cardId)"></card-list-item>
+</div>
+</div>
+</div>
+</div>

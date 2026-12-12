@@ -1,0 +1,33 @@
+<div ng-controller="CardManagementController as vm">
+<button class="btn btn-default" ng-click="vm.backToList()">← Back to Cards</button>
+<h2>Card Details</h2>
+<div ng-if="vm.loading" class="loading-spinner">
+<span class="glyphicon glyphicon-refresh spinning"></span> Loading...
+</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error&&vm.selectedCard" class="card-item">
+<h3>{{vm.selectedCard.cardNumber}}</h3>
+<p><strong>Card Name:</strong> {{vm.selectedCard.cardName}}</p>
+<p><strong>Card Type:</strong> {{vm.selectedCard.cardType}}</p>
+<p><strong>Issuer:</strong> {{vm.selectedCard.issuerName}}</p>
+<p><strong>Credit Limit:</strong> {{vm.selectedCard.creditLimit|currency:'₹':0}}</p>
+<p><strong>Available Credit:</strong> {{vm.selectedCard.availableCredit|currency:'₹':0}}</p>
+<p><strong>Outstanding Amount:</strong> {{vm.selectedCard.outstandingAmount|currency:'₹':0}}</p>
+<p><strong>Expiry Date:</strong> {{vm.selectedCard.expiryDate}}</p>
+<p><strong>Status:</strong> <span ng-class="{'text-success':vm.selectedCard.status==='Active','text-danger':vm.selectedCard.status!=='Active'}">{{vm.selectedCard.status}}</span></p>
+<div ng-if="vm.selectedCard.spendSummary">
+<h4>Spend Analysis</h4>
+<p><strong>Monthly Spend:</strong> {{vm.selectedCard.spendSummary.monthlySpend|currency:'₹':0}}</p>
+<p><strong>Transaction Count:</strong> {{vm.selectedCard.spendSummary.transactionCount}}</p>
+<p><strong>Last Transaction:</strong> {{vm.selectedCard.spendSummary.lastTransactionDate|date:'short'}}</p>
+<div ng-if="vm.selectedCard.spendSummary.categoryBreakdown.length">
+<h5>Category Breakdown</h5>
+<ul>
+<li ng-repeat="cat in vm.selectedCard.spendSummary.categoryBreakdown">
+{{cat.category}}: {{cat.amount|currency:'₹':0}}
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
