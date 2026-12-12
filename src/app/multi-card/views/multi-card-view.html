@@ -1,0 +1,54 @@
+<div class="multi-card-container">
+<h2>Multi-Card Portfolio Management</h2>
+<div ng-show="loading" class="text-center">
+<div class="spinner"><i class="glyphicon glyphicon-refresh spinning"></i> Loading...</div>
+</div>
+<div ng-show="!loading && cards.length===0" class="alert alert-info">
+No credit cards found.
+</div>
+<div ng-show="!loading && cards.length>0" class="row">
+<div class="col-md-12">
+<div class="card-carousel">
+<div class="card-item" ng-repeat="card in cards" ng-class="{'selected':selectedCard&&selectedCard.cardId===card.cardId}" ng-click="switchCard(card.cardId)">
+<div class="card-mini">
+<p><strong>{{card.cardName}}</strong></p>
+<p>{{card.cardNumber}}</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div ng-show="selectedCard" class="row" style="margin-top:20px;">
+<div class="col-md-6">
+<div class="panel panel-primary">
+<div class="panel-heading"><h4>Card Details</h4></div>
+<div class="panel-body">
+<p><strong>Card Name:</strong> {{selectedCard.cardName}}</p>
+<p><strong>Card Type:</strong> {{selectedCard.cardType}}</p>
+<p><strong>Card Number:</strong> {{selectedCard.cardNumber}}</p>
+<p><strong>Credit Limit:</strong> {{selectedCard.creditLimit|currency}}</p>
+<p><strong>Current Balance:</strong> {{selectedCard.currentBalance|currency}}</p>
+<p><strong>Available Credit:</strong> {{selectedCard.availableCredit|currency}}</p>
+<p><strong>Due Date:</strong> {{selectedCard.dueDate|date:'shortDate'}}</p>
+<p><strong>Minimum Due:</strong> {{selectedCard.minimumDue|currency}}</p>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="panel panel-info" ng-show="spendAnalysis">
+<div class="panel-heading"><h4>Spend Analysis</h4></div>
+<div class="panel-body">
+<p><strong>Period:</strong> {{spendAnalysis.period}}</p>
+<p><strong>Total Spend:</strong> {{spendAnalysis.totalSpend|currency}}</p>
+<p><strong>Transactions:</strong> {{spendAnalysis.transactionCount}}</p>
+<h5>Category Breakdown</h5>
+<ul class="list-group">
+<li class="list-group-item" ng-repeat="cat in spendAnalysis.categoryBreakdown">
+{{cat.category}}: {{cat.amount|currency}} ({{cat.percentage}}%)
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>

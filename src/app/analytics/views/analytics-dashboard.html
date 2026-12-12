@@ -1,0 +1,51 @@
+<div class="analytics-container">
+<h2>Spending Analytics</h2>
+<div ng-show="loading" class="text-center">
+<div class="spinner"><i class="glyphicon glyphicon-refresh spinning"></i> Loading...</div>
+</div>
+<div ng-show="!loading && analyticsData" class="row">
+<div class="col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading"><h4>Category-Wise Spending</h4></div>
+<div class="panel-body">
+<chart-directive chart-data="analyticsData.categoryBreakdown" chart-type="pie"></chart-directive>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading"><h4>Monthly Trends</h4></div>
+<div class="panel-body">
+<chart-directive chart-data="analyticsData.monthlyTrends" chart-type="line"></chart-directive>
+</div>
+</div>
+</div>
+</div>
+<div ng-show="transactionDetails && transactionDetails.length>0" class="row" style="margin-top:20px;">
+<div class="col-md-12">
+<div class="panel panel-info">
+<div class="panel-heading"><h4>Transaction Details</h4></div>
+<div class="panel-body">
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Date</th>
+<th>Merchant</th>
+<th>Category</th>
+<th>Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="txn in transactionDetails">
+<td>{{txn.date|date:'shortDate'}}</td>
+<td>{{txn.merchant}}</td>
+<td>{{txn.category}}</td>
+<td>{{txn.amount|currency}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>

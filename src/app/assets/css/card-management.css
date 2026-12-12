@@ -1,0 +1,6 @@
+.card-management-container{padding:20px;}
+.card-tile{background:#fff;border:2px solid #ddd;border-radius:8px;padding:15px;margin-bottom:15px;cursor:pointer;transition:all 0.3s;}
+.card-tile:hover{border-color:#007bff;box-shadow:0 4px 8px rgba(0,123,255,0.2);}
+.card-tile.active{border-color:#007bff;background:#e7f3ff;}
+.card-tile h4{margin-top:0;color:#333;}
+.card-tile p{margin:5px 0;color:#666;}

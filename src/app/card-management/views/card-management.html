@@ -1,17 +1,39 @@
-<div ng-controller="CardManagementController as vm">
-<div ng-if="vm.loading" class="text-center"><h3>Loading cards...</h3></div>
-<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
-<div ng-if="!vm.loading" class="row">
-<div class="col-xs-12 col-md-4">
-<h3>Your Cards ({{vm.cards.length}})</h3>
-<div class="card-item" ng-repeat="card in vm.cards track by card.cardId" ng-class="{active:vm.selectedCard.cardId===card.cardId}" ng-click="vm.selectCard(card.cardId)">
-<div><strong>{{card.cardType}}</strong></div>
-<div class="card-number">{{card.cardNumber}}</div>
-<div style="margin-top:5px"><small>Exp: {{card.expiryDate}}</small></div>
+<div class="card-management-container">
+<h2>My Credit Cards</h2>
+<div ng-show="loading" class="text-center">
+<div class="spinner"><i class="glyphicon glyphicon-refresh spinning"></i> Loading...</div>
+</div>
+<div ng-show="!loading && cards.length===0" class="alert alert-info">
+No credit cards found.
+</div>
+<div ng-show="!loading && cards.length>0" class="row">
+<div class="col-md-4" ng-repeat="card in cards">
+<div class="card-tile" ng-class="{'active':selectedCard.cardId===card.cardId}" ng-click="selectCard(card)">
+<h4>{{card.cardName}}</h4>
+<p><strong>{{card.cardType}}</strong> {{card.cardNumber}}</p>
+<p>Credit Limit: {{card.creditLimit|currency}}</p>
+<p>Balance: {{card.currentBalance|currency}}</p>
+<p>Available: {{card.availableCredit|currency}}</p>
 </div>
 </div>
-<div class="col-xs-12 col-md-8">
-<card-details card="vm.selectedCard" spend="vm.selectedCardSpend"></card-details>
+</div>
+<div ng-show="selectedCard && spendAnalysis" class="row" style="margin-top:20px;">
+<div class="col-md-12">
+<div class="panel panel-default">
+<div class="panel-heading"><h4>Card-Wise Spend Analysis</h4></div>
+<div class="panel-body">
+<p><strong>Period:</strong> {{spendAnalysis.period}}</p>
+<p><strong>Total Spend:</strong> {{spendAnalysis.totalSpend|currency}}</p>
+<p><strong>Transactions:</strong> {{spendAnalysis.transactionCount}}</p>
+<p><strong>Average Transaction:</strong> {{spendAnalysis.averageTransactionAmount|currency}}</p>
+<h5>Category Breakdown</h5>
+<ul class="list-group">
+<li class="list-group-item" ng-repeat="cat in spendAnalysis.categoryBreakdown">
+<strong>{{cat.category}}:</strong> {{cat.amount|currency}} ({{cat.percentage}}%)
+</li>
+</ul>
+</div>
+</div>
 </div>
 </div>
 </div>
