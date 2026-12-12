@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').factory('CreditCardDataAPI',['$http','$log','$q',function($http,$log,$q){var API_BASE='/api/creditcards';return{fetchAllCards:function(){return $http.get(API_BASE).then(function(response){return response.data;}).catch(function(error){$log.error('Error fetching credit cards:',error);return $q.reject(error);});}};}]);})();

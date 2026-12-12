@@ -1,0 +1,50 @@
+<div class="transaction-analytics">
+<h2>Transaction Analytics & Spending Insights</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading analytics...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error&&vm.insights">
+<div class="row">
+<div class="col-xs-12 col-md-6">
+<label>Category Filter:</label>
+<select ng-model="vm.selectedCategory" ng-change="vm.applyFilters()" class="form-control">
+<option ng-repeat="cat in vm.categories" value="{{cat}}">{{cat}}</option>
+</select>
+</div>
+</div>
+<div class="row" style="margin-top:20px;">
+<div class="col-xs-12">
+<h3>Category-wise Spending</h3>
+<interactive-chart chart-data="vm.filteredCategoryInsights" chart-type="'pie'"></interactive-chart>
+</div>
+</div>
+<div class="row" style="margin-top:30px;">
+<div class="col-xs-12">
+<h3>Monthly Spend Trends</h3>
+<interactive-chart chart-data="vm.filteredMonthlyTrends" chart-type="'line'"></interactive-chart>
+</div>
+</div>
+<div class="row" style="margin-top:30px;">
+<div class="col-xs-12">
+<h4>Category Breakdown</h4>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Total Amount</th>
+<th>Transactions</th>
+<th>% of Total</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.filteredCategoryInsights">
+<td>{{cat.category}}</td>
+<td>${{cat.totalAmount|number:2}}</td>
+<td>{{cat.transactionCount}}</td>
+<td>{{cat.percentageOfTotal|number:1}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>

@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').factory('SpendingInsight',[function(){function SpendingInsight(data){this.category=data.category||'';this.totalAmount=data.totalAmount||0;this.transactionCount=data.transactionCount||0;this.percentageOfTotal=data.percentageOfTotal||0;}return SpendingInsight;}]);})();

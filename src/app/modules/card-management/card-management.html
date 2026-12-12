@@ -1,0 +1,17 @@
+<div class="card-management">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading cards...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error" class="row">
+<div ng-repeat="card in vm.cards" class="col-xs-12 col-sm-6 col-md-4">
+<div class="card-item" ng-click="vm.selectCard(card.cardId)">
+<h4>{{card.cardType}}</h4>
+<p><strong>{{card.maskedNumber}}</strong></p>
+<p>Balance: ${{card.balance|number:2}}</p>
+<p>Credit Limit: ${{card.creditLimit|number:2}}</p>
+<p>Available: ${{card.availableCredit|number:2}}</p>
+</div>
+</div>
+</div>
+<card-switcher cards="vm.cards" on-switch="vm.switchCard(cardId)"></card-switcher>
+</div>
