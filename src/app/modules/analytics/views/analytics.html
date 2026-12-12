@@ -1,0 +1,60 @@
+<div class="analytics-container">
+<h2>Spending Analytics & Insights</h2>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading analytics...</p>
+</div>
+<div ng-if="!vm.loading && vm.analytics">
+<div class="row">
+<div class="col-xs-12">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h3 class="panel-title">Monthly Spend Trends</h3>
+</div>
+<div class="panel-body">
+<chart-directive chart-type="line" chart-data="vm.analytics.monthlyTrends.map(m => m.totalSpend)" chart-labels="vm.analytics.monthlyTrends.map(m => m.month)" chart-title="Monthly Spending"></chart-directive>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-xs-12 col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h3 class="panel-title">Card-wise Spending</h3>
+</div>
+<div class="panel-body">
+<chart-directive chart-type="bar" chart-data="vm.analytics.cardWiseSpending.map(c => c.totalSpend)" chart-labels="vm.analytics.cardWiseSpending.map(c => c.cardNumber)" chart-title="Card Spending"></chart-directive>
+</div>
+</div>
+</div>
+<div class="col-xs-12 col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h3 class="panel-title">Category-wise Spending</h3>
+</div>
+<div class="panel-body">
+<chart-directive chart-type="pie" chart-data="vm.analytics.categoryWiseSpending.map(c => c.totalSpend)" chart-labels="vm.analytics.categoryWiseSpending.map(c => c.category)" chart-title="Category Breakdown"></chart-directive>
+<div class="category-list">
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Amount</th>
+<th>Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.analytics.categoryWiseSpending">
+<td>{{cat.category}}</td>
+<td>₹{{cat.totalSpend | number:2}}</td>
+<td>{{cat.percentage}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
