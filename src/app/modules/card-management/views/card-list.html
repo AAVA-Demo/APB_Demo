@@ -1,0 +1,37 @@
+<div class="row">
+<div class="col-md-12">
+<h2>My Credit Cards</h2>
+<p class="text-muted">View and manage all your credit cards</p>
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading credit cards...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading&&!vm.error" class="row">
+<div class="col-md-4" ng-repeat="card in vm.cards track by card.cardId">
+<card-item card="card" on-select="vm.selectCard(card)"></card-item>
+</div>
+</div>
+<div ng-if="vm.selectedCard" class="row">
+<div class="col-md-12">
+<div class="panel panel-info">
+<div class="panel-heading">
+<h3 class="panel-title">Card Details <button class="btn btn-xs btn-default pull-right" ng-click="vm.clearSelection()">Close</button></h3>
+</div>
+<div class="panel-body">
+<table class="table table-bordered">
+<tr><th>Card Number</th><td>{{vm.selectedCard.cardNumber}}</td></tr>
+<tr><th>Card Type</th><td>{{vm.selectedCard.cardType}}</td></tr>
+<tr><th>Credit Limit</th><td>{{vm.selectedCard.creditLimit|currency:'₹'}}</td></tr>
+<tr><th>Available Credit</th><td>{{vm.selectedCard.availableCredit|currency:'₹'}}</td></tr>
+<tr><th>Outstanding Balance</th><td>{{vm.selectedCard.outstandingBalance|currency:'₹'}}</td></tr>
+<tr><th>Status</th><td><span class="status" ng-class="{'active':vm.selectedCard.status==='Active','inactive':vm.selectedCard.status!=='Active'}">{{vm.selectedCard.status}}</span></td></tr>
+<tr><th>Expiry Date</th><td>{{vm.selectedCard.expiryDate}}</td></tr>
+</table>
+</div>
+</div>
+</div>
+</div>
