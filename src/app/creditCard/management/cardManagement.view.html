@@ -1,0 +1,49 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>My Credit Cards</h2>
+    <p class="text-muted">Manage and analyze your credit card portfolio</p>
+  </div>
+</div>
+<div ng-if="vm.loading" class="row">
+  <div class="col-md-12 text-center">
+    <p>Loading cards...</p>
+  </div>
+</div>
+<div ng-if="vm.error" class="row">
+  <div class="col-md-12">
+    <div class="alert alert-danger">{{ vm.error }}</div>
+  </div>
+</div>
+<div ng-if="!vm.loading && !vm.error">
+  <div class="row">
+    <div class="col-md-12">
+      <card-filter filter-text="vm.filterText" sort-by="vm.sortBy" on-filter="vm.applyFilter()"></card-filter>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-12">
+      <button class="btn btn-primary" ng-click="vm.triggerComparison()" ng-disabled="vm.selectedCards.length < 2">Compare Selected Cards ({{ vm.selectedCards.length }})</button>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-4" ng-repeat="card in vm.filteredCards">
+      <div class="card-item">
+        <input type="checkbox" ng-click="vm.toggleCardSelection(card)" ng-checked="vm.selectedCards.indexOf(card) > -1">
+        <h4>{{ card.cardType }} - {{ card.issuer }}</h4>
+        <p class="card-number">{{ card.cardNumber }}</p>
+        <p><strong>Holder:</strong> {{ card.cardHolderName }}</p>
+        <p><strong>Expiry:</strong> {{ card.expiryDate }}</p>
+        <p><strong>Credit Limit:</strong> ₹{{ card.creditLimit | number:0 }}</p>
+        <p><strong>Available Credit:</strong> ₹{{ card.availableCredit | number:0 }}</p>
+        <p><strong>Outstanding:</strong> ₹{{ card.outstandingAmount | number:0 }}</p>
+        <p><strong>Monthly Spend:</strong> ₹{{ card.monthlySpend | number:0 }}</p>
+        <span class="label" ng-class="{'label-success': card.status === 'active', 'label-danger': card.status !== 'active'}">{{ card.status }}</span>
+      </div>
+    </div>
+  </div>
+  <div ng-if="vm.showComparison" class="row">
+    <div class="col-md-12">
+      <card-comparison-panel selected-cards="vm.selectedCards" on-close="vm.closeComparison()"></card-comparison-panel>
+    </div>
+  </div>
+</div>

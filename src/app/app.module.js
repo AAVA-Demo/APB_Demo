@@ -1,4 +1,9 @@
 (function() {
   'use strict';
-  angular.module('creditCardApp', ['ngRoute', 'ngResource', 'chart.js', 'dashboardModule', 'analyticsModule', 'creditCardModule']);
+  angular.module('creditCardApp', [
+    'ngRoute',
+    'dashboard.financialModule',
+    'creditCard.managementModule',
+    'analytics.categoryModule'
+  ]);
 })();

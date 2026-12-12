@@ -1,0 +1,56 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>Spending Analytics</h2>
+    <p class="text-muted">Analyze your spending patterns by category</p>
+  </div>
+</div>
+<div ng-if="vm.loading" class="row">
+  <div class="col-md-12 text-center">
+    <p>Loading analytics...</p>
+  </div>
+</div>
+<div ng-if="vm.error" class="row">
+  <div class="col-md-12">
+    <div class="alert alert-danger">{{ vm.error }}</div>
+  </div>
+</div>
+<div ng-if="!vm.loading && !vm.error">
+  <div class="row">
+    <div class="col-md-12">
+      <category-filter on-filter="vm.updateFilter(filterCriteria)"></category-filter>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-6">
+      <category-spending-chart category-data="vm.categoryData"></category-spending-chart>
+    </div>
+    <div class="col-md-6">
+      <monthly-trend-chart trend-data="vm.monthlyTrends"></monthly-trend-chart>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-12">
+      <div class="chart-container">
+        <h4>Category Breakdown</h4>
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Total Amount</th>
+              <th>Transactions</th>
+              <th>Percentage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="cat in vm.categoryData">
+              <td><span class="label" style="background-color: {{ cat.color }}">{{ cat.category }}</span></td>
+              <td>₹{{ cat.totalAmount | number:0 }}</td>
+              <td>{{ cat.transactionCount }}</td>
+              <td>{{ cat.percentage }}%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
