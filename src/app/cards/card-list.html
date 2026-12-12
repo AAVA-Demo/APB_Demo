@@ -1,0 +1,51 @@
+<div class="row">
+<div class="col-md-12">
+<h2>My Credit Cards</h2>
+<div ng-if="loading" class="text-center">
+<p>Loading your cards...</p>
+</div>
+<div ng-if="error" class="alert alert-danger">
+{{error}}
+</div>
+<div ng-if="!loading && !error">
+<div class="row">
+<div class="col-sm-6 col-md-4" ng-repeat="card in cards track by card.cardId">
+<card-tile card="card" on-select="selectCard(card)"></card-tile>
+<label><input type="checkbox" ng-change="toggleCardSelection(card)" ng-model="card.selected"> Select for comparison</label>
+</div>
+</div>
+<div class="row" ng-if="selectedCards.length>=2">
+<div class="col-md-12">
+<button class="btn btn-primary" ng-click="compareCards()">Compare Selected Cards</button>
+</div>
+</div>
+<div class="row" ng-if="showComparison">
+<div class="col-md-12">
+<h3>Card Comparison</h3>
+<table class="table table-bordered comparison-table">
+<thead>
+<tr>
+<th>Card</th>
+<th>Credit Limit</th>
+<th>Balance</th>
+<th>Available Credit</th>
+<th>Usage %</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="card in comparisonData">
+<td>{{card.cardType}} ****{{card.cardNumber.slice(-4)}}</td>
+<td>{{card.creditLimit | currency}}</td>
+<td>{{card.currentBalance | currency}}</td>
+<td>{{card.availableCredit | currency}}</td>
+<td>{{card.usagePercentage}}%</td>
+<td>{{card.status}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
