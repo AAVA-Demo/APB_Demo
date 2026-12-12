@@ -1,0 +1,37 @@
+<div class="row">
+<div class="col-xs-12">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="alert alert-info">Loading cards...</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-xs-12">
+<div class="card-item" ng-repeat="card in vm.cards">
+<div class="row">
+<div class="col-xs-12 col-sm-6">
+<h4>{{card.cardType}}</h4>
+<p class="card-number">{{card.cardNumber | cardMask}}</p>
+<p><strong>Card Holder:</strong> {{card.cardHolderName}}</p>
+<p><strong>Expires:</strong> {{card.expiryDate}}</p>
+<p><strong>Status:</strong> <span class="label" ng-class="{'label-success':card.status==='Active','label-danger':card.status==='Blocked','label-warning':card.status==='Expired'}">{{card.status}}</span></p>
+</div>
+<div class="col-xs-12 col-sm-6">
+<p><strong>Credit Limit:</strong> {{card.creditLimit | currency}}</p>
+<p><strong>Available Credit:</strong> {{card.availableCredit | currency}}</p>
+<p><strong>Outstanding:</strong> {{card.outstandingAmount | currency}}</p>
+<p><strong>Monthly Spend:</strong> {{card.monthlySpend | currency}}</p>
+<p><strong>Utilization:</strong> {{card.utilizationPercent}}%</p>
+<div class="utilization-bar">
+<div class="utilization-fill" ng-style="{width:card.utilizationPercent+'%'}"></div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-xs-12">
+<a href="#/cards/{{card.cardId}}" class="btn btn-primary btn-sm">View Details</a>
+</div>
+</div>
+</div>
+</div>
+</div>

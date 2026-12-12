@@ -1,0 +1,41 @@
+<div class="row">
+<div class="col-xs-12">
+<h2>Transaction List</h2>
+<div ng-if="vm.loading" class="alert alert-info">Loading transactions...</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-xs-12">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h4>Transactions <span ng-if="vm.selectedCategory">(Filtered by: {{vm.selectedCategory}})</span></h4>
+<button class="btn btn-sm btn-default" ng-if="vm.selectedCategory" ng-click="vm.filterByCategory(null)">Clear Filter</button>
+</div>
+<div class="panel-body">
+<div class="transaction-item" ng-repeat="txn in vm.filteredTransactions">
+<div class="row">
+<div class="col-xs-12 col-sm-6">
+<strong>{{txn.merchantName}}</strong>
+<span class="category-badge" style="background:#5bc0de;color:#fff;">{{txn.category}}</span>
+<p class="text-muted">{{txn.transactionDate | date:'medium'}}</p>
+<p>{{txn.description}}</p>
+</div>
+<div class="col-xs-12 col-sm-3">
+<p><strong>Amount:</strong> {{txn.amount | currency}}</p>
+<p><strong>Currency:</strong> {{txn.currency}}</p>
+</div>
+<div class="col-xs-12 col-sm-3">
+<p><strong>Status:</strong> <span class="label" ng-class="{'label-success':txn.status==='Posted','label-warning':txn.status==='Pending','label-danger':txn.status==='Reversed'}">{{txn.status}}</span></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-xs-12">
+<a href="#/analytics" class="btn btn-default">← Back to Analytics</a>
+</div>
+</div>
