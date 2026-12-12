@@ -1,0 +1,68 @@
+<div ng-controller="CardManagementController as vm">
+  <h2>My Credit Cards</h2>
+  <div ng-if="vm.loading && !vm.selectedCard" class="text-center">
+    <p>Loading cards...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error && !vm.selectedCard" class="row">
+    <div class="col-md-4 col-sm-6 col-xs-12" ng-repeat="card in vm.cards track by card.cardId">
+      <div class="card-item" ng-click="vm.selectCard(card)">
+        <h4>{{card.cardType}}</h4>
+        <p><strong>{{card.cardNumber}}</strong></p>
+        <p>Credit Limit: ₹{{card.creditLimit | number:0}}</p>
+        <p>Available: ₹{{card.availableCredit | number:0}}</p>
+        <p>Outstanding: ₹{{card.outstandingAmount | number:0}}</p>
+        <p><small>Expires: {{card.expiryDate}}</small></p>
+      </div>
+    </div>
+  </div>
+  <div ng-if="vm.selectedCard">
+    <button class="btn btn-default" ng-click="vm.selectedCard = null; vm.selectedCardDetails = null;">← Back to All Cards</button>
+    <div class="row" style="margin-top: 20px;">
+      <div class="col-md-6">
+        <div class="kpi-card">
+          <h3>{{vm.selectedCard.cardType}} - {{vm.selectedCard.cardNumber}}</h3>
+          <p><strong>Card Holder:</strong> {{vm.selectedCard.cardHolderName}}</p>
+          <p><strong>Credit Limit:</strong> ₹{{vm.selectedCard.creditLimit | number:0}}</p>
+          <p><strong>Available Credit:</strong> ₹{{vm.selectedCard.availableCredit | number:0}}</p>
+          <p><strong>Outstanding Amount:</strong> ₹{{vm.selectedCard.outstandingAmount | number:0}}</p>
+          <p><strong>Expiry Date:</strong> {{vm.selectedCard.expiryDate}}</p>
+        </div>
+      </div>
+      <div class="col-md-6" ng-if="vm.selectedCardDetails">
+        <div class="kpi-card">
+          <h4>Spend Analysis</h4>
+          <p><strong>Current Month Spend:</strong> ₹{{vm.selectedCardDetails.currentMonthSpend | number:0}}</p>
+          <p><strong>Last Month Spend:</strong> ₹{{vm.selectedCardDetails.lastMonthSpend | number:0}}</p>
+          <p><strong>Total Transactions:</strong> {{vm.selectedCardDetails.transactionCount}}</p>
+          <p><strong>Top Category:</strong> {{vm.selectedCardDetails.topCategory}}</p>
+        </div>
+      </div>
+    </div>
+    <div class="row" style="margin-top: 20px;" ng-if="vm.selectedCardDetails">
+      <div class="col-md-12">
+        <div class="kpi-card">
+          <h4>Recent Transactions</h4>
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Merchant</th>
+                <th>Category</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="txn in vm.selectedCardDetails.transactions | orderBy:'-transactionDate' | limitTo:10">
+                <td>{{txn.transactionDate | date:'MMM dd, yyyy'}}</td>
+                <td>{{txn.merchantName}}</td>
+                <td>{{txn.category}}</td>
+                <td>₹{{txn.amount | number:0}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
