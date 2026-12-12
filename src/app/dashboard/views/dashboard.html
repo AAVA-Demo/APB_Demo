@@ -1,0 +1,85 @@
+<div class="dashboard-container">
+<div class="page-header">
+<h2>Credit Card Dashboard <button class="btn btn-sm btn-default" ng-click="vm.refresh()" ng-disabled="vm.loading"><span class="glyphicon glyphicon-refresh"></span> Refresh</button>
+<button class="btn btn-sm" ng-class="vm.autoRefresh ? 'btn-success' : 'btn-default'" ng-click="vm.toggleAutoRefresh()"><span class="glyphicon glyphicon-time"></span> Auto-Refresh</button></h2>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<p><span class="glyphicon glyphicon-refresh spinning"></span> Loading dashboard...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+<strong>Error:</strong> {{vm.error}}
+</div>
+<div ng-if="!vm.loading && vm.kpis">
+<div class="row kpi-cards">
+<div class="col-xs-12 col-sm-6 col-md-3">
+<div class="panel panel-primary">
+<div class="panel-heading">Monthly Spend</div>
+<div class="panel-body">
+<h3>${{vm.kpis.totalMonthlySpend | number:2}}</h3>
+</div>
+</div>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<div class="panel panel-info">
+<div class="panel-heading">Total Credit Limit</div>
+<div class="panel-body">
+<h3>${{vm.kpis.totalCreditLimit | number:2}}</h3>
+</div>
+</div>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<div class="panel panel-success">
+<div class="panel-heading">Available Credit</div>
+<div class="panel-body">
+<h3>${{vm.kpis.totalAvailableCredit | number:2}}</h3>
+</div>
+</div>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<div class="panel panel-warning">
+<div class="panel-heading">Outstanding Amount</div>
+<div class="panel-body">
+<h3>${{vm.kpis.totalOutstanding | number:2}}</h3>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-xs-12">
+<div class="panel panel-default">
+<div class="panel-heading"><h4>Your Credit Cards</h4></div>
+<div class="panel-body">
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+<thead>
+<tr>
+<th>Card Name</th>
+<th>Card Number</th>
+<th>Credit Limit</th>
+<th>Available Credit</th>
+<th>Outstanding</th>
+<th>Monthly Spend</th>
+<th>Due Date</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="card in vm.kpis.cards">
+<td>{{card.cardName}}</td>
+<td>{{card.cardNumber}}</td>
+<td>${{card.creditLimit | number:2}}</td>
+<td>${{card.availableCredit | number:2}}</td>
+<td>${{card.outstandingAmount | number:2}}</td>
+<td>${{card.monthlySpend | number:2}}</td>
+<td>{{card.dueDate | date:'MMM dd, yyyy'}}</td>
+<td><span class="label" ng-class="card.status === 'Active' ? 'label-success' : 'label-danger'">{{card.status}}</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
