@@ -1,0 +1,15 @@
+<div ng-if="vm.loading" class="text-center"><p>Loading analytics...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="vm.trendData">
+<h2>Monthly Spend Trends</h2>
+<div class="form-inline" style="margin-bottom:20px">
+<label>Filter by Card:</label>
+<select class="form-control" ng-model="vm.selectedCard" ng-change="vm.filterByCard(vm.selectedCard)">
+<option value="all">All Cards</option>
+<option ng-repeat="(cardId, spend) in vm.trendData.cardBreakdown[vm.trendData.months[0]]" value="{{cardId}}">Card {{cardId}}</option>
+</select>
+</div>
+<div class="chart-container">
+<trend-chart data="vm.trendData" selected-card="vm.selectedCard"></trend-chart>
+</div>
+</div>

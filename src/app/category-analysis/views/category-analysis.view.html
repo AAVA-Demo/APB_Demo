@@ -1,0 +1,27 @@
+<div ng-if="vm.loading" class="text-center"><p>Loading category analysis...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="vm.categoryData">
+<h2>Category-wise Spending Analysis</h2>
+<div class="row">
+<div class="col-xs-12 col-md-6">
+<div class="chart-container">
+<category-chart data="vm.categoryData" on-select="vm.selectCategory(category)"></category-chart>
+</div>
+</div>
+<div class="col-xs-12 col-md-6">
+<h3>Category Breakdown</h3>
+<div class="list-group">
+<div class="list-group-item category-item" ng-repeat="cat in vm.categoryData" ng-click="vm.selectCategory(cat)">
+<h4 class="list-group-item-heading">{{cat.categoryName}}</h4>
+<p class="list-group-item-text"><strong>Amount:</strong> {{cat.totalAmount | currency}} <strong>Transactions:</strong> {{cat.transactionCount}} <strong>Percentage:</strong> {{cat.percentage | number:1}}%</p>
+</div>
+</div>
+<div ng-if="vm.selectedCategory" class="alert alert-info" style="margin-top:20px">
+<h4>Selected: {{vm.selectedCategory.categoryName}}</h4>
+<p>Total Spend: {{vm.selectedCategory.totalAmount | currency}}</p>
+<p>Transactions: {{vm.selectedCategory.transactionCount}}</p>
+<p>Percentage of Total: {{vm.selectedCategory.percentage | number:1}}%</p>
+</div>
+</div>
+</div>
+</div>

@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('dashboard').service('DashboardService',['KPIAggregationFactory','$q',function(KPIAggregationFactory,$q){var self=this;self.getKPIs=function(){return KPIAggregationFactory.aggregateCardData().then(function(kpis){return kpis;},function(error){return $q.reject(error);});};}]);})();
