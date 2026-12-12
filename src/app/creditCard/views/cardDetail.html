@@ -1,0 +1,38 @@
+<div class="row">
+<div class="col-md-12">
+<a href="#!/cards" class="btn btn-default"><span class="glyphicon glyphicon-arrow-left"></span> Back to Cards</a>
+<h2>Card Details</h2>
+<div ng-if="vm.loading" class="alert alert-info">Loading card details...</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error&&vm.card" class="panel panel-info">
+<div class="panel-heading">
+<h3 class="panel-title">{{vm.card.cardType}} - {{vm.card.cardNumber}}</h3>
+</div>
+<div class="panel-body">
+<div class="row">
+<div class="col-md-6">
+<h4>Card Information</h4>
+<p><strong>Card Holder Name:</strong> {{vm.card.cardHolderName}}</p>
+<p><strong>Card Type:</strong> {{vm.card.cardType}}</p>
+<p><strong>Card Number:</strong> {{vm.card.cardNumber}}</p>
+<p><strong>Expiry Date:</strong> {{vm.card.expiryDate}}</p>
+<p><strong>Status:</strong> <span class="label" ng-class="{'label-success':vm.card.status==='Active','label-danger':vm.card.status!=='Active'}">{{vm.card.status}}</span></p>
+</div>
+<div class="col-md-6">
+<h4>Financial Summary</h4>
+<p><strong>Credit Limit:</strong> ${{vm.card.creditLimit|number:2}}</p>
+<p><strong>Available Credit:</strong> ${{vm.card.availableCredit|number:2}}</p>
+<p><strong>Outstanding Balance:</strong> ${{vm.card.outstandingBalance|number:2}}</p>
+<p><strong>Monthly Spend:</strong> ${{vm.card.monthlySpend|number:2}}</p>
+<div class="progress">
+<div class="progress-bar" role="progressbar" ng-style="{width:(vm.card.outstandingBalance/vm.card.creditLimit*100)+'%'}" aria-valuenow="{{vm.card.outstandingBalance}}" aria-valuemin="0" aria-valuemax="{{vm.card.creditLimit}}">
+{{(vm.card.outstandingBalance/vm.card.creditLimit*100)|number:1}}% Utilized
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

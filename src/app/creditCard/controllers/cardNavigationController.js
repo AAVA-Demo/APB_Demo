@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardModule').controller('CardNavigationController',['$state','CardDataFactory',function($state,CardDataFactory){var vm=this;vm.navigateToCard=function(cardId){$state.go('cardDetail',{cardId:cardId});};}]);})();
