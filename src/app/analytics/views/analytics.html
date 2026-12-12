@@ -1,0 +1,42 @@
+<div class="analytics">
+<div class="row">
+<div class="col-xs-12">
+<h2>Spending Analytics and Insights</h2>
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading analytics data...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading&&!vm.error" class="row">
+<div class="col-xs-12 col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading">Monthly Spend Trends</div>
+<div class="panel-body">
+<chart-directive data="vm.analyticsData.monthlyTrends" type="line"></chart-directive>
+</div>
+</div>
+</div>
+<div class="col-xs-12 col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading">Category-Wise Spending Breakdown</div>
+<div class="panel-body">
+<chart-directive data="vm.analyticsData.categoryBreakdown" type="pie"></chart-directive>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="!vm.loading&&!vm.error" class="row">
+<div class="col-xs-12">
+<div class="panel panel-info">
+<div class="panel-heading">Spending Summary</div>
+<div class="panel-body">
+<p><strong>Total Transactions:</strong> {{vm.analyticsData.totalTransactions}}</p>
+<p><strong>Date Range:</strong> {{vm.analyticsData.dateRange.start|date:'shortDate'}} to {{vm.analyticsData.dateRange.end|date:'shortDate'}}</p>
+</div>
+</div>
+</div>
+</div>
+</div>

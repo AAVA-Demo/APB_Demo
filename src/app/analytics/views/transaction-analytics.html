@@ -1,0 +1,66 @@
+<div class="transaction-analytics">
+<div class="row">
+<div class="col-xs-12">
+<h2>Transaction Analytics and Spending Insights</h2>
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading transaction analytics...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading&&!vm.error" class="row">
+<div class="col-xs-12 col-md-6">
+<div class="panel panel-primary">
+<div class="panel-heading">Monthly Spend Trends</div>
+<div class="panel-body">
+<spending-chart-directive data="vm.analyticsData.monthlyTrends" type="line"></spending-chart-directive>
+</div>
+</div>
+</div>
+<div class="col-xs-12 col-md-6">
+<div class="panel panel-success">
+<div class="panel-heading">Category-Wise Breakdown</div>
+<div class="panel-body">
+<spending-chart-directive data="vm.analyticsData.categoryBreakdown" type="pie" on-drill-down="vm.filterByCategory(category)"></spending-chart-directive>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="!vm.loading&&!vm.error" class="row">
+<div class="col-xs-12">
+<div class="panel panel-info">
+<div class="panel-heading">Transaction History <span ng-if="vm.selectedCategory">(Filtered by: {{vm.selectedCategory}})</span></div>
+<div class="panel-body">
+<button class="btn btn-sm btn-default" ng-click="vm.filterByCategory(null)" ng-if="vm.selectedCategory">Clear Filter</button>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Date</th>
+<th>Category</th>
+<th>Merchant</th>
+<th>Amount</th>
+<th>Card</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="txn in vm.filteredTransactions track by txn.transactionId">
+<td>{{txn.transactionDate|date:'short'}}</td>
+<td>{{txn.category}}</td>
+<td>{{txn.merchant}}</td>
+<td>${{txn.amount|number:2}}</td>
+<td>****{{txn.cardLast4}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="!vm.loading&&!vm.error" class="row">
+<div class="col-xs-12">
+<p class="text-muted">Total Spend: ${{vm.analyticsData.totalSpend|number:2}} | Average Transaction: ${{vm.analyticsData.averageTransaction|number:2}}</p>
+</div>
+</div>
+</div>

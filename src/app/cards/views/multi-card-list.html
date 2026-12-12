@@ -1,0 +1,42 @@
+<div class="multi-card-list">
+<div class="row">
+<div class="col-xs-12">
+<h2>Multiple Credit Card Management</h2>
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading credit cards...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading&&!vm.error" class="row">
+<div class="col-xs-12">
+<div class="panel panel-info">
+<div class="panel-heading">Portfolio Summary</div>
+<div class="panel-body">
+<p><strong>Total Cards:</strong> {{vm.cardList.length}}</p>
+<p><strong>Aggregated Credit Limit:</strong> ${{vm.aggregatedLimits|number:2}}</p>
+<p><strong>Aggregated Balance:</strong> ${{vm.aggregatedBalance|number:2}}</p>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="!vm.loading&&!vm.error" class="row">
+<div class="col-xs-12 col-sm-6 col-lg-3" ng-repeat="card in vm.cardList track by card.cardId">
+<div class="panel panel-default card-panel" ng-click="vm.viewCardDetails(card.cardId)" style="cursor:pointer;">
+<div class="panel-heading">
+<strong>{{card.cardType}}</strong>
+</div>
+<div class="panel-body">
+<p><strong>Card:</strong> {{card.cardNumber}}</p>
+<p><strong>Issuer:</strong> {{card.issuer}}</p>
+<p><strong>Limit:</strong> ${{card.creditLimit|number:2}}</p>
+<p><strong>Balance:</strong> ${{card.currentBalance|number:2}}</p>
+<p><strong>Available:</strong> ${{card.availableCredit|number:2}}</p>
+<p><strong>Status:</strong> <span class="label" ng-class="{'label-success':card.status==='Active','label-danger':card.status==='Blocked','label-default':card.status==='Inactive'}">{{card.status}}</span></p>
+</div>
+</div>
+</div>
+</div>
+</div>
