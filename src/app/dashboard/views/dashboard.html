@@ -1,0 +1,28 @@
+<div ng-controller="DashboardController as vm">
+<div ng-if="vm.loading" class="text-center"><h3>Loading dashboard...</h3></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && vm.kpis">
+<div class="row">
+<div class="col-xs-12 col-sm-6 col-md-3">
+<kpi-card title="'Monthly Spend'" value="vm.kpis.monthlySpend" format="'currency'"></kpi-card>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<kpi-card title="'Total Credit Limit'" value="vm.kpis.totalCreditLimit" format="'currency'"></kpi-card>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<kpi-card title="'Available Credit'" value="vm.kpis.availableCredit" format="'currency'"></kpi-card>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<kpi-card title="'Outstanding Amount'" value="vm.kpis.outstandingAmount" format="'currency'"></kpi-card>
+</div>
+</div>
+<div class="row">
+<div class="col-xs-12">
+<card-list cards="vm.cards"></card-list>
+</div>
+</div>
+<div class="text-muted text-center" style="margin-top:20px">
+<small>Last updated: {{vm.kpis.lastUpdated | date:'medium'}}</small>
+</div>
+</div>
+</div>

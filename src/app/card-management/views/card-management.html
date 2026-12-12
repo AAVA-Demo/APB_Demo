@@ -1,0 +1,17 @@
+<div ng-controller="CardManagementController as vm">
+<div ng-if="vm.loading" class="text-center"><h3>Loading cards...</h3></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading" class="row">
+<div class="col-xs-12 col-md-4">
+<h3>Your Cards ({{vm.cards.length}})</h3>
+<div class="card-item" ng-repeat="card in vm.cards track by card.cardId" ng-class="{active:vm.selectedCard.cardId===card.cardId}" ng-click="vm.selectCard(card.cardId)">
+<div><strong>{{card.cardType}}</strong></div>
+<div class="card-number">{{card.cardNumber}}</div>
+<div style="margin-top:5px"><small>Exp: {{card.expiryDate}}</small></div>
+</div>
+</div>
+<div class="col-xs-12 col-md-8">
+<card-details card="vm.selectedCard" spend="vm.selectedCardSpend"></card-details>
+</div>
+</div>
+</div>

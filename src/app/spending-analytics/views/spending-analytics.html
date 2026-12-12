@@ -1,0 +1,45 @@
+<div ng-controller="SpendingAnalyticsController as vm">
+<div ng-if="vm.loading" class="text-center"><h3>Loading analytics...</h3></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading">
+<div class="row">
+<div class="col-xs-12 col-md-6">
+<div class="chart-container">
+<h3>Category-Wise Spending</h3>
+<chart-visualizer data="vm.categorySpending" type="'category'" on-click="vm.onCategoryClick"></chart-visualizer>
+</div>
+</div>
+<div class="col-xs-12 col-md-6">
+<div class="chart-container">
+<h3>Monthly Spend Trends</h3>
+<chart-visualizer data="vm.monthlyTrends" type="'monthly'"></chart-visualizer>
+</div>
+</div>
+</div>
+<div class="row" ng-if="vm.selectedCategory">
+<div class="col-xs-12">
+<div class="alert alert-info">
+<h4>Selected Category: {{vm.selectedCategory.category}}</h4>
+<p><strong>Total Amount:</strong> ₹{{vm.selectedCategory.totalAmount.toLocaleString()}}</p>
+<p><strong>Transactions:</strong> {{vm.selectedCategory.transactionCount}}</p>
+<p><strong>Percentage:</strong> {{vm.selectedCategory.percentage.toFixed(1)}}%</p>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-xs-12">
+<h3>Detailed Category Breakdown</h3>
+<div class="category-item" ng-repeat="cat in vm.categorySpending" ng-click="vm.onCategoryClick(cat)">
+<div class="row">
+<div class="col-xs-6"><strong>{{cat.category}}</strong></div>
+<div class="col-xs-3 text-right">₹{{cat.totalAmount.toLocaleString()}}</div>
+<div class="col-xs-3 text-right">{{cat.percentage.toFixed(1)}}%</div>
+</div>
+<div class="progress" style="margin-top:5px">
+<div class="progress-bar" ng-style="{width:cat.percentage+\'%\'}"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
