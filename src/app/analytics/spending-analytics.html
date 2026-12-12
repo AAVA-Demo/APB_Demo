@@ -1,0 +1,44 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>Spending Analytics</h2>
+  </div>
+</div>
+<div class="row">
+  <div class="col-md-6">
+    <div class="chart-container">
+      <h3>Category-wise Spending</h3>
+      <category-chart chart-data="vm.categoryData"></category-chart>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="chart-container">
+      <h3>Monthly Spend Trends</h3>
+      <trend-chart chart-data="vm.trendData"></trend-chart>
+    </div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-md-12">
+    <div class="chart-container">
+      <h3>Category Breakdown</h3>
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Total Spend</th>
+            <th>Transactions</th>
+            <th>% of Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="cat in vm.categoryBreakdown">
+            <td>{{cat.category}}</td>
+            <td>${{cat.totalSpend.toFixed(2)}}</td>
+            <td>{{cat.transactionCount}}</td>
+            <td>{{cat.percentageOfTotal}}%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

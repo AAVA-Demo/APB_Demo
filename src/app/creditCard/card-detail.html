@@ -1,0 +1,55 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>{{vm.card.cardName}}</h2>
+    <p class="text-muted">{{vm.card.cardNumber}} | {{vm.card.bankName}}</p>
+  </div>
+</div>
+<div class="row">
+  <div class="col-md-3">
+    <div class="kpi-card">
+      <h3>Credit Limit</h3>
+      <div class="value">${{vm.card.creditLimit.toFixed(2)}}</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="kpi-card">
+      <h3>Available Credit</h3>
+      <div class="value">${{vm.card.availableCredit.toFixed(2)}}</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="kpi-card">
+      <h3>Outstanding</h3>
+      <div class="value">${{vm.card.outstandingAmount.toFixed(2)}}</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="kpi-card">
+      <h3>Utilization</h3>
+      <div class="value">{{vm.card.utilizationPercent}}%</div>
+    </div>
+  </div>
+</div>
+<div class="row" ng-if="vm.analytics">
+  <div class="col-md-12">
+    <div class="chart-container">
+      <h3>Spending by Category</h3>
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Total Spend</th>
+            <th>Transactions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="cat in vm.analytics.categoryBreakdown">
+            <td>{{cat.category}}</td>
+            <td>${{cat.totalSpend.toFixed(2)}}</td>
+            <td>{{cat.transactionCount}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

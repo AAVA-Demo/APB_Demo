@@ -1,0 +1,36 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>My Credit Cards</h2>
+    <p class="text-muted">Manage and monitor all your credit cards</p>
+  </div>
+</div>
+<div class="row">
+  <div class="col-md-4" ng-repeat="card in vm.cards">
+    <card-tile card="card" on-select="vm.selectCard(card)"></card-tile>
+  </div>
+</div>
+<div class="row" ng-if="vm.selectedCards.length > 1">
+  <div class="col-md-12">
+    <div class="comparison-table">
+      <h3>Card Comparison</h3>
+      <button class="btn btn-primary" ng-click="vm.compareCards()">Compare Selected Cards</button>
+      <div ng-if="vm.comparisonData">
+        <h4>Comparison Metrics</h4>
+        <table class="table table-bordered">
+          <tr>
+            <th>Total Credit Limit</th>
+            <td>${{vm.comparisonData.comparisonMetrics.totalCreditLimit.toFixed(2)}}</td>
+          </tr>
+          <tr>
+            <th>Total Outstanding</th>
+            <td>${{vm.comparisonData.comparisonMetrics.totalOutstanding.toFixed(2)}}</td>
+          </tr>
+          <tr>
+            <th>Average Utilization</th>
+            <td>{{vm.comparisonData.comparisonMetrics.averageUtilization}}%</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
