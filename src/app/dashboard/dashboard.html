@@ -1,0 +1,56 @@
+<div class="dashboard-container">
+<h2>Credit Card Dashboard</h2>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading dashboard...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{ vm.error }}
+</div>
+<div ng-if="!vm.loading && vm.kpiSummary" class="row">
+<div class="col-xs-12 col-sm-6 col-md-3">
+<div class="panel panel-primary">
+<div class="panel-heading">
+<h4>Monthly Spend</h4>
+</div>
+<div class="panel-body">
+<h3>{{ vm.kpiSummary.monthlySpend | currency }}</h3>
+</div>
+</div>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<div class="panel panel-success">
+<div class="panel-heading">
+<h4>Total Credit Limit</h4>
+</div>
+<div class="panel-body">
+<h3>{{ vm.kpiSummary.totalCreditLimit | currency }}</h3>
+</div>
+</div>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<div class="panel panel-info">
+<div class="panel-heading">
+<h4>Available Credit</h4>
+</div>
+<div class="panel-body">
+<h3>{{ vm.kpiSummary.totalAvailableCredit | currency }}</h3>
+</div>
+</div>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<div class="panel panel-warning">
+<div class="panel-heading">
+<h4>Outstanding Amount</h4>
+</div>
+<div class="panel-body">
+<h3>{{ vm.kpiSummary.totalOutstanding | currency }}</h3>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="!vm.loading && vm.kpiSummary" class="row">
+<div class="col-xs-12">
+<p class="text-muted">Last updated: {{ vm.kpiSummary.lastUpdated | date:'medium' }}</p>
+</div>
+</div>
+</div>

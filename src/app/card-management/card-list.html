@@ -1,0 +1,50 @@
+<div class="card-management-container">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading cards...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{ vm.error }}
+</div>
+<div ng-if="!vm.loading && vm.cards.length === 0" class="alert alert-info">
+No credit cards found.
+</div>
+<div ng-if="!vm.loading && vm.cards.length > 0" class="row">
+<div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.cards">
+<card-item card="card" on-select="vm.selectCard(card)"></card-item>
+</div>
+</div>
+<div ng-if="vm.selectedCard" class="row" style="margin-top: 30px;">
+<div class="col-xs-12">
+<h3>Card Details: {{ vm.selectedCard.maskedNumber }}</h3>
+<div class="panel panel-default">
+<div class="panel-body">
+<p><strong>Card Holder:</strong> {{ vm.selectedCard.cardHolderName }}</p>
+<p><strong>Bank:</strong> {{ vm.selectedCard.bankName }}</p>
+<p><strong>Type:</strong> {{ vm.selectedCard.cardType }}</p>
+<p><strong>Credit Limit:</strong> {{ vm.selectedCard.creditLimit | currency }}</p>
+<p><strong>Available Credit:</strong> {{ vm.selectedCard.availableCredit | currency }}</p>
+<p><strong>Outstanding:</strong> {{ vm.selectedCard.outstandingAmount | currency }}</p>
+<p><strong>Status:</strong> {{ vm.selectedCard.status }}</p>
+<p><strong>Expiry:</strong> {{ vm.selectedCard.expiryDate }}</p>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="vm.selectedCardAnalysis" class="row">
+<div class="col-xs-12">
+<h4>Spend Analysis</h4>
+<div class="panel panel-info">
+<div class="panel-body">
+<p><strong>Monthly Spend:</strong> {{ vm.selectedCardAnalysis.monthlySpend | currency }}</p>
+<p><strong>Category Breakdown:</strong></p>
+<ul>
+<li ng-repeat="(category, amount) in vm.selectedCardAnalysis.categoryBreakdown">
+{{ category }}: {{ amount | currency }}
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>

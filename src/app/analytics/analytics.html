@@ -1,0 +1,67 @@
+<div class="analytics-container">
+<h2>Spending Analytics</h2>
+<div class="btn-group" role="group" style="margin-bottom: 20px;">
+<button type="button" class="btn btn-default" ng-class="{active: vm.activeView === 'category'}" ng-click="vm.showCategoryView()">Category-wise</button>
+<button type="button" class="btn btn-default" ng-class="{active: vm.activeView === 'trends'}" ng-click="vm.loadMonthlyTrends()">Monthly Trends</button>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading analytics...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{ vm.error }}
+</div>
+<div ng-if="!vm.loading && vm.activeView === 'category' && vm.categoryData.length > 0">
+<h3>Category-wise Spending</h3>
+<div class="row">
+<div class="col-xs-12 col-md-6">
+<chart-directive chart-data="vm.categoryData" chart-type="pie"></chart-directive>
+</div>
+<div class="col-xs-12 col-md-6">
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Amount</th>
+<th>Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.categoryData">
+<td>{{ cat.category }}</td>
+<td>{{ cat.totalAmount | currency }}</td>
+<td>{{ cat.percentage | number:2 }}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div ng-if="!vm.loading && vm.activeView === 'trends' && vm.monthlyTrends.length > 0">
+<h3>Monthly Spend Trends</h3>
+<div class="row">
+<div class="col-xs-12">
+<chart-directive chart-data="vm.monthlyTrends" chart-type="line"></chart-directive>
+</div>
+</div>
+<div class="row" style="margin-top: 20px;">
+<div class="col-xs-12">
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Month</th>
+<th>Year</th>
+<th>Total Spend</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="trend in vm.monthlyTrends">
+<td>{{ trend.month }}</td>
+<td>{{ trend.year }}</td>
+<td>{{ trend.totalSpend | currency }}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
