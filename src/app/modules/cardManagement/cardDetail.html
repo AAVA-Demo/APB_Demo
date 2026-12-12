@@ -1,0 +1,48 @@
+<div class="card-detail-container">
+  <div class="page-header">
+    <a href="#!/cards" class="btn btn-default"><i class="glyphicon glyphicon-arrow-left"></i> Back to Cards</a>
+    <h1>Card Details</h1>
+  </div>
+  <div ng-if="vm.loading" class="text-center">
+    <i class="glyphicon glyphicon-refresh spinning"></i> Loading card details...
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error && card" class="panel panel-primary">
+    <div class="panel-heading">
+      <h3>{{card.cardType}} - {{card.bankName}}</h3>
+    </div>
+    <div class="panel-body">
+      <div class="row">
+        <div class="col-md-6">
+          <h4>Card Information</h4>
+          <table class="table table-bordered">
+            <tr><td><strong>Card Holder:</strong></td><td>{{card.cardHolderName}}</td></tr>
+            <tr><td><strong>Card Number:</strong></td><td>****{{card.cardNumber.slice(-4)}}</td></tr>
+            <tr><td><strong>Card Type:</strong></td><td>{{card.cardType}}</td></tr>
+            <tr><td><strong>Bank:</strong></td><td>{{card.bankName}}</td></tr>
+          </table>
+        </div>
+        <div class="col-md-6">
+          <h4>Financial Summary</h4>
+          <table class="table table-bordered">
+            <tr><td><strong>Credit Limit:</strong></td><td>${{card.creditLimit | number:2}}</td></tr>
+            <tr><td><strong>Current Balance:</strong></td><td>${{card.currentBalance | number:2}}</td></tr>
+            <tr><td><strong>Available Credit:</strong></td><td>${{card.availableCredit | number:2}}</td></tr>
+            <tr><td><strong>Utilization:</strong></td><td>{{card.utilizationPercent}}%</td></tr>
+            <tr><td><strong>Monthly Spend:</strong></td><td>${{card.monthlySpend | number:2}}</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-12">
+          <h4>Utilization Progress</h4>
+          <div class="progress" style="height: 30px;">
+            <div class="progress-bar" ng-class="{'progress-bar-success': card.utilizationPercent < 30, 'progress-bar-warning': card.utilizationPercent >= 30 && card.utilizationPercent < 70, 'progress-bar-danger': card.utilizationPercent >= 70}" role="progressbar" ng-style="{width: card.utilizationPercent + '%'}" aria-valuenow="{{card.utilizationPercent}}" aria-valuemin="0" aria-valuemax="100">
+              {{card.utilizationPercent}}%
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

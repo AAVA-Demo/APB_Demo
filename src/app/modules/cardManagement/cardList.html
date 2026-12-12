@@ -1,0 +1,18 @@
+<div class="card-list-container">
+  <div class="page-header">
+    <h1>My Credit Cards</h1>
+    <p class="text-muted">Manage and compare your credit card portfolio</p>
+  </div>
+  <div ng-if="vm.loading" class="text-center">
+    <i class="glyphicon glyphicon-refresh spinning"></i> Loading cards...
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error" class="row">
+    <div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in cards">
+      <card-item card="card" on-click="vm.selectCard(card)"></card-item>
+    </div>
+  </div>
+  <div ng-if="!vm.loading && cards.length === 0" class="alert alert-info">
+    No credit cards found. Please add a card to get started.
+  </div>
+</div>
