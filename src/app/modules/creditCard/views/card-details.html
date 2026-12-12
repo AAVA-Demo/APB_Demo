@@ -1,0 +1,62 @@
+<div class="card-details-container">
+  <div class="page-header">
+    <h1>Card Details
+      <a href="#!/cards" class="btn btn-sm btn-default pull-right">Back to Cards</a>
+    </h1>
+  </div>
+  <div class="alert alert-danger" ng-if="vm.error">
+    <strong>Error:</strong> {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && vm.card">
+    <div class="panel panel-primary">
+      <div class="panel-heading">
+        <h3>{{vm.card.cardType}} - {{vm.card.cardNumber}}</h3>
+      </div>
+      <div class="panel-body">
+        <div class="row">
+          <div class="col-md-6">
+            <p><strong>Card Holder:</strong> {{vm.card.cardHolderName}}</p>
+            <p><strong>Credit Limit:</strong> {{vm.card.creditLimit | currency}}</p>
+            <p><strong>Available Credit:</strong> {{vm.card.availableCredit | currency}}</p>
+          </div>
+          <div class="col-md-6">
+            <p><strong>Outstanding Amount:</strong> {{vm.card.outstandingAmount | currency}}</p>
+            <p><strong>Monthly Spend:</strong> {{vm.card.monthlySpend | currency}}</p>
+            <p><strong>Utilization:</strong> {{vm.getUtilizationPercentage()}}%</p>
+          </div>
+        </div>
+        <div class="progress">
+          <div class="progress-bar" role="progressbar" ng-style="{width: vm.getUtilizationPercentage() + '%'}" aria-valuenow="{{vm.getUtilizationPercentage()}}" aria-valuemin="0" aria-valuemax="100">
+            {{vm.getUtilizationPercentage()}}%
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="panel panel-default" ng-if="vm.monthlyTrends.length > 0">
+      <div class="panel-heading">
+        <h4>Monthly Spend Trends</h4>
+      </div>
+      <div class="panel-body">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th>Total Spend</th>
+              <th>Transactions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="trend in vm.monthlyTrends">
+              <td>{{trend.month}}</td>
+              <td>{{trend.totalSpend | currency}}</td>
+              <td>{{trend.transactionCount}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="text-center" ng-if="vm.loading">
+    <div class="spinner"><i class="glyphicon glyphicon-refresh spinning"></i> Loading card details...</div>
+  </div>
+</div>

@@ -1,0 +1,36 @@
+<div class="card-list-container">
+  <div class="page-header">
+    <h1>My Credit Cards
+      <button class="btn btn-sm btn-primary pull-right" ng-click="vm.refresh()" ng-disabled="vm.loading">
+        <span class="glyphicon glyphicon-refresh" ng-class="{'spinning': vm.loading}"></span> Refresh
+      </button>
+    </h1>
+  </div>
+  <div class="alert alert-danger" ng-if="vm.error">
+    <strong>Error:</strong> {{vm.error}}
+  </div>
+  <div class="row filter-controls" ng-if="!vm.loading">
+    <div class="col-md-6">
+      <input type="text" class="form-control" placeholder="Search cards..." ng-model="vm.searchText" ng-change="vm.filterCards()">
+    </div>
+    <div class="col-md-6">
+      <select class="form-control" ng-model="vm.selectedCardType" ng-change="vm.filterCards()">
+        <option value="">All Card Types</option>
+        <option value="Visa">Visa</option>
+        <option value="MasterCard">MasterCard</option>
+        <option value="Amex">American Express</option>
+      </select>
+    </div>
+  </div>
+  <div class="row" ng-if="!vm.loading">
+    <div class="col-md-4 col-sm-6" ng-repeat="card in vm.filteredCards track by card.cardId">
+      <card-tile card="card" on-select="vm.viewCardDetails(cardId)"></card-tile>
+    </div>
+  </div>
+  <div class="text-center" ng-if="vm.loading">
+    <div class="spinner"><i class="glyphicon glyphicon-refresh spinning"></i> Loading cards...</div>
+  </div>
+  <div class="alert alert-info" ng-if="!vm.loading && vm.filteredCards.length === 0">
+    No credit cards found.
+  </div>
+</div>

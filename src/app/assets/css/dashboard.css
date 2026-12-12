@@ -1,0 +1,79 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f5f5f5;
+}
+.navbar {
+  margin-bottom: 20px;
+}
+.kpi-widget {
+  margin-bottom: 20px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.kpi-widget:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+.kpi-widget .panel-body {
+  display: flex;
+  align-items: center;
+  padding: 20px;
+}
+.kpi-icon {
+  font-size: 48px;
+  margin-right: 20px;
+  color: #337ab7;
+}
+.kpi-content h4 {
+  margin: 0 0 10px 0;
+  color: #666;
+  font-size: 14px;
+}
+.kpi-content h2 {
+  margin: 0;
+  color: #333;
+  font-weight: bold;
+}
+.card-tile {
+  margin-bottom: 20px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.card-tile:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+.filter-controls {
+  margin-bottom: 20px;
+}
+.spinner {
+  font-size: 24px;
+  color: #337ab7;
+  padding: 50px;
+}
+.spinning {
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.chart-container {
+  height: 400px;
+  position: relative;
+}
+.page-header {
+  border-bottom: 2px solid #337ab7;
+  margin-bottom: 30px;
+}
+.table-hover tbody tr:hover {
+  background-color: #f0f8ff;
+}
+.progress {
+  height: 30px;
+  margin-top: 20px;
+}
+.progress-bar {
+  line-height: 30px;
+  font-size: 16px;
+}

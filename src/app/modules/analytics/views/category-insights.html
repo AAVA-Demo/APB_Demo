@@ -1,0 +1,54 @@
+<div class="insights-container">
+  <div class="page-header">
+    <h1>Category-wise Spending Insights
+      <a href="#!/analytics" class="btn btn-sm btn-default pull-right">Back to Transactions</a>
+    </h1>
+  </div>
+  <div class="alert alert-danger" ng-if="vm.error">
+    <strong>Error:</strong> {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading">
+    <div class="row">
+      <div class="col-md-6">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h4>Spending by Category</h4>
+          </div>
+          <div class="panel-body">
+            <category-chart category-data="vm.categoryData"></category-chart>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h4>Category Breakdown</h4>
+          </div>
+          <div class="panel-body">
+            <table class="table table-striped">
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Total Spend</th>
+                  <th>Transactions</th>
+                  <th>Percentage</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr ng-repeat="cat in vm.categoryData">
+                  <td>{{cat.category}}</td>
+                  <td>{{cat.totalSpend | currency}}</td>
+                  <td>{{cat.transactionCount}}</td>
+                  <td>{{cat.percentage}}%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="text-center" ng-if="vm.loading">
+    <div class="spinner"><i class="glyphicon glyphicon-refresh spinning"></i> Loading insights...</div>
+  </div>
+</div>
