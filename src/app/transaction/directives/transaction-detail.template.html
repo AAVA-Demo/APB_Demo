@@ -1,0 +1,33 @@
+<div class="modal" style="display: block; background: rgba(0,0,0,0.5);">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" ng-click="close()">&times;</button>
+        <h4 class="modal-title">Transaction Details</h4>
+      </div>
+      <div class="modal-body">
+        <dl class="dl-horizontal">
+          <dt>Transaction ID:</dt>
+          <dd>{{transaction.transactionId}}</dd>
+          <dt>Card ID:</dt>
+          <dd>{{transaction.cardId}}</dd>
+          <dt>Merchant:</dt>
+          <dd>{{transaction.merchantName}}</dd>
+          <dt>Category:</dt>
+          <dd>{{transaction.category}}</dd>
+          <dt>Amount:</dt>
+          <dd>{{transaction.currency}} {{transaction.amount | number:2}}</dd>
+          <dt>Date:</dt>
+          <dd>{{transaction.transactionDate | date:'full'}}</dd>
+          <dt>Status:</dt>
+          <dd><span class="label" ng-class="{'label-success': transaction.status === 'posted', 'label-warning': transaction.status === 'pending'}">{{transaction.status}}</span></dd>
+          <dt>Description:</dt>
+          <dd>{{transaction.description || 'N/A'}}</dd>
+        </dl>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default" ng-click="close()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>

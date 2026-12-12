@@ -1,0 +1,49 @@
+<div class="analytics-container">
+  <div class="row">
+    <div class="col-xs-12">
+      <h2>Spending Analytics & Insights</h2>
+    </div>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    <strong>Error:</strong> {{vm.error}}
+  </div>
+  <div ng-if="vm.loading" class="text-center">
+    <h3>Loading analytics...</h3>
+  </div>
+  <div ng-if="!vm.loading" class="row">
+    <div class="col-xs-12 col-md-6">
+      <div class="panel panel-default">
+        <div class="panel-heading">
+          <h4>Category-wise Spending</h4>
+        </div>
+        <div class="panel-body">
+          <category-spend-chart data="vm.categoryData" on-category-select="vm.onCategorySelected(category)"></category-spend-chart>
+        </div>
+      </div>
+    </div>
+    <div class="col-xs-12 col-md-6">
+      <div class="panel panel-default">
+        <div class="panel-heading">
+          <h4>Monthly Spend Trends</h4>
+        </div>
+        <div class="panel-body">
+          <monthly-trend-chart data="vm.trendData" on-month-select="vm.onMonthSelected(month)"></monthly-trend-chart>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div ng-if="vm.selectedCategory" class="row">
+    <div class="col-xs-12">
+      <div class="panel panel-info">
+        <div class="panel-heading">
+          <h4>Selected Category: {{vm.selectedCategory.category}}</h4>
+        </div>
+        <div class="panel-body">
+          <p><strong>Total Amount:</strong> ${{vm.selectedCategory.totalAmount | number:2}}</p>
+          <p><strong>Transaction Count:</strong> {{vm.selectedCategory.transactionCount}}</p>
+          <p><strong>Percentage:</strong> {{vm.selectedCategory.percentage}}%</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

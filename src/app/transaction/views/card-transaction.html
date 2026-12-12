@@ -1,0 +1,51 @@
+<div class="card-transaction-container">
+  <div class="row">
+    <div class="col-xs-12">
+      <h2>Transactions for Card</h2>
+      <div ng-if="vm.card" class="panel panel-info">
+        <div class="panel-heading">
+          <strong>{{vm.card.cardType}}</strong> - {{vm.card.cardNumber}}
+        </div>
+        <div class="panel-body">
+          <p><strong>Holder:</strong> {{vm.card.cardHolderName}}</p>
+          <p><strong>Credit Limit:</strong> ${{vm.card.totalCreditLimit | number:2}}</p>
+          <p><strong>Outstanding:</strong> ${{vm.card.outstandingAmount | number:2}}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    <strong>Error:</strong> {{vm.error}}
+  </div>
+  <div ng-if="vm.loading" class="text-center">
+    <h3>Loading transactions...</h3>
+  </div>
+  <div ng-if="!vm.loading" class="row">
+    <div class="col-xs-12">
+      <table class="table table-striped table-hover">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Merchant</th>
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="transaction in vm.transactions track by transaction.transactionId">
+            <td>{{transaction.transactionDate | date:'short'}}</td>
+            <td>{{transaction.merchantName}}</td>
+            <td>{{transaction.category}}</td>
+            <td>{{transaction.currency}} {{transaction.amount | number:2}}</td>
+            <td><span class="label" ng-class="{'label-success': transaction.status === 'posted', 'label-warning': transaction.status === 'pending'}">{{transaction.status}}</span></td>
+            <td><button class="btn btn-xs btn-info" ng-click="vm.showTransactionDetail(transaction)">Details</button></td>
+          </tr>
+        </tbody>
+      </table>
+      <pagination-control pagination="vm.pagination" on-page-change="vm.goToPage(page)" on-next="vm.nextPage()" on-previous="vm.previousPage()"></pagination-control>
+    </div>
+  </div>
+  <transaction-detail transaction="vm.selectedTransaction" on-close="vm.closeTransactionDetail()" ng-if="vm.selectedTransaction"></transaction-detail>
+</div>

@@ -1,0 +1,18 @@
+<nav aria-label="Page navigation">
+  <ul class="pagination">
+    <li ng-class="{disabled: pagination.currentPage === 1}">
+      <a href="" ng-click="previous()" aria-label="Previous">
+        <span aria-hidden="true">&laquo;</span>
+      </a>
+    </li>
+    <li ng-repeat="page in getPageNumbers()" ng-class="{active: page === pagination.currentPage}">
+      <a href="" ng-click="goToPage(page)">{{page}}</a>
+    </li>
+    <li ng-class="{disabled: pagination.currentPage === pagination.totalPages}">
+      <a href="" ng-click="next()" aria-label="Next">
+        <span aria-hidden="true">&raquo;</span>
+      </a>
+    </li>
+  </ul>
+  <p class="text-center">Page {{pagination.currentPage}} of {{pagination.totalPages}} ({{pagination.totalRecords}} total records)</p>
+</nav>
