@@ -1,0 +1,1 @@
+angular.module('dashboardModule').factory('CreditCardDataService',['$http','$q','API_CONFIG',function($http,$q,API_CONFIG){function getAllCards(){return $http.get(API_CONFIG.baseUrl+API_CONFIG.endpoints.cards,{timeout:API_CONFIG.timeout}).then(function(response){return response.data;},function(error){return $q.reject(error);});}return{getAllCards:getAllCards};}]);

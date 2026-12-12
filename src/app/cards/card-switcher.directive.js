@@ -1,0 +1,1 @@
+angular.module('creditCardModule').directive('cardSwitcher',['CardDataService','$timeout',function(CardDataService,$timeout){return{restrict:'E',scope:{cards:'=',onSelect:'&'},templateUrl:'src/app/cards/card-switcher.html',link:function(scope,element,attrs){scope.selectCard=function(card){$timeout(function(){scope.onSelect({card:card});},0);};}};}]);

@@ -1,0 +1,1 @@
+angular.module('dashboardModule').directive('kpiWidget',function(){return{restrict:'E',scope:{label:'@',value:'=',icon:'@'},templateUrl:'src/app/dashboard/kpi-widget.html'};});
