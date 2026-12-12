@@ -1,0 +1,76 @@
+<div class="analytics-container">
+  <h2 class="mb-4">Spending Analytics</h2>
+  <div class="row mb-4">
+    <div class="col-md-4">
+      <label>Start Date</label>
+      <input type="date" class="form-control" ng-model="vm.startDate" ng-change="vm.fetchAnalytics()">
+    </div>
+    <div class="col-md-4">
+      <label>End Date</label>
+      <input type="date" class="form-control" ng-model="vm.endDate" ng-change="vm.fetchAnalytics()">
+    </div>
+    <div class="col-md-4">
+      <label>Category Filter</label>
+      <select class="form-control" ng-model="vm.selectedCategory" ng-change="vm.fetchAnalytics()">
+        <option value="">All Categories</option>
+        <option ng-repeat="cat in vm.categories" value="{{cat.name}}">{{cat.name}}</option>
+      </select>
+    </div>
+  </div>
+  <div ng-if="vm.isLoading" class="text-center">
+    <div class="spinner-border" role="status">
+      <span class="sr-only">Loading...</span>
+    </div>
+  </div>
+  <div ng-if="!vm.isLoading" class="row">
+    <div class="col-md-6 mb-4">
+      <div class="card">
+        <div class="card-header">
+          <h5>Category-wise Spending</h5>
+        </div>
+        <div class="card-body" style="height: 400px;">
+          <chart-renderer chart-type="category" chart-data="vm.categoryData" on-segment-click="vm.onCategorySelected(category)"></chart-renderer>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 mb-4">
+      <div class="card">
+        <div class="card-header">
+          <h5>Monthly Spend Trend</h5>
+        </div>
+        <div class="card-body" style="height: 400px;">
+          <chart-renderer chart-type="trend" chart-data="vm.trendData"></chart-renderer>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div ng-if="!vm.isLoading && vm.categoryData.length > 0" class="row mt-4">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header">
+          <h5>Category Breakdown</h5>
+        </div>
+        <div class="card-body">
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Total Amount</th>
+                <th>Transaction Count</th>
+                <th>Percentage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="cat in vm.categoryData">
+                <td>{{ cat.category }}</td>
+                <td>{{ cat.totalAmount | currency }}</td>
+                <td>{{ cat.transactionCount }}</td>
+                <td>{{ cat.percentage | number:1 }}%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

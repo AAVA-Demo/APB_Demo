@@ -1,0 +1,36 @@
+<div class="card">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h5>Card Details - {{ $ctrl.card.cardType }}</h5>
+    <button type="button" class="close" ng-click="$ctrl.onClose()">
+      <span>&times;</span>
+    </button>
+  </div>
+  <div class="card-body">
+    <div class="row">
+      <div class="col-md-6">
+        <h6>Card Information</h6>
+        <p><strong>Card Number:</strong> {{ $ctrl.card.cardNumber }}</p>
+        <p><strong>Card Type:</strong> {{ $ctrl.card.cardType }}</p>
+        <p><strong>Issuer:</strong> {{ $ctrl.card.issuer }}</p>
+        <p><strong>Expiry Date:</strong> {{ $ctrl.card.expiryDate }}</p>
+        <p><strong>Credit Limit:</strong> {{ $ctrl.card.creditLimit | currency }}</p>
+        <p><strong>Current Balance:</strong> {{ $ctrl.card.currentBalance | currency }}</p>
+        <p><strong>Available Credit:</strong> {{ $ctrl.card.availableCredit | currency }}</p>
+        <p><strong>Outstanding Amount:</strong> {{ $ctrl.card.outstandingAmount | currency }}</p>
+      </div>
+      <div class="col-md-6" ng-if="$ctrl.spendSummary">
+        <h6>Spending Analysis</h6>
+        <p><strong>Current Month Spend:</strong> {{ $ctrl.spendSummary.currentMonthSpend | currency }}</p>
+        <p><strong>Last Month Spend:</strong> {{ $ctrl.spendSummary.lastMonthSpend | currency }}</p>
+        <h6 class="mt-3">Category Breakdown</h6>
+        <ul class="list-group">
+          <li class="list-group-item d-flex justify-content-between align-items-center" 
+              ng-repeat="cat in $ctrl.spendSummary.categoryBreakdown">
+            {{ cat.category }}
+            <span class="badge badge-primary badge-pill">{{ cat.amount | currency }}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

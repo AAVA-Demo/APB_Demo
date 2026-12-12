@@ -1,0 +1,31 @@
+<div class="card-management-container">
+  <h2 class="mb-4">My Credit Cards</h2>
+  <div ng-if="vm.isLoading" class="text-center">
+    <div class="spinner-border" role="status">
+      <span class="sr-only">Loading...</span>
+    </div>
+  </div>
+  <div ng-if="!vm.isLoading" class="row">
+    <div class="col-lg-3 col-md-4 col-sm-6 col-xs-12 mb-4" ng-repeat="card in vm.cards">
+      <div class="card h-100" ng-click="vm.selectCard(card)" style="cursor: pointer;" 
+           ng-class="{'border-primary': vm.selectedCard && vm.selectedCard.cardId === card.cardId}">
+        <div class="card-body">
+          <h5 class="card-title">{{ card.cardType }}</h5>
+          <p class="card-text"><strong>{{ card.cardNumber }}</strong></p>
+          <p class="card-text">Issuer: {{ card.issuer }}</p>
+          <p class="card-text">Limit: {{ card.creditLimit | currency }}</p>
+          <p class="card-text">Available: {{ card.availableCredit | currency }}</p>
+          <p class="card-text">Outstanding: {{ card.outstandingAmount | currency }}</p>
+          <span class="badge" ng-class="card.isActive ? 'badge-success' : 'badge-secondary'">
+            {{ card.isActive ? 'Active' : 'Inactive' }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div ng-if="vm.selectedCard" class="row mt-4">
+    <div class="col-12">
+      <card-details card="vm.selectedCard" spend-summary="vm.spendSummary" on-close="vm.closeDetails()"></card-details>
+    </div>
+  </div>
+</div>
