@@ -1,0 +1,71 @@
+<div class="transactions-container">
+<h2>Transaction History</h2>
+<div class="row mb-3">
+<div class="col-md-4">
+<label>Filter by Card:</label>
+<select class="form-control" ng-model="vm.selectedCard" ng-change="vm.filterByCard(vm.selectedCard)">
+<option value="">All Cards</option>
+<option ng-repeat="card in vm.cards" value="{{card.cardId}}">{{card.cardType}} - {{card.cardNumber}}</option>
+</select>
+</div>
+</div>
+<div ng-if="vm.loading && vm.transactions.length === 0" class="text-center">
+<div class="spinner-border" role="status"><span class="sr-only">Loading...</span></div>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && vm.transactions.length === 0" class="alert alert-info">No transactions found.</div>
+<div ng-if="vm.transactions.length > 0" class="table-responsive">
+<table class="table table-striped table-hover">
+<thead>
+<tr>
+<th>Date</th>
+<th>Merchant</th>
+<th>Category</th>
+<th>Amount</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="txn in vm.transactions">
+<td>{{txn.transactionDate | date:'dd/MM/yyyy HH:mm'}}</td>
+<td>{{txn.merchantName}}</td>
+<td>{{txn.category}}</td>
+<td>{{txn.currency}} {{txn.amount | number:2}}</td>
+<td><span class="badge badge-success">{{txn.status}}</span></td>
+<td><button class="btn btn-sm btn-info" ng-click="vm.viewDetails(txn)">Details</button></td>
+</tr>
+</tbody>
+</table>
+<div class="text-center" ng-if="vm.hasMore">
+<button class="btn btn-primary" ng-click="vm.loadMore()" ng-disabled="vm.loading">Load More</button>
+</div>
+<div ng-if="vm.loading && vm.transactions.length > 0" class="text-center mt-3">
+<div class="spinner-border spinner-border-sm" role="status"><span class="sr-only">Loading...</span></div>
+</div>
+</div>
+<div ng-if="vm.selectedTransaction" class="modal" style="display:block; background:rgba(0,0,0,0.5);">
+<div class="modal-dialog">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title">Transaction Details</h5>
+<button type="button" class="close" ng-click="vm.closeDetails()">&times;</button>
+</div>
+<div class="modal-body">
+<p><strong>Transaction ID:</strong> {{vm.selectedTransaction.transactionId}}</p>
+<p><strong>Date:</strong> {{vm.selectedTransaction.transactionDate | date:'dd/MM/yyyy HH:mm:ss'}}</p>
+<p><strong>Merchant:</strong> {{vm.selectedTransaction.merchantName}}</p>
+<p><strong>Category:</strong> {{vm.selectedTransaction.category}}</p>
+<p><strong>Amount:</strong> {{vm.selectedTransaction.currency}} {{vm.selectedTransaction.amount | number:2}}</p>
+<p><strong>Type:</strong> {{vm.selectedTransaction.transactionType}}</p>
+<p><strong>Status:</strong> {{vm.selectedTransaction.status}}</p>
+<p><strong>Description:</strong> {{vm.selectedTransaction.description || 'N/A'}}</p>
+<p><strong>Card ID:</strong> {{vm.selectedTransaction.cardId}}</p>
+</div>
+<div class="modal-footer">
+<button type="button" class="btn btn-secondary" ng-click="vm.closeDetails()">Close</button>
+</div>
+</div>
+</div>
+</div>
+</div>

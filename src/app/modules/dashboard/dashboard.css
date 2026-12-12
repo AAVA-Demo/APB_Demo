@@ -1,0 +1,5 @@
+.dashboard-container { padding: 20px; }
+.card { box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+.card-body h3 { margin: 0; font-size: 2rem; }
+.progress { height: 25px; }
+@media (max-width: 768px) { .card-body h3 { font-size: 1.5rem; } }
