@@ -1,0 +1,12 @@
+.transactions-container{padding:20px;}
+.filter-panel{background:#fff;padding:15px;border-radius:8px;box-shadow:0 2px 4px rgba(0,0,0,0.1);margin-bottom:20px;}
+.filter-panel .form-group{margin-right:15px;margin-bottom:10px;}
+.filter-panel label{margin-right:5px;font-weight:bold;}
+.transaction-detail-container{padding:20px;}
+.transaction-detail{background:#fff;padding:20px;border-radius:8px;box-shadow:0 2px 4px rgba(0,0,0,0.1);}
+.detail-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee;}
+.detail-row .label-text{font-weight:bold;color:#555;}
+.detail-row .value-text{color:#333;}
+@media(max-width:768px){
+.filter-panel .form-group{margin-right:0;width:100%;}
+}

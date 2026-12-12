@@ -1,0 +1,16 @@
+<div class="transaction-detail-container">
+<h2>Transaction Details</h2>
+<div ng-if="loading" class="text-center"><h3>Loading...</h3></div>
+<div ng-if="error" class="alert alert-danger">{{error}}</div>
+<div ng-if="!loading && !error && transaction" class="transaction-detail">
+<div class="detail-row"><span class="label-text">Transaction ID:</span><span class="value-text">{{transaction.transactionId}}</span></div>
+<div class="detail-row"><span class="label-text">Merchant:</span><span class="value-text">{{transaction.merchantName}}</span></div>
+<div class="detail-row"><span class="label-text">Category:</span><span class="value-text">{{transaction.category}}</span></div>
+<div class="detail-row"><span class="label-text">Amount:</span><span class="value-text">{{transaction.currency}} {{transaction.amount | number:2}}</span></div>
+<div class="detail-row"><span class="label-text">Date:</span><span class="value-text">{{transaction.transactionDate | date:'medium'}}</span></div>
+<div class="detail-row"><span class="label-text">Card:</span><span class="value-text">****{{transaction.cardLastFour}}</span></div>
+<div class="detail-row"><span class="label-text">Status:</span><span class="value-text">{{transaction.status}}</span></div>
+<div class="detail-row"><span class="label-text">Description:</span><span class="value-text">{{transaction.description}}</span></div>
+<a href="#!/transactions" class="btn btn-default">Back to Transactions</a>
+</div>
+</div>
