@@ -1,0 +1,4 @@
+(function(){
+'use strict';
+angular.module('multiCardModule').controller('CardDetailController',['$scope','CardManagementService','$routeParams',function($scope,CardManagementService,$routeParams){var vm=this;vm.cardId=$routeParams.cardId;vm.spendAnalysis={};vm.loading=true;vm.error=null;vm.loadSpendAnalysis=function(){vm.loading=true;CardManagementService.getCardSpendAnalysis(vm.cardId).then(function(analysis){vm.spendAnalysis=analysis;vm.loading=false;}).catch(function(error){vm.error='Failed to load spending analysis. Please try again.';vm.loading=false;console.error(error);});};vm.loadSpendAnalysis();}]);
+})();

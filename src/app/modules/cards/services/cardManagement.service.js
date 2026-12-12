@@ -1,0 +1,4 @@
+(function(){
+'use strict';
+angular.module('multiCardModule').service('CardManagementService',['CreditCardApiFactory','AuthService','$q',function(CreditCardApiFactory,AuthService,$q){var self=this;self.getAllCards=function(){var deferred=$q.defer();if(!AuthService.validateUser()){deferred.reject('User not authenticated');return deferred.promise;}CreditCardApiFactory.fetchCards().then(function(cards){var processedCards=self.processCards(cards);deferred.resolve(processedCards);}).catch(function(error){deferred.reject(error);});return deferred.promise;};self.processCards=function(cards){return cards.map(function(card){card.availableCredit=card.cardLimit-card.currentBalance;return card;});};self.getCardSpendAnalysis=function(cardId){var deferred=$q.defer();CreditCardApiFactory.fetchCardSpending(cardId).then(function(spendData){deferred.resolve(spendData);}).catch(function(error){deferred.reject(error);});return deferred.promise;};}]);
+})();

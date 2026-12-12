@@ -1,0 +1,17 @@
+<div class="card-detail-container">
+<h2>Card Spending Analysis</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading analysis...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error" class="panel panel-default">
+<div class="panel-heading"><h4>Card ID: {{vm.cardId}}</h4></div>
+<div class="panel-body">
+<div class="row">
+<div class="col-md-3"><strong>Total Spend:</strong> ${{vm.spendAnalysis.totalSpend|number:2}}</div>
+<div class="col-md-3"><strong>Monthly Spend:</strong> ${{vm.spendAnalysis.monthlySpend|number:2}}</div>
+<div class="col-md-3"><strong>Transactions:</strong> {{vm.spendAnalysis.transactionCount}}</div>
+<div class="col-md-3"><strong>Last Transaction:</strong> {{vm.spendAnalysis.lastTransactionDate|date:'short'}}</div>
+</div>
+</div>
+</div>
+<a href="#/cards" class="btn btn-primary">Back to Cards</a>
+</div>

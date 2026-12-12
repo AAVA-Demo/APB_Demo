@@ -1,0 +1,4 @@
+(function(){
+'use strict';
+angular.module('creditCardApp').service('AuthService',['$window','$http','API_CONFIG',function($window,$http,API_CONFIG){var self=this;self.isAuthenticated=function(){var token=$window.sessionStorage.getItem('authToken');return!!token;};self.getToken=function(){return $window.sessionStorage.getItem('authToken');};self.setToken=function(token){$window.sessionStorage.setItem('authToken',token);};self.login=function(){var mockToken='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJ1c2VyMTIzIiwibmFtZSI6IkpvaG4gRG9lIn0.mock';self.setToken(mockToken);};self.logout=function(){$window.sessionStorage.removeItem('authToken');};self.validateUser=function(){return self.isAuthenticated();};}]);
+})();

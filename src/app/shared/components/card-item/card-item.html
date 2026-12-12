@@ -1,0 +1,11 @@
+<div class="card-item" ng-click="handleClick()">
+<div class="card-header">{{card.cardType}}</div>
+<div class="card-number">{{card.cardNumber}}</div>
+<div class="card-details">
+<div><strong>Limit:</strong> ${{card.cardLimit|number:2}}</div>
+<div><strong>Balance:</strong> ${{card.currentBalance|number:2}}</div>
+<div><strong>Available:</strong> ${{card.availableCredit|number:2}}</div>
+<div><strong>Status:</strong> <span ng-class="{'text-success':card.status==='Active','text-danger':card.status==='Blocked'}">{{card.status}}</span></div>
+</div>
+<div class="card-footer">Expires: {{card.expiryDate}}</div>
+</div>

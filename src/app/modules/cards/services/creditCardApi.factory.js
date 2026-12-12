@@ -1,0 +1,4 @@
+(function(){
+'use strict';
+angular.module('multiCardModule').factory('CreditCardApiFactory',['$http','API_CONFIG','AuthService',function($http,API_CONFIG,AuthService){var factory={};factory.fetchCards=function(){return $http.get(API_CONFIG.baseUrl+'/user/cards',{headers:{Authorization:'Bearer '+AuthService.getToken()}}).then(function(response){return response.data||[];}).catch(function(error){console.error('Error fetching cards:',error);throw error;});};factory.fetchCardSpending=function(cardId){return $http.get(API_CONFIG.baseUrl+'/cards/'+cardId+'/spending',{headers:{Authorization:'Bearer '+AuthService.getToken()}}).then(function(response){return response.data||{};}).catch(function(error){console.error('Error fetching card spending:',error);throw error;});};return factory;}]);
+})();

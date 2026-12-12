@@ -1,0 +1,4 @@
+(function(){
+'use strict';
+angular.module('ccDashboard').factory('CreditCardDataFactory',['$http','API_CONFIG','AuthService',function($http,API_CONFIG,AuthService){var factory={};factory.fetchAllCards=function(){return $http.get(API_CONFIG.baseUrl+'/cards',{headers:{Authorization:'Bearer '+AuthService.getToken()}}).then(function(response){return response.data||[];}).catch(function(error){console.error('Error fetching cards:',error);return[];});};factory.fetchTransactions=function(){var currentDate=new Date();var startDate=new Date(currentDate.getFullYear(),currentDate.getMonth(),1).toISOString();var endDate=currentDate.toISOString();return $http.get(API_CONFIG.baseUrl+'/transactions',{params:{startDate:startDate,endDate:endDate},headers:{Authorization:'Bearer '+AuthService.getToken()}}).then(function(response){return response.data||[];}).catch(function(error){console.error('Error fetching transactions:',error);return[];});};return factory;}]);
+})();

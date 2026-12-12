@@ -1,0 +1,4 @@
+(function(){
+'use strict';
+angular.module('ccDashboard').controller('DashboardController',['$scope','KpiService','$interval',function($scope,KpiService,$interval){var vm=this;vm.kpis={};vm.loading=true;vm.error=null;vm.loadKpis=function(){vm.loading=true;KpiService.getKpis().then(function(kpis){vm.kpis=kpis;vm.loading=false;}).catch(function(error){vm.error='Failed to load KPIs. Please try again.';vm.loading=false;console.error(error);});};vm.loadKpis();var refreshInterval=$interval(function(){vm.loadKpis();},30000);$scope.$on('$destroy',function(){if(refreshInterval){$interval.cancel(refreshInterval);}});}]);
+})();

@@ -1,0 +1,4 @@
+(function(){
+'use strict';
+angular.module('analyticsModule').factory('TransactionDataFactory',['$http','API_CONFIG','AuthService',function($http,API_CONFIG,AuthService){var factory={};factory.fetchTransactions=function(dateRange){var params={};if(dateRange){params.startDate=dateRange.startDate;params.endDate=dateRange.endDate;}else{var endDate=new Date();var startDate=new Date();startDate.setMonth(startDate.getMonth()-12);params.startDate=startDate.toISOString();params.endDate=endDate.toISOString();}return $http.get(API_CONFIG.baseUrl+'/transactions',{params:params,headers:{Authorization:'Bearer '+AuthService.getToken()}}).then(function(response){return response.data||[];}).catch(function(error){console.error('Error fetching transactions:',error);throw error;});};return factory;}]);
+})();

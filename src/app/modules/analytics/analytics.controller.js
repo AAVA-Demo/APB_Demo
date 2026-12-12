@@ -1,0 +1,4 @@
+(function(){
+'use strict';
+angular.module('analyticsModule').controller('AnalyticsController',['$scope','SpendingAnalyticsService','$filter',function($scope,SpendingAnalyticsService,$filter){var vm=this;vm.categoryData={};vm.trendData=[];vm.loading=true;vm.error=null;vm.loadAnalytics=function(){vm.loading=true;SpendingAnalyticsService.getCategorySpending().then(function(categoryData){vm.categoryData=categoryData;return SpendingAnalyticsService.getMonthlyTrends();}).then(function(trendData){vm.trendData=trendData;vm.loading=false;}).catch(function(error){vm.error='Failed to load analytics. Please try again.';vm.loading=false;console.error(error);});};vm.loadAnalytics();}]);
+})();
