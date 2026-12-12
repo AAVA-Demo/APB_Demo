@@ -1,0 +1,38 @@
+<div class="card-list-container">
+  <h2>My Credit Cards</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <i class="fa fa-spinner fa-spin fa-3x"></i>
+    <p>Loading your cards...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    <i class="fa fa-exclamation-triangle"></i> {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && !vm.error && vm.cards.length === 0" class="alert alert-info">
+    <i class="fa fa-info-circle"></i> No credit cards found.
+  </div>
+  <div ng-if="!vm.loading && !vm.error && vm.cards.length > 0" class="row">
+    <div class="col-md-4 col-sm-6" ng-repeat="card in vm.cards">
+      <div class="card-item" ng-click="vm.navigateToDetail(card.cardId)">
+        <div class="card-number">{{card.cardNumber}}</div>
+        <div class="card-type">{{card.cardType}} - {{card.bankName}}</div>
+        <div class="card-metrics">
+          <div class="card-metric">
+            <div class="card-metric-label">Credit Limit</div>
+            <div class="card-metric-value">{{card.creditLimit | currency}}</div>
+          </div>
+          <div class="card-metric">
+            <div class="card-metric-label">Available</div>
+            <div class="card-metric-value">{{card.availableCredit | currency}}</div>
+          </div>
+          <div class="card-metric">
+            <div class="card-metric-label">Outstanding</div>
+            <div class="card-metric-value">{{card.outstandingBalance | currency}}</div>
+          </div>
+        </div>
+        <div style="margin-top: 15px;">
+          <strong>Monthly Spend:</strong> {{card.monthlySpend | currency}}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

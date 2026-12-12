@@ -1,0 +1,58 @@
+<div class="card-detail-container">
+  <button class="btn btn-default" ng-click="vm.goBack()">
+    <i class="fa fa-arrow-left"></i> Back to Cards
+  </button>
+  <div ng-if="vm.loading" class="text-center" style="margin-top: 50px;">
+    <i class="fa fa-spinner fa-spin fa-3x"></i>
+    <p>Loading card details...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger" style="margin-top: 20px;">
+    <i class="fa fa-exclamation-triangle"></i> {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && !vm.error && vm.card" style="margin-top: 20px;">
+    <div class="panel panel-primary">
+      <div class="panel-heading">
+        <h3 class="panel-title">Card Details</h3>
+      </div>
+      <div class="panel-body">
+        <div class="row">
+          <div class="col-md-6">
+            <h4>{{vm.card.cardNumber}}</h4>
+            <p><strong>Type:</strong> {{vm.card.cardType}}</p>
+            <p><strong>Bank:</strong> {{vm.card.bankName}}</p>
+          </div>
+          <div class="col-md-6">
+            <p><strong>Credit Limit:</strong> {{vm.card.creditLimit | currency}}</p>
+            <p><strong>Available Credit:</strong> {{vm.card.availableCredit | currency}}</p>
+            <p><strong>Outstanding Balance:</strong> {{vm.card.outstandingBalance | currency}}</p>
+            <p><strong>Monthly Spend:</strong> {{vm.card.monthlySpend | currency}}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="panel panel-default">
+      <div class="panel-heading">
+        <h3 class="panel-title">Monthly Spend Trends</h3>
+      </div>
+      <div class="panel-body">
+        <div ng-if="vm.spendTrends.length === 0" class="alert alert-info">
+          No trend data available.
+        </div>
+        <table ng-if="vm.spendTrends.length > 0" class="table table-striped">
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th>Spend Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="trend in vm.spendTrends">
+              <td>{{trend.month}}</td>
+              <td>{{trend.spend | currency}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
