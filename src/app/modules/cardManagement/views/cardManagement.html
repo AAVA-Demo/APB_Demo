@@ -1,0 +1,49 @@
+<div class="card-management-container">
+<h2>My Credit Cards</h2>
+<button class="btn btn-primary" ng-click="vm.toggleAddCardForm()">Add New Card</button>
+<div ng-if="vm.showAddCardForm" class="panel panel-default" style="margin-top:15px;">
+<div class="panel-heading">Add New Credit Card</div>
+<div class="panel-body">
+<form ng-submit="vm.addCard()">
+<div class="form-group">
+<label>Card Number</label>
+<input type="text" class="form-control" ng-model="vm.newCard.cardNumber" placeholder="1234567812345678" required>
+</div>
+<div class="form-group">
+<label>Card Type</label>
+<input type="text" class="form-control" ng-model="vm.newCard.cardType" placeholder="Visa, MasterCard, etc." required>
+</div>
+<div class="form-group">
+<label>Card Network</label>
+<input type="text" class="form-control" ng-model="vm.newCard.cardNetwork" placeholder="Visa, MasterCard, Amex">
+</div>
+<div class="form-group">
+<label>Credit Limit</label>
+<input type="number" class="form-control" ng-model="vm.newCard.creditLimit" placeholder="10000" required>
+</div>
+<div class="form-group">
+<label>Expiry Date</label>
+<input type="text" class="form-control" ng-model="vm.newCard.expiryDate" placeholder="MM/YY">
+</div>
+<button type="submit" class="btn btn-success">Add Card</button>
+<button type="button" class="btn btn-default" ng-click="vm.toggleAddCardForm()">Cancel</button>
+</form>
+</div>
+</div>
+<div ng-if="vm.loading" class="alert alert-info">Loading cards...</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error && vm.cards.length===0" class="alert alert-warning">No credit cards registered. Add your first card to get started.</div>
+<div ng-if="!vm.loading && !vm.error && vm.cards.length>0" class="row" style="margin-top:20px;">
+<div class="col-md-4 col-sm-6 col-xs-12" ng-repeat="card in vm.cards">
+<div class="panel panel-default" style="cursor:pointer;" ng-click="vm.selectCard(card.cardId)">
+<div class="panel-heading">{{card.cardType}} - {{card.maskedCardNumber}}</div>
+<div class="panel-body">
+<p><strong>Credit Limit:</strong> ${{card.creditLimit|number:2}}</p>
+<p><strong>Available Credit:</strong> ${{card.availableCredit|number:2}}</p>
+<p><strong>Outstanding:</strong> ${{card.outstandingAmount|number:2}}</p>
+<p><strong>Monthly Spend:</strong> ${{card.monthlySpend|number:2}}</p>
+</div>
+</div>
+</div>
+</div>
+</div>

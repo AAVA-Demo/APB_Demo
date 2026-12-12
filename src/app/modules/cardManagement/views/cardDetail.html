@@ -1,0 +1,41 @@
+<div class="card-detail-container">
+<button class="btn btn-default" ng-click="vm.backToList()">Back to Card List</button>
+<div ng-if="vm.loading" class="alert alert-info">Loading card details...</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error && vm.selectedCard">
+<h2>Card Details</h2>
+<div class="panel panel-primary">
+<div class="panel-heading">{{vm.selectedCard.cardType}} - {{vm.selectedCard.maskedCardNumber}}</div>
+<div class="panel-body">
+<div class="row">
+<div class="col-md-6">
+<p><strong>Card Network:</strong> {{vm.selectedCard.cardNetwork}}</p>
+<p><strong>Credit Limit:</strong> ${{vm.selectedCard.creditLimit|number:2}}</p>
+<p><strong>Current Balance:</strong> ${{vm.selectedCard.currentBalance|number:2}}</p>
+<p><strong>Available Credit:</strong> ${{vm.selectedCard.availableCredit|number:2}}</p>
+</div>
+<div class="col-md-6">
+<p><strong>Outstanding Amount:</strong> ${{vm.selectedCard.outstandingAmount|number:2}}</p>
+<p><strong>Monthly Spend:</strong> ${{vm.selectedCard.monthlySpend|number:2}}</p>
+<p><strong>Expiry Date:</strong> {{vm.selectedCard.expiryDate}}</p>
+<p><strong>Status:</strong> <span ng-class="{'text-success':vm.selectedCard.isActive,'text-danger':!vm.selectedCard.isActive}">{{vm.selectedCard.isActive?'Active':'Inactive'}}</span></p>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="vm.spendAnalysis" class="panel panel-info">
+<div class="panel-heading">Spend Analysis</div>
+<div class="panel-body">
+<h4>Monthly Spend: ${{vm.spendAnalysis.monthlySpend|number:2}}</h4>
+<h5>Category Breakdown:</h5>
+<ul>
+<li ng-repeat="cat in vm.spendAnalysis.categoryBreakdown">{{cat.category}}: ${{cat.amount|number:2}}</li>
+</ul>
+<h5>Trend Data:</h5>
+<ul>
+<li ng-repeat="trend in vm.spendAnalysis.trendData">{{trend.month}}: ${{trend.spend|number:2}}</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
