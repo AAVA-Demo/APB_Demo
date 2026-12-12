@@ -1,0 +1,35 @@
+<div class="card-management-container">
+  <h2 class="mb-4">Card Management & Monitoring</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <div class="spinner-border" role="status"><span class="sr-only">Loading...</span></div>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading" class="row">
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-header">
+          <h5>My Credit Cards ({{vm.cards.length}})</h5>
+        </div>
+        <div class="list-group list-group-flush">
+          <a ng-repeat="card in vm.cards track by card.cardId" 
+             ng-click="vm.selectCard(card)" 
+             class="list-group-item list-group-item-action card-item" 
+             ng-class="{selected: vm.selectedCard.cardId === card.cardId}">
+            <div class="d-flex w-100 justify-content-between">
+              <h6 class="mb-1">{{card.cardType}} {{card.cardNumber}}</h6>
+            </div>
+            <p class="mb-1">Issuer: {{card.issuer}}</p>
+            <small>Monthly Spend: ${{card.monthlySpend | number:2}}</small>
+          </a>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-block mt-3" ng-click="vm.toggleComparison()">
+        {{vm.showComparison ? 'Hide' : 'Show'}} Card Comparison
+      </button>
+    </div>
+    <div class="col-md-8">
+      <card-detail ng-if="vm.selectedCard && !vm.showComparison" card="vm.selectedCard" transactions="vm.transactions"></card-detail>
+      <card-comparison ng-if="vm.showComparison" comparison="vm.comparison"></card-comparison>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,55 @@
+<div class="analytics-container">
+  <h2 class="mb-4">Transaction Analytics</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <div class="spinner-border" role="status"><span class="sr-only">Loading...</span></div>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading" class="row">
+    <div class="col-md-7">
+      <div class="card">
+        <div class="card-header bg-success text-white">
+          <h5>Category-wise Spending Visualization</h5>
+        </div>
+        <div class="card-body">
+          <category-spend-chart category-data="vm.categoryData" on-select="vm.selectCategory(category)"></category-spend-chart>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-5">
+      <div class="card">
+        <div class="card-header">
+          <h5>Spending Breakdown</h5>
+        </div>
+        <div class="list-group list-group-flush">
+          <a ng-repeat="cat in vm.categoryData | orderBy:'-totalAmount'" 
+             ng-click="vm.selectCategory(cat)" 
+             class="list-group-item list-group-item-action" 
+             ng-class="{active: vm.selectedCategory.category === cat.category}">
+            <div class="d-flex w-100 justify-content-between">
+              <h6 class="mb-1">{{cat.category}}</h6>
+              <span class="badge badge-primary badge-pill">{{cat.percentage}}%</span>
+            </div>
+            <p class="mb-1">Total: ${{cat.totalAmount | number:2}}</p>
+            <small>Transactions: {{cat.transactionCount}}</small>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div ng-if="vm.selectedCategory" class="category-detail">
+    <h5>{{vm.selectedCategory.category}} - Transaction Details</h5>
+    <div class="table-responsive">
+      <table class="table table-striped">
+        <thead><tr><th>Date</th><th>Merchant</th><th>Description</th><th>Amount</th></tr></thead>
+        <tbody>
+          <tr ng-repeat="txn in vm.categoryTransactions">
+            <td>{{txn.date}}</td>
+            <td>{{txn.merchant}}</td>
+            <td>{{txn.description}}</td>
+            <td>${{txn.amount | number:2}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

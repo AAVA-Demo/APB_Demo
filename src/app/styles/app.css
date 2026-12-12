@@ -1,0 +1,9 @@
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f8f9fa; }
+.kpi-card { transition: transform 0.2s; }
+.kpi-card:hover { transform: translateY(-5px); box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+.card-item { cursor: pointer; border-left: 4px solid #007bff; }
+.card-item.selected { background-color: #e7f3ff; border-left-color: #0056b3; }
+.chart-container { position: relative; height: 400px; }
+.category-detail { padding: 15px; background: #fff; border-radius: 8px; margin-top: 20px; }
+.comparison-table { margin-top: 20px; }
+.trend-chart { height: 250px; }
