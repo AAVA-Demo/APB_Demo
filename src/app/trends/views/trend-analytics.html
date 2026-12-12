@@ -1,0 +1,27 @@
+<div class="trend-analytics">
+<h2>Monthly Spend Trends</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error">
+<div class="row">
+<div class="col-md-12">
+<div class="panel panel-default">
+<div class="panel-heading">Monthly Spending Trends</div>
+<div class="panel-body">
+<trend-chart data="vm.trendData"></trend-chart>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<div class="panel panel-default">
+<div class="panel-heading">Historical Data</div>
+<div class="panel-body">
+<p>Viewing data from {{vm.dateRange.start}} to {{vm.dateRange.end}}</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

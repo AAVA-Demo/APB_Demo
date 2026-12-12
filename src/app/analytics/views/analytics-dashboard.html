@@ -1,0 +1,39 @@
+<div class="analytics-dashboard">
+<h2>Spending Analytics and Insights</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error">
+<div class="row">
+<div class="col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading">Category-wise Spending</div>
+<div class="panel-body">
+<spending-chart data="vm.categoryData" on-select="vm.onCategorySelected(category)"></spending-chart>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading">Spending Breakdown</div>
+<div class="panel-body">
+<table class="table table-striped">
+<thead><tr><th>Category</th><th>Amount</th><th>Percentage</th></tr></thead>
+<tbody>
+<tr ng-repeat="cat in vm.categoryData|orderBy:'-totalAmount'">
+<td>{{cat.category}}</td>
+<td>{{cat.totalAmount|currency}}</td>
+<td>{{cat.percentage|number:1}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="vm.selectedCategory" class="row">
+<div class="col-md-12">
+<div class="alert alert-info">Selected Category: {{vm.selectedCategory.category}} - {{vm.selectedCategory.totalAmount|currency}}</div>
+</div>
+</div>
+</div>
+</div>

@@ -1,1 +1,17 @@
-angular.module('creditCardApp').service('CreditCardService',['$http','$q','AuthService',function($http,$q,AuthService){var self=this;var API_BASE='/api/cards';self.getCardData=function(userId){var token=AuthService.getToken();return $http.get(API_BASE,{headers:{'Authorization':'Bearer '+token},params:{userId:userId}}).then(function(response){return response.data;}).catch(function(error){return $q.reject(error);});};}]);
+(function(){
+'use strict';
+angular.module('creditCardApp').service('CreditCardService',['$http','$q','AuthService',function($http,$q,AuthService){
+var self=this;
+self.getCardData=function(userId){
+var config={headers:{'Authorization':'Bearer '+AuthService.getToken()}};
+return $http.get('/api/cards?userId='+userId,config).then(function(response){
+return response.data;
+},function(error){
+return $q.reject(error);
+});
+};
+self.getAllCards=function(userId){
+return self.getCardData(userId);
+};
+}]);
+})();

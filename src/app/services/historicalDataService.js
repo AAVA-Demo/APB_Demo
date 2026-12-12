@@ -1,1 +1,18 @@
-angular.module('creditCardApp').service('HistoricalDataService',['$http','$q','AuthService',function($http,$q,AuthService){var self=this;var API_BASE='/api/transactions/historical';self.getHistoricalTransactions=function(userId,dateRange){var token=AuthService.getToken();return $http.get(API_BASE,{headers:{'Authorization':'Bearer '+token},params:{userId:userId,startDate:dateRange.start,endDate:dateRange.end}}).then(function(response){return response.data;}).catch(function(error){return $q.reject(error);});};}]);
+(function(){
+'use strict';
+angular.module('creditCardApp').service('HistoricalDataService',['$http','AuthService','$q',function($http,AuthService,$q){
+var self=this;
+self.getHistoricalTransactions=function(userId,dateRange){
+var config={headers:{'Authorization':'Bearer '+AuthService.getToken()}};
+var url='/api/transactions/historical?userId='+userId;
+if(dateRange&&dateRange.start&&dateRange.end){
+url+='&start='+dateRange.start+'&end='+dateRange.end;
+}
+return $http.get(url,config).then(function(response){
+return response.data;
+},function(error){
+return $q.reject(error);
+});
+};
+}]);
+})();
