@@ -1,0 +1,4 @@
+(function(){
+'use strict';
+angular.module('cards.module').service('CardService',['$http','$q','API_CONFIG',function($http,$q,API_CONFIG){const service=this;service.getCardsByUser=function(userId){const deferred=$q.defer();$http.get(API_CONFIG.baseUrl+'/cards/user/'+userId).then(function(response){deferred.resolve(response.data);},function(error){deferred.reject(error);});return deferred.promise;};service.getCardDetails=function(cardId){const deferred=$q.defer();$http.get(API_CONFIG.baseUrl+'/cards/'+cardId).then(function(response){deferred.resolve(response.data);},function(error){deferred.reject(error);});return deferred.promise;};service.getCardSpendAnalysis=function(cardId){const deferred=$q.defer();$http.get(API_CONFIG.baseUrl+'/cards/'+cardId+'/spend-analysis').then(function(response){deferred.resolve(response.data);},function(error){deferred.reject(error);});return deferred.promise;};}]);
+})();

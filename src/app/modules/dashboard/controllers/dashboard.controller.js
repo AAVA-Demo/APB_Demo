@@ -1,0 +1,4 @@
+(function(){
+'use strict';
+angular.module('dashboard.module').controller('DashboardController',['$scope','$interval','KPIService',function($scope,$interval,KPIService){const vm=this;vm.kpiData=null;vm.loading=true;vm.error=null;vm.loadKPIData=function(){vm.loading=true;vm.error=null;KPIService.getKPIData().then(function(data){vm.kpiData=data;vm.loading=false;},function(error){vm.error='Failed to load KPI data. Please try again.';vm.loading=false;});};vm.loadKPIData();const refreshInterval=$interval(function(){vm.loadKPIData();},60000);$scope.$on('$destroy',function(){if(refreshInterval){$interval.cancel(refreshInterval);}});}]);
+})();

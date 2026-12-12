@@ -1,0 +1,4 @@
+(function(){
+'use strict';
+angular.module('cards.module').controller('CardManagementController',['$scope','$state','$stateParams','CardService','UserProfileService',function($scope,$state,$stateParams,CardService,UserProfileService){const vm=this;vm.cards=[];vm.selectedCard=null;vm.loading=true;vm.error=null;vm.userProfile=null;vm.init=function(){vm.loading=true;vm.error=null;UserProfileService.getUserProfile().then(function(profile){vm.userProfile=profile;return CardService.getCardsByUser(profile.userId);}).then(function(cards){vm.cards=cards;vm.loading=false;if($stateParams.cardId){vm.selectCard($stateParams.cardId);}},function(error){vm.error='Failed to load cards. Please try again.';vm.loading=false;});};vm.selectCard=function(cardId){const card=vm.cards.find(function(c){return c.cardId===cardId;});if(card){vm.selectedCard=card;$state.go('cards.detail',{cardId:cardId});}};vm.goToList=function(){vm.selectedCard=null;$state.go('cards.list');};vm.init();}]);
+})();

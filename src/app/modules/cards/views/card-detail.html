@@ -1,0 +1,33 @@
+<div class="card-detail-container">
+<button class="btn btn-default" ng-click="vm.goToList()">Back to Cards</button>
+<div ng-if="vm.selectedCard">
+<h2>Card Details</h2>
+<div class="card-detail-info">
+<div class="row">
+<div class="col-md-6">
+<h4>{{vm.selectedCard.cardType}}</h4>
+<p><strong>Card Number:</strong> {{vm.selectedCard.cardNumber}}</p>
+<p><strong>Card Holder:</strong> {{vm.selectedCard.cardHolderName}}</p>
+<p><strong>Expiry Date:</strong> {{vm.selectedCard.expiryDate}}</p>
+<p><strong>Status:</strong> <span ng-class="{'text-success':vm.selectedCard.isActive,'text-danger':!vm.selectedCard.isActive}">{{vm.selectedCard.isActive?'Active':'Inactive'}}</span></p>
+</div>
+<div class="col-md-6">
+<h4>Financial Details</h4>
+<p><strong>Credit Limit:</strong> {{vm.selectedCard.creditLimit|currency:'$'}}</p>
+<p><strong>Available Credit:</strong> {{vm.selectedCard.availableCredit|currency:'$'}}</p>
+<p><strong>Outstanding Balance:</strong> {{vm.selectedCard.balance|currency:'$'}}</p>
+<p><strong>Monthly Spend:</strong> {{vm.selectedCard.monthlySpend|currency:'$'}}</p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<h4>Card-wise Spend Analysis</h4>
+<p>Detailed spending metrics and analysis for this card will be displayed here.</p>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="!vm.selectedCard" class="alert alert-warning">
+No card selected. Please go back and select a card.
+</div>
+</div>

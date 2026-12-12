@@ -1,0 +1,58 @@
+<div class="analytics-container">
+<h2>Spending Analytics</h2>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading analytics...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading&&!vm.error">
+<div class="row">
+<div class="col-md-12">
+<label>Date Range:</label>
+<select class="form-control" ng-model="vm.dateRange" ng-change="vm.changeDateRange()">
+<option value="3">Last 3 Months</option>
+<option value="6">Last 6 Months</option>
+<option value="12">Last 12 Months</option>
+</select>
+</div>
+</div>
+<div class="row" style="margin-top:20px;">
+<div class="col-md-6">
+<h4>Category-wise Spending</h4>
+<div class="chart-container" style="height:300px;">
+<chart-canvas config="vm.categoryChartConfig"></chart-canvas>
+</div>
+</div>
+<div class="col-md-6">
+<h4>Monthly Spend Trends</h4>
+<div class="chart-container" style="height:300px;">
+<chart-canvas config="vm.trendChartConfig"></chart-canvas>
+</div>
+</div>
+</div>
+<div class="row" style="margin-top:30px;">
+<div class="col-md-12">
+<h4>Category Breakdown</h4>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Total Amount</th>
+<th>Transaction Count</th>
+<th>Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.categoryData track by cat.category">
+<td>{{cat.category}}</td>
+<td>{{cat.totalAmount|currency:'$'}}</td>
+<td>{{cat.transactionCount}}</td>
+<td>{{cat.percentage|number:2}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>

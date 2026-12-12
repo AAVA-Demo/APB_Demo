@@ -1,0 +1,31 @@
+<div class="card-list-container">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading cards...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading&&!vm.error&&vm.cards.length===0" class="alert alert-info">
+No credit cards found.
+</div>
+<div ng-if="!vm.loading&&!vm.error&&vm.cards.length>0" class="row">
+<div class="col-md-4 col-sm-6" ng-repeat="card in vm.cards track by card.cardId">
+<div class="card-item" ng-click="vm.selectCard(card.cardId)">
+<div class="card-header">
+<h4>{{card.cardType}}</h4>
+<p>{{card.cardNumber}}</p>
+</div>
+<div class="card-body">
+<p><strong>Card Holder:</strong> {{card.cardHolderName}}</p>
+<p><strong>Credit Limit:</strong> {{card.creditLimit|currency:'$'}}</p>
+<p><strong>Available Credit:</strong> {{card.availableCredit|currency:'$'}}</p>
+<p><strong>Balance:</strong> {{card.balance|currency:'$'}}</p>
+<p><strong>Monthly Spend:</strong> {{card.monthlySpend|currency:'$'}}</p>
+<p><strong>Expiry:</strong> {{card.expiryDate}}</p>
+<p><strong>Status:</strong> <span ng-class="{'text-success':card.isActive,'text-danger':!card.isActive}">{{card.isActive?'Active':'Inactive'}}</span></p>
+</div>
+</div>
+</div>
+</div>
+</div>
