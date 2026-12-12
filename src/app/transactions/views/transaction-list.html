@@ -1,0 +1,36 @@
+<div ng-controller="TransactionListController as vm">
+  <h2>Transaction History</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading transactions...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && vm.transactions.length > 0">
+    <div class="table-responsive">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Merchant</th>
+            <th>Amount</th>
+            <th>Category</th>
+            <th>Card</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="transaction-row" ng-repeat="txn in vm.transactions track by txn.id" ng-click="vm.viewDetail(txn.id)">
+            <td>{{txn.date | date:'short'}}</td>
+            <td>{{txn.merchant}}</td>
+            <td>{{txn.amount | currency}}</td>
+            <td>{{txn.category}}</td>
+            <td>{{txn.cardId}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div ng-if="!vm.loading && vm.transactions.length === 0">
+    <p>No transactions found.</p>
+  </div>
+</div>

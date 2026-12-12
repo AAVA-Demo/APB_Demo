@@ -1,0 +1,43 @@
+<div ng-controller="DashboardController as vm">
+  <h2>Credit Card Dashboard</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading dashboard...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{vm.error}}
+  </div>
+  <div ng-if="vm.summary && !vm.loading">
+    <div class="row">
+      <div class="col-xs-12 col-md-3">
+        <kpi-card label="Monthly Spend" value="{{vm.summary.totalMonthlySpend}}"></kpi-card>
+      </div>
+      <div class="col-xs-12 col-md-3">
+        <kpi-card label="Total Credit Limit" value="{{vm.summary.totalCreditLimit}}"></kpi-card>
+      </div>
+      <div class="col-xs-12 col-md-3">
+        <kpi-card label="Available Credit" value="{{vm.summary.totalAvailableCredit}}"></kpi-card>
+      </div>
+      <div class="col-xs-12 col-md-3">
+        <kpi-card label="Outstanding Amount" value="{{vm.summary.totalOutstanding}}"></kpi-card>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xs-12">
+        <h3>Your Credit Cards</h3>
+        <div class="card-item" ng-repeat="card in vm.summary.cards track by card.cardId">
+          <div class="row">
+            <div class="col-xs-12 col-md-6">
+              <h4>{{card.cardName}}</h4>
+              <p>{{card.cardNumber}}</p>
+            </div>
+            <div class="col-xs-12 col-md-6">
+              <p><strong>Credit Limit:</strong> {{card.creditLimit | currency}}</p>
+              <p><strong>Available:</strong> {{card.availableCredit | currency}}</p>
+              <p><strong>Outstanding:</strong> {{card.outstandingAmount | currency}}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

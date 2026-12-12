@@ -1,0 +1,29 @@
+<div ng-controller="TransactionDetailController as vm">
+  <h2>Transaction Details</h2>
+  <button class="btn btn-default" ng-click="vm.goBack()">Back to List</button>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading transaction details...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{vm.error}}
+  </div>
+  <div ng-if="vm.transaction && !vm.loading" class="card-item" style="margin-top: 20px;">
+    <div class="row">
+      <div class="col-xs-12 col-md-6">
+        <p><strong>Transaction ID:</strong> {{vm.transaction.id}}</p>
+        <p><strong>Merchant:</strong> {{vm.transaction.merchant}}</p>
+        <p><strong>Date:</strong> {{vm.transaction.date | date:'fullDate'}}</p>
+      </div>
+      <div class="col-xs-12 col-md-6">
+        <p><strong>Amount:</strong> {{vm.transaction.amount | currency}}</p>
+        <p><strong>Category:</strong> {{vm.transaction.category}}</p>
+        <p><strong>Card ID:</strong> {{vm.transaction.cardId}}</p>
+      </div>
+    </div>
+    <div class="row" ng-if="vm.transaction.description">
+      <div class="col-xs-12">
+        <p><strong>Description:</strong> {{vm.transaction.description}}</p>
+      </div>
+    </div>
+  </div>
+</div>
