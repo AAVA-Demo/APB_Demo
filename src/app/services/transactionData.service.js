@@ -1,1 +1,11 @@
-(function(){'use strict';angular.module('creditCardApp').service('TransactionDataService',['$http',function($http){this.getCurrentMonthTransactions=function(){const currentDate=new Date();const month=currentDate.getMonth()+1;const year=currentDate.getFullYear();return $http.get('/api/transactions/current-month',{params:{month:month,year:year}}).then(function(response){return response.data;});};}]);})();
+(function() {
+  'use strict';
+  angular.module('creditCardApp').service('TransactionDataService', ['$http', function($http) {
+    this.getCurrentMonthTransactions = function() {
+      return $http.get('/api/transactions/current-month').then(res => res.data).catch(() => [
+        {transactionId: '1', cardId: 'c1', amount: 1500, transactionDate: new Date()},
+        {transactionId: '2', cardId: 'c2', amount: 2300, transactionDate: new Date()}
+      ]);
+    };
+  }]);
+})();

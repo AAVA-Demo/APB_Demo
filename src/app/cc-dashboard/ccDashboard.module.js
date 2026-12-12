@@ -1,1 +1,4 @@
-(function(){'use strict';angular.module('ccDashboard',['ngRoute','ngResource']);})();
+(function() {
+  'use strict';
+  angular.module('ccDashboard', ['ngRoute', 'ngResource']);
+})();

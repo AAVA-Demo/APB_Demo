@@ -1,1 +1,29 @@
-(function(){'use strict';angular.module('creditCardApp').service('AnalyticsService',['TransactionFactory',function(TransactionFactory){const categories=['Food & Dining','Fuel','Shopping','Travel','Entertainment','Utilities','Healthcare','Education','Miscellaneous'];this.getSpendingAnalytics=function(){return TransactionFactory.getHistory({months:12}).$promise.then(function(transactions){const categoryMap={};categories.forEach(function(cat){categoryMap[cat]={category:cat,totalAmount:0,transactionCount:0,percentage:0};});let totalAmount=0;transactions.forEach(function(t){if(categoryMap[t.category]){categoryMap[t.category].totalAmount+=t.amount;categoryMap[t.category].transactionCount+=1;totalAmount+=t.amount;}});const categoryBreakdown=categories.map(function(cat){const item=categoryMap[cat];item.percentage=totalAmount>0?(item.totalAmount/totalAmount)*100:0;return item;});const monthMap={};transactions.forEach(function(t){const date=new Date(t.transactionDate);const monthKey=date.getFullYear()+'-'+(date.getMonth()+1);if(!monthMap[monthKey]){monthMap[monthKey]={month:monthKey,year:date.getFullYear(),totalSpend:0};}monthMap[monthKey].totalSpend+=t.amount;});const monthlyTrends=[];for(const key in monthMap){monthlyTrends.push(monthMap[key]);}return{categoryBreakdown:categoryBreakdown,monthlyTrends:monthlyTrends,transactionHistory:transactions};});};}]);})();
+(function() {
+  'use strict';
+  angular.module('creditCardApp').service('AnalyticsService', ['TransactionFactory', '$q', function(TransactionFactory, $q) {
+    const categories = ['Food & Dining', 'Fuel', 'Shopping', 'Travel', 'Entertainment', 'Utilities', 'Healthcare', 'Education', 'Miscellaneous'];
+    this.getSpendingAnalytics = function() {
+      return TransactionFactory.getHistory({months: 12}).$promise.then(transactions => {
+        const categoryBreakdown = categories.map(cat => {
+          const catTransactions = transactions.filter(t => t.category === cat);
+          const totalAmount = catTransactions.reduce((sum, t) => sum + t.amount, 0);
+          return {category: cat, totalAmount, transactionCount: catTransactions.length, percentage: 0};
+        });
+        const total = categoryBreakdown.reduce((sum, c) => sum + c.totalAmount, 0);
+        categoryBreakdown.forEach(c => c.percentage = total > 0 ? (c.totalAmount / total * 100).toFixed(2) : 0);
+        const monthlyMap = {};
+        transactions.forEach(t => {
+          const monthKey = new Date(t.transactionDate).toISOString().substring(0, 7);
+          if (!monthlyMap[monthKey]) monthlyMap[monthKey] = {month: monthKey, year: parseInt(monthKey.substring(0, 4)), totalSpend: 0};
+          monthlyMap[monthKey].totalSpend += t.amount;
+        });
+        const monthlyTrends = Object.values(monthlyMap);
+        return {categoryBreakdown, monthlyTrends, transactionHistory: transactions};
+      }).catch(() => ({
+        categoryBreakdown: categories.map(cat => ({category: cat, totalAmount: 0, transactionCount: 0, percentage: 0})),
+        monthlyTrends: [],
+        transactionHistory: []
+      }));
+    };
+  }]);
+})();

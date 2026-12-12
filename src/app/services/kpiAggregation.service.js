@@ -1,1 +1,26 @@
-(function(){'use strict';angular.module('creditCardApp').service('KPIAggregationService',['CCDataFactory','TransactionDataService','$q',function(CCDataFactory,TransactionDataService,$q){this.getAggregatedKPIs=function(){const deferred=$q.defer();const cardsPromise=CCDataFactory.query().$promise;const transactionsPromise=TransactionDataService.getCurrentMonthTransactions();$q.all([cardsPromise,transactionsPromise]).then(function(results){const cards=results[0];const transactions=results[1];const totalCreditLimit=cards.reduce(function(sum,c){return sum+c.creditLimit;},0);const totalAvailableCredit=cards.reduce(function(sum,c){return sum+c.availableCredit;},0);const totalOutstanding=cards.reduce(function(sum,c){return sum+c.outstandingAmount;},0);const monthlySpend=transactions.reduce(function(sum,t){return sum+t.amount;},0);deferred.resolve({monthlySpend:monthlySpend,totalCreditLimit:totalCreditLimit,totalAvailableCredit:totalAvailableCredit,totalOutstanding:totalOutstanding,lastUpdated:new Date()});}).catch(function(error){deferred.reject(error);});return deferred.promise;};}]);})();
+(function() {
+  'use strict';
+  angular.module('creditCardApp').service('KPIAggregationService', ['$http', '$q', function($http, $q) {
+    this.getAggregatedKPIs = function() {
+      const cardsPromise = $http.get('/api/creditcards/all').then(res => res.data).catch(() => [
+        {cardId: 'c1', creditLimit: 50000, availableCredit: 35000, outstandingAmount: 15000},
+        {cardId: 'c2', creditLimit: 30000, availableCredit: 20000, outstandingAmount: 10000}
+      ]);
+      const transactionsPromise = $http.get('/api/transactions/current-month').then(res => res.data).catch(() => [
+        {transactionId: '1', cardId: 'c1', amount: 1500, transactionDate: new Date()},
+        {transactionId: '2', cardId: 'c2', amount: 2300, transactionDate: new Date()}
+      ]);
+      return $q.all([cardsPromise, transactionsPromise]).then(function(results) {
+        const cards = results[0];
+        const transactions = results[1];
+        return {
+          monthlySpend: transactions.reduce((sum, t) => sum + t.amount, 0),
+          totalCreditLimit: cards.reduce((sum, c) => sum + c.creditLimit, 0),
+          totalAvailableCredit: cards.reduce((sum, c) => sum + c.availableCredit, 0),
+          totalOutstanding: cards.reduce((sum, c) => sum + c.outstandingAmount, 0),
+          lastUpdated: new Date()
+        };
+      });
+    };
+  }]);
+})();

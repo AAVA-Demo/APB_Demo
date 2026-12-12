@@ -1,1 +1,14 @@
-(function(){'use strict';angular.module('creditCardApp').directive('kpiCard',[function(){return{restrict:'E',scope:{title:'=',value:'=',format:'='},template:'<div class="kpi-card panel panel-default"><div class="panel-body"><h4>{{title}}</h4><p class="kpi-value" ng-if="format===\'currency\'">{{value|currency}}</p><p class="kpi-value" ng-if="format!==\'currency\'">{{value|number}}</p></div></div>'};}]);})();
+(function() {
+  'use strict';
+  angular.module('creditCardApp').directive('kpiCard', function() {
+    return {
+      restrict: 'E',
+      scope: {
+        title: '=',
+        value: '=',
+        icon: '='
+      },
+      template: '<div class="panel panel-default kpi-card"><div class="panel-body"><span class="glyphicon {{icon}}"></span><h4>{{title}}</h4><h3>{{value | currency}}</h3></div></div>'
+    };
+  });
+})();

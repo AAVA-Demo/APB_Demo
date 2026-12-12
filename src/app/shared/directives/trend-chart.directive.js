@@ -1,1 +1,12 @@
-(function(){'use strict';angular.module('creditCardApp').directive('trendChart',[function(){return{restrict:'E',scope:{chartData:'='},template:'<canvas id="trendChart" class="chart" chart-type="\'line\'" chart-data="chartData.datasets[0].data" chart-labels="chartData.labels" chart-dataset-override="chartData.datasets"></canvas>'};}]);})();
+(function() {
+  'use strict';
+  angular.module('creditCardApp').directive('trendChart', function() {
+    return {
+      restrict: 'E',
+      scope: {
+        chartData: '='
+      },
+      template: '<canvas class="chart chart-line" chart-data="chartData.datasets[0].data" chart-labels="chartData.labels" chart-series="[chartData.datasets[0].label]" chart-options="{responsive: true}"></canvas>'
+    };
+  });
+})();

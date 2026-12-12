@@ -1,76 +1,77 @@
 <!DOCTYPE html>
 <html ng-app="creditCardApp">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Credit Card Dashboard</title>
-<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
-<link rel="stylesheet" href="src/app/shared/styles/dashboard.css">
-<link rel="stylesheet" href="src/app/shared/styles/analytics.css">
-<link rel="stylesheet" href="src/app/shared/styles/card-management.css">
-<link rel="stylesheet" href="src/app/shared/styles/cc-dashboard.css">
-<link rel="stylesheet" href="src/app/shared/styles/multi-card.css">
-<link rel="stylesheet" href="src/app/shared/styles/insights.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Credit Card Dashboard</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <link rel="stylesheet" href="src/app/shared/styles/dashboard.css">
+  <link rel="stylesheet" href="src/app/shared/styles/analytics.css">
+  <link rel="stylesheet" href="src/app/shared/styles/card-management.css">
+  <link rel="stylesheet" href="src/app/shared/styles/cc-dashboard.css">
+  <link rel="stylesheet" href="src/app/shared/styles/multi-card.css">
+  <link rel="stylesheet" href="src/app/shared/styles/insights.css">
 </head>
 <body>
-<nav class="navbar navbar-default">
-<div class="container-fluid">
-<div class="navbar-header">
-<a class="navbar-brand" href="#!/">Credit Card Dashboard</a>
-</div>
-<ul class="nav navbar-nav">
-<li><a href="#!/dashboard">Dashboard</a></li>
-<li><a href="#!/cards">My Cards</a></li>
-<li><a href="#!/analytics">Analytics</a></li>
-<li><a href="#!/insights">Insights</a></li>
-</ul>
-</div>
-</nav>
-<div class="container-fluid">
-<div ng-view></div>
-</div>
-<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular.min.js"></script>
-<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular-route.min.js"></script>
-<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular-resource.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@2.9.4/dist/Chart.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/angular-chart.js@1.1.1/dist/angular-chart.min.js"></script>
-<script src="src/app/app.module.js"></script>
-<script src="src/app/app.routes.js"></script>
-<script src="src/app/services/auth.factory.js"></script>
-<script src="src/app/services/creditCardData.factory.js"></script>
-<script src="src/app/services/transaction.service.js"></script>
-<script src="src/app/services/kpi.service.js"></script>
-<script src="src/app/services/transactionData.factory.js"></script>
-<script src="src/app/services/visualization.service.js"></script>
-<script src="src/app/services/aggregation.service.js"></script>
-<script src="src/app/services/cardManagement.service.js"></script>
-<script src="src/app/services/kpiAggregation.service.js"></script>
-<script src="src/app/services/ccData.factory.js"></script>
-<script src="src/app/services/transactionData.service.js"></script>
-<script src="src/app/services/multiCard.service.js"></script>
-<script src="src/app/services/userProfile.service.js"></script>
-<script src="src/app/services/cardData.factory.js"></script>
-<script src="src/app/services/analytics.service.js"></script>
-<script src="src/app/services/transaction.factory.js"></script>
-<script src="src/app/dashboard/dashboard.module.js"></script>
-<script src="src/app/dashboard/controllers/dashboard.controller.js"></script>
-<script src="src/app/analytics/analytics.module.js"></script>
-<script src="src/app/analytics/controllers/analytics.controller.js"></script>
-<script src="src/app/card-management/cardManagement.module.js"></script>
-<script src="src/app/card-management/controllers/cardManagement.controller.js"></script>
-<script src="src/app/cc-dashboard/ccDashboard.module.js"></script>
-<script src="src/app/cc-dashboard/controllers/ccDashboard.controller.js"></script>
-<script src="src/app/multi-card/multiCard.module.js"></script>
-<script src="src/app/multi-card/controllers/multiCard.controller.js"></script>
-<script src="src/app/insights/insights.module.js"></script>
-<script src="src/app/insights/controllers/insights.controller.js"></script>
-<script src="src/app/shared/directives/kpi-card.directive.js"></script>
-<script src="src/app/shared/directives/spending-chart.directive.js"></script>
-<script src="src/app/shared/directives/card-item.directive.js"></script>
-<script src="src/app/shared/directives/kpi-widget.directive.js"></script>
-<script src="src/app/shared/directives/card-selector.directive.js"></script>
-<script src="src/app/shared/directives/card-detail.directive.js"></script>
-<script src="src/app/shared/directives/category-chart.directive.js"></script>
-<script src="src/app/shared/directives/trend-chart.directive.js"></script>
+  <nav class="navbar navbar-default">
+    <div class="container-fluid">
+      <div class="navbar-header">
+        <a class="navbar-brand" href="#/">Credit Card Portal</a>
+      </div>
+      <ul class="nav navbar-nav">
+        <li><a href="#/dashboard">Dashboard</a></li>
+        <li><a href="#/cc-dashboard">KPI Monitor</a></li>
+        <li><a href="#/cards">My Cards</a></li>
+        <li><a href="#/multi-card">Multi-Card</a></li>
+        <li><a href="#/analytics">Analytics</a></li>
+        <li><a href="#/insights">Insights</a></li>
+      </ul>
+    </div>
+  </nav>
+  <div class="container-fluid">
+    <div ng-view></div>
+  </div>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular-route.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular-resource.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@2.9.4/dist/Chart.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/angular-chart.js@1.1.1/dist/angular-chart.min.js"></script>
+  <script src="src/app/app.module.js"></script>
+  <script src="src/app/app.config.js"></script>
+  <script src="src/app/services/auth.factory.js"></script>
+  <script src="src/app/services/creditCardData.factory.js"></script>
+  <script src="src/app/services/transaction.service.js"></script>
+  <script src="src/app/services/kpi.service.js"></script>
+  <script src="src/app/services/kpiAggregation.service.js"></script>
+  <script src="src/app/services/transactionData.service.js"></script>
+  <script src="src/app/services/cardData.factory.js"></script>
+  <script src="src/app/services/userProfile.service.js"></script>
+  <script src="src/app/services/multiCard.service.js"></script>
+  <script src="src/app/services/cardManagement.service.js"></script>
+  <script src="src/app/services/transactionData.factory.js"></script>
+  <script src="src/app/services/visualization.service.js"></script>
+  <script src="src/app/services/aggregation.service.js"></script>
+  <script src="src/app/services/transaction.factory.js"></script>
+  <script src="src/app/services/analytics.service.js"></script>
+  <script src="src/app/dashboard/dashboard.module.js"></script>
+  <script src="src/app/dashboard/dashboard.controller.js"></script>
+  <script src="src/app/cc-dashboard/ccDashboard.module.js"></script>
+  <script src="src/app/cc-dashboard/ccDashboard.controller.js"></script>
+  <script src="src/app/card-management/cardManagement.module.js"></script>
+  <script src="src/app/card-management/cardManagement.controller.js"></script>
+  <script src="src/app/multi-card/multiCard.module.js"></script>
+  <script src="src/app/multi-card/multiCard.controller.js"></script>
+  <script src="src/app/analytics/analytics.module.js"></script>
+  <script src="src/app/analytics/analytics.controller.js"></script>
+  <script src="src/app/insights/insights.module.js"></script>
+  <script src="src/app/insights/insights.controller.js"></script>
+  <script src="src/app/shared/directives/kpi-card.directive.js"></script>
+  <script src="src/app/shared/directives/kpi-widget.directive.js"></script>
+  <script src="src/app/shared/directives/card-item.directive.js"></script>
+  <script src="src/app/shared/directives/card-selector.directive.js"></script>
+  <script src="src/app/shared/directives/card-detail.directive.js"></script>
+  <script src="src/app/shared/directives/spending-chart.directive.js"></script>
+  <script src="src/app/shared/directives/category-chart.directive.js"></script>
+  <script src="src/app/shared/directives/trend-chart.directive.js"></script>
 </body>
 </html>

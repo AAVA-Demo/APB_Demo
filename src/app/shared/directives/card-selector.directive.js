@@ -1,1 +1,14 @@
-(function(){'use strict';angular.module('creditCardApp').directive('cardSelector',[function(){return{restrict:'E',scope:{cards:'=',selectedCard:'=',onSelect:'&'},template:'<div class="card-selector"><h4>Select a Card</h4><select class="form-control" ng-model="selectedCard" ng-options="card as (card.cardType+\' - \'+card.cardNumber) for card in cards" ng-change="onSelect({card:selectedCard})"></select></div>'};}]);})();
+(function() {
+  'use strict';
+  angular.module('creditCardApp').directive('cardSelector', function() {
+    return {
+      restrict: 'E',
+      scope: {
+        cards: '=',
+        selected: '=',
+        onSelect: '&'
+      },
+      template: '<select class="form-control" ng-model="selected" ng-options="card as card.cardNumber for card in cards" ng-change="onSelect({card: selected})"></select>'
+    };
+  });
+})();

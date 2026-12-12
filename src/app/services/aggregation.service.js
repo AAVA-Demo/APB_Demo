@@ -1,1 +1,23 @@
-(function(){'use strict';angular.module('creditCardApp').service('AggregationService',[function(){const categories=['Food & Dining','Fuel','Shopping','Travel','Entertainment','Utilities','Healthcare','Education','Miscellaneous'];this.calculateTrends=function(transactions){const categoryMap={};categories.forEach(function(cat){categoryMap[cat]={category:cat,totalAmount:0,transactionCount:0,percentage:0};});let totalAmount=0;transactions.forEach(function(t){if(categoryMap[t.category]){categoryMap[t.category].totalAmount+=t.amount;categoryMap[t.category].transactionCount+=1;totalAmount+=t.amount;}});const categoryBreakdown=categories.map(function(cat){const item=categoryMap[cat];item.percentage=totalAmount>0?(item.totalAmount/totalAmount)*100:0;return item;});const monthlyTrends=[];const monthMap={};transactions.forEach(function(t){const date=new Date(t.date);const monthKey=date.getFullYear()+'-'+(date.getMonth()+1);if(!monthMap[monthKey]){monthMap[monthKey]={month:monthKey,totalSpend:0};}monthMap[monthKey].totalSpend+=t.amount;});for(const key in monthMap){monthlyTrends.push(monthMap[key]);}return{categoryBreakdown:categoryBreakdown,monthlyTrends:monthlyTrends};};}]);})();
+(function() {
+  'use strict';
+  angular.module('creditCardApp').service('AggregationService', ['TransactionDataFactory', '$q', function(TransactionDataFactory, $q) {
+    this.calculateTrends = function(transactions) {
+      const monthlyMap = {};
+      transactions.forEach(t => {
+        const monthKey = new Date(t.date).toISOString().substring(0, 7);
+        if (!monthlyMap[monthKey]) monthlyMap[monthKey] = {month: monthKey, totalSpend: 0, categoryBreakdown: {}};
+        monthlyMap[monthKey].totalSpend += t.amount;
+        if (!monthlyMap[monthKey].categoryBreakdown[t.category]) {
+          monthlyMap[monthKey].categoryBreakdown[t.category] = {category: t.category, totalAmount: 0, transactionCount: 0};
+        }
+        monthlyMap[monthKey].categoryBreakdown[t.category].totalAmount += t.amount;
+        monthlyMap[monthKey].categoryBreakdown[t.category].transactionCount++;
+      });
+      return Object.values(monthlyMap).map(m => ({
+        month: m.month,
+        totalSpend: m.totalSpend,
+        categoryBreakdown: Object.values(m.categoryBreakdown)
+      }));
+    };
+  }]);
+})();

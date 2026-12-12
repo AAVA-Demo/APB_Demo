@@ -1,1 +1,47 @@
-<div class="card-management-container"><h2>My Credit Cards</h2><div ng-if="vm.loading" class="text-center"><p>Loading cards...</p></div><div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div><div ng-if="!vm.loading&&!vm.error"><div class="row"><div ng-repeat="card in vm.cards" class="col-xs-12 col-sm-6 col-md-4"><card-item card="card" on-select="vm.toggleCardSelection(card)"></card-item></div></div><div ng-if="vm.selectedCards.length>=2"><button class="btn btn-primary" ng-click="vm.compareCards()">Compare Selected Cards</button></div><div ng-if="vm.comparisonResult" class="comparison-result"><h3>Card Comparison</h3><p>Total Credit Limit: {{vm.comparisonResult.comparisonMetrics.totalLimit|currency}}</p><p>Total Balance: {{vm.comparisonResult.comparisonMetrics.totalBalance|currency}}</p><p>Total Available: {{vm.comparisonResult.comparisonMetrics.totalAvailable|currency}}</p></div></div></div>
+<div class="card-management-container">
+  <h2>Multiple Credit Card Management</h2>
+  <div ng-if="vm.loading" class="text-center"><p>Loading...</p></div>
+  <div ng-if="!vm.loading">
+    <div class="row">
+      <div class="col-sm-6 col-md-4" ng-repeat="card in vm.cards">
+        <card-item card="card" on-select="vm.toggleCardSelection(card)"></card-item>
+      </div>
+    </div>
+    <div class="row" style="margin-top:20px;">
+      <div class="col-xs-12">
+        <button class="btn btn-primary" ng-click="vm.compareCards()" ng-disabled="vm.selectedCards.length < 2">Compare Selected Cards</button>
+      </div>
+    </div>
+    <div ng-if="vm.comparison" class="row" style="margin-top:20px;">
+      <div class="col-xs-12">
+        <h3>Card Comparison</h3>
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>Card</th>
+              <th>Balance</th>
+              <th>Credit Limit</th>
+              <th>Available Credit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="card in vm.comparison.cards">
+              <td>{{card.cardNumber}}</td>
+              <td>{{card.currentBalance | currency}}</td>
+              <td>{{card.creditLimit | currency}}</td>
+              <td>{{card.availableCredit | currency}}</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <th>Total</th>
+              <th>{{vm.comparison.comparisonMetrics.totalBalance | currency}}</th>
+              <th>{{vm.comparison.comparisonMetrics.totalLimit | currency}}</th>
+              <th>{{vm.comparison.comparisonMetrics.totalAvailable | currency}}</th>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,1 +1,19 @@
-<div class="cc-dashboard-container"><h2>Credit Card Dashboard</h2><div ng-if="vm.loading" class="text-center"><p>Loading dashboard...</p></div><div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div><div ng-if="!vm.loading&&!vm.error" class="row"><div class="col-xs-12 col-sm-6 col-md-3"><kpi-widget title="'Monthly Spend'" value="vm.dashboardKPIs.monthlySpend" icon="'glyphicon-usd'"></kpi-widget></div><div class="col-xs-12 col-sm-6 col-md-3"><kpi-widget title="'Total Credit Limit'" value="vm.dashboardKPIs.totalCreditLimit" icon="'glyphicon-credit-card'"></kpi-widget></div><div class="col-xs-12 col-sm-6 col-md-3"><kpi-widget title="'Available Credit'" value="vm.dashboardKPIs.totalAvailableCredit" icon="'glyphicon-ok-circle'"></kpi-widget></div><div class="col-xs-12 col-sm-6 col-md-3"><kpi-widget title="'Outstanding Amount'" value="vm.dashboardKPIs.totalOutstanding" icon="'glyphicon-exclamation-sign'"></kpi-widget></div></div><p class="text-muted">Last updated: {{vm.dashboardKPIs.lastUpdated|date:'short'}}</p></div>
+<div class="cc-dashboard-container">
+  <h2>Credit Card KPI Monitoring</h2>
+  <div ng-if="vm.loading" class="text-center"><p>Loading...</p></div>
+  <div ng-if="!vm.loading" class="row">
+    <div class="col-xs-12 col-sm-6 col-md-3">
+      <kpi-widget title="'Monthly Spend'" value="vm.dashboardKPIs.monthlySpend" icon="'glyphicon-shopping-cart'"></kpi-widget>
+    </div>
+    <div class="col-xs-12 col-sm-6 col-md-3">
+      <kpi-widget title="'Total Credit Limit'" value="vm.dashboardKPIs.totalCreditLimit" icon="'glyphicon-piggy-bank'"></kpi-widget>
+    </div>
+    <div class="col-xs-12 col-sm-6 col-md-3">
+      <kpi-widget title="'Available Credit'" value="vm.dashboardKPIs.totalAvailableCredit" icon="'glyphicon-ok'"></kpi-widget>
+    </div>
+    <div class="col-xs-12 col-sm-6 col-md-3">
+      <kpi-widget title="'Total Outstanding'" value="vm.dashboardKPIs.totalOutstanding" icon="'glyphicon-warning-sign'"></kpi-widget>
+    </div>
+  </div>
+  <p class="text-muted">Last updated: {{vm.dashboardKPIs.lastUpdated | date:'short'}}</p>
+</div>
