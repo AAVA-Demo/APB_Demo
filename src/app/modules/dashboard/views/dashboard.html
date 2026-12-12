@@ -1,0 +1,17 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>Credit Card Dashboard</h2>
+    <div ng-if="vm.loading" class="text-center"><p>Loading dashboard...</p></div>
+    <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading">
+  <div class="col-md-3" ng-repeat="kpi in vm.kpis">
+    <kpi-widget kpi="kpi"></kpi-widget>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading">
+  <div class="col-md-12">
+    <div class="last-updated">Last updated: {{vm.lastUpdated | date:'medium'}}</div>
+  </div>
+</div>
