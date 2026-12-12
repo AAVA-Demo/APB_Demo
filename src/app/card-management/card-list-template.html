@@ -1,0 +1,11 @@
+<div class="card-list-directive">
+<div class="row">
+<div class="col-md-4" ng-repeat="card in analytics track by card.cardId">
+<div class="card-summary">
+<h5>{{card.cardName}}</h5>
+<p>{{card.cardNumber}}</p>
+<p>Monthly Spend: ₹{{card.monthlySpend | number:0}}</p>
+</div>
+</div>
+</div>
+</div>

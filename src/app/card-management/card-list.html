@@ -1,0 +1,79 @@
+<div class="card-management-container">
+<div class="page-header">
+<h2>My Credit Cards</h2>
+<p class="text-muted">Manage and track all your credit cards</p>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading cards...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+<strong>Error:</strong> {{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row filter-controls">
+<div class="col-md-4">
+<label>Filter by Status:</label>
+<select ng-model="vm.filterStatus" class="form-control">
+<option value="">All</option>
+<option value="Active">Active</option>
+<option value="Blocked">Blocked</option>
+<option value="Expired">Expired</option>
+</select>
+</div>
+<div class="col-md-4">
+<label>Sort by:</label>
+<select ng-model="vm.sortBy" class="form-control">
+<option value="monthlySpend">Monthly Spend</option>
+<option value="creditLimit">Credit Limit</option>
+<option value="utilizationRate">Utilization Rate</option>
+<option value="cardName">Card Name</option>
+</select>
+</div>
+<div class="col-md-4">
+<label>&nbsp;</label>
+<button class="btn btn-default btn-block" ng-click="vm.sortReverse=!vm.sortReverse">
+<span ng-if="vm.sortReverse">Descending</span>
+<span ng-if="!vm.sortReverse">Ascending</span>
+</button>
+</div>
+</div>
+<div class="row card-list-row">
+<div class="col-md-4 col-sm-6" ng-repeat="card in vm.applyFilter() track by card.cardId">
+<div class="card-item" ng-class="{'card-active': card.status==='Active', 'card-blocked': card.status==='Blocked'}">
+<div class="card-header-section">
+<h4>{{card.cardName}}</h4>
+<span class="badge" ng-class="{'badge-success': card.status==='Active', 'badge-danger': card.status==='Blocked'}">{{card.status}}</span>
+</div>
+<div class="card-number">{{card.cardNumber}}</div>
+<div class="card-type">{{card.cardType}}</div>
+<div class="card-details">
+<div class="detail-row">
+<span class="detail-label">Credit Limit:</span>
+<span class="detail-value">₹{{card.creditLimit | number:0}}</span>
+</div>
+<div class="detail-row">
+<span class="detail-label">Available Credit:</span>
+<span class="detail-value">₹{{card.availableCredit | number:0}}</span>
+</div>
+<div class="detail-row">
+<span class="detail-label">Outstanding:</span>
+<span class="detail-value">₹{{card.outstandingAmount | number:0}}</span>
+</div>
+<div class="detail-row">
+<span class="detail-label">Monthly Spend:</span>
+<span class="detail-value">₹{{card.monthlySpend | number:0}}</span>
+</div>
+<div class="detail-row">
+<span class="detail-label">Utilization Rate:</span>
+<span class="detail-value">{{card.utilizationRate}}%</span>
+</div>
+<div class="detail-row">
+<span class="detail-label">Spend Rank:</span>
+<span class="detail-value">#{{card.rank}}</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
