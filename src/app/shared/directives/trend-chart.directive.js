@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').directive('trendChart',[function(){return{restrict:'E',scope:{chartData:'='},template:'<canvas id="trendChart" class="chart" chart-type="\'line\'" chart-data="chartData.datasets[0].data" chart-labels="chartData.labels" chart-dataset-override="chartData.datasets"></canvas>'};}]);})();

@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').service('MultiCardService',['CardDataFactory',function(CardDataFactory){this.getAllCards=function(){return CardDataFactory.query().$promise;};this.getCardSpendAnalysis=function(cardId){return CardDataFactory.get({id:cardId}).$promise;};}]);})();

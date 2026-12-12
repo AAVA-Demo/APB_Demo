@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').factory('AuthFactory',['$window',function($window){return{getAuthToken:function(){return $window.localStorage.getItem('authToken')||'';},setAuthToken:function(token){$window.localStorage.setItem('authToken',token);},clearAuthToken:function(){$window.localStorage.removeItem('authToken');}};}]);})();

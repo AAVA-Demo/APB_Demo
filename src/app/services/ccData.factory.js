@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').factory('CCDataFactory',['$resource',function($resource){return $resource('/api/creditcards/all',{},{query:{method:'GET',isArray:true,cache:true}});}]);})();
