@@ -1,0 +1,45 @@
+<div class="dashboard-container">
+  <div ng-if="vm.loading" class="text-center">
+    <h3>Loading dashboard data...</h3>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{ vm.error }}
+  </div>
+  <div ng-if="!vm.loading && vm.kpiData">
+    <div class="row">
+      <div class="col-md-3 col-sm-6 col-xs-12">
+        <div class="kpi-card">
+          <h3>Monthly Spend</h3>
+          <div class="value">{{ vm.formatCurrency(vm.kpiData.totalMonthlySpend) }}</div>
+          <small class="text-muted">Current month total</small>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6 col-xs-12">
+        <div class="kpi-card">
+          <h3>Total Credit Limit</h3>
+          <div class="value">{{ vm.formatCurrency(vm.kpiData.totalCreditLimit) }}</div>
+          <small class="text-muted">Across all cards</small>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6 col-xs-12">
+        <div class="kpi-card">
+          <h3>Available Credit</h3>
+          <div class="value">{{ vm.formatCurrency(vm.kpiData.totalAvailableCredit) }}</div>
+          <small class="text-muted">Ready to use</small>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6 col-xs-12">
+        <div class="kpi-card">
+          <h3>Outstanding Amount</h3>
+          <div class="value">{{ vm.formatCurrency(vm.kpiData.totalOutstanding) }}</div>
+          <small class="text-muted">Total balance due</small>
+        </div>
+      </div>
+    </div>
+    <div class="row" ng-if="vm.lastUpdated">
+      <div class="col-xs-12">
+        <p class="text-muted text-right"><small>Last updated: {{ vm.lastUpdated | date:'medium' }}</small></p>
+      </div>
+    </div>
+  </div>
+</div>

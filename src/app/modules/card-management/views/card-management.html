@@ -1,0 +1,46 @@
+<div class="card-management-container">
+  <h2>My Credit Cards</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <h3>Loading your credit cards...</h3>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{ vm.error }}
+  </div>
+  <div ng-if="!vm.loading && vm.cards.length > 0">
+    <div class="row">
+      <div class="col-lg-4 col-md-6 col-sm-12" ng-repeat="card in vm.cards">
+        <card-card card="card" on-select="vm.selectCard(card)"></card-card>
+      </div>
+    </div>
+  </div>
+  <div ng-if="!vm.loading && vm.cards.length === 0" class="text-center">
+    <h3>No credit cards found</h3>
+    <p class="text-muted">Please add a credit card to get started.</p>
+  </div>
+  <div ng-if="vm.selectedCard" class="selected-card-details" style="margin-top:30px;">
+    <h3>Selected Card Details</h3>
+    <div class="well">
+      <h4>{{ vm.selectedCard.cardType }} {{ vm.selectedCard.cardNumber }}</h4>
+      <p><strong>Card Holder:</strong> {{ vm.selectedCard.cardHolderName }}</p>
+      <p><strong>Status:</strong> <span class="card-status" ng-class="vm.getStatusClass(vm.selectedCard.status)">{{ vm.selectedCard.status }}</span></p>
+      <p><strong>Expiry Date:</strong> {{ vm.selectedCard.expiryDate }}</p>
+      <hr>
+      <div class="row">
+        <div class="col-sm-3">
+          <p><strong>Credit Limit:</strong><br>{{ vm.formatCurrency(vm.selectedCard.creditLimit) }}</p>
+        </div>
+        <div class="col-sm-3">
+          <p><strong>Available Credit:</strong><br>{{ vm.formatCurrency(vm.selectedCard.availableCredit) }}</p>
+        </div>
+        <div class="col-sm-3">
+          <p><strong>Current Balance:</strong><br>{{ vm.formatCurrency(vm.selectedCard.currentBalance) }}</p>
+        </div>
+        <div class="col-sm-3">
+          <p><strong>Monthly Spend:</strong><br>{{ vm.formatCurrency(vm.selectedCard.monthlySpend) }}</p>
+        </div>
+      </div>
+      <p><strong>Transaction Count:</strong> {{ vm.selectedCard.transactionCount || 0 }}</p>
+      <p><strong>Last Transaction:</strong> {{ vm.selectedCard.lastTransactionDate | date:'medium' }}</p>
+    </div>
+  </div>
+</div>

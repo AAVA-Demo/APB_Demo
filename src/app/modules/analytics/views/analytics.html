@@ -1,0 +1,54 @@
+<div class="analytics-container">
+  <h2>Spending Analytics</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <h3>Loading analytics data...</h3>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{ vm.error }}
+  </div>
+  <div ng-if="!vm.loading && vm.monthlyTrendData && vm.categoryData">
+    <div class="row">
+      <div class="col-md-6 col-sm-12">
+        <div class="chart-container">
+          <h3>Monthly Spend Trends</h3>
+          <chart-directive chart-data="vm.monthlyTrendData" chart-type="line"></chart-directive>
+        </div>
+      </div>
+      <div class="col-md-6 col-sm-12">
+        <div class="chart-container">
+          <h3>Category-Wise Spending</h3>
+          <chart-directive chart-data="vm.categoryData" chart-type="pie"></chart-directive>
+        </div>
+      </div>
+    </div>
+    <div class="row" style="margin-top:20px;">
+      <div class="col-xs-12">
+        <div class="chart-container">
+          <h3>Category Breakdown (Bar Chart)</h3>
+          <chart-directive chart-data="vm.categoryData" chart-type="bar"></chart-directive>
+        </div>
+      </div>
+    </div>
+    <div class="row" style="margin-top:20px;">
+      <div class="col-xs-12">
+        <h3>Category Details</h3>
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Total Spend</th>
+              <th>Percentage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="cat in vm.categoryData">
+              <td>{{ cat.category }}</td>
+              <td>${{ cat.totalSpend.toFixed(2) }}</td>
+              <td>{{ cat.percentage }}%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
