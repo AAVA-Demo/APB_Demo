@@ -1,0 +1,30 @@
+<div ng-controller="TransactionController as vm">
+  <h2>Transactions</h2>
+  <div class="form-group">
+    <label>Filter by Card:</label>
+    <select class="form-control" ng-model="vm.selectedCardId" ng-change="vm.filterByCard(vm.selectedCardId)">
+      <option value="">All Cards</option>
+      <option value="C001">Visa **** 1234</option>
+      <option value="C002">Mastercard **** 5678</option>
+      <option value="C003">Amex **** 9012</option>
+    </select>
+  </div>
+  <div ng-if="vm.loading" class="text-center"><h3>Loading...</h3></div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="transaction-row" ng-repeat="txn in vm.transactions track by txn.transactionId">
+      <div class="row">
+        <div class="col-md-4"><strong>{{txn.merchantName}}</strong></div>
+        <div class="col-md-2">{{txn.category}}</div>
+        <div class="col-md-2">₹{{txn.amount | number:0}}</div>
+        <div class="col-md-2">{{txn.transactionDate | date:'dd-MMM-yyyy'}}</div>
+        <div class="col-md-2">{{txn.status}}</div>
+      </div>
+    </div>
+    <div class="text-center" ng-if="vm.pagination.totalPages > 1">
+      <button class="btn btn-default" ng-disabled="vm.pagination.currentPage === 1" ng-click="vm.changePage(vm.pagination.currentPage - 1)">Previous</button>
+      <span style="margin: 0 15px;">Page {{vm.pagination.currentPage}} of {{vm.pagination.totalPages}}</span>
+      <button class="btn btn-default" ng-disabled="vm.pagination.currentPage === vm.pagination.totalPages" ng-click="vm.changePage(vm.pagination.currentPage + 1)">Next</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,29 @@
+<div ng-controller="AnalyticsController as vm">
+  <h2>Spending Analytics</h2>
+  <div ng-if="vm.loading" class="text-center"><h3>Loading...</h3></div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row">
+      <div class="col-md-6">
+        <div class="chart-container">
+          <h3>Category-wise Spending</h3>
+          <chart-directive config="vm.chartConfig.category"></chart-directive>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="chart-container">
+          <h3>Monthly Spend Trends</h3>
+          <chart-directive config="vm.chartConfig.monthly"></chart-directive>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <div class="chart-container">
+          <h3>Card-wise Spend Analysis</h3>
+          <chart-directive config="vm.chartConfig.cardWise"></chart-directive>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
