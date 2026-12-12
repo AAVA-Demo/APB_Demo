@@ -1,0 +1,37 @@
+<div class="row">
+<div class="col-xs-12">
+<a href="#!/multicard" class="btn btn-default">← Back to Cards</a>
+<h2>Card Details</h2>
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<i class="glyphicon glyphicon-refresh spinning"></i> Loading...
+</div>
+<div ng-if="!vm.loading && vm.selectedCard" class="row">
+<div class="col-xs-12 col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading"><h4>{{vm.selectedCard.cardType}}</h4></div>
+<div class="panel-body">
+<p><strong>Card Number:</strong> {{vm.selectedCard.cardNumber}}</p>
+<p><strong>Issuer:</strong> {{vm.selectedCard.issuerName}}</p>
+<p><strong>Credit Limit:</strong> ₹{{vm.selectedCard.creditLimit | number:0}}</p>
+<p><strong>Available Credit:</strong> ₹{{vm.selectedCard.availableCredit | number:0}}</p>
+<p><strong>Outstanding Amount:</strong> ₹{{vm.selectedCard.outstandingAmount | number:0}}</p>
+<p><strong>Monthly Spend:</strong> ₹{{vm.selectedCard.monthlySpend | number:0}}</p>
+</div>
+</div>
+</div>
+<div class="col-xs-12 col-md-6" ng-if="vm.spendAnalysis">
+<div class="panel panel-default">
+<div class="panel-heading"><h4>Spend Analysis</h4></div>
+<div class="panel-body">
+<p><strong>Monthly Spend:</strong> ₹{{vm.spendAnalysis.monthlySpend | number:0}}</p>
+<p><strong>Transaction Count:</strong> {{vm.spendAnalysis.transactionCount}}</p>
+<h5>Category Breakdown:</h5>
+<ul>
+<li ng-repeat="cat in vm.spendAnalysis.categoryBreakdown">{{cat.category}}: ₹{{cat.amount | number:0}}</li>
+</ul>
+</div>
+</div>
+</div>
+</div>

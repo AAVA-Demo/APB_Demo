@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('multicard.module',['ngRoute','ui.bootstrap']);})();

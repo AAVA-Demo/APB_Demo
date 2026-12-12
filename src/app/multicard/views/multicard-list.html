@@ -1,0 +1,31 @@
+<div class="row">
+<div class="col-xs-12">
+<h2>My Credit Cards</h2>
+<p class="text-muted">Manage your credit card portfolio</p>
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<i class="glyphicon glyphicon-refresh spinning"></i> Loading...
+</div>
+<div ng-if="!vm.loading" class="row">
+<div class="col-xs-12">
+<p><strong>Total Cards:</strong> {{vm.portfolio.totalCards}}</p>
+</div>
+<div class="col-xs-12 col-md-4" ng-repeat="card in vm.portfolio.cards">
+<div class="card-item" ng-click="vm.selectCard(card.cardId)">
+<h4>{{card.cardType}}</h4>
+<p><strong>{{card.cardNumber}}</strong></p>
+<p>{{card.issuerName}}</p>
+<p><strong>Credit Limit:</strong> ₹{{card.creditLimit | number:0}}</p>
+<p><strong>Available:</strong> ₹{{card.availableCredit | number:0}}</p>
+<p><strong>Monthly Spend:</strong> ₹{{card.monthlySpend | number:0}}</p>
+</div>
+</div>
+</div>
+<div ng-if="vm.comparisonCards.length>0" class="row">
+<div class="col-xs-12">
+<h3>Card Comparison</h3>
+<button class="btn btn-sm btn-default" ng-click="vm.clearComparison()">Clear</button>
+<card-comparison cards="vm.comparisonCards"></card-comparison>
+</div>
+</div>

@@ -1,0 +1,44 @@
+<div class="row">
+<div class="col-xs-12">
+<h2>Dashboard - Financial Overview</h2>
+<p class="text-muted">Consolidated view of all your credit cards</p>
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<i class="glyphicon glyphicon-refresh spinning"></i> Loading...
+</div>
+<div ng-if="!vm.loading" class="row">
+<div class="col-xs-12 col-md-6">
+<div class="kpi-card">
+<h3>Monthly Spend</h3>
+<div class="value">₹{{vm.kpis.totalMonthlySpend | number:0}}</div>
+<small class="text-muted">Total spending this month</small>
+</div>
+</div>
+<div class="col-xs-12 col-md-6">
+<div class="kpi-card">
+<h3>Total Credit Limit</h3>
+<div class="value">₹{{vm.kpis.totalCreditLimit | number:0}}</div>
+<small class="text-muted">Combined credit limit</small>
+</div>
+</div>
+<div class="col-xs-12 col-md-6">
+<div class="kpi-card">
+<h3>Available Credit</h3>
+<div class="value">₹{{vm.kpis.totalAvailableCredit | number:0}}</div>
+<small class="text-muted">Total available credit</small>
+</div>
+</div>
+<div class="col-xs-12 col-md-6">
+<div class="kpi-card">
+<h3>Outstanding Amount</h3>
+<div class="value">₹{{vm.kpis.totalOutstandingAmount | number:0}}</div>
+<small class="text-muted">Total amount due</small>
+</div>
+</div>
+</div>
+<div ng-if="!vm.loading" class="row">
+<div class="col-xs-12">
+<p class="text-right text-muted"><small>Last updated: {{vm.kpis.lastUpdated | date:'short'}}</small></p>
+</div>
+</div>
