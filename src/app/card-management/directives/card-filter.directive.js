@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('app.cardManagement').directive('cardFilter',[function(){return{restrict:'E',scope:{filterText:'=',onFilter:'&'},template:'<div class="form-group"><input type="text" class="form-control" placeholder="Filter cards..." ng-model="filterText" ng-change="onFilter()"></div>'};}]);})();

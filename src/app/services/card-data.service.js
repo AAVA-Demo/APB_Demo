@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').service('CardDataService',['$http','$q',function($http,$q){var self=this;self.fetchAllCards=function(){return $http.get('/api/dashboard/cards').then(function(response){return response.data;}).catch(function(error){console.error('Error fetching card data:',error);return $q.reject(error);});};}]);})();
