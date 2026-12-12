@@ -1,1 +1,1 @@
-(function(){'use strict';angular.module('creditCardDashboardApp',['ngRoute','toastr','LocalStorageModule']);})();
+(function(){'use strict';angular.module('creditCardApp',['ngRoute','ngAnimate','toastr']);})();
