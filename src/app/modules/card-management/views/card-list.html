@@ -1,0 +1,33 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>My Credit Cards</h2>
+    <div class="form-group">
+      <input type="text" class="form-control" placeholder="Filter by card holder, bank, or card type..." ng-model="vm.filterText" ng-change="vm.filterCards()">
+    </div>
+  </div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+  <p>Loading cards...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+  {{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+  <div class="col-md-12" ng-if="vm.filteredCards.length === 0">
+    <p class="text-muted">No cards found.</p>
+  </div>
+  <div class="col-md-6" ng-repeat="card in vm.filteredCards">
+    <div class="card-tile">
+      <h4>{{card.bankName}} - {{card.cardType}}</h4>
+      <p class="card-number">{{card.cardNumber}}</p>
+      <p><strong>Card Holder:</strong> {{card.cardHolderName}}</p>
+      <p><strong>Credit Limit:</strong> ${{card.creditLimit | number:2}}</p>
+      <p><strong>Available Credit:</strong> ${{card.availableCredit | number:2}}</p>
+      <p><strong>Outstanding:</strong> ${{card.outstandingAmount | number:2}}</p>
+      <p><strong>Utilization:</strong> {{vm.getUtilization(card)}}%</p>
+      <p ng-if="vm.spendAnalysis[card.cardId]"><strong>Monthly Spend:</strong> ${{vm.spendAnalysis[card.cardId].monthlySpend | number:2}}</p>
+      <p><strong>Status:</strong> <span class="label" ng-class="{'label-success': card.status === 'Active', 'label-danger': card.status !== 'Active'}">{{card.status}}</span></p>
+      <a href="#!/cards/{{card.cardId}}" class="btn btn-primary btn-sm">View Details</a>
+    </div>
+  </div>
+</div>

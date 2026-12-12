@@ -1,0 +1,41 @@
+<div class="row">
+  <div class="col-md-12">
+    <a href="#!/cards" class="btn btn-default btn-sm">&larr; Back to Cards</a>
+    <h2>Card Details</h2>
+  </div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+  <p>Loading card details...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+  {{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error && vm.card" class="row">
+  <div class="col-md-6">
+    <div class="card-tile">
+      <h3>{{vm.card.bankName}} - {{vm.card.cardType}}</h3>
+      <p class="card-number">{{vm.card.cardNumber}}</p>
+      <p><strong>Card Holder:</strong> {{vm.card.cardHolderName}}</p>
+      <p><strong>Expiry Date:</strong> {{vm.card.expiryDate}}</p>
+      <p><strong>Credit Limit:</strong> ${{vm.card.creditLimit | number:2}}</p>
+      <p><strong>Available Credit:</strong> ${{vm.card.availableCredit | number:2}}</p>
+      <p><strong>Outstanding Amount:</strong> ${{vm.card.outstandingAmount | number:2}}</p>
+      <p><strong>Utilization:</strong> {{vm.getUtilization()}}%</p>
+      <p><strong>Status:</strong> <span class="label" ng-class="{'label-success': vm.card.status === 'Active', 'label-danger': vm.card.status !== 'Active'}">{{vm.card.status}}</span></p>
+    </div>
+  </div>
+  <div class="col-md-6" ng-if="vm.spendAnalysis">
+    <div class="card-tile">
+      <h4>Spending Analysis</h4>
+      <p><strong>Monthly Spend:</strong> ${{vm.spendAnalysis.monthlySpend | number:2}}</p>
+      <p><strong>Transaction Count:</strong> {{vm.spendAnalysis.transactionCount}}</p>
+      <p><strong>Spend Percentage:</strong> {{vm.spendAnalysis.spendPercentage}}%</p>
+      <h5>Category Breakdown</h5>
+      <ul>
+        <li ng-repeat="cat in vm.spendAnalysis.categoryBreakdown">
+          {{cat.category}}: ${{cat.amount | number:2}}
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
