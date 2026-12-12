@@ -1,0 +1,148 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f5f5f5;
+  padding-top: 20px;
+}
+
+.navbar {
+  margin-bottom: 30px;
+  border-radius: 0;
+}
+
+.page-header {
+  margin-top: 0;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #e7e7e7;
+}
+
+.spinner {
+  font-size: 24px;
+  padding: 50px;
+}
+
+.spinning {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.kpi-cards .panel {
+  margin-bottom: 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  transition: transform 0.2s;
+}
+
+.kpi-cards .panel:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.kpi-value {
+  font-size: 32px;
+  font-weight: bold;
+  margin: 10px 0;
+  color: #333;
+}
+
+.card-panel {
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.card-panel:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+.card-header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.issuer-logo {
+  max-width: 80px;
+  height: auto;
+}
+
+.issuer-logo-large {
+  max-width: 120px;
+  height: auto;
+  margin-bottom: 15px;
+}
+
+.card-number {
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin: 10px 0;
+}
+
+.card-holder {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 15px;
+}
+
+.card-details {
+  margin-top: 15px;
+}
+
+.card-details .row {
+  margin-bottom: 10px;
+}
+
+.card-info-section {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.financial-metric {
+  text-align: center;
+  padding: 15px 0;
+}
+
+.financial-metric h4 {
+  color: #666;
+  margin-bottom: 10px;
+}
+
+.financial-metric h2 {
+  margin: 0;
+}
+
+.category-list {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.list-group-item {
+  border-left: none;
+  border-right: none;
+}
+
+.list-group-item:first-child {
+  border-top: none;
+}
+
+canvas {
+  max-height: 400px;
+}
+
+@media (max-width: 768px) {
+  .kpi-value {
+    font-size: 24px;
+  }
+  
+  .card-number {
+    font-size: 16px;
+  }
+  
+  .financial-metric h2 {
+    font-size: 24px;
+  }
+}

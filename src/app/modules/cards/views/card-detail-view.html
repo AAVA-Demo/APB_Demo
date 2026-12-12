@@ -1,0 +1,106 @@
+<div class="card-detail-container">
+  <div class="page-header">
+    <button class="btn btn-default" ng-click="vm.backToList()">
+      <i class="glyphicon glyphicon-arrow-left"></i> Back to Cards
+    </button>
+    <h1>Card Details</h1>
+  </div>
+  
+  <div ng-show="vm.loading" class="text-center">
+    <div class="spinner">
+      <i class="glyphicon glyphicon-refresh spinning"></i> Loading card details...
+    </div>
+  </div>
+  
+  <div ng-show="vm.error" class="alert alert-danger alert-dismissible" role="alert">
+    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+      <span aria-hidden="true">&times;</span>
+    </button>
+    <strong>Error!</strong> {{vm.error}}
+  </div>
+  
+  <div ng-hide="vm.loading || vm.error" ng-show="vm.selectedCard">
+    <div class="row">
+      <div class="col-md-6">
+        <div class="panel panel-primary">
+          <div class="panel-heading">
+            <h3 class="panel-title">Card Information</h3>
+          </div>
+          <div class="panel-body">
+            <div class="card-info-section">
+              <img ng-src="{{vm.selectedCard.issuerLogo}}" alt="{{vm.selectedCard.issuerName}}" class="issuer-logo-large">
+              <h3>{{vm.selectedCard.cardNumber}}</h3>
+              <p class="lead">{{vm.selectedCard.cardHolderName}}</p>
+              <span class="label" ng-class="{'label-success': vm.selectedCard.status === 'Active', 'label-danger': vm.selectedCard.status === 'Blocked'}">{{vm.selectedCard.status}}</span>
+            </div>
+            <hr>
+            <div class="row">
+              <div class="col-xs-6">
+                <p><strong>Card Type:</strong></p>
+                <p>{{vm.selectedCard.cardType}}</p>
+              </div>
+              <div class="col-xs-6">
+                <p><strong>Issuer:</strong></p>
+                <p>{{vm.selectedCard.issuerName}}</p>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-xs-6">
+                <p><strong>Expiry Date:</strong></p>
+                <p>{{vm.selectedCard.expiryDate}}</p>
+              </div>
+              <div class="col-xs-6">
+                <p><strong>Card ID:</strong></p>
+                <p><small>{{vm.selectedCard.cardId}}</small></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-6">
+        <div class="panel panel-success">
+          <div class="panel-heading">
+            <h3 class="panel-title">Financial Summary</h3>
+          </div>
+          <div class="panel-body">
+            <div class="financial-metric">
+              <h4>Credit Limit</h4>
+              <h2 class="text-success">₹{{vm.selectedCard.creditLimit | number:2}}</h2>
+            </div>
+            <hr>
+            <div class="financial-metric">
+              <h4>Current Balance</h4>
+              <h2 class="text-warning">₹{{vm.selectedCard.currentBalance | number:2}}</h2>
+            </div>
+            <hr>
+            <div class="financial-metric">
+              <h4>Available Credit</h4>
+              <h2 class="text-info">₹{{vm.selectedCard.availableCredit | number:2}}</h2>
+            </div>
+            <hr>
+            <div class="progress">
+              <div class="progress-bar progress-bar-info" role="progressbar" 
+                   ng-style="{width: ((vm.selectedCard.currentBalance / vm.selectedCard.creditLimit) * 100) + '%'}">
+                {{((vm.selectedCard.currentBalance / vm.selectedCard.creditLimit) * 100) | number:1}}% Used
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="panel panel-info" ng-show="vm.selectedCard.issuerMetadata">
+          <div class="panel-heading">
+            <h3 class="panel-title">Issuer Information</h3>
+          </div>
+          <div class="panel-body">
+            <p><strong>Contact Number:</strong> {{vm.selectedCard.issuerMetadata.contactNumber}}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div ng-hide="vm.loading || vm.error" ng-show="!vm.selectedCard" class="alert alert-warning">
+    <strong>Card not found.</strong> The requested card could not be loaded.
+  </div>
+</div>

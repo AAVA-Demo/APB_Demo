@@ -1,0 +1,63 @@
+<div class="cards-container">
+  <div class="page-header">
+    <h1>My Credit Cards</h1>
+    <p class="text-muted">Manage and view all your registered credit cards</p>
+  </div>
+  
+  <div ng-show="vm.loading" class="text-center">
+    <div class="spinner">
+      <i class="glyphicon glyphicon-refresh spinning"></i> Loading cards...
+    </div>
+  </div>
+  
+  <div ng-show="vm.error" class="alert alert-danger alert-dismissible" role="alert">
+    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+      <span aria-hidden="true">&times;</span>
+    </button>
+    <strong>Error!</strong> {{vm.error}}
+  </div>
+  
+  <div ng-hide="vm.loading || vm.error" class="row">
+    <div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.cards track by card.cardId">
+      <div class="panel panel-default card-panel" ng-click="vm.selectCard(card)" style="cursor: pointer;">
+        <div class="panel-body">
+          <div class="card-header-section">
+            <img ng-src="{{card.issuerLogo}}" alt="{{card.issuerName}}" class="issuer-logo">
+            <span class="badge" ng-class="{'badge-success': card.status === 'Active', 'badge-danger': card.status === 'Blocked'}">{{card.status}}</span>
+          </div>
+          <h4 class="card-number">{{card.cardNumber}}</h4>
+          <p class="card-holder">{{card.cardHolderName}}</p>
+          <div class="card-details">
+            <div class="row">
+              <div class="col-xs-6">
+                <small class="text-muted">Credit Limit</small>
+                <p><strong>₹{{card.creditLimit | number:0}}</strong></p>
+              </div>
+              <div class="col-xs-6">
+                <small class="text-muted">Current Balance</small>
+                <p><strong>₹{{card.currentBalance | number:2}}</strong></p>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-xs-6">
+                <small class="text-muted">Available Credit</small>
+                <p><strong>₹{{card.availableCredit | number:2}}</strong></p>
+              </div>
+              <div class="col-xs-6">
+                <small class="text-muted">Expires</small>
+                <p><strong>{{card.expiryDate}}</strong></p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="panel-footer text-center">
+          <small>Click to view details</small>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div ng-hide="vm.loading || vm.error" ng-show="vm.cards.length === 0" class="alert alert-info">
+    <strong>No cards found.</strong> You don't have any credit cards registered yet.
+  </div>
+</div>
