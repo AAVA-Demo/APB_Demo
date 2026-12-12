@@ -1,0 +1,10 @@
+<div class="row">
+<div class="col-md-12">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="alert alert-info">Loading cards...</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error">
+<card-list cards="vm.cards" on-select="vm.showCardDetail(card.cardId)"></card-list>
+</div>
+</div>
+</div>

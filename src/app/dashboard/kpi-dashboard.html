@@ -1,0 +1,36 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Consolidated KPI Dashboard</h2>
+<div ng-if="vm.loading" class="alert alert-info">Loading dashboard...</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error && vm.kpiData">
+<div class="row">
+<div class="col-xs-12 col-sm-6 col-md-3">
+<kpi-metric label="Total Monthly Spend" value="vm.kpiData.totalMonthlySpend" icon="glyphicon-shopping-cart" format="currency"></kpi-metric>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<kpi-metric label="Total Credit Limit" value="vm.kpiData.totalCreditLimit" icon="glyphicon-piggy-bank" format="currency"></kpi-metric>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<kpi-metric label="Available Credit" value="vm.kpiData.totalAvailableCredit" icon="glyphicon-thumbs-up" format="currency"></kpi-metric>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<kpi-metric label="Outstanding" value="vm.kpiData.totalOutstanding" icon="glyphicon-exclamation-sign" format="currency"></kpi-metric>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<div class="panel panel-default">
+<div class="panel-heading">Portfolio Summary</div>
+<div class="panel-body">
+<p><strong>Total Cards:</strong> {{vm.kpiData.cardCount}}</p>
+<p><strong>Utilization Rate:</strong> {{vm.kpiData.utilizationRate}}%</p>
+<p><strong>Last Updated:</strong> {{vm.kpiData.lastRefreshed | date:'medium'}}</p>
+<button class="btn btn-success" ng-click="vm.triggerRefresh()"><i class="glyphicon glyphicon-refresh"></i> Refresh</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

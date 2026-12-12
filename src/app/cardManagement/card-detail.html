@@ -1,0 +1,10 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Card Details</h2>
+<div ng-if="vm.selectedCard">
+<card-item card="vm.selectedCard"></card-item>
+<a href="#!/cards" class="btn btn-default">Back to Card List</a>
+</div>
+<div ng-if="!vm.selectedCard" class="alert alert-warning">No card selected.</div>
+</div>
+</div>

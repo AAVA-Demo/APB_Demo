@@ -1,0 +1,30 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Multiple Credit Card Management</h2>
+<div ng-if="vm.loading" class="alert alert-info">Loading cards...</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row">
+<div class="col-md-4" ng-repeat="card in vm.cards">
+<div class="panel panel-default">
+<div class="panel-heading">
+<input type="checkbox" ng-model="card.selected" ng-change="vm.toggleCardSelection(card)"> {{card.cardType}}
+</div>
+<div class="panel-body">
+<p><strong>Issuer:</strong> {{card.issuer}}</p>
+<p><strong>Credit Limit:</strong> {{card.creditLimit | currency}}</p>
+<p><strong>Balance:</strong> {{card.currentBalance | currency}}</p>
+<p><strong>Utilization:</strong> {{card.utilizationRate | number:2}}%</p>
+<p><strong>Monthly Spend:</strong> {{card.monthlySpend | currency}}</p>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<button class="btn btn-primary" ng-click="vm.compareCards()" ng-disabled="vm.selectedCards.length < 2">Compare Selected Cards ({{vm.selectedCards.length}})</button>
+</div>
+</div>
+</div>
+</div>
+</div>
