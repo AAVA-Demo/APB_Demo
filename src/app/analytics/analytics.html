@@ -1,0 +1,40 @@
+<div ng-controller="AnalyticsController as vm">
+  <h2>Spending Analytics</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading analytics...</p>
+  </div>
+  <div ng-if="vm.errorMessage" class="error-message">
+    <strong>Error:</strong> {{vm.errorMessage}}
+  </div>
+  <div ng-if="!vm.loading && !vm.errorMessage">
+    <div class="row">
+      <div class="col-xs-12">
+        <h3>Monthly Spend Trends</h3>
+        <div class="chart-container">
+          <canvas spending-chart chart-type="line" chart-data="vm.analyticsData.monthlyTrends" chart-label-key="month" chart-value-key="totalSpend"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xs-12 col-md-6">
+        <h3>Category-Wise Spending</h3>
+        <div class="chart-container">
+          <canvas spending-chart chart-type="pie" chart-data="vm.analyticsData.categoryBreakdown" chart-label-key="category" chart-value-key="amount"></canvas>
+        </div>
+      </div>
+      <div class="col-xs-12 col-md-6">
+        <h3>Card-Wise Spending</h3>
+        <div class="chart-container">
+          <canvas spending-chart chart-type="bar" chart-data="vm.analyticsData.cardWiseSpend" chart-label-key="cardName" chart-value-key="totalSpend"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="row" style="margin-top: 30px;">
+      <div class="col-xs-12">
+        <h3>Summary</h3>
+        <p><strong>Total Transactions:</strong> {{vm.analyticsData.totalTransactions}}</p>
+        <p><strong>Date Range:</strong> {{vm.analyticsData.dateRange.startDate | date:'mediumDate'}} to {{vm.analyticsData.dateRange.endDate | date:'mediumDate'}}</p>
+      </div>
+    </div>
+  </div>
+</div>

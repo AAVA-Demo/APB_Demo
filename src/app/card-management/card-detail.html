@@ -1,0 +1,33 @@
+<div ng-if="vm.selectedCard" class="panel panel-primary">
+  <div class="panel-heading">
+    <h3 class="panel-title">{{vm.selectedCard.cardType}} - {{vm.selectedCard.cardNumber}}</h3>
+  </div>
+  <div class="panel-body">
+    <table class="table table-bordered">
+      <tr>
+        <th>Card Holder</th>
+        <td>{{vm.selectedCard.cardHolderName}}</td>
+      </tr>
+      <tr>
+        <th>Expiry Date</th>
+        <td>{{vm.selectedCard.expiryDate}}</td>
+      </tr>
+      <tr>
+        <th>Credit Limit</th>
+        <td>${{vm.selectedCard.creditLimit | number:2}}</td>
+      </tr>
+      <tr>
+        <th>Current Balance</th>
+        <td>${{vm.selectedCard.currentBalance | number:2}}</td>
+      </tr>
+      <tr>
+        <th>Available Credit</th>
+        <td>${{vm.selectedCard.availableCredit | number:2}}</td>
+      </tr>
+      <tr>
+        <th>Status</th>
+        <td><span ng-if="vm.selectedCard.isActive" class="label label-success">Active</span><span ng-if="!vm.selectedCard.isActive" class="label label-danger">Inactive</span></td>
+      </tr>
+    </table>
+  </div>
+</div>

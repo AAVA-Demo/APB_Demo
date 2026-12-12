@@ -1,0 +1,62 @@
+<div ng-controller="CardManagementController as vm">
+  <h2>My Credit Cards</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading your cards...</p>
+  </div>
+  <div ng-if="vm.errorMessage" class="error-message">
+    <strong>Error:</strong> {{vm.errorMessage}}
+  </div>
+  <div ng-if="!vm.loading && !vm.errorMessage" class="row">
+    <div class="col-xs-12 col-md-4">
+      <h3>Card List</h3>
+      <div class="list-group">
+        <a ng-repeat="card in vm.cards" 
+           ng-click="vm.selectCard(card)" 
+           class="list-group-item card-item" 
+           ng-class="{active: vm.selectedCard.cardId === card.cardId}">
+          <h4 class="list-group-item-heading">{{card.cardType}}</h4>
+          <p class="list-group-item-text">{{card.cardNumber}}</p>
+        </a>
+      </div>
+    </div>
+    <div class="col-xs-12 col-md-8">
+      <h3>Card Details</h3>
+      <div ng-if="vm.selectedCard" class="panel panel-primary">
+        <div class="panel-heading">
+          <h3 class="panel-title">{{vm.selectedCard.cardType}} - {{vm.selectedCard.cardNumber}}</h3>
+        </div>
+        <div class="panel-body">
+          <table class="table table-bordered">
+            <tr>
+              <th>Card Holder</th>
+              <td>{{vm.selectedCard.cardHolderName}}</td>
+            </tr>
+            <tr>
+              <th>Expiry Date</th>
+              <td>{{vm.selectedCard.expiryDate}}</td>
+            </tr>
+            <tr>
+              <th>Credit Limit</th>
+              <td>${{vm.selectedCard.creditLimit | number:2}}</td>
+            </tr>
+            <tr>
+              <th>Current Balance</th>
+              <td>${{vm.selectedCard.currentBalance | number:2}}</td>
+            </tr>
+            <tr>
+              <th>Available Credit</th>
+              <td>${{vm.selectedCard.availableCredit | number:2}}</td>
+            </tr>
+            <tr>
+              <th>Status</th>
+              <td><span ng-if="vm.selectedCard.isActive" class="label label-success">Active</span><span ng-if="!vm.selectedCard.isActive" class="label label-danger">Inactive</span></td>
+            </tr>
+          </table>
+        </div>
+      </div>
+      <div ng-if="!vm.selectedCard" class="alert alert-info">
+        <p>Select a card from the list to view details.</p>
+      </div>
+    </div>
+  </div>
+</div>
