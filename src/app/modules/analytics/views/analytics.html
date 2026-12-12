@@ -1,0 +1,31 @@
+<div class="analytics-container">
+  <h2>Spending Analytics and Insights</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading analytics...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{ vm.error }}
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row">
+      <div class="col-xs-12">
+        <div class="btn-group" role="group">
+          <button type="button" class="btn" ng-class="{\"btn-primary\": vm.viewMode === 'category', \"btn-default\": vm.viewMode !== 'category'}" ng-click="vm.switchView('category')">Category View</button>
+          <button type="button" class="btn" ng-class="{\"btn-primary\": vm.viewMode === 'trend', \"btn-default\": vm.viewMode !== 'trend'}" ng-click="vm.switchView('trend')">Trend View</button>
+        </div>
+      </div>
+    </div>
+    <div class="row" ng-if="vm.viewMode === 'category'">
+      <div class="col-xs-12">
+        <h3>Category-Wise Spending</h3>
+        <chart-directive chart-data="vm.categoryData" chart-type="pie"></chart-directive>
+      </div>
+    </div>
+    <div class="row" ng-if="vm.viewMode === 'trend'">
+      <div class="col-xs-12">
+        <h3>Monthly Spend Trends</h3>
+        <chart-directive chart-data="vm.trendData" chart-type="line"></chart-directive>
+      </div>
+    </div>
+  </div>
+</div>

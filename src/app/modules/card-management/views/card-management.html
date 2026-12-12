@@ -1,0 +1,50 @@
+<div class="card-management-container">
+  <h2>Credit Card Management</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading credit cards...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{ vm.error }}
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row">
+      <div class="col-xs-12">
+        <h3>Your Credit Cards</h3>
+        <p class="text-muted">Select cards to compare spending patterns</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.cards track by card.cardId">
+        <card-card card="card" on-select="vm.toggleCardSelection(card)" selected="vm.selectedCards.indexOf(card) > -1"></card-card>
+      </div>
+    </div>
+    <div class="row" ng-if="vm.selectedCards.length > 0">
+      <div class="col-xs-12">
+        <button class="btn btn-primary" ng-click="vm.triggerComparison()">Compare Selected Cards</button>
+      </div>
+    </div>
+    <div class="row" ng-if="vm.comparisonData">
+      <div class="col-xs-12">
+        <h3>Card Comparison</h3>
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Card</th>
+              <th>Monthly Spend</th>
+              <th>Utilization Rate</th>
+              <th>Available Credit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="data in vm.comparisonData">
+              <td>{{ data.cardLabel }}</td>
+              <td>${{ data.monthlySpend | number:2 }}</td>
+              <td>{{ data.utilizationRate | number:1 }}%</td>
+              <td>${{ data.availableCredit | number:2 }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
