@@ -1,0 +1,35 @@
+<div>
+<div class="page-header"><h2>Credit Card Dashboard</h2></div>
+<div ng-if="vm.loading" class="loading">Loading dashboard data...</div>
+<div ng-if="vm.error" class="error-msg">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error&&vm.dashboardData">
+<div class="row">
+<div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+<kpi-widget title="Monthly Spend" value="vm.dashboardData.aggregatedKPIs.monthlySpend" type="currency"></kpi-widget>
+</div>
+<div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+<kpi-widget title="Total Credit Limit" value="vm.dashboardData.aggregatedKPIs.totalCreditLimit" type="currency"></kpi-widget>
+</div>
+<div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+<kpi-widget title="Available Credit" value="vm.dashboardData.aggregatedKPIs.availableCredit" type="currency"></kpi-widget>
+</div>
+<div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+<kpi-widget title="Outstanding Amount" value="vm.dashboardData.aggregatedKPIs.outstandingAmount" type="currency"></kpi-widget>
+</div>
+</div>
+<div class="row" style="margin-top:20px">
+<div class="col-xs-12">
+<div style="background:#fff;padding:15px;border-radius:8px;box-shadow:0 2px 4px rgba(0,0,0,0.1)">
+<p style="margin:0;color:#666;font-size:13px">Last Updated: {{vm.dashboardData.aggregatedKPIs.lastUpdated|date:'short'}}</p>
+<p style="margin:5px 0 0 0;color:#666;font-size:13px">Total Cards: {{vm.dashboardData.cards.length}}</p>
+</div>
+</div>
+</div>
+<div class="row" style="margin-top:20px">
+<div class="col-xs-12">
+<a href="#/cards" class="btn btn-primary">Manage Cards</a>
+<a href="#/analytics" class="btn btn-info" style="margin-left:10px">View Analytics</a>
+</div>
+</div>
+</div>
+</div>

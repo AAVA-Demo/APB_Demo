@@ -1,0 +1,52 @@
+<div>
+<div class="page-header"><h2>Card Details</h2></div>
+<div ng-if="vm.loading" class="loading">Loading card details...</div>
+<div ng-if="vm.error" class="error-msg">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error&&vm.card">
+<div class="row">
+<div class="col-md-6 col-xs-12">
+<div style="background:#fff;padding:20px;border-radius:8px;margin-bottom:20px;box-shadow:0 2px 4px rgba(0,0,0,0.1)">
+<h4 style="margin-top:0">{{vm.card.cardType}} - {{vm.card.cardNumber}}</h4>
+<p><strong>Issuer:</strong> {{vm.card.cardIssuer}}</p>
+<p><strong>Expiry:</strong> {{vm.card.expiryDate}}</p>
+<p><strong>Status:</strong> <span style="color:green">{{vm.card.status}}</span></p>
+<hr>
+<p><strong>Credit Limit:</strong> {{vm.card.creditLimit|currency:'$':0}}</p>
+<p><strong>Available Credit:</strong> {{vm.card.availableCredit|currency:'$':0}}</p>
+<p><strong>Outstanding Amount:</strong> {{vm.card.outstandingAmount|currency:'$':0}}</p>
+<p><strong>Monthly Spend:</strong> {{vm.card.monthlySpend|currency:'$':2}}</p>
+<p><strong>Utilization:</strong> {{(vm.card.outstandingAmount/vm.card.creditLimit*100).toFixed(1)}}%</p>
+</div>
+</div>
+<div class="col-md-6 col-xs-12">
+<div style="background:#fff;padding:20px;border-radius:8px;margin-bottom:20px;box-shadow:0 2px 4px rgba(0,0,0,0.1)">
+<h4 style="margin-top:0">Spending Breakdown</h4>
+<div ng-if="vm.spendAnalysis">
+<p><strong>Total Spend:</strong> {{vm.spendAnalysis.totalMonthlySpend|currency:'$':2}}</p>
+<div ng-repeat="cat in vm.spendAnalysis.categoryBreakdown" style="margin:10px 0;padding:10px;background:#f9f9f9;border-radius:5px">
+<p style="margin:0"><strong>{{cat.category}}</strong></p>
+<p style="margin:5px 0 0 0;font-size:13px;color:#666">Amount: {{cat.totalSpend|currency:'$':2}} ({{cat.percentage}}%)</p>
+<p style="margin:5px 0 0 0;font-size:13px;color:#666">Transactions: {{cat.transactionCount}}</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-xs-12">
+<div style="background:#fff;padding:20px;border-radius:8px;margin-bottom:20px;box-shadow:0 2px 4px rgba(0,0,0,0.1)">
+<h4 style="margin-top:0">Recent Transactions ({{vm.transactions.length}})</h4>
+<div ng-repeat="txn in vm.transactions|limitTo:10" style="margin:10px 0;padding:10px;background:#f9f9f9;border-radius:5px">
+<p style="margin:0"><strong>{{txn.merchantName}}</strong> - {{txn.amount|currency:'$':2}}</p>
+<p style="margin:5px 0 0 0;font-size:13px;color:#666">Category: {{txn.category}} | Date: {{txn.transactionDate|date:'short'}}</p>
+<p style="margin:5px 0 0 0;font-size:13px;color:#666">{{txn.description}}</p>
+</div>
+</div>
+</div>
+</div>
+<div style="margin-top:20px">
+<button class="btn btn-default" ng-click="vm.goBack()">Back to Cards</button>
+<a href="#/dashboard" class="btn btn-primary" style="margin-left:10px">Dashboard</a>
+</div>
+</div>
+</div>

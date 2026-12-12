@@ -1,0 +1,6 @@
+<div ng-controller="CategoryFilterController as cfvm">
+<h4>Filter by Category</h4>
+<div>
+<button ng-repeat="cat in cfvm.categories" class="btn btn-sm" ng-class="{'btn-primary':cfvm.isSelected(cat),'btn-default':!cfvm.isSelected(cat)}" ng-click="cfvm.toggleCategory(cat)" style="margin:5px">{{cat}}</button>
+</div>
+</div>

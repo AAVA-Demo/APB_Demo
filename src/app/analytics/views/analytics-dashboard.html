@@ -1,0 +1,61 @@
+<div>
+<div class="page-header"><h2>Spending Analytics & Insights</h2></div>
+<div ng-if="vm.loading" class="loading">Loading analytics data...</div>
+<div ng-if="vm.error" class="error-msg">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error&&vm.analyticsData">
+<div class="row">
+<div class="col-xs-12">
+<div style="background:#fff;padding:15px;border-radius:8px;margin-bottom:20px;box-shadow:0 2px 4px rgba(0,0,0,0.1)">
+<h4 style="margin-top:0">Total Monthly Spend: {{vm.analyticsData.totalMonthlySpend|currency:'$':2}}</h4>
+<p style="margin:0;font-size:14px;color:#666">Based on {{vm.analyticsData.categoryBreakdown.length}} spending categories</p>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-xs-12">
+<div class="chart-container">
+<div style="margin-bottom:15px">
+<button class="btn btn-sm btn-default" ng-class="{'btn-primary':vm.selectedChartType==='bar'}" ng-click="vm.changeChartType('bar')">Bar Chart</button>
+<button class="btn btn-sm btn-default" ng-class="{'btn-primary':vm.selectedChartType==='pie'}" ng-click="vm.changeChartType('pie')" style="margin-left:5px">Pie Chart</button>
+<button class="btn btn-sm btn-default" ng-class="{'btn-primary':vm.selectedChartType==='doughnut'}" ng-click="vm.changeChartType('doughnut')" style="margin-left:5px">Doughnut Chart</button>
+</div>
+<spending-chart data="vm.analyticsData" chart-type="{{vm.selectedChartType}}"></spending-chart>
+</div>
+</div>
+</div>
+<div class="row" style="margin-top:20px">
+<div class="col-xs-12">
+<div style="background:#fff;padding:20px;border-radius:8px;box-shadow:0 2px 4px rgba(0,0,0,0.1)">
+<h4 style="margin-top:0">Category Breakdown</h4>
+<div ng-repeat="cat in vm.analyticsData.categoryBreakdown" style="margin:10px 0;padding:10px;background:#f9f9f9;border-radius:5px">
+<div class="row">
+<div class="col-sm-6 col-xs-12">
+<p style="margin:0"><strong>{{cat.category}}</strong></p>
+<p style="margin:5px 0 0 0;font-size:13px;color:#666">Transactions: {{cat.transactionCount}}</p>
+</div>
+<div class="col-sm-6 col-xs-12" style="text-align:right">
+<p style="margin:0;font-size:18px;font-weight:bold;color:#333">{{cat.totalSpend|currency:'$':2}}</p>
+<p style="margin:5px 0 0 0;font-size:13px;color:#666">{{cat.percentage}}% of total</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row" style="margin-top:20px" ng-if="vm.monthlyTrends&&vm.monthlyTrends.length>0">
+<div class="col-xs-12">
+<div style="background:#fff;padding:20px;border-radius:8px;box-shadow:0 2px 4px rgba(0,0,0,0.1)">
+<h4 style="margin-top:0">Monthly Spend Trends</h4>
+<div ng-repeat="month in vm.monthlyTrends" style="margin:10px 0;padding:10px;background:#f9f9f9;border-radius:5px">
+<p style="margin:0"><strong>{{month.month}}</strong></p>
+<p style="margin:5px 0 0 0;font-size:14px;color:#666">Total Spend: {{month.totalSpend|currency:'$':2}} | Transactions: {{month.transactionCount}}</p>
+</div>
+</div>
+</div>
+</div>
+<div style="margin-top:20px">
+<a href="#/dashboard" class="btn btn-default">Back to Dashboard</a>
+<a href="#/cards" class="btn btn-primary" style="margin-left:10px">Manage Cards</a>
+</div>
+</div>
+</div>

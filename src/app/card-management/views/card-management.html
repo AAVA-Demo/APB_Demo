@@ -1,0 +1,17 @@
+<div>
+<div class="page-header"><h2>My Credit Cards</h2></div>
+<div ng-if="vm.loading" class="loading">Loading credit cards...</div>
+<div ng-if="vm.error" class="error-msg">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error">
+<div ng-if="vm.userProfile" style="background:#fff;padding:15px;border-radius:8px;margin-bottom:20px;box-shadow:0 2px 4px rgba(0,0,0,0.1)">
+<p style="margin:0;font-size:16px;color:#333"><strong>User:</strong> {{vm.userProfile.userName}}</p>
+<p style="margin:5px 0 0 0;font-size:14px;color:#666"><strong>Email:</strong> {{vm.userProfile.email}}</p>
+<p style="margin:5px 0 0 0;font-size:14px;color:#666"><strong>Total Cards:</strong> {{vm.cards.length}}</p>
+</div>
+<card-list cards="vm.cards" on-card-select="vm.onCardSelect(card)"></card-list>
+<div style="margin-top:20px">
+<a href="#/dashboard" class="btn btn-default">Back to Dashboard</a>
+<a href="#/analytics" class="btn btn-info" style="margin-left:10px">View Analytics</a>
+</div>
+</div>
+</div>
