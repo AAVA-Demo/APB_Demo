@@ -1,0 +1,34 @@
+<div class="panel panel-primary" ng-if="card">
+  <div class="panel-heading">
+    <h3 class="panel-title">{{card.cardType}} - {{card.cardNumber}}</h3>
+  </div>
+  <div class="panel-body">
+    <div class="row">
+      <div class="col-md-6">
+        <p><strong>Cardholder:</strong> {{card.cardholderName}}</p>
+        <p><strong>Status:</strong> <span class="label" ng-class="{'label-success': card.status === 'Active', 'label-danger': card.status !== 'Active'}">{{card.status}}</span></p>
+        <p><strong>Expiry:</strong> {{card.expiryDate}}</p>
+      </div>
+      <div class="col-md-6">
+        <p><strong>Credit Limit:</strong> {{card.creditLimit | currency}}</p>
+        <p><strong>Available Credit:</strong> {{card.availableCredit | currency}}</p>
+        <p><strong>Outstanding Balance:</strong> {{card.outstandingBalance | currency}}</p>
+      </div>
+    </div>
+    <div class="row" ng-if="card.utilizationPercentage !== undefined">
+      <div class="col-md-12">
+        <p><strong>Utilization:</strong> {{card.utilizationPercentage}}%</p>
+        <div class="progress">
+          <div class="progress-bar" ng-class="{'progress-bar-success': card.utilizationPercentage < 30, 'progress-bar-warning': card.utilizationPercentage >= 30 && card.utilizationPercentage < 70, 'progress-bar-danger': card.utilizationPercentage >= 70}" role="progressbar" ng-style="{width: card.utilizationPercentage + '%'}">{{card.utilizationPercentage}}%</div>
+        </div>
+      </div>
+    </div>
+    <div class="row" ng-if="card.currentMonthSpend !== undefined">
+      <div class="col-md-12">
+        <p><strong>Current Month Spend:</strong> {{card.currentMonthSpend | currency}}</p>
+        <p><strong>Transaction Count:</strong> {{card.transactionCount}}</p>
+        <p><strong>Last Transaction:</strong> {{card.lastTransactionDate | date:'medium'}}</p>
+      </div>
+    </div>
+  </div>
+</div>

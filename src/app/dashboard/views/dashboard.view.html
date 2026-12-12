@@ -1,0 +1,43 @@
+<div class="dashboard-container">
+  <div class="row">
+    <div class="col-md-12">
+      <h2>Credit Card Dashboard
+        <button class="btn btn-primary pull-right" ng-click="vm.refresh()">
+          <i class="glyphicon glyphicon-refresh"></i> Refresh
+        </button>
+      </h2>
+    </div>
+  </div>
+  <div ng-if="vm.loading" class="text-center">
+    <i class="glyphicon glyphicon-refresh spinning"></i> Loading dashboard...
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && !vm.error && vm.dashboardData">
+    <div class="row">
+      <div class="col-md-3">
+        <kpi-widget title="Monthly Spend" value="vm.dashboardData.kpis.monthlySpend" icon="glyphicon-shopping-cart" color="primary"></kpi-widget>
+      </div>
+      <div class="col-md-3">
+        <kpi-widget title="Total Credit Limit" value="vm.dashboardData.kpis.totalCreditLimit" icon="glyphicon-credit-card" color="success"></kpi-widget>
+      </div>
+      <div class="col-md-3">
+        <kpi-widget title="Available Credit" value="vm.dashboardData.kpis.availableCredit" icon="glyphicon-ok-circle" color="info"></kpi-widget>
+      </div>
+      <div class="col-md-3">
+        <kpi-widget title="Outstanding Amount" value="vm.dashboardData.kpis.outstandingAmount" icon="glyphicon-exclamation-sign" color="warning"></kpi-widget>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <card-summary cards="vm.dashboardData.cards"></card-summary>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12 text-muted text-right">
+        <small>Last updated: {{vm.dashboardData.lastUpdated | date:'medium'}}</small>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,62 @@
+<div class="card-management-container">
+  <div class="row">
+    <div class="col-md-12">
+      <h2>My Credit Cards
+        <button class="btn btn-info pull-right" ng-click="vm.toggleComparisonMode()">
+          <i class="glyphicon glyphicon-transfer"></i> {{vm.comparisonMode ? 'Exit Comparison' : 'Compare Cards'}}
+        </button>
+      </h2>
+    </div>
+  </div>
+  <div ng-if="vm.loading" class="text-center">
+    <i class="glyphicon glyphicon-refresh spinning"></i> Loading cards...
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row">
+      <div class="col-md-12">
+        <card-list cards="vm.cards" on-select="vm.selectCard(card)" selected-card="vm.selectedCard" comparison-mode="vm.comparisonMode" selected-cards="vm.selectedCardsForComparison" on-toggle-selection="vm.toggleCardSelection(card)"></card-list>
+      </div>
+    </div>
+    <div class="row" ng-if="vm.comparisonMode">
+      <div class="col-md-12">
+        <button class="btn btn-primary" ng-click="vm.compareCards()" ng-disabled="vm.selectedCardsForComparison.length < 2">
+          <i class="glyphicon glyphicon-stats"></i> Compare Selected Cards ({{vm.selectedCardsForComparison.length}})
+        </button>
+      </div>
+    </div>
+    <div class="row" ng-if="vm.comparisonResult">
+      <div class="col-md-12">
+        <h3>Comparison Results</h3>
+        <table class="table table-striped table-bordered">
+          <thead>
+            <tr>
+              <th>Card</th>
+              <th>Credit Limit</th>
+              <th>Utilization</th>
+              <th>Monthly Spend</th>
+              <th>Outstanding</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="metric in vm.comparisonResult.metrics">
+              <td>{{metric.cardType}} - {{metric.cardNumber}}</td>
+              <td>{{metric.creditLimit | currency}}</td>
+              <td>{{metric.utilization}}%</td>
+              <td>{{metric.monthlySpend | currency}}</td>
+              <td>{{metric.outstandingBalance | currency}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="row" ng-if="!vm.comparisonMode && vm.selectedCard">
+      <div class="col-md-12">
+        <h3>Card Details</h3>
+        <card-details card="vm.selectedCard"></card-details>
+      </div>
+    </div>
+  </div>
+</div>

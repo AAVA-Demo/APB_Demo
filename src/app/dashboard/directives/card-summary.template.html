@@ -1,0 +1,20 @@
+<div class="row">
+  <div class="col-md-12">
+    <h3>Your Credit Cards</h3>
+  </div>
+</div>
+<div class="row">
+  <div class="col-md-4" ng-repeat="card in cards">
+    <div class="panel panel-info">
+      <div class="panel-heading">
+        <h4>{{card.cardType}} - {{card.cardNumber}}</h4>
+      </div>
+      <div class="panel-body">
+        <p><strong>Credit Limit:</strong> {{card.creditLimit | currency}}</p>
+        <p><strong>Available Credit:</strong> {{card.availableCredit | currency}}</p>
+        <p><strong>Outstanding:</strong> {{card.outstandingBalance | currency}}</p>
+        <p><strong>This Month Spend:</strong> {{card.currentMonthSpend | currency}}</p>
+      </div>
+    </div>
+  </div>
+</div>
