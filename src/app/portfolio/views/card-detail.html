@@ -1,0 +1,31 @@
+<div class="card-detail-container">
+<h2>Card Details</h2>
+<div ng-if="vm.selectedCard">
+<div class="panel panel-default">
+<div class="panel-heading"><h3>{{vm.selectedCard.cardType}} ****{{vm.selectedCard.cardNumber.slice(-4)}}</h3></div>
+<div class="panel-body">
+<div class="row">
+<div class="col-sm-6"><strong>Credit Limit:</strong> ${{vm.selectedCard.creditLimit|number:2}}</div>
+<div class="col-sm-6"><strong>Available Credit:</strong> ${{vm.selectedCard.availableCredit|number:2}}</div>
+</div>
+<div class="row">
+<div class="col-sm-6"><strong>Outstanding:</strong> ${{vm.selectedCard.outstandingAmount|number:2}}</div>
+<div class="col-sm-6"><strong>Utilization:</strong> {{vm.selectedCard.utilizationPercentage|number:1}}%</div>
+</div>
+</div>
+</div>
+<div ng-if="vm.cardAnalytics" class="panel panel-default">
+<div class="panel-heading"><h4>Spending Analysis</h4></div>
+<div class="panel-body">
+<p><strong>Monthly Spend:</strong> ${{vm.cardAnalytics.monthlySpend|number:2}}</p>
+<p><strong>Transaction Count:</strong> {{vm.cardAnalytics.transactionCount}}</p>
+<p><strong>Average Transaction:</strong> ${{vm.cardAnalytics.averageTransactionAmount|number:2}}</p>
+<h5>Category Breakdown:</h5>
+<ul>
+<li ng-repeat="cat in vm.cardAnalytics.categoryBreakdown">{{cat.category}}: ${{cat.amount|number:2}}</li>
+</ul>
+</div>
+</div>
+</div>
+<a href="#!/portfolio" class="btn btn-primary">Back to Portfolio</a>
+</div>
