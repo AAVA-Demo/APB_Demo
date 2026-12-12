@@ -1,0 +1,51 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Financial Dashboard <button class="btn btn-sm btn-primary pull-right" ng-click="vm.refresh()">Refresh</button></h2>
+<hr>
+</div>
+</div>
+<div ng-if="vm.loading" class="loading">
+<p>Loading dashboard...</p>
+</div>
+<div ng-if="vm.error" class="error-message">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+<div class="col-lg-3 col-md-6 col-sm-12">
+<div class="kpi-card">
+<h3>Monthly Spend</h3>
+<div class="value">${{vm.kpis.monthlySpend}}</div>
+<small>Current month total</small>
+</div>
+</div>
+<div class="col-lg-3 col-md-6 col-sm-12">
+<div class="kpi-card">
+<h3>Total Credit Limit</h3>
+<div class="value">${{vm.kpis.totalCreditLimit}}</div>
+<small>Across all cards</small>
+</div>
+</div>
+<div class="col-lg-3 col-md-6 col-sm-12">
+<div class="kpi-card">
+<h3>Available Credit</h3>
+<div class="value">${{vm.kpis.totalAvailableCredit}}</div>
+<small>Ready to use</small>
+</div>
+</div>
+<div class="col-lg-3 col-md-6 col-sm-12">
+<div class="kpi-card">
+<h3>Outstanding Amount</h3>
+<div class="value">${{vm.kpis.totalOutstanding}}</div>
+<small>Total balance due</small>
+</div>
+</div>
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+<div class="col-md-12">
+<div class="kpi-card">
+<h3>Credit Utilization Rate</h3>
+<div class="value">{{vm.kpis.utilizationRate}}%</div>
+<small>Last updated: {{vm.kpis.lastRefreshed | date:'short'}}</small>
+</div>
+</div>
+</div>

@@ -1,0 +1,42 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Spending Insights</h2>
+<hr>
+</div>
+</div>
+<div ng-if="vm.loading" class="loading">
+<p>Loading insights...</p>
+</div>
+<div ng-if="vm.error" class="error-message">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+<div class="col-md-8">
+<h3>Category Distribution</h3>
+<category-chart chart-data="vm.categoryInsights" on-click="vm.drillDown(category)"></category-chart>
+</div>
+<div class="col-md-4">
+<h3>Top Categories</h3>
+<div class="list-group">
+<a href="javascript:void(0)" class="list-group-item" ng-repeat="insight in vm.categoryInsights | orderBy:'-totalSpend' | limitTo:5" ng-click="vm.drillDown(insight)">
+<h4 class="list-group-item-heading">{{insight.category}}</h4>
+<p class="list-group-item-text">${{insight.totalSpend.toFixed(2)}} ({{insight.percentageOfTotal}}%)</p>
+</a>
+</div>
+</div>
+</div>
+<div ng-if="vm.selectedCategory" class="row" style="margin-top:20px">
+<div class="col-md-12">
+<div class="panel panel-info">
+<div class="panel-heading">
+<h3 class="panel-title">{{vm.selectedCategory.category}} Details <button class="btn btn-xs btn-default pull-right" ng-click="vm.closeDrillDown()">Close</button></h3>
+</div>
+<div class="panel-body">
+<p><strong>Total Spend:</strong> ${{vm.selectedCategory.totalSpend.toFixed(2)}}</p>
+<p><strong>Transaction Count:</strong> {{vm.selectedCategory.transactionCount}}</p>
+<p><strong>Average Transaction:</strong> ${{vm.selectedCategory.averageTransaction}}</p>
+<p><strong>Percentage of Total:</strong> {{vm.selectedCategory.percentageOfTotal}}%</p>
+</div>
+</div>
+</div>
+</div>
