@@ -1,0 +1,13 @@
+<div class="card-display panel panel-default">
+<div class="panel-heading">
+<h4>{{card.cardType}} - {{card.cardNumber}}</h4>
+</div>
+<div class="panel-body">
+<p><strong>Card Holder:</strong> {{card.cardHolderName}}</p>
+<p><strong>Credit Limit:</strong> ₹{{card.totalLimit|number:0}}</p>
+<p><strong>Available Credit:</strong> ₹{{card.availableCredit|number:0}}</p>
+<p><strong>Outstanding:</strong> ₹{{card.outstandingAmount|number:0}}</p>
+<p><strong>Status:</strong> <span class="label" ng-class="{'label-success':card.status==='Active','label-danger':card.status==='Blocked','label-warning':card.status==='Expired'}">{{card.status}}</span></p>
+<p><strong>Expiry:</strong> {{card.expiryDate}}</p>
+</div>
+</div>

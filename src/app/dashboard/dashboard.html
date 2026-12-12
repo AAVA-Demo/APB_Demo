@@ -1,0 +1,28 @@
+<div class="kpi-dashboard">
+<h2>KPI Dashboard</h2>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading KPI data...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="vm.kpiData" class="row">
+<div class="col-xs-12 col-sm-6 col-md-3">
+<kpi-card label="Monthly Spend" value="vm.kpiData.monthlySpend" icon="glyphicon glyphicon-credit-card"></kpi-card>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<kpi-card label="Total Credit Limit" value="vm.kpiData.totalCreditLimit" icon="glyphicon glyphicon-stats"></kpi-card>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<kpi-card label="Available Credit" value="vm.kpiData.availableCredit" icon="glyphicon glyphicon-ok-circle"></kpi-card>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<kpi-card label="Outstanding Amount" value="vm.kpiData.outstandingAmount" icon="glyphicon glyphicon-exclamation-sign"></kpi-card>
+</div>
+</div>
+<div ng-if="vm.kpiData" class="row">
+<div class="col-xs-12">
+<p class="text-muted">Last updated: {{vm.kpiData.lastUpdated|date:'medium'}}</p>
+</div>
+</div>
+</div>

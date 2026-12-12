@@ -1,0 +1,49 @@
+<div class="card-analysis">
+<h2>Card-wise Analysis</h2>
+<div class="row">
+<div class="col-xs-12">
+<card-selector cards="vm.cards" selected-card="vm.selectedCard" on-select="vm.onCardSelected(cardId)"></card-selector>
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading card analytics...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading && vm.analytics" class="row">
+<div class="col-xs-12 col-md-6">
+<h3>Card Details</h3>
+<div class="well">
+<p><strong>Card Number:</strong> {{vm.analytics.cardNumber}}</p>
+<p><strong>Total Spend:</strong> ₹{{vm.analytics.monthlySpend|number:0}}</p>
+<p><strong>Utilization Rate:</strong> {{vm.analytics.utilizationRate|number:1}}%</p>
+</div>
+</div>
+<div class="col-xs-12 col-md-6">
+<h3>Monthly Spend Trends</h3>
+<trend-chart data="vm.analytics.monthlyTrends"></trend-chart>
+</div>
+</div>
+<div ng-if="!vm.loading && vm.analytics && vm.cards.length>1" class="row">
+<div class="col-xs-12">
+<h3>Card Comparison</h3>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Card</th>
+<th>Total Spend</th>
+<th>Utilization</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="card in vm.cards">
+<td>{{card.cardNumber}}</td>
+<td>₹{{card.outstandingAmount|number:0}}</td>
+<td>{{(card.outstandingAmount/card.totalLimit*100)|number:1}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>

@@ -1,0 +1,29 @@
+<div class="card-management">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading your credit cards...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-warning">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading && vm.cards.length===0" class="alert alert-info">
+No credit cards registered.
+</div>
+<div class="row">
+<div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.cards">
+<cc-card-display card="card"></cc-card-display>
+</div>
+</div>
+<div ng-if="vm.selectedCard" class="row">
+<div class="col-xs-12">
+<h3>Selected Card Details</h3>
+<div class="well">
+<p><strong>Card ID:</strong> {{vm.selectedCard.cardId}}</p>
+<p><strong>Card Number:</strong> {{vm.selectedCard.cardNumber}}</p>
+<p><strong>Current Balance:</strong> ₹{{vm.selectedCard.outstandingAmount|number:0}}</p>
+<p><strong>Available Credit:</strong> ₹{{vm.selectedCard.availableCredit|number:0}}</p>
+<p><strong>Status:</strong> {{vm.selectedCard.status}}</p>
+</div>
+</div>
+</div>
+</div>
