@@ -1,0 +1,65 @@
+<div>
+<h2>Card Details</h2>
+<div ng-if="vm.loading" class="loading-spinner">
+<i class="glyphicon glyphicon-refresh spinning"></i> Loading card details...
+</div>
+<div ng-if="vm.error" class="error-message">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error">
+<div class="kpi-card">
+<h3>{{vm.card.cardNumber}}</h3>
+<div class="row">
+<div class="col-md-3 col-sm-6">
+<strong>Card Holder:</strong><br>{{vm.card.cardHolderName}}
+</div>
+<div class="col-md-3 col-sm-6">
+<strong>Issuer:</strong><br>{{vm.card.issuer}}
+</div>
+<div class="col-md-3 col-sm-6">
+<strong>Expiry:</strong><br>{{vm.card.expiryDate}}
+</div>
+<div class="col-md-3 col-sm-6">
+<strong>Status:</strong><br><span class="card-status" ng-class="vm.card.status.toLowerCase()">{{vm.card.status}}</span>
+</div>
+</div>
+<hr>
+<div class="row">
+<div class="col-md-3 col-sm-6">
+<strong>Credit Limit:</strong><br>₹{{vm.card.creditLimit|number}}
+</div>
+<div class="col-md-3 col-sm-6">
+<strong>Available Credit:</strong><br>₹{{vm.card.availableCredit|number}}
+</div>
+<div class="col-md-3 col-sm-6">
+<strong>Outstanding:</strong><br>₹{{vm.card.outstandingAmount|number}}
+</div>
+<div class="col-md-3 col-sm-6">
+<strong>Total Spending:</strong><br>₹{{vm.totalSpending|number}}
+</div>
+</div>
+</div>
+<div class="kpi-card">
+<h4>Recent Transactions</h4>
+<div ng-if="vm.transactions.length===0">
+<p>No transactions found.</p>
+</div>
+<table class="table table-striped" ng-if="vm.transactions.length>0">
+<thead>
+<tr>
+<th>Date</th>
+<th>Merchant</th>
+<th>Category</th>
+<th>Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="txn in vm.transactions track by txn.transactionId">
+<td>{{txn.transactionDate|date:'short'}}</td>
+<td>{{txn.merchant}}</td>
+<td>{{txn.category}}</td>
+<td>₹{{txn.amount|number}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>

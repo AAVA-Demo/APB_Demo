@@ -1,0 +1,1 @@
+(function(){'use strict';window.MonthlyTrend=class MonthlyTrend{constructor(data){this.month=data.month;this.totalSpend=data.totalSpend;}};})();

@@ -1,0 +1,1 @@
+(function(){'use strict';window.SpendingCategory=class SpendingCategory{constructor(data){this.categoryName=data.categoryName;this.totalAmount=data.totalAmount;this.transactionCount=data.transactionCount;this.percentage=data.percentage;}};})();

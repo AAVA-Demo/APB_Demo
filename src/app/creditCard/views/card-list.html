@@ -1,0 +1,12 @@
+<div>
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="loading-spinner">
+<i class="glyphicon glyphicon-refresh spinning"></i> Loading cards...
+</div>
+<div ng-if="vm.error" class="error-message">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error" class="row">
+<div class="col-md-6" ng-repeat="card in vm.cards track by card.cardId">
+<card-tile card="card" on-select="vm.selectCard(cardId)"></card-tile>
+</div>
+</div>
+</div>

@@ -1,0 +1,1 @@
+(function(){'use strict';window.Transaction=class Transaction{constructor(data){this.transactionId=data.transactionId;this.cardId=data.cardId;this.amount=data.amount;this.category=data.category;this.merchant=data.merchant;this.transactionDate=data.transactionDate;this.description=data.description;}};})();

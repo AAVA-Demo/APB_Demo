@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('dashboardModule').directive('cardSummary',function(){return{restrict:'E',scope:{cardCount:'=',activeCards:'='},template:'<div class="kpi-card"><div><strong>Total Cards:</strong> {{cardCount}}</div><div><strong>Active Cards:</strong> {{activeCards}}</div></div>'};});})();

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html ng-app="creditCardApp">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Credit Card Dashboard</title>
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+<style>
+body{font-family:Arial,sans-serif;background:#f5f5f5;padding-top:60px}
+.navbar{background:#2c3e50;border:none}
+.navbar-brand,.navbar-nav>li>a{color:#ecf0f1!important}
+.kpi-card{background:#fff;border-radius:8px;padding:20px;margin-bottom:20px;box-shadow:0 2px 4px rgba(0,0,0,.1)}
+.kpi-value{font-size:28px;font-weight:700;color:#2c3e50}
+.kpi-label{font-size:14px;color:#7f8c8d;margin-top:5px}
+.card-tile{background:#fff;border-radius:8px;padding:15px;margin-bottom:15px;cursor:pointer;transition:all .3s;border:2px solid transparent}
+.card-tile:hover{border-color:#3498db;box-shadow:0 4px 8px rgba(0,0,0,.15)}
+.card-tile.selected{border-color:#27ae60;background:#ecf9f2}
+.card-number{font-size:18px;font-weight:600;letter-spacing:2px}
+.card-status{display:inline-block;padding:4px 12px;border-radius:12px;font-size:12px;font-weight:600}
+.card-status.active{background:#27ae60;color:#fff}
+.card-status.blocked{background:#e74c3c;color:#fff}
+.card-status.inactive{background:#95a5a6;color:#fff}
+.chart-container{background:#fff;border-radius:8px;padding:20px;margin-bottom:20px;box-shadow:0 2px 4px rgba(0,0,0,.1)}
+.category-row{padding:10px;border-bottom:1px solid #ecf0f1}
+.category-row:last-child{border-bottom:none}
+.category-name{font-weight:600;color:#2c3e50}
+.category-amount{color:#27ae60;font-weight:600}
+.loading-spinner{text-align:center;padding:40px}
+.error-message{background:#e74c3c;color:#fff;padding:15px;border-radius:4px;margin:20px 0}
+</style>
+</head>
+<body>
+<nav class="navbar navbar-fixed-top">
+<div class="container-fluid">
+<div class="navbar-header">
+<button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbarCollapse">
+<span class="icon-bar"></span>
+<span class="icon-bar"></span>
+<span class="icon-bar"></span>
+</button>
+<a class="navbar-brand" href="#/">Credit Card Dashboard</a>
+</div>
+<div class="collapse navbar-collapse" id="navbarCollapse">
+<ul class="nav navbar-nav">
+<li><a href="#/dashboard">Dashboard</a></li>
+<li><a href="#/cards">My Cards</a></li>
+<li><a href="#/analytics">Analytics</a></li>
+</ul>
+</div>
+</div>
+</nav>
+<div class="container-fluid">
+<div ng-view></div>
+</div>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular-route.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@2.9.4/dist/Chart.min.js"></script>
+<script src="src/app/app.module.js"></script>
+<script src="src/app/models/CreditCard.model.js"></script>
+<script src="src/app/models/KPI.model.js"></script>
+<script src="src/app/models/Transaction.model.js"></script>
+<script src="src/app/models/SpendingCategory.model.js"></script>
+<script src="src/app/models/MonthlyTrend.model.js"></script>
+<script src="src/app/services/AuthService.js"></script>
+<script src="src/app/services/CreditCardDataFactory.js"></script>
+<script src="src/app/services/TransactionDataFactory.js"></script>
+<script src="src/app/dashboard/dashboardModule.js"></script>
+<script src="src/app/dashboard/services/DashboardService.js"></script>
+<script src="src/app/dashboard/controllers/DashboardController.js"></script>
+<script src="src/app/dashboard/directives/kpiWidget.directive.js"></script>
+<script src="src/app/dashboard/directives/cardSummary.directive.js"></script>
+<script src="src/app/creditCard/creditCardModule.js"></script>
+<script src="src/app/creditCard/services/CardManagementService.js"></script>
+<script src="src/app/creditCard/services/UserProfileService.js"></script>
+<script src="src/app/creditCard/services/TransactionService.js"></script>
+<script src="src/app/creditCard/controllers/CardListController.js"></script>
+<script src="src/app/creditCard/controllers/CardDetailController.js"></script>
+<script src="src/app/creditCard/directives/cardTile.directive.js"></script>
+<script src="src/app/analytics/analyticsModule.js"></script>
+<script src="src/app/analytics/services/AnalyticsService.js"></script>
+<script src="src/app/analytics/controllers/SpendingAnalyticsController.js"></script>
+<script src="src/app/analytics/directives/spendingChart.directive.js"></script>
+<script src="src/app/analytics/directives/categoryBreakdown.directive.js"></script>
+</body>
+</html>
