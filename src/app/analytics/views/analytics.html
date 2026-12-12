@@ -1,0 +1,65 @@
+<div class="analytics-container">
+  <div class="page-header">
+    <h1>Spending Analytics <small>Category Insights & Trends</small></h1>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{vm.error}}
+    <button class="btn btn-sm btn-danger pull-right" ng-click="vm.loadAnalytics()">Retry</button>
+  </div>
+  <div ng-if="vm.loading" class="text-center">
+    <i class="glyphicon glyphicon-refresh spinning"></i> Loading analytics...
+  </div>
+  <div ng-if="!vm.loading && vm.analytics">
+    <div class="row">
+      <div class="col-xs-12">
+        <div class="form-group">
+          <label>Select Time Period:</label>
+          <select class="form-control" ng-model="vm.selectedPeriod" ng-change="vm.onPeriodChange()" ng-options="p.value as p.label for p in vm.periods"></select>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-6 col-xs-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title">Category-Wise Spending Breakdown</h3>
+          </div>
+          <div class="panel-body">
+            <spending-chart data="vm.analytics.categoryBreakdown" type="category"></spending-chart>
+            <table class="table table-striped" style="margin-top:20px;">
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th class="text-right">Amount</th>
+                  <th class="text-right">%</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr ng-repeat="cat in vm.analytics.categoryBreakdown">
+                  <td>{{cat.category}}</td>
+                  <td class="text-right">${{cat.total | number:2}}</td>
+                  <td class="text-right">{{cat.percentage}}%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-xs-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title">Monthly Spend Trend Analysis</h3>
+          </div>
+          <div class="panel-body">
+            <spending-chart data="vm.analytics.monthlyTrends" type="trend"></spending-chart>
+            <div style="margin-top:20px;">
+              <p><strong>Total Spend:</strong> ${{vm.analytics.totalSpend | number:2}}</p>
+              <p><strong>Top Category:</strong> {{vm.analytics.topCategory}}</p>
+              <p><strong>Period:</strong> {{vm.analytics.period.startDate | date:'shortDate'}} - {{vm.analytics.period.endDate | date:'shortDate'}}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,72 @@
+<div class="card-management-container">
+  <div class="page-header">
+    <h1>My Credit Cards <small>Manage your portfolio</small></h1>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{vm.error}}
+    <button class="btn btn-sm btn-danger pull-right" ng-click="vm.init()">Retry</button>
+  </div>
+  <div ng-if="vm.loading" class="text-center">
+    <i class="glyphicon glyphicon-refresh spinning"></i> Loading cards...
+  </div>
+  <div class="row" ng-if="!vm.loading && !vm.selectedCard">
+    <div class="col-xs-12">
+      <div class="form-group">
+        <label>Filter by Status:</label>
+        <select class="form-control" ng-model="vm.filterStatus">
+          <option value="all">All Cards</option>
+          <option value="active">Active</option>
+          <option value="inactive">Inactive</option>
+          <option value="blocked">Blocked</option>
+        </select>
+      </div>
+    </div>
+    <div class="col-xs-12">
+      <div ng-repeat="card in vm.getFilteredCards()" class="card-item-wrapper">
+        <card-list-item card="card" on-select="vm.selectCard(cardId)"></card-list-item>
+      </div>
+      <div ng-if="vm.getFilteredCards().length === 0" class="alert alert-info">
+        No cards found matching the selected filter.
+      </div>
+    </div>
+  </div>
+  <div class="row" ng-if="!vm.loading && vm.selectedCard">
+    <div class="col-xs-12">
+      <button class="btn btn-default" ng-click="vm.clearSelection()">
+        <i class="glyphicon glyphicon-arrow-left"></i> Back to Card List
+      </button>
+    </div>
+    <div class="col-xs-12" style="margin-top:20px;">
+      <div class="panel panel-info">
+        <div class="panel-heading">
+          <h3 class="panel-title">Card Details - {{vm.selectedCard.cardType}}</h3>
+        </div>
+        <div class="panel-body">
+          <div class="row">
+            <div class="col-sm-6">
+              <p><strong>Card Number:</strong> {{vm.selectedCard.cardNumber}}</p>
+              <p><strong>Card Holder:</strong> {{vm.selectedCard.cardHolderName}}</p>
+              <p><strong>Card Type:</strong> {{vm.selectedCard.cardType}}</p>
+              <p><strong>Status:</strong> <span class="label label-success">{{vm.selectedCard.status}}</span></p>
+              <p><strong>Issuer:</strong> {{vm.selectedCard.issuer}}</p>
+              <p><strong>Expiry Date:</strong> {{vm.selectedCard.expiryDate}}</p>
+            </div>
+            <div class="col-sm-6">
+              <p><strong>Credit Limit:</strong> ${{vm.selectedCard.creditLimit | number:2}}</p>
+              <p><strong>Available Credit:</strong> ${{vm.selectedCard.availableCredit | number:2}}</p>
+              <p><strong>Outstanding Amount:</strong> ${{vm.selectedCard.outstandingAmount | number:2}}</p>
+              <p><strong>Current Month Spend:</strong> ${{vm.selectedCard.currentMonthSpend | number:2}}</p>
+            </div>
+          </div>
+          <hr>
+          <h4>Card-Wise Spend Analysis</h4>
+          <div class="progress">
+            <div class="progress-bar progress-bar-info" role="progressbar" style="width: {{(vm.selectedCard.outstandingAmount / vm.selectedCard.creditLimit * 100)}}%">
+              {{(vm.selectedCard.outstandingAmount / vm.selectedCard.creditLimit * 100).toFixed(1)}}% Used
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
