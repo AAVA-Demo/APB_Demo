@@ -1,0 +1,13 @@
+<div>
+  <h2>My Credit Cards</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading cards...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <p class="text-muted">Total Cards: {{vm.cards.length}}</p>
+    <card-switcher ng-repeat="card in vm.cards track by card.cardId" card="card" on-select="vm.selectCard(cardId)"></card-switcher>
+  </div>
+</div>
