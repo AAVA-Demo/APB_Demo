@@ -1,0 +1,8 @@
+.dashboard-kpi-container { padding: 20px; }
+.kpi-card { margin-bottom: 20px; transition: transform 0.2s; }
+.kpi-card:hover { transform: translateY(-5px); box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+.kpi-value { font-size: 2.5em; font-weight: bold; margin: 10px 0; color: #333; }
+.spinner { font-size: 1.5em; padding: 50px; color: #337ab7; }
+@media (max-width: 768px) {
+  .kpi-value { font-size: 2em; }
+}

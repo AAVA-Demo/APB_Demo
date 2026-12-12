@@ -1,0 +1,8 @@
+.card-management-container { padding: 20px; }
+.card-detail-container { padding: 20px; }
+.card-tile { cursor: pointer; transition: all 0.3s; margin-bottom: 20px; }
+.card-tile:hover { transform: scale(1.05); box-shadow: 0 6px 12px rgba(0,0,0,0.3); }
+.card-selected { border: 3px solid #337ab7; }
+@media (max-width: 768px) {
+  .card-tile { margin-bottom: 15px; }
+}

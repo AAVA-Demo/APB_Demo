@@ -1,0 +1,9 @@
+.analytics-container { padding: 20px; }
+.chart-container { position: relative; height: 350px; }
+.metric-box { text-align: center; padding: 15px; border: 1px solid #ddd; border-radius: 5px; margin-bottom: 10px; }
+.metric-box h4 { margin: 0 0 10px 0; color: #666; font-size: 0.9em; }
+.metric-value { font-size: 1.8em; font-weight: bold; margin: 0; color: #337ab7; }
+@media (max-width: 768px) {
+  .chart-container { height: 300px; }
+  .metric-value { font-size: 1.5em; }
+}
