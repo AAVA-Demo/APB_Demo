@@ -1,0 +1,57 @@
+<div class="row">
+<div class="col-md-12">
+<a href="#/cards" class="btn btn-default btn-sm">&larr; Back to Cards</a>
+<h2>Card Details</h2>
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading card details...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+<strong>Error:</strong> Unable to load card details. Please try again later.
+</div>
+<div ng-if="!vm.loading&&!vm.error&&vm.selectedCard" class="row">
+<div class="col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h4>{{vm.selectedCard.cardType}} - {{vm.selectedCard.issuer}}</h4>
+</div>
+<div class="panel-body">
+<p><strong>Card Number:</strong> <span class="card-number">{{vm.selectedCard.cardNumber}}</span></p>
+<p><strong>Card Holder:</strong> {{vm.selectedCard.cardHolderName}}</p>
+<p><strong>Expiry Date:</strong> {{vm.selectedCard.expiryDate}}</p>
+<p><strong>Status:</strong> <span class="status-badge" ng-class="{'status-active':vm.selectedCard.status==='Active','status-blocked':vm.selectedCard.status==='Blocked','status-inactive':vm.selectedCard.status==='Inactive'}">{{vm.selectedCard.status}}</span></p>
+<hr>
+<div class="row">
+<div class="col-xs-6">
+<p><strong>Credit Limit</strong><br>{{vm.selectedCard.creditLimit|currency:'₹'}}</p>
+</div>
+<div class="col-xs-6">
+<p><strong>Available Credit</strong><br>{{vm.selectedCard.availableCredit|currency:'₹'}}</p>
+</div>
+</div>
+<div class="row">
+<div class="col-xs-6">
+<p><strong>Outstanding Balance</strong><br>{{vm.selectedCard.outstandingAmount|currency:'₹'}}</p>
+</div>
+<div class="col-xs-6">
+<p><strong>Current Balance</strong><br>{{vm.selectedCard.currentBalance|currency:'₹'}}</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-md-6" ng-if="vm.cardSpending">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h4>Spending Analysis</h4>
+</div>
+<div class="panel-body">
+<p><strong>Monthly Spend:</strong> {{vm.cardSpending.monthlySpend|currency:'₹'}}</p>
+<p><strong>Total Transactions:</strong> {{vm.cardSpending.totalTransactions}}</p>
+<p><strong>Limit Utilization:</strong> {{(vm.selectedCard.outstandingAmount/vm.selectedCard.creditLimit*100).toFixed(2)}}%</p>
+<p ng-if="vm.cardSpending.lastTransactionDate"><strong>Last Transaction:</strong> {{vm.cardSpending.lastTransactionDate|date:'medium'}}</p>
+</div>
+</div>
+</div>
+</div>

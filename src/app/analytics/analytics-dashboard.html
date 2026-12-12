@@ -1,0 +1,65 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Spending Analytics & Insights</h2>
+<p class="text-muted">Understand your spending patterns and make informed financial decisions</p>
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading analytics...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+<strong>Error:</strong> Unable to load analytics data. Please try again later.
+</div>
+<div ng-if="!vm.loading&&!vm.error" class="row">
+<div class="col-md-12">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h4>Monthly Spending Trends</h4>
+</div>
+<div class="panel-body">
+<div class="chart-container">
+<canvas id="monthlyTrendChart" chart-directive chart-data="vm.chartData.monthlyTrends" chart-type="line"></canvas>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="!vm.loading&&!vm.error" class="row">
+<div class="col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h4>Category-Wise Spending</h4>
+</div>
+<div class="panel-body">
+<div class="chart-container">
+<canvas id="categoryChart" chart-directive chart-data="vm.chartData.categorySpending" chart-type="pie"></canvas>
+</div>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h4>Spending Breakdown</h4>
+</div>
+<div class="panel-body">
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Amount</th>
+<th>Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.categorySpending track by cat.category">
+<td>{{cat.category}}</td>
+<td>{{cat.totalAmount|currency:'₹'}}</td>
+<td>{{cat.percentage}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
