@@ -1,0 +1,38 @@
+<div class="analytics-container">
+<h2>Spending Analytics</h2>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading analytics...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row">
+<div class="col-md-6">
+<div class="chart-container">
+<h3>Category-Wise Spending</h3>
+<chart-directive chart-data="vm.categoryChartData" chart-type="pie" chart-title="Spending by Category"></chart-directive>
+</div>
+</div>
+<div class="col-md-6">
+<div class="chart-container">
+<h3>Category Breakdown</h3>
+<ul class="category-list">
+<li class="category-item" ng-repeat="cat in vm.categoryBreakdown | filter:{totalAmount:'!0'}">
+<span class="category-name">{{cat.category}}</span>
+<span class="category-amount">₹{{cat.totalAmount | number:0}} ({{cat.percentage}}%)</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="row" style="margin-top:20px;">
+<div class="col-md-12">
+<div class="chart-container">
+<h3>Monthly Spending Trends</h3>
+<chart-directive chart-data="vm.trendChartData" chart-type="line" chart-title="Monthly Spending Trends"></chart-directive>
+</div>
+</div>
+</div>
+</div>
+</div>

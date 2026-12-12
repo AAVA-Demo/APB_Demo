@@ -1,0 +1,19 @@
+<div class="card-item" ng-class="{selected: selected}" ng-click="selectCard()">
+<div class="card-number">{{card.cardNumber}}</div>
+<div class="card-type">{{card.cardType}}</div>
+<div class="card-detail">
+<label>Credit Limit:</label> <span>₹{{card.creditLimit | number:0}}</span>
+</div>
+<div class="card-detail">
+<label>Current Balance:</label> <span>₹{{card.currentBalance | number:0}}</span>
+</div>
+<div class="card-detail">
+<label>Utilization:</label> <span>{{card.utilization}}%</span>
+</div>
+<div class="utilization-bar">
+<div class="utilization-fill" ng-class="getUtilizationClass()" ng-style="{width: card.utilization + '%'}"></div>
+</div>
+<div class="card-detail" style="margin-top:10px;">
+<span class="label" ng-class="{'label-success': card.status === 'Active', 'label-default': card.status !== 'Active'}">{{card.status}}</span>
+</div>
+</div>

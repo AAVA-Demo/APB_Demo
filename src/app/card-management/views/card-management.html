@@ -1,0 +1,47 @@
+<div class="card-management-container">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading cards...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+<div class="col-md-4 col-sm-6 col-xs-12" ng-repeat="card in vm.cards">
+<card-details card="card" selected="vm.selectedCard.cardId === card.cardId" on-select="vm.updateSelectedCard(card)"></card-details>
+</div>
+</div>
+<div ng-if="vm.selectedCard && !vm.loading" class="row" style="margin-top:30px;">
+<div class="col-md-12">
+<div class="panel panel-primary">
+<div class="panel-heading">
+<h3 class="panel-title">Card Details - {{vm.selectedCard.cardNumber}}</h3>
+</div>
+<div class="panel-body">
+<div class="row">
+<div class="col-md-3">
+<strong>Card Type:</strong> {{vm.selectedCard.cardType}}
+</div>
+<div class="col-md-3">
+<strong>Credit Limit:</strong> ₹{{vm.selectedCard.creditLimit | number:0}}
+</div>
+<div class="col-md-3">
+<strong>Current Balance:</strong> ₹{{vm.selectedCard.currentBalance | number:0}}
+</div>
+<div class="col-md-3">
+<strong>Available Credit:</strong> ₹{{vm.selectedCard.availableCredit | number:0}}
+</div>
+</div>
+<div class="row" style="margin-top:15px;">
+<div class="col-md-12">
+<strong>Utilization:</strong> {{vm.selectedCard.utilization}}%
+<div class="utilization-bar">
+<div class="utilization-fill" ng-class="{'warning': vm.selectedCard.utilization >= 50 && vm.selectedCard.utilization < 75, 'danger': vm.selectedCard.utilization >= 75}" ng-style="{width: vm.selectedCard.utilization + '%'}"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
