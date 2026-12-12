@@ -1,0 +1,36 @@
+<div class="analytics-container">
+<h2>Spending Analytics & Insights</h2>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading analytics...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading&&!vm.error">
+<div class="row">
+<div class="col-md-6">
+<h3>Category-Wise Spending</h3>
+<chart-directive chart-data="vm.categorySpend" chart-type="'bar'" chart-title="'Spending by Category'"></chart-directive>
+<div class="category-list">
+<h4>Categories</h4>
+<ul class="list-group">
+<li class="list-group-item" ng-repeat="cat in vm.categorySpend" ng-click="vm.filterByCategory(cat.category)" style="cursor:pointer;">
+<strong>{{cat.category}}</strong>: ${{cat.totalSpend|number:2}} ({{cat.percentageOfTotal}}%)
+</li>
+</ul>
+</div>
+</div>
+<div class="col-md-6">
+<h3>Monthly Spend Trends</h3>
+<chart-directive chart-data="vm.monthlyTrends" chart-type="'line'" chart-title="'Monthly Trends'"></chart-directive>
+</div>
+</div>
+<div ng-if="vm.selectedCategory" class="filtered-view">
+<h4>Filtered: {{vm.selectedCategory}}</h4>
+<button class="btn btn-sm btn-default" ng-click="vm.clearFilter()">Clear Filter</button>
+<p ng-repeat="item in vm.filteredCategorySpend">
+{{item.category}}: ${{item.totalSpend|number:2}}
+</p>
+</div>
+</div>
+</div>

@@ -1,0 +1,30 @@
+<div class="multi-card-container">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading cards...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading&&!vm.error">
+<div class="row">
+<div class="col-md-4 col-sm-6" ng-repeat="card in vm.cards track by card.cardId">
+<card-list card="card" on-select="vm.selectCard(card)"></card-list>
+</div>
+</div>
+<div ng-if="vm.selectedCard" class="card-detail-panel">
+<h3>Card Details</h3>
+<button class="btn btn-sm btn-default" ng-click="vm.clearSelection()">Close</button>
+<table class="table table-bordered">
+<tr><th>Card Number</th><td>{{vm.selectedCard.cardNumber}}</td></tr>
+<tr><th>Card Holder</th><td>{{vm.selectedCard.cardHolderName}}</td></tr>
+<tr><th>Bank</th><td>{{vm.selectedCard.bankName}}</td></tr>
+<tr><th>Card Type</th><td>{{vm.selectedCard.cardType}}</td></tr>
+<tr><th>Total Limit</th><td>${{vm.selectedCard.totalLimit|number:2}}</td></tr>
+<tr><th>Available Credit</th><td>${{vm.selectedCard.availableCredit|number:2}}</td></tr>
+<tr><th>Outstanding</th><td>${{vm.selectedCard.outstandingAmount|number:2}}</td></tr>
+<tr><th>Monthly Spend</th><td>${{vm.selectedCard.monthlySpend|number:2}}</td></tr>
+</table>
+</div>
+</div>
+</div>
