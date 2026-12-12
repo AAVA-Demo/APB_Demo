@@ -1,0 +1,39 @@
+<div class="transactions-container">
+<div class="page-header">
+<h1>Transactions</h1>
+</div>
+<div class="filter-panel">
+<card-filter on-filter="vm.filterByCard(cardId)"></card-filter>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<div class="spinner">Loading...</div>
+</div>
+<div ng-if="!vm.loading">
+<div class="transaction-item" ng-repeat="txn in vm.transactions track by txn.transactionId">
+<div class="row">
+<div class="col-md-2">
+<strong>{{txn.date | date:'MMM dd, yyyy'}}</strong>
+</div>
+<div class="col-md-3">
+<div>{{txn.merchantName}}</div>
+<small class="text-muted">{{txn.description}}</small>
+</div>
+<div class="col-md-2">
+<span class="label label-info">{{txn.category}}</span>
+</div>
+<div class="col-md-2">
+{{txn.cardNumber}}
+</div>
+<div class="col-md-2 text-right">
+<strong>{{txn.amount | currency}}</strong>
+</div>
+<div class="col-md-1">
+<span class="label" ng-class="{'label-success':txn.status==='posted','label-warning':txn.status==='pending'}">{{txn.status}}</span>
+</div>
+</div>
+</div>
+<div class="text-center" style="margin-top:20px">
+<p>Showing {{vm.transactions.length}} of {{vm.totalTransactions}} transactions</p>
+</div>
+</div>
+</div>

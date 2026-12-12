@@ -1,0 +1,23 @@
+<div class="cards-container">
+<div class="page-header">
+<h1>My Credit Cards</h1>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<div class="spinner">Loading...</div>
+</div>
+<div ng-if="!vm.loading">
+<div class="row">
+<div class="col-md-12">
+<button class="btn btn-primary" ng-click="vm.compareCards()" ng-disabled="vm.selectedCards.length<2">Compare Selected Cards ({{vm.selectedCards.length}})</button>
+</div>
+</div>
+<div class="row" style="margin-top:20px">
+<div class="col-md-4" ng-repeat="card in vm.cards track by card.cardId">
+<div class="card-item" ng-class="{'selected':vm.selectedCards.indexOf(card.cardId)>-1}">
+<input type="checkbox" ng-click="vm.selectCard(card.cardId)" ng-checked="vm.selectedCards.indexOf(card.cardId)>-1">
+<card-detail card="card"></card-detail>
+</div>
+</div>
+</div>
+</div>
+</div>
