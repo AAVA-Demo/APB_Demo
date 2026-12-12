@@ -1,0 +1,30 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Credit Card Management</h2>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<card-filter filter="vm.filter" on-apply="vm.applyFilter()"></card-filter>
+</div>
+</div>
+<div class="row" ng-if="vm.selectedCards.length>0">
+<div class="col-md-12">
+<button class="btn btn-primary" ng-click="vm.compareSelected()">Compare Selected Cards ({{vm.selectedCards.length}})</button>
+<button class="btn btn-default" ng-click="vm.clearComparison()">Clear Selection</button>
+</div>
+</div>
+<div class="row" ng-if="vm.comparison">
+<div class="col-md-12">
+<card-comparison comparison="vm.comparison"></card-comparison>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<div ng-if="vm.loading" class="text-center"><p>Loading cards...</p></div>
+<div ng-if="!vm.loading&&vm.filteredCards.length===0" class="text-center"><p>No cards found matching your filter criteria.</p></div>
+<div ng-if="!vm.loading&&vm.filteredCards.length>0">
+<card-list-item ng-repeat="card in vm.filteredCards track by card.cardId" card="card" selected="vm.selectedCards.indexOf(card.cardId)!==-1" on-toggle="vm.toggleCardSelection(card.cardId)"></card-list-item>
+</div>
+</div>
+</div>

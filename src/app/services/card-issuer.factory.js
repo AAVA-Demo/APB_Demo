@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardDashboardApp').factory('CardIssuerFactory',['$q',function($q){return{enrichCardData:function(cards){var deferred=$q.defer();var enriched=cards.map(function(card){return angular.extend({},card,{issuerName:card.cardType+' Bank',lastUpdated:new Date()});});deferred.resolve(enriched);return deferred.promise;}};}]);})();

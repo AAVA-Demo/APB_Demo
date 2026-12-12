@@ -1,0 +1,29 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Credit Card Dashboard
+<button class="btn btn-primary pull-right" ng-click="vm.refresh()" ng-disabled="vm.loading">
+<span ng-if="!vm.loading">Refresh</span>
+<span ng-if="vm.loading">Loading...</span>
+</button>
+</h2>
+</div>
+</div>
+<div class="row">
+<div class="col-xs-12 col-sm-6 col-md-3">
+<kpi-card title="'Monthly Spend'" value="vm.consolidatedKPI.monthlySpend" format="'currency'" class-name="vm.getUtilizationClass(0)"></kpi-card>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<kpi-card title="'Total Credit Limit'" value="vm.consolidatedKPI.totalCreditLimit" format="'currency'" class-name="'low'"></kpi-card>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<kpi-card title="'Available Credit'" value="vm.consolidatedKPI.availableCredit" format="'currency'" class-name="'low'"></kpi-card>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<kpi-card title="'Outstanding Amount'" value="vm.consolidatedKPI.outstandingAmount" format="'currency'" class-name="vm.getUtilizationClass(vm.consolidatedKPI.utilizationRate)"></kpi-card>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<multi-card-summary cards="vm.cardSummaries"></multi-card-summary>
+</div>
+</div>

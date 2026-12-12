@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardDashboardApp').factory('CardDataRepositoryFactory',['$timeout','$q','MockCardDataFactory',function($timeout,$q,MockCardDataFactory){return{fetchUserCards:function(userId){return MockCardDataFactory.getCards();}};}]);})();

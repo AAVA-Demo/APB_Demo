@@ -1,0 +1,41 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Monthly Trends & Card-wise Analysis</h2>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<div class="filter-panel">
+<h4>Filter Trends</h4>
+<div class="row">
+<div class="col-md-4">
+<label>Start Month</label>
+<input type="month" class="form-control" ng-model="vm.filter.startMonth">
+</div>
+<div class="col-md-4">
+<label>End Month</label>
+<input type="month" class="form-control" ng-model="vm.filter.endMonth">
+</div>
+<div class="col-md-4">
+<button class="btn btn-primary" ng-click="vm.applyFilter()" style="margin-top:25px">Apply Filter</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<div class="chart-container">
+<h3>Monthly Spend Trends</h3>
+<trend-chart-directive trend-data="vm.monthlyTrends"></trend-chart-directive>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<div class="chart-container">
+<h3>Card-wise Comparison</h3>
+<card-comparison-chart-directive card-data="vm.cardComparisons"></card-comparison-chart-directive>
+</div>
+</div>
+</div>
