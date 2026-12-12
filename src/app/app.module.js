@@ -1,1 +1,21 @@
-(function(){'use strict';angular.module('creditCardApp',['ngRoute','creditCard.kpiDashboard','creditCard.management','creditCard.transactionAnalytics']).config(['$routeProvider','$locationProvider',function($routeProvider,$locationProvider){$routeProvider.when('/',{redirectTo:'/dashboard'}).when('/dashboard',{templateUrl:'src/app/modules/kpi-dashboard/kpi-dashboard.html',controller:'KPIDashboardController',controllerAs:'vm'}).when('/cards',{templateUrl:'src/app/modules/card-management/card-management.html',controller:'CardManagementController',controllerAs:'vm'}).when('/cards/:cardId',{templateUrl:'src/app/modules/card-management/card-detail.html',controller:'CardDetailController',controllerAs:'vm'}).when('/analytics',{templateUrl:'src/app/modules/transaction-analytics/transaction-analytics.html',controller:'TransactionAnalyticsController',controllerAs:'vm'}).otherwise({redirectTo:'/'});}]).run(['$rootScope','UserAuthService',function($rootScope,UserAuthService){$rootScope.$on('$routeChangeStart',function(event,next,current){if(!UserAuthService.isAuthenticated()){UserAuthService.authenticate();}});}]);})();
+(function(){
+'use strict';
+angular.module('creditCardApp',['ngRoute','creditCardDashboard','multiCardModule','analyticsModule','kpiDashboard','cardManagementModule','spendingAnalyticsModule'])
+.config(['$routeProvider',function($routeProvider){
+$routeProvider
+.when('/dashboard',{templateUrl:'src/app/dashboard/views/dashboard.html',controller:'DashboardController',controllerAs:'vm'})
+.when('/cards',{templateUrl:'src/app/cards/views/card-list.html',controller:'CardListController',controllerAs:'vm'})
+.when('/cards/:cardId',{templateUrl:'src/app/cards/views/card-detail.html',controller:'CardDetailController',controllerAs:'vm'})
+.when('/analytics',{templateUrl:'src/app/analytics/views/analytics.html',controller:'AnalyticsController',controllerAs:'vm'})
+.when('/kpi-dashboard',{templateUrl:'src/app/kpi-dashboard/views/kpi-dashboard.html',controller:'KPIDashboardController',controllerAs:'vm'})
+.when('/card-management',{templateUrl:'src/app/card-management/views/card-management.html',controller:'CardManagementController',controllerAs:'vm'})
+.when('/spending-analytics',{templateUrl:'src/app/spending-analytics/views/spending-analytics.html',controller:'SpendingAnalyticsController',controllerAs:'vm'})
+.otherwise({redirectTo:'/dashboard'});
+}]);
+angular.module('creditCardDashboard',[]);
+angular.module('multiCardModule',[]);
+angular.module('analyticsModule',[]);
+angular.module('kpiDashboard',[]);
+angular.module('cardManagementModule',[]);
+angular.module('spendingAnalyticsModule',[]);
+})();

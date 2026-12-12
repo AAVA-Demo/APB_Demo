@@ -1,0 +1,16 @@
+<div class="row">
+<div class="col-md-12">
+<h2>My Credit Cards</h2>
+<p ng-if="vm.portfolio.totalCards">Total Cards: {{vm.portfolio.totalCards}}</p>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-md-4 col-sm-6 col-xs-12" ng-repeat="card in vm.cards track by card.cardId">
+<card-tile card="card" on-select="vm.selectCard(cardId)"></card-tile>
+</div>
+</div>
+<div class="row" ng-if="vm.loading">
+<div class="col-md-12 text-center">
+<p>Loading cards...</p>
+</div>
+</div>

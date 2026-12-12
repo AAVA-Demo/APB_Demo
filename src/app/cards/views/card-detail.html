@@ -1,0 +1,25 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Card Details</h2>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading">{{vm.card.issuer}}</div>
+<div class="panel-body">
+<p><strong>Card Number:</strong> ****{{vm.card.cardNumber.slice(-4)}}</p>
+<p><strong>Card Holder:</strong> {{vm.card.cardHolderName}}</p>
+<p><strong>Credit Limit:</strong> {{vm.card.creditLimit | currency}}</p>
+<p><strong>Available Credit:</strong> {{vm.card.availableCredit | currency}}</p>
+<p><strong>Outstanding:</strong> {{vm.card.outstandingAmount | currency}}</p>
+<p><strong>Expiry:</strong> {{vm.card.expiryDate}}</p>
+</div>
+</div>
+</div>
+</div>
+<div class="row" ng-if="vm.loading">
+<div class="col-md-12 text-center">
+<p>Loading card details...</p>
+</div>
+</div>

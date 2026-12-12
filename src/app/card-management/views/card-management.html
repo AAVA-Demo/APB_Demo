@@ -1,0 +1,41 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Card Management</h2>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-md-12">
+<card-selector cards="vm.cards" on-select="vm.selectCard(cardId)"></card-selector>
+</div>
+</div>
+<div class="row" ng-if="vm.selectedCard">
+<div class="col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading">Card Details</div>
+<div class="panel-body">
+<p><strong>Card:</strong> {{vm.selectedCard.issuer}} ****{{vm.selectedCard.cardNumber.slice(-4)}}</p>
+<p><strong>Limit:</strong> {{vm.selectedCard.creditLimit | currency}}</p>
+<p><strong>Available:</strong> {{vm.selectedCard.availableCredit | currency}}</p>
+</div>
+</div>
+</div>
+<div class="col-md-6" ng-if="vm.spendAnalysis">
+<div class="panel panel-default">
+<div class="panel-heading">Spend Analysis</div>
+<div class="panel-body">
+<p><strong>Monthly Spend:</strong> {{vm.spendAnalysis.monthlySpend | currency}}</p>
+<p><strong>Transactions:</strong> {{vm.spendAnalysis.transactionCount}}</p>
+<p><strong>Average:</strong> {{vm.spendAnalysis.averageTransactionAmount | currency}}</p>
+<h4>Category Breakdown</h4>
+<ul>
+<li ng-repeat="cat in vm.spendAnalysis.categoryBreakdown">{{cat.category}}: {{cat.amount | currency}}</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="row" ng-if="vm.loading">
+<div class="col-md-12 text-center">
+<p>Loading card management...</p>
+</div>
+</div>

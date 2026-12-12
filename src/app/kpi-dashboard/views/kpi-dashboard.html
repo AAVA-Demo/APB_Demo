@@ -1,0 +1,29 @@
+<div class="row">
+<div class="col-md-12">
+<h2>KPI Dashboard</h2>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-xs-12 col-sm-6 col-md-3">
+<kpi-widget metric="Monthly Spend" value="vm.kpis.monthlySpend" unit="$"></kpi-widget>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<kpi-widget metric="Total Credit Limit" value="vm.kpis.totalCreditLimit" unit="$"></kpi-widget>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<kpi-widget metric="Available Credit" value="vm.kpis.availableCredit" unit="$"></kpi-widget>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<kpi-widget metric="Outstanding Amount" value="vm.kpis.outstandingAmount" unit="$"></kpi-widget>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-md-6">
+<credit-overview kpis="vm.kpis"></credit-overview>
+</div>
+</div>
+<div class="row" ng-if="vm.loading">
+<div class="col-md-12 text-center">
+<p>Loading KPI dashboard...</p>
+</div>
+</div>
