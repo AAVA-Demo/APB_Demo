@@ -1,0 +1,45 @@
+<div class="dashboard-container">
+<h2>Credit Card Dashboard</h2>
+<div ng-if="vm.loading" class="loading">
+<p>Loading dashboard...</p>
+</div>
+<div ng-if="vm.error" class="error-message">
+<p>{{vm.error}}</p>
+<button class="btn btn-primary" ng-click="vm.loadKpiData()">Retry</button>
+</div>
+<div ng-if="!vm.loading && !vm.error && vm.kpiData" class="row">
+<div class="col-xs-12 col-sm-6 col-md-3">
+<div class="kpi-card">
+<h3>Monthly Spend</h3>
+<div class="value">₹{{vm.kpiData.monthlySpend | number:2}}</div>
+<div class="label">Current Month</div>
+</div>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<div class="kpi-card">
+<h3>Total Credit Limit</h3>
+<div class="value">₹{{vm.kpiData.totalCreditLimit | number:2}}</div>
+<div class="label">Across All Cards</div>
+</div>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<div class="kpi-card">
+<h3>Available Credit</h3>
+<div class="value">₹{{vm.kpiData.availableCredit | number:2}}</div>
+<div class="label">Remaining Balance</div>
+</div>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<div class="kpi-card">
+<h3>Outstanding Amount</h3>
+<div class="value">₹{{vm.kpiData.outstandingAmount | number:2}}</div>
+<div class="label">Total Due</div>
+</div>
+</div>
+</div>
+<div ng-if="!vm.loading && !vm.error && vm.kpiData" class="row">
+<div class="col-xs-12">
+<p class="text-muted text-right"><small>Last updated: {{vm.kpiData.lastUpdated | date:'medium'}}</small></p>
+</div>
+</div>
+</div>

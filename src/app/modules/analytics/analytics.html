@@ -1,0 +1,58 @@
+<div class="analytics-container">
+<h2>Transaction Analytics</h2>
+<div ng-if="vm.loading" class="loading">
+<p>Loading analytics...</p>
+</div>
+<div ng-if="vm.error" class="error-message">
+<p>{{vm.error}}</p>
+<button class="btn btn-primary" ng-click="vm.loadAnalytics()">Retry</button>
+</div>
+<div ng-if="!vm.loading && !vm.error && vm.analyticsData" class="row">
+<div class="col-xs-12 col-md-8">
+<div class="chart-container">
+<h3>Category-wise Spending</h3>
+<canvas id="pie" class="chart chart-pie" chart-data="vm.chartData" chart-labels="vm.chartLabels" chart-colors="vm.chartColors" chart-click="vm.onChartClick"></canvas>
+</div>
+</div>
+<div class="col-xs-12 col-md-4">
+<div class="chart-container">
+<h3>Total Spending</h3>
+<div class="value" style="font-size:32px;font-weight:bold;color:#007bff;">₹{{vm.analyticsData.totalSpending | number:2}}</div>
+<p class="text-muted">{{vm.analyticsData.dateRange.startDate | date:'MMM d'}} - {{vm.analyticsData.dateRange.endDate | date:'MMM d, yyyy'}}</p>
+<hr>
+<div ng-if="vm.selectedCategory">
+<h4>{{vm.selectedCategory.category}}</h4>
+<p><strong>Amount:</strong> ₹{{vm.selectedCategory.totalAmount | number:2}}</p>
+<p><strong>Transactions:</strong> {{vm.selectedCategory.transactionCount}}</p>
+<p><strong>Percentage:</strong> {{vm.selectedCategory.percentage | number:1}}%</p>
+</div>
+<div ng-if="!vm.selectedCategory">
+<p class="text-muted">Click on a category to view details</p>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="!vm.loading && !vm.error && vm.analyticsData" class="row" style="margin-top:20px;">
+<div class="col-xs-12">
+<h3>Category Breakdown</h3>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Amount</th>
+<th>Transactions</th>
+<th>Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.analyticsData.categoryBreakdown">
+<td>{{cat.category}}</td>
+<td>₹{{cat.totalAmount | number:2}}</td>
+<td>{{cat.transactionCount}}</td>
+<td>{{cat.percentage | number:1}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>

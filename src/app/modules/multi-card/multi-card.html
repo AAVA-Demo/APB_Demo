@@ -1,0 +1,72 @@
+<div class="multi-card-container">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="loading">
+<p>Loading cards...</p>
+</div>
+<div ng-if="vm.error" class="error-message">
+<p>{{vm.error}}</p>
+<button class="btn btn-primary" ng-click="vm.loadCards()">Retry</button>
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+<div class="col-xs-12">
+<div class="form-group">
+<label>Filter Cards:</label>
+<select class="form-control" ng-model="vm.filterCriteria" ng-change="vm.applyFilter()">
+<option value="All">All Cards</option>
+<option value="High Utilization">High Utilization (&gt;70%)</option>
+<option value="Low Balance">Low Balance (&lt;20%)</option>
+</select>
+</div>
+</div>
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+<div class="col-xs-12 col-md-6">
+<h3>Card List ({{vm.filteredCards.length}})</h3>
+<div ng-if="vm.filteredCards.length===0" class="alert alert-info">
+<p>No cards match the selected filter.</p>
+</div>
+<div ng-repeat="card in vm.filteredCards" class="card-item" ng-class="{selected:vm.isSelected(card)}" ng-click="vm.selectCard(card)">
+<div class="card-number">{{card.cardType}} {{card.cardNumber}}</div>
+<div class="card-details">
+<p><strong>Cardholder:</strong> {{card.cardHolderName}}</p>
+<p><strong>Credit Limit:</strong> ₹{{card.creditLimit | number:2}}</p>
+<p><strong>Available Credit:</strong> ₹{{card.availableCredit | number:2}}</p>
+<p><strong>Outstanding:</strong> ₹{{card.outstandingAmount | number:2}}</p>
+<p><strong>Expiry:</strong> {{card.expiryDate | date:'MM/yyyy'}}</p>
+</div>
+</div>
+</div>
+<div class="col-xs-12 col-md-6">
+<h3>Card Details</h3>
+<div ng-if="!vm.selectedCard" class="alert alert-info">
+<p>Select a card to view details and spending trends.</p>
+</div>
+<div ng-if="vm.selectedCard" class="chart-container">
+<h4>{{vm.selectedCard.cardType}} {{vm.selectedCard.cardNumber}}</h4>
+<hr>
+<div ng-if="vm.cardAnalytics">
+<p><strong>Monthly Spend:</strong> ₹{{vm.cardAnalytics.monthlySpend | number:2}}</p>
+<p><strong>Utilization:</strong> {{vm.cardAnalytics.utilizationPercentage | number:1}}%</p>
+<h5>Monthly Spend Trend (Last 6 Months)</h5>
+<table class="table table-condensed">
+<thead>
+<tr>
+<th>Month</th>
+<th>Spend</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="trend in vm.cardAnalytics.monthlyTrend">
+<td>{{trend.month}}</td>
+<td>₹{{trend.spend | number:2}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div ng-if="!vm.cardAnalytics" class="loading">
+<p>Loading analytics...</p>
+</div>
+</div>
+</div>
+</div>
+</div>
