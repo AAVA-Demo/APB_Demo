@@ -1,0 +1,41 @@
+<div class="analytics-container">
+<h2>Spending Analytics</h2>
+<div ng-if="vm.loading" class="loading-spinner">
+<i class="glyphicon glyphicon-refresh spinning"></i> Loading...
+</div>
+<div ng-if="!vm.loading&&vm.analytics">
+<div class="row">
+<div class="col-md-6">
+<div class="chart-card">
+<h3>Category-wise Spending</h3>
+<spending-chart data="vm.analytics"></spending-chart>
+</div>
+</div>
+<div class="col-md-6">
+<div class="chart-card">
+<h3>Monthly Spend Trends</h3>
+<trend-chart data="vm.analytics"></trend-chart>
+</div>
+</div>
+</div>
+<div class="category-breakdown">
+<h3>Spending Breakdown</h3>
+<table class="table table-bordered">
+<thead>
+<tr>
+<th>Category</th>
+<th>Amount</th>
+<th>Transactions</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.analytics.categorySpending">
+<td>{{cat.category}}</td>
+<td>{{cat.amount|currency}}</td>
+<td>{{cat.transactionCount}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>

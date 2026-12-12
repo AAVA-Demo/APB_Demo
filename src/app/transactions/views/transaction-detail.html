@@ -1,0 +1,43 @@
+<div class="transaction-detail-container">
+<h2>Transaction Details</h2>
+<div ng-if="vm.loading" class="loading-spinner">
+<i class="glyphicon glyphicon-refresh spinning"></i> Loading...
+</div>
+<div ng-if="!vm.loading&&vm.selectedTransaction">
+<div class="detail-card">
+<div class="detail-row">
+<label>Transaction ID:</label>
+<span>{{vm.selectedTransaction.transactionId}}</span>
+</div>
+<div class="detail-row">
+<label>Date:</label>
+<span>{{vm.selectedTransaction.date|date:'full'}}</span>
+</div>
+<div class="detail-row">
+<label>Merchant:</label>
+<span>{{vm.selectedTransaction.merchantName}}</span>
+</div>
+<div class="detail-row">
+<label>Card:</label>
+<span>{{vm.selectedTransaction.cardName}}</span>
+</div>
+<div class="detail-row">
+<label>Category:</label>
+<span>{{vm.selectedTransaction.category}}</span>
+</div>
+<div class="detail-row">
+<label>Amount:</label>
+<span class="amount">{{vm.selectedTransaction.amount|currency}}</span>
+</div>
+<div class="detail-row">
+<label>Status:</label>
+<span class="badge" ng-class="{\"badge-success\":vm.selectedTransaction.status===\"Posted\",\"badge-warning\":vm.selectedTransaction.status===\"Pending\"}">{{vm.selectedTransaction.status}}</span>
+</div>
+<div class="detail-row">
+<label>Description:</label>
+<span>{{vm.selectedTransaction.description}}</span>
+</div>
+</div>
+<button class="btn btn-default" ng-click="vm.backToList()">Back to Transactions</button>
+</div>
+</div>
