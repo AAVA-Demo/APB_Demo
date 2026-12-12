@@ -1,0 +1,87 @@
+<div class="transaction-container">
+<h2>Transaction Management</h2>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading transactions...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="filter-panel">
+<div class="row">
+<div class="col-md-3">
+<input type="text" class="form-control" placeholder="Search..." ng-model="vm.searchTerm">
+</div>
+<div class="col-md-2">
+<select class="form-control" ng-model="vm.filterCard">
+<option value="">All Cards</option>
+<option value="CC001">Chase Visa *1234</option>
+<option value="CC002">Citibank Mastercard *5678</option>
+<option value="CC003">Amex *9012</option>
+</select>
+</div>
+<div class="col-md-2">
+<select class="form-control" ng-model="vm.filterCategory">
+<option value="">All Categories</option>
+<option value="Food & Dining">Food & Dining</option>
+<option value="Fuel">Fuel</option>
+<option value="Shopping">Shopping</option>
+<option value="Travel">Travel</option>
+<option value="Entertainment">Entertainment</option>
+<option value="Utilities">Utilities</option>
+<option value="Healthcare">Healthcare</option>
+<option value="Education">Education</option>
+<option value="Miscellaneous">Miscellaneous</option>
+</select>
+</div>
+<div class="col-md-2">
+<input type="date" class="form-control" placeholder="From Date" ng-model="vm.filterDateFrom">
+</div>
+<div class="col-md-2">
+<input type="date" class="form-control" placeholder="To Date" ng-model="vm.filterDateTo">
+</div>
+</div>
+</div>
+<div class="transaction-table">
+<table class="table table-striped table-hover">
+<thead>
+<tr>
+<th>Transaction ID</th>
+<th>Date</th>
+<th>Card</th>
+<th>Merchant</th>
+<th>Category</th>
+<th>Amount</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="txn in vm.transactions|transactionFilter:vm.searchTerm:vm.filterCard:vm.filterCategory:vm.filterDateFrom:vm.filterDateTo track by txn.transactionId">
+<td>{{txn.transactionId}}</td>
+<td>{{txn.transactionDate}}</td>
+<td>{{txn.cardName}}</td>
+<td>{{txn.merchant}}</td>
+<td>{{txn.category}}</td>
+<td>${{txn.amount|number:2}}</td>
+<td><span class="label label-success">{{txn.status}}</span></td>
+<td><a href="#/transactions/{{txn.transactionId}}" class="btn btn-sm btn-primary">View Details</a></td>
+</tr>
+</tbody>
+</table>
+<div class="text-center" ng-if="vm.getTotalPages()>1">
+<ul class="pagination">
+<li ng-class="{disabled:vm.currentPage===1}">
+<a href="" ng-click="vm.goToPage(vm.currentPage-1)">&laquo;</a>
+</li>
+<li ng-repeat="page in [].constructor(vm.getTotalPages()) track by $index" ng-class="{active:vm.currentPage===$index+1}">
+<a href="" ng-click="vm.goToPage($index+1)">{{$index+1}}</a>
+</li>
+<li ng-class="{disabled:vm.currentPage===vm.getTotalPages()}">
+<a href="" ng-click="vm.goToPage(vm.currentPage+1)">&raquo;</a>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
