@@ -1,0 +1,55 @@
+<div class="analytics-container">
+  <h2>Category-wise Spending Analytics</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <h3>Loading analytics...</h3>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row">
+      <div class="col-xs-12 col-md-6">
+        <div class="panel panel-primary">
+          <div class="panel-heading">Spending Breakdown</div>
+          <div class="panel-body">
+            <spending-chart data="vm.spendingData"></spending-chart>
+          </div>
+        </div>
+      </div>
+      <div class="col-xs-12 col-md-6">
+        <div class="panel panel-info">
+          <div class="panel-heading">Insights</div>
+          <div class="panel-body">
+            <p><strong>Total Spend:</strong> ₹{{vm.insights.totalSpend | number:2}}</p>
+            <p><strong>Top Category:</strong> {{vm.insights.topCategory}}</p>
+            <p><strong>Top Category Amount:</strong> ₹{{vm.insights.topCategoryAmount | number:2}}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xs-12">
+        <div class="table-responsive">
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Total Amount</th>
+                <th>Transaction Count</th>
+                <th>Percentage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="cat in vm.spendingData track by cat.category">
+                <td>{{cat.category}}</td>
+                <td>₹{{cat.totalAmount | number:2}}</td>
+                <td>{{cat.transactionCount}}</td>
+                <td>{{cat.percentage | number:1}}%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

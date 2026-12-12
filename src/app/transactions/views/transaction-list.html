@@ -1,0 +1,74 @@
+<div class="transaction-container">
+  <h2>Transaction Management</h2>
+  <div class="row">
+    <div class="col-xs-12 col-md-4">
+      <div class="form-group">
+        <label for="cardFilter">Filter by Card:</label>
+        <select id="cardFilter" class="form-control" ng-model="vm.selectedCardId" ng-change="vm.filterByCard()">
+          <option value="">All Cards</option>
+          <option ng-repeat="card in vm.cards" value="{{card.cardId}}">{{card.cardName}}</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <div ng-if="vm.loading" class="text-center">
+    <h3>Loading transactions...</h3>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div ng-if="vm.monthlyTrends.length > 0" class="panel panel-info">
+      <div class="panel-heading">Monthly Spend Trends</div>
+      <div class="panel-body">
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th>Total Spend</th>
+              <th>Transaction Count</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="trend in vm.monthlyTrends">
+              <td>{{trend.month}}</td>
+              <td>₹{{trend.totalSpend | number:2}}</td>
+              <td>{{trend.transactionCount}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-striped table-hover">
+        <thead>
+          <tr>
+            <th>Transaction ID</th>
+            <th>Card</th>
+            <th>Date</th>
+            <th>Merchant</th>
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Type</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="txn in vm.transactions track by txn.transactionId">
+            <td>{{txn.transactionId}}</td>
+            <td>{{txn.cardName}}</td>
+            <td>{{txn.date | date:'dd-MMM-yyyy'}}</td>
+            <td>{{txn.merchant}}</td>
+            <td>{{txn.category}}</td>
+            <td>₹{{txn.amount | number:2}}</td>
+            <td><span class="label" ng-class="{'label-danger': txn.transactionType === 'debit', 'label-success': txn.transactionType === 'credit'}">{{txn.transactionType}}</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="text-center">
+      <button class="btn btn-default" ng-click="vm.prevPage()" ng-disabled="vm.currentPage === 1">Previous</button>
+      <span class="pagination-info">Page {{vm.currentPage}} of {{vm.totalPages}}</span>
+      <button class="btn btn-default" ng-click="vm.nextPage()" ng-disabled="vm.currentPage === vm.totalPages">Next</button>
+    </div>
+  </div>
+</div>
