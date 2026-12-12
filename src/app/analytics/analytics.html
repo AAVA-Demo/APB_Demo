@@ -1,0 +1,42 @@
+<div class="analytics-container">
+<h2>Spending Analytics</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading analytics...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading" class="row">
+<div class="col-md-6">
+<div class="card">
+<div class="card-body">
+<h4>Category-Wise Spending</h4>
+<chart-directive chart-data="vm.categoryData" chart-labels="vm.categoryLabels" chart-type="pie"></chart-directive>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="card">
+<div class="card-body">
+<h4>Monthly Spend Trends</h4>
+<chart-directive chart-data="vm.trendData" chart-labels="vm.trendLabels" chart-type="line"></chart-directive>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="vm.categorySpend.length>0" class="row">
+<div class="col-md-12">
+<h4>Category Breakdown</h4>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Total Spend</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.categorySpend track by cat.category">
+<td>{{cat.category}}</td>
+<td>{{cat.totalSpend|currency}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>

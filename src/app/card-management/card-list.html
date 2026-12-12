@@ -1,0 +1,50 @@
+<div class="card-management-container">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading cards...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="vm.cards.length>0" class="row">
+<div class="col-md-4 col-sm-6" ng-repeat="card in vm.cards track by card.cardId">
+<div class="card credit-card" ng-class="{'selected':vm.selectedCards.indexOf(card)>-1}" ng-click="vm.toggleSelection(card)">
+<div class="card-body">
+<h4>{{card.cardType}} - {{card.issuer}}</h4>
+<p><strong>Card Number:</strong> {{card.cardNumber}}</p>
+<p><strong>Credit Limit:</strong> {{card.creditLimit|currency}}</p>
+<p><strong>Available Credit:</strong> {{card.availableCredit|currency}}</p>
+<p><strong>Outstanding:</strong> {{card.outstandingAmount|currency}}</p>
+<p><strong>Monthly Spend:</strong> {{card.monthlySpend|currency}}</p>
+<p><strong>Utilization:</strong> {{card.utilizationRate}}%</p>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="vm.selectedCards.length>0" class="row">
+<div class="col-md-12">
+<button class="btn btn-primary" ng-click="vm.compareCards()">Compare Selected Cards</button>
+</div>
+</div>
+<div ng-if="vm.comparison" class="row comparison-section">
+<div class="col-md-12">
+<h3>Comparison Results</h3>
+<div class="row">
+<div class="col-md-6">
+<div class="card">
+<div class="card-body">
+<h4>Best Utilization</h4>
+<p><strong>{{vm.comparison.bestUtilization.cardType}}</strong></p>
+<p>Utilization: {{vm.comparison.bestUtilization.utilizationRate}}%</p>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="card">
+<div class="card-body">
+<h4>Highest Spend</h4>
+<p><strong>{{vm.comparison.highestSpend.cardType}}</strong></p>
+<p>Monthly Spend: {{vm.comparison.highestSpend.monthlySpend|currency}}</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
