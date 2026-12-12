@@ -1,0 +1,31 @@
+<div ng-if="vm.loading" class="loading-spinner">
+  <i class="glyphicon glyphicon-refresh spinning"></i> Loading transaction details...
+</div>
+<div ng-if="vm.error" class="error-message">
+  {{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error && vm.transaction">
+  <button class="btn btn-default" ng-click="vm.goBack()">&larr; Back to Transactions</button>
+  <h2>Transaction Details</h2>
+  <div class="panel panel-default">
+    <div class="panel-body">
+      <div class="row">
+        <div class="col-sm-6">
+          <h4>Transaction Information</h4>
+          <p><strong>Transaction ID:</strong> {{vm.transaction.id}}</p>
+          <p><strong>Merchant:</strong> {{vm.transaction.merchant}}</p>
+          <p><strong>Amount:</strong> ${{vm.transaction.amount | number:2}} {{vm.transaction.currency}}</p>
+          <p><strong>Category:</strong> {{vm.transaction.category}}</p>
+          <p><strong>Date:</strong> {{vm.transaction.transactionDate | date:'MMM dd, yyyy hh:mm a'}}</p>
+          <p><strong>Status:</strong> <span class="label label-success">{{vm.transaction.status}}</span></p>
+        </div>
+        <div class="col-sm-6">
+          <h4>Card Information</h4>
+          <p><strong>Card Name:</strong> {{vm.transaction.cardName}}</p>
+          <p><strong>Card ID:</strong> {{vm.transaction.cardId}}</p>
+          <p><strong>Description:</strong> {{vm.transaction.description || 'N/A'}}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
