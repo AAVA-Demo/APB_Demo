@@ -1,0 +1,34 @@
+<div class="card-list-container">
+  <div class="page-header">
+    <h1>My Credit Cards</h1>
+  </div>
+  <div ng-if="vm.loading" class="text-center">
+    <div class="spinner">Loading...</div>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger" role="alert">
+    <strong>Error:</strong> {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && !vm.error && vm.cards.length === 0" class="alert alert-info">
+    No credit cards found.
+  </div>
+  <div ng-if="!vm.loading && !vm.error && vm.cards.length > 0" class="row">
+    <div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.cards">
+      <div class="panel panel-default card-item" ng-click="vm.selectCard(card.cardId)" style="cursor: pointer;">
+        <div class="panel-heading">
+          <h3 class="panel-title">{{card.cardType}}</h3>
+        </div>
+        <div class="panel-body">
+          <p><strong>Card Number:</strong> {{card.cardNumber}}</p>
+          <p><strong>Issuer:</strong> {{card.issuer}}</p>
+          <p><strong>Cardholder:</strong> {{card.cardholderName}}</p>
+          <p><strong>Credit Limit:</strong> {{card.creditLimit | currency}}</p>
+          <p><strong>Available Credit:</strong> {{card.availableCredit | currency}}</p>
+          <p><strong>Outstanding:</strong> {{card.outstandingAmount | currency}}</p>
+          <p><strong>Monthly Spend:</strong> {{card.monthlySpend | currency}}</p>
+          <p><strong>Expiry:</strong> {{card.expiryDate}}</p>
+          <p><strong>Status:</strong> <span class="label" ng-class="{'label-success': card.status === 'Active', 'label-danger': card.status === 'Blocked', 'label-warning': card.status === 'Expired'}">{{card.status}}</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

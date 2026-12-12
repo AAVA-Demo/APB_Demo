@@ -1,0 +1,47 @@
+<div class="card-details-container">
+  <div class="page-header">
+    <h1>Card Details</h1>
+    <a href="#/cards" class="btn btn-default">Back to Cards</a>
+  </div>
+  <div ng-if="vm.loading" class="text-center">
+    <div class="spinner">Loading...</div>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger" role="alert">
+    <strong>Error:</strong> {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && !vm.error && vm.card" class="row">
+    <div class="col-md-6">
+      <div class="panel panel-primary">
+        <div class="panel-heading">
+          <h3 class="panel-title">Card Information</h3>
+        </div>
+        <div class="panel-body">
+          <table class="table table-striped">
+            <tr><th>Card Type:</th><td>{{vm.card.cardType}}</td></tr>
+            <tr><th>Card Number:</th><td>{{vm.card.cardNumber}}</td></tr>
+            <tr><th>Issuer:</th><td>{{vm.card.issuer}}</td></tr>
+            <tr><th>Cardholder Name:</th><td>{{vm.card.cardholderName}}</td></tr>
+            <tr><th>Expiry Date:</th><td>{{vm.card.expiryDate}}</td></tr>
+            <tr><th>Status:</th><td><span class="label" ng-class="{'label-success': vm.card.status === 'Active', 'label-danger': vm.card.status === 'Blocked', 'label-warning': vm.card.status === 'Expired'}">{{vm.card.status}}</span></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="panel panel-info">
+        <div class="panel-heading">
+          <h3 class="panel-title">Financial Summary</h3>
+        </div>
+        <div class="panel-body">
+          <table class="table table-striped">
+            <tr><th>Credit Limit:</th><td>{{vm.card.creditLimit | currency}}</td></tr>
+            <tr><th>Available Credit:</th><td>{{vm.card.availableCredit | currency}}</td></tr>
+            <tr><th>Outstanding Amount:</th><td>{{vm.card.outstandingAmount | currency}}</td></tr>
+            <tr><th>Monthly Spend:</th><td>{{vm.card.monthlySpend | currency}}</td></tr>
+            <tr><th>Last Updated:</th><td>{{vm.card.lastUpdated | date:'short'}}</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

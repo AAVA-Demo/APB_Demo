@@ -1,0 +1,53 @@
+<div class="analytics-container">
+  <div class="page-header">
+    <h1>Spending Analytics</h1>
+  </div>
+  <div ng-if="vm.loading" class="text-center">
+    <div class="spinner">Loading...</div>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger" role="alert">
+    <strong>Error:</strong> {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && !vm.error && vm.categoryData.length === 0" class="alert alert-info">
+    No transaction data available.
+  </div>
+  <div ng-if="!vm.loading && !vm.error && vm.categoryData.length > 0" class="row">
+    <div class="col-md-6">
+      <div class="panel panel-default">
+        <div class="panel-heading">
+          <h3 class="panel-title">Category-Wise Spending</h3>
+        </div>
+        <div class="panel-body">
+          <category-chart chart-data="vm.categoryData"></category-chart>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="panel panel-default">
+        <div class="panel-heading">
+          <h3 class="panel-title">Spending Breakdown</h3>
+        </div>
+        <div class="panel-body">
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Amount</th>
+                <th>Transactions</th>
+                <th>Percentage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="item in vm.categoryData">
+                <td>{{item.category}}</td>
+                <td>{{item.totalAmount | currency}}</td>
+                <td>{{item.transactionCount}}</td>
+                <td>{{item.percentage}}%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
