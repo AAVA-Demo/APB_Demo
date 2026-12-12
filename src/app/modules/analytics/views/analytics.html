@@ -1,0 +1,76 @@
+<div class="analytics-container">
+  <div ng-if="vm.loading" class="text-center">
+    <h3>Loading analytics...</h3>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{ vm.error }}
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <h2>Spending Analytics</h2>
+    <div class="row">
+      <div class="col-xs-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title">Monthly Spending Trends</h3>
+          </div>
+          <div class="panel-body">
+            <chart-directive chart-data="vm.monthlyTrendChart" chart-type="line"></chart-directive>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xs-12 col-md-6">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title">Category-wise Spending</h3>
+          </div>
+          <div class="panel-body">
+            <chart-directive chart-data="vm.categoryChart" chart-type="pie"></chart-directive>
+          </div>
+        </div>
+      </div>
+      <div class="col-xs-12 col-md-6">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title">Card-wise Spending</h3>
+          </div>
+          <div class="panel-body">
+            <chart-directive chart-data="vm.cardWiseChart" chart-type="bar"></chart-directive>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xs-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title">Category Breakdown Details</h3>
+          </div>
+          <div class="panel-body">
+            <div class="table-responsive">
+              <table class="table table-striped">
+                <thead>
+                  <tr>
+                    <th>Category</th>
+                    <th>Amount</th>
+                    <th>Percentage</th>
+                    <th>Transactions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr ng-repeat="category in vm.analyticsData.categoryBreakdown track by category.category">
+                    <td>{{ category.category }}</td>
+                    <td>${{ category.amount | number:2 }}</td>
+                    <td>{{ category.percentage }}%</td>
+                    <td>{{ category.transactionCount }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

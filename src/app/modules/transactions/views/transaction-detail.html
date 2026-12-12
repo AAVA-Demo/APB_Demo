@@ -1,0 +1,79 @@
+<div class="transaction-detail-container">
+  <div ng-if="vm.loading" class="text-center">
+    <h3>Loading transaction details...</h3>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{ vm.error }}
+  </div>
+  <div ng-if="!vm.loading && !vm.error && vm.transactionDetail">
+    <h2>Transaction Details</h2>
+    <div class="row">
+      <div class="col-xs-12 col-md-8">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title">Transaction Information</h3>
+          </div>
+          <div class="panel-body">
+            <div class="row">
+              <div class="col-xs-6">
+                <p><strong>Transaction ID:</strong></p>
+                <p>{{ vm.transactionDetail.transactionId }}</p>
+              </div>
+              <div class="col-xs-6">
+                <p><strong>Date:</strong></p>
+                <p>{{ vm.transactionDetail.transactionDate | date:'full' }}</p>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-xs-6">
+                <p><strong>Merchant:</strong></p>
+                <p>{{ vm.transactionDetail.merchantName }}</p>
+              </div>
+              <div class="col-xs-6">
+                <p><strong>Category:</strong></p>
+                <p>{{ vm.transactionDetail.category }}</p>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-xs-6">
+                <p><strong>Amount:</strong></p>
+                <p class="text-primary"><strong>${{ vm.transactionDetail.amount | number:2 }} {{ vm.transactionDetail.currency }}</strong></p>
+              </div>
+              <div class="col-xs-6">
+                <p><strong>Status:</strong></p>
+                <p><span class="label label-success">{{ vm.transactionDetail.status }}</span></p>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-xs-6">
+                <p><strong>Card Used:</strong></p>
+                <p>{{ vm.transactionDetail.cardNumber }}</p>
+              </div>
+              <div class="col-xs-6">
+                <p><strong>Description:</strong></p>
+                <p>{{ vm.transactionDetail.description }}</p>
+              </div>
+            </div>
+            <div class="row" ng-if="vm.transactionDetail.merchantAddress">
+              <div class="col-xs-12">
+                <p><strong>Merchant Address:</strong></p>
+                <p>{{ vm.transactionDetail.merchantAddress }}</p>
+              </div>
+            </div>
+            <div class="row" ng-if="vm.transactionDetail.authorizationCode">
+              <div class="col-xs-6">
+                <p><strong>Authorization Code:</strong></p>
+                <p>{{ vm.transactionDetail.authorizationCode }}</p>
+              </div>
+              <div class="col-xs-6">
+                <p><strong>Reference Number:</strong></p>
+                <p>{{ vm.transactionDetail.referenceNumber }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a href="#!/transactions" class="btn btn-default">Back to Transactions</a>
+      </div>
+    </div>
+  </div>
+</div>
