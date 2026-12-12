@@ -1,0 +1,106 @@
+<div class="analytics-container">
+  <div class="page-header">
+    <h1>Transaction Analytics <small>Spending Insights</small></h1>
+  </div>
+  <div ng-if="vm.loading" class="text-center">
+    <div class="spinner">Loading analytics...</div>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    <strong>Error:</strong> {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row">
+      <div class="col-xs-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title">Monthly Spend Trends</h3>
+          </div>
+          <div class="panel-body">
+            <chart-directive chart-data="vm.monthlyChartData" chart-labels="vm.monthlyChartLabels" chart-type="line"></chart-directive>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xs-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title">Category-Wise Spending</h3>
+          </div>
+          <div class="panel-body">
+            <chart-directive chart-data="vm.categoryChartData" chart-labels="vm.categoryChartLabels" chart-type="pie"></chart-directive>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xs-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title">Category Breakdown</h3>
+          </div>
+          <div class="panel-body">
+            <div class="table-responsive">
+              <table class="table table-striped table-hover">
+                <thead>
+                  <tr>
+                    <th>Category</th>
+                    <th>Total Spend</th>
+                    <th>Percentage</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr ng-repeat="cat in vm.analyticsData.categoryWiseSpend track by cat.category">
+                    <td>{{cat.category}}</td>
+                    <td>${{cat.totalSpend | number:2}}</td>
+                    <td>{{(cat.totalSpend / (vm.categoryChartData | sum) * 100).toFixed(2)}}%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xs-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title">Transaction History ({{vm.transactions.length}} transactions)</h3>
+          </div>
+          <div class="panel-body">
+            <div class="table-responsive">
+              <table class="table table-striped table-hover">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Merchant</th>
+                    <th>Category</th>
+                    <th>Amount</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr ng-repeat="txn in vm.transactions | limitTo:50 track by txn.transactionId">
+                    <td>{{txn.timestamp | date:'short'}}</td>
+                    <td>{{txn.merchant}}</td>
+                    <td>{{txn.category}}</td>
+                    <td>${{txn.amount | number:2}}</td>
+                    <td>{{txn.description}}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xs-12 text-center">
+        <button class="btn btn-primary" ng-click="vm.refresh()">
+          <span class="glyphicon glyphicon-refresh"></span> Refresh Analytics
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
