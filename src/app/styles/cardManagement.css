@@ -1,0 +1,8 @@
+.card-management-container{padding:20px;}
+.panel{margin-bottom:20px;cursor:pointer;transition:all 0.3s;}
+.panel:hover{box-shadow:0 4px 8px rgba(0,0,0,0.2);}
+.panel-primary{border-color:#337ab7;}
+.panel-primary .panel-heading{background-color:#337ab7;color:#fff;}
+@media(max-width:768px){
+.card-management-container{padding:10px;}
+}

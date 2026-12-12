@@ -1,0 +1,7 @@
+.analytics-container{padding:20px;}
+.panel{margin-bottom:20px;}
+.panel-heading h4{margin:0;}
+canvas{max-width:100%;height:auto;}
+@media(max-width:768px){
+.analytics-container{padding:10px;}
+}
