@@ -1,0 +1,63 @@
+<div class="row">
+<div class="col-md-12">
+<h2>My Credit Cards</h2>
+<div class="alert alert-danger" ng-if="vm.error">{{vm.error}}</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-md-12">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h4>Portfolio Summary</h4>
+</div>
+<div class="panel-body">
+<div class="row">
+<div class="col-md-3">
+<strong>Total Cards:</strong> {{vm.cardViewModel.totalCards}}
+</div>
+<div class="col-md-3">
+<strong>Total Credit Limit:</strong> ${{vm.cardViewModel.aggregatedMetrics.totalCreditLimit | number:2}}
+</div>
+<div class="col-md-3">
+<strong>Available Credit:</strong> ${{vm.cardViewModel.aggregatedMetrics.totalAvailableCredit | number:2}}
+</div>
+<div class="col-md-3">
+<strong>Average Utilization:</strong> {{vm.cardViewModel.aggregatedMetrics.averageUtilization | number:1}}%
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-md-12">
+<button class="btn btn-primary" ng-click="vm.compareSelected()" ng-disabled="vm.cardViewModel.selectedCards.length<2">Compare Selected ({{vm.cardViewModel.selectedCards.length}})</button>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-md-4" ng-repeat="card in vm.cardViewModel.cards | orderBy:vm.sortBy:vm.sortReverse">
+<div class="card-item" ng-click="vm.selectCard(card.cardId)">
+<div class="checkbox" ng-click="$event.stopPropagation()">
+<label><input type="checkbox" ng-checked="vm.isCardSelected(card.cardId)" ng-click="vm.toggleCardSelection(card.cardId)"> Select</label>
+</div>
+<h4>{{card.cardType}} - {{card.issuer}}</h4>
+<p class="card-number">{{card.cardNumber}}</p>
+<div class="row">
+<div class="col-xs-6"><small>Credit Limit:</small><br><strong>${{card.creditLimit | number:0}}</strong></div>
+<div class="col-xs-6"><small>Balance:</small><br><strong>${{card.currentBalance | number:0}}</strong></div>
+</div>
+<div class="row" style="margin-top:10px">
+<div class="col-xs-6"><small>Available:</small><br><strong>${{card.availableCredit | number:0}}</strong></div>
+<div class="col-xs-6"><small>Utilization:</small><br><strong>{{card.utilization | number:1}}%</strong></div>
+</div>
+<div class="utilization-bar">
+<div class="utilization-fill" ng-class="vm.getUtilizationClass(card.utilization)" ng-style="{width: card.utilization + '%'}"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="row" ng-if="vm.loading">
+<div class="col-md-12 text-center">
+<p><span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span> Loading cards...</p>
+</div>
+</div>

@@ -1,0 +1,61 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Spending Analytics</h2>
+<div class="alert alert-danger" ng-if="vm.error">{{vm.error}}</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-md-12">
+<div class="btn-group" role="group">
+<button type="button" class="btn btn-default" ng-class="{active:vm.selectedPeriod===3}" ng-click="vm.changePeriod(3)">3 Months</button>
+<button type="button" class="btn btn-default" ng-class="{active:vm.selectedPeriod===6}" ng-click="vm.changePeriod(6)">6 Months</button>
+<button type="button" class="btn btn-default" ng-class="{active:vm.selectedPeriod===12}" ng-click="vm.changePeriod(12)">12 Months</button>
+</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading" style="margin-top:20px">
+<div class="col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading"><h4>Category Breakdown</h4></div>
+<div class="panel-body">
+<chart-visualization chart-data="{labels:vm.analyticsSummary.categoryBreakdown.map(function(c){return c.category;}),datasets:[{label:'Spending',data:vm.analyticsSummary.categoryBreakdown.map(function(c){return c.total;}),backgroundColor:['#FF6384','#36A2EB','#FFCE56','#4BC0C0','#9966FF','#FF9F40','#FF6384','#C9CBCF','#4BC0C0']}]}" chart-type="pie"></chart-visualization>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading"><h4>Monthly Trends</h4></div>
+<div class="panel-body">
+<chart-visualization chart-data="{labels:vm.analyticsSummary.monthlyTrends.map(function(m){return m.month;}),datasets:[{label:'Monthly Spend',data:vm.analyticsSummary.monthlyTrends.map(function(m){return m.total;}),borderColor:'#36A2EB',backgroundColor:'rgba(54,162,235,0.2)',fill:true}]}" chart-type="line"></chart-visualization>
+</div>
+</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-md-12">
+<div class="panel panel-default">
+<div class="panel-heading"><h4>Category Details</h4></div>
+<div class="panel-body">
+<div class="category-item" ng-repeat="cat in vm.analyticsSummary.categoryBreakdown">
+<div class="row">
+<div class="col-md-6"><strong>{{cat.category}}</strong></div>
+<div class="col-md-3 text-right">${{cat.total | number:2}}</div>
+<div class="col-md-3 text-right">{{cat.percentage | number:1}}%</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-md-12">
+<div class="trend-summary">
+<strong>Total Spend:</strong> ${{vm.analyticsSummary.totalSpend | number:2}} | <strong>Transactions:</strong> {{vm.analyticsSummary.transactionCount}}
+</div>
+</div>
+</div>
+<div class="row" ng-if="vm.loading">
+<div class="col-md-12 text-center">
+<p><span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span> Loading analytics...</p>
+</div>
+</div>

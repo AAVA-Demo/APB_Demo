@@ -1,0 +1,47 @@
+<div class="row">
+<div class="col-md-12">
+<button class="btn btn-default" ng-click="vm.goBack()"><span class="glyphicon glyphicon-arrow-left"></span> Back to Cards</button>
+<h2>Card Details</h2>
+<div class="alert alert-danger" ng-if="vm.error">{{vm.error}}</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading && vm.selectedCard">
+<div class="col-md-6">
+<div class="panel panel-primary">
+<div class="panel-heading">
+<h3 class="panel-title">{{vm.selectedCard.cardType}} - {{vm.selectedCard.issuer}}</h3>
+</div>
+<div class="panel-body">
+<p class="card-number">{{vm.selectedCard.cardNumber}}</p>
+<table class="table table-bordered">
+<tr><th>Credit Limit</th><td>${{vm.selectedCard.creditLimit | number:2}}</td></tr>
+<tr><th>Current Balance</th><td>${{vm.selectedCard.currentBalance | number:2}}</td></tr>
+<tr><th>Available Credit</th><td>${{vm.selectedCard.availableCredit | number:2}}</td></tr>
+<tr><th>Utilization</th><td>{{vm.selectedCard.utilization | number:1}}%</td></tr>
+<tr><th>Monthly Spend</th><td>${{vm.selectedCard.monthlySpend | number:2}}</td></tr>
+<tr><th>Due Date</th><td>{{vm.selectedCard.dueDate | date:'mediumDate'}}</td></tr>
+<tr><th>Minimum Payment</th><td>${{vm.selectedCard.minimumPayment | number:2}}</td></tr>
+<tr><th>Status</th><td><span class="label label-success">{{vm.selectedCard.status}}</span></td></tr>
+</table>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h3 class="panel-title">Utilization Overview</h3>
+</div>
+<div class="panel-body">
+<div class="utilization-bar" style="height:30px">
+<div class="utilization-fill" ng-class="vm.getUtilizationClass(vm.selectedCard.utilization)" ng-style="{width: vm.selectedCard.utilization + '%'}"></div>
+</div>
+<p style="margin-top:15px">Your card is {{vm.selectedCard.utilization | number:1}}% utilized</p>
+</div>
+</div>
+</div>
+</div>
+<div class="row" ng-if="vm.loading">
+<div class="col-md-12 text-center">
+<p><span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span> Loading card details...</p>
+</div>
+</div>

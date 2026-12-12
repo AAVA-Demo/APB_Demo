@@ -1,0 +1,15 @@
+<div class="row">
+<div class="col-md-4" ng-repeat="card in cards">
+<div class="card-item" ng-click="selectCard(card)">
+<h4>{{card.cardType}} - {{card.issuer}}</h4>
+<p class="card-number">{{card.cardNumber}}</p>
+<div class="row">
+<div class="col-xs-6"><small>Limit:</small><br><strong>${{card.creditLimit | number:0}}</strong></div>
+<div class="col-xs-6"><small>Balance:</small><br><strong>${{card.currentBalance | number:0}}</strong></div>
+</div>
+<div class="utilization-bar">
+<div class="utilization-fill" ng-class="getUtilizationClass(card.utilization)" ng-style="{width: card.utilization + '%'}"></div>
+</div>
+</div>
+</div>
+</div>
