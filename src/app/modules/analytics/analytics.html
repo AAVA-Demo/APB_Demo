@@ -1,0 +1,19 @@
+<div class="analytics-container">
+  <div ng-if="vm.loading" class="text-center">
+    <h3>Loading Analytics...</h3>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <h2>Category-wise Spending Analytics</h2>
+    <div class="row">
+      <div class="col-xs-12 col-md-6">
+        <category-chart analytics="vm.analytics"></category-chart>
+      </div>
+      <div class="col-xs-12 col-md-6">
+        <category-breakdown analytics="vm.analytics"></category-breakdown>
+      </div>
+    </div>
+  </div>
+</div>
