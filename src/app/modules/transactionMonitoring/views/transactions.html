@@ -1,0 +1,40 @@
+<div class="transactions-container">
+<div ng-show="vm.loading" class="text-center"><span class="glyphicon glyphicon-refresh spinning"></span> Loading...</div>
+<div ng-show="vm.error" class="alert alert-danger">{{vm.error}} <button class="btn btn-sm btn-primary" ng-click="vm.retry()">Retry</button></div>
+<div ng-hide="vm.loading||vm.error">
+<h2>Transaction Monitoring</h2>
+<div class="row">
+<div class="col-md-6">
+<h3>Transaction History</h3>
+<div class="form-group">
+<input type="text" class="form-control" placeholder="Search transactions..." ng-model="vm.searchText">
+</div>
+<table class="table table-striped table-bordered">
+<thead>
+<tr>
+<th ng-click="vm.sortBy('transactionDate')" style="cursor:pointer;">Date <span ng-show="vm.sortKey==='transactionDate'" class="glyphicon" ng-class="{'glyphicon-chevron-up':!vm.reverse,'glyphicon-chevron-down':vm.reverse}"></span></th>
+<th ng-click="vm.sortBy('merchantName')" style="cursor:pointer;">Merchant <span ng-show="vm.sortKey==='merchantName'" class="glyphicon" ng-class="{'glyphicon-chevron-up':!vm.reverse,'glyphicon-chevron-down':vm.reverse}"></span></th>
+<th ng-click="vm.sortBy('amount')" style="cursor:pointer;">Amount <span ng-show="vm.sortKey==='amount'" class="glyphicon" ng-class="{'glyphicon-chevron-up':!vm.reverse,'glyphicon-chevron-down':vm.reverse}"></span></th>
+<th>Category</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="txn in vm.filteredTransactions()">
+<td>{{txn.transactionDate|date:'short'}}</td>
+<td>{{txn.merchantName}}</td>
+<td>${{txn.amount|number:2}}</td>
+<td><span class="label label-info">{{txn.category}}</span></td>
+</tr>
+<tr ng-if="vm.filteredTransactions().length===0">
+<td colspan="4" class="text-center">No transactions found</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="col-md-6">
+<h3>Monthly Spend Trends</h3>
+<canvas id="trendChart" class="chart chart-line" chart-data="vm.trends.map(function(t){return t.totalSpend;})" chart-labels="vm.trends.map(function(t){return t.month;})" chart-options="{responsive:true,maintainAspectRatio:false}" style="height:300px;"></canvas>
+</div>
+</div>
+</div>
+</div>

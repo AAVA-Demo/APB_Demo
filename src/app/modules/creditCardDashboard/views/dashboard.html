@@ -1,0 +1,49 @@
+<div class="dashboard-container">
+<div ng-show="vm.loading" class="text-center"><span class="glyphicon glyphicon-refresh spinning"></span> Loading...</div>
+<div ng-show="vm.error" class="alert alert-danger">{{vm.error}} <button class="btn btn-sm btn-primary" ng-click="vm.retry()">Retry</button></div>
+<div ng-hide="vm.loading||vm.error">
+<h2>Credit Card Dashboard</h2>
+<div class="row kpi-panel">
+<div class="col-xs-12 col-sm-6 col-md-3">
+<div class="panel panel-primary">
+<div class="panel-heading">Monthly Spend</div>
+<div class="panel-body"><h3>${{vm.kpis.totalMonthlySpend|number:2}}</h3></div>
+</div>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<div class="panel panel-success">
+<div class="panel-heading">Total Credit Limit</div>
+<div class="panel-body"><h3>${{vm.kpis.totalCreditLimit|number:2}}</h3></div>
+</div>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<div class="panel panel-info">
+<div class="panel-heading">Available Credit</div>
+<div class="panel-body"><h3>${{vm.kpis.totalAvailableCredit|number:2}}</h3></div>
+</div>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<div class="panel panel-warning">
+<div class="panel-heading">Outstanding Amount</div>
+<div class="panel-body"><h3>${{vm.kpis.totalOutstanding|number:2}}</h3></div>
+</div>
+</div>
+</div>
+<h3>Your Credit Cards</h3>
+<div class="row">
+<div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.cards">
+<div class="panel panel-default card-panel">
+<div class="panel-heading"><strong>{{card.cardType}}</strong> - {{card.cardNumber}}</div>
+<div class="panel-body">
+<p><strong>Cardholder:</strong> {{card.cardHolderName}}</p>
+<p><strong>Credit Limit:</strong> ${{card.creditLimit|number:2}}</p>
+<p><strong>Available Credit:</strong> ${{card.availableCredit|number:2}}</p>
+<p><strong>Outstanding:</strong> ${{card.outstandingAmount|number:2}}</p>
+<p><strong>Monthly Spend:</strong> ${{card.monthlySpend|number:2}}</p>
+<p class="text-muted"><small>Last Updated: {{card.lastUpdated|date:'short'}}</small></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

@@ -1,0 +1,32 @@
+<div class="analytics-container">
+<div ng-show="vm.loading" class="text-center"><span class="glyphicon glyphicon-refresh spinning"></span> Loading...</div>
+<div ng-show="vm.error" class="alert alert-danger">{{vm.error}} <button class="btn btn-sm btn-primary" ng-click="vm.retry()">Retry</button></div>
+<div ng-hide="vm.loading||vm.error">
+<h2>Spending Analytics & Insights</h2>
+<div class="row">
+<div class="col-md-6">
+<h3>Category-wise Spending</h3>
+<canvas class="chart chart-pie" chart-data="vm.categorySpend.map(function(c){return c.totalSpend;})" chart-labels="vm.categorySpend.map(function(c){return c.category;})" chart-options="{responsive:true,maintainAspectRatio:false}" style="height:300px;"></canvas>
+<table class="table table-condensed" style="margin-top:20px;">
+<thead><tr><th>Category</th><th>Total Spend</th><th>Transactions</th><th>%</th></tr></thead>
+<tbody>
+<tr ng-repeat="cat in vm.categorySpend">
+<td>{{cat.category}}</td>
+<td>${{cat.totalSpend|number:2}}</td>
+<td>{{cat.transactionCount}}</td>
+<td>{{cat.percentage|number:1}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="col-md-6">
+<h3>Card-wise Spend Analysis</h3>
+<div ng-repeat="card in vm.cardWiseSpend" style="margin-bottom:30px;">
+<h4>{{card.cardNumber}} - Total: ${{card.totalSpend|number:2}}</h4>
+<canvas class="chart chart-bar" chart-data="[card.categoryBreakdown.map(function(c){return c.totalSpend;})]" chart-labels="card.categoryBreakdown.map(function(c){return c.category;})" chart-options="{responsive:true,maintainAspectRatio:false}" style="height:200px;"></canvas>
+</div>
+<div ng-if="vm.cardWiseSpend.length===0" class="alert alert-info">No card-wise data available</div>
+</div>
+</div>
+</div>
+</div>

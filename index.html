@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html ng-app="creditCardApp">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Credit Card Dashboard</title>
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+<link rel="stylesheet" href="src/app/modules/creditCardDashboard/styles/dashboard.css">
+<link rel="stylesheet" href="src/app/modules/transactionMonitoring/styles/transactions.css">
+<link rel="stylesheet" href="src/app/modules/spendingAnalytics/styles/analytics.css">
+</head>
+<body>
+<nav class="navbar navbar-default">
+<div class="container-fluid">
+<div class="navbar-header">
+<a class="navbar-brand" href="#/">Credit Card Portal</a>
+</div>
+<ul class="nav navbar-nav">
+<li><a href="#/dashboard">Dashboard</a></li>
+<li><a href="#/transactions">Transactions</a></li>
+<li><a href="#/analytics">Analytics</a></li>
+</ul>
+</div>
+</nav>
+<div class="container-fluid">
+<div ng-view></div>
+</div>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular-route.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@2.9.4/dist/Chart.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/angular-chart.js@1.1.1/dist/angular-chart.min.js"></script>
+<script src="src/app/app.module.js"></script>
+<script src="src/app/app.config.js"></script>
+<script src="src/app/services/apiConfig.service.js"></script>
+<script src="src/app/modules/creditCardDashboard/creditCardDashboard.module.js"></script>
+<script src="src/app/modules/creditCardDashboard/services/creditCardService.js"></script>
+<script src="src/app/modules/creditCardDashboard/factories/dataAggregatorFactory.js"></script>
+<script src="src/app/modules/creditCardDashboard/controllers/dashboardController.js"></script>
+<script src="src/app/modules/transactionMonitoring/transactionMonitoring.module.js"></script>
+<script src="src/app/modules/transactionMonitoring/services/transactionHistoryService.js"></script>
+<script src="src/app/modules/transactionMonitoring/services/trendAnalysisService.js"></script>
+<script src="src/app/modules/transactionMonitoring/controllers/transactionController.js"></script>
+<script src="src/app/modules/spendingAnalytics/spendingAnalytics.module.js"></script>
+<script src="src/app/modules/spendingAnalytics/factories/categoryMapperFactory.js"></script>
+<script src="src/app/modules/spendingAnalytics/services/analyticsService.js"></script>
+<script src="src/app/modules/spendingAnalytics/directives/spendingChartDirective.js"></script>
+<script src="src/app/modules/spendingAnalytics/controllers/analyticsController.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+.dashboard-container{padding:20px;}.kpi-panel{margin-bottom:30px;}.kpi-panel .panel-body h3{margin:0;font-size:28px;font-weight:bold;}.card-panel{margin-bottom:20px;}.spinning{animation:spin 1s linear infinite;}@keyframes spin{0%{transform:rotate(0deg);}100%{transform:rotate(360deg);}}
