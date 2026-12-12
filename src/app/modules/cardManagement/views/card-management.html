@@ -1,0 +1,21 @@
+<div class="row">
+<div class="col-md-12">
+<h2>My Credit Cards</h2>
+<p class="text-muted">Manage and compare your credit cards</p>
+</div>
+</div>
+<div class="row" ng-if="vm.loading">
+<div class="col-md-12 text-center">
+<p>Loading your cards...</p>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-md-8">
+<div ng-repeat="card in vm.cards">
+<card-list-item card="card" on-select="vm.toggleCardSelection(card)" is-selected="vm.isSelected(card)" on-view-detail="vm.viewCardDetail(card.cardId)"></card-list-item>
+</div>
+</div>
+<div class="col-md-4" ng-if="vm.showComparison">
+<card-comparison cards="vm.selectedCards"></card-comparison>
+</div>
+</div>

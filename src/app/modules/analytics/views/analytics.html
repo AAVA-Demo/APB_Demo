@@ -1,0 +1,24 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Spending Analytics</h2>
+<ul class="nav nav-tabs">
+<li ng-class="{active:vm.selectedView==='trends'}"><a href="" ng-click="vm.switchView('trends')">Monthly Trends</a></li>
+<li ng-class="{active:vm.selectedView==='categories'}"><a href="" ng-click="vm.switchView('categories')">Category Breakdown</a></li>
+</ul>
+</div>
+</div>
+<div class="row" ng-if="vm.loading">
+<div class="col-md-12 text-center">
+<p>Loading analytics...</p>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading && vm.analyticsData">
+<div class="col-md-12">
+<div ng-if="vm.selectedView==='trends'">
+<spending-chart chart-data="vm.analyticsData.monthlyTrends" chart-type="line"></spending-chart>
+</div>
+<div ng-if="vm.selectedView==='categories'">
+<spending-chart chart-data="vm.analyticsData.categoryBreakdown" chart-type="bar"></spending-chart>
+</div>
+</div>
+</div>

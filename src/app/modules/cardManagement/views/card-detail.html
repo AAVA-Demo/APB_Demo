@@ -1,0 +1,41 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Card Spend Analysis</h2>
+<a href="#/cards" class="btn btn-default">Back to Cards</a>
+</div>
+</div>
+<div class="row" ng-if="vm.loading">
+<div class="col-md-12 text-center">
+<p>Loading analysis...</p>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading && vm.cardDetail">
+<div class="col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading">Monthly Spend</div>
+<div class="panel-body">
+<h3>${{vm.cardDetail.monthlySpend.toFixed(2)}}</h3>
+<p>Total transactions: {{vm.cardDetail.transactionCount}}</p>
+<p>Average transaction: ${{vm.cardDetail.averageTransactionAmount.toFixed(2)}}</p>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading">Category Breakdown</div>
+<div class="panel-body">
+<table class="table table-striped">
+<thead>
+<tr><th>Category</th><th>Amount</th></tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.cardDetail.categoryBreakdown">
+<td>{{cat.category}}</td>
+<td>${{cat.amount.toFixed(2)}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
