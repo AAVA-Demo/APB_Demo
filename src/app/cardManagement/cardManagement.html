@@ -1,0 +1,31 @@
+<div class="row">
+<div class="col-xs-12">
+<h2>My Credit Cards</h2>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.cards">
+<card-list-item card="card" on-select="vm.selectCard(card)"></card-list-item>
+</div>
+</div>
+<div class="row" ng-if="vm.loading">
+<div class="col-xs-12 text-center">
+<p>Loading cards...</p>
+</div>
+</div>
+<div class="row" ng-if="vm.selectedCard">
+<div class="col-xs-12">
+<div class="panel panel-info">
+<div class="panel-heading"><h4>Card Details: {{vm.selectedCard.cardNumber}}</h4></div>
+<div class="panel-body">
+<p><strong>Type:</strong> {{vm.selectedCard.cardType}}</p>
+<p><strong>Credit Limit:</strong> ${{vm.selectedCard.creditLimit | number:2}}</p>
+<p><strong>Available Credit:</strong> ${{vm.selectedCard.availableCredit | number:2}}</p>
+<p><strong>Outstanding:</strong> ${{vm.selectedCard.outstandingAmount | number:2}}</p>
+<p><strong>Monthly Spend:</strong> ${{vm.selectedCard.spendSummary.monthlySpend | number:2}}</p>
+<p><strong>Utilization Rate:</strong> {{vm.selectedCard.spendSummary.utilizationRate}}%</p>
+<p><strong>Transactions:</strong> {{vm.selectedCard.spendSummary.transactionCount}}</p>
+</div>
+</div>
+</div>
+</div>

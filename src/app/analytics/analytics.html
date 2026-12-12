@@ -1,0 +1,28 @@
+<div class="row">
+<div class="col-xs-12">
+<h2>Spending Analytics</h2>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-xs-12 col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading"><h4>Monthly Spend Trend (Last 12 Months)</h4></div>
+<div class="panel-body">
+<spend-trend-chart data="vm.trendData"></spend-trend-chart>
+</div>
+</div>
+</div>
+<div class="col-xs-12 col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading"><h4>Category-Wise Spending</h4></div>
+<div class="panel-body">
+<category-chart data="vm.categoryData"></category-chart>
+</div>
+</div>
+</div>
+</div>
+<div class="row" ng-if="vm.loading">
+<div class="col-xs-12 text-center">
+<p>Loading analytics...</p>
+</div>
+</div>
