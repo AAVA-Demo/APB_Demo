@@ -1,0 +1,88 @@
+<div class="row">
+  <div class="col-xs-12">
+    <h2>My Credit Cards</h2>
+    <p class="text-muted">Manage and analyze your credit cards</p>
+  </div>
+</div>
+<div class="row">
+  <div class="col-xs-12">
+    <div class="filter-panel">
+      <div class="row">
+        <div class="col-xs-12 col-sm-3">
+          <label>Card Type</label>
+          <select class="form-control" ng-model="vm.filterCriteria.cardType" ng-change="vm.applyFilters()">
+            <option value="">All Types</option>
+            <option value="Visa">Visa</option>
+            <option value="MasterCard">MasterCard</option>
+            <option value="Amex">Amex</option>
+          </select>
+        </div>
+        <div class="col-xs-12 col-sm-3">
+          <label>Bank Name</label>
+          <input type="text" class="form-control" ng-model="vm.filterCriteria.bankName" ng-change="vm.applyFilters()" placeholder="Filter by bank">
+        </div>
+        <div class="col-xs-12 col-sm-3">
+          <label>Sort By</label>
+          <select class="form-control" ng-model="vm.filterCriteria.sortBy" ng-change="vm.applyFilters()">
+            <option value="currentMonthSpend">Monthly Spend</option>
+            <option value="availableCredit">Available Credit</option>
+            <option value="outstandingAmount">Outstanding</option>
+          </select>
+        </div>
+        <div class="col-xs-12 col-sm-3">
+          <label>Order</label>
+          <select class="form-control" ng-model="vm.filterCriteria.sortOrder" ng-change="vm.applyFilters()">
+            <option value="desc">Descending</option>
+            <option value="asc">Ascending</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div ng-if="vm.loading" class="row">
+  <div class="col-xs-12 text-center">
+    <p>Loading cards...</p>
+  </div>
+</div>
+<div ng-if="vm.error" class="row">
+  <div class="col-xs-12">
+    <div class="alert alert-danger">
+      <strong>Error:</strong> {{vm.error}}
+      <button class="btn btn-sm btn-default pull-right" ng-click="vm.loadCards()">Retry</button>
+    </div>
+  </div>
+</div>
+<div ng-if="!vm.loading && vm.filteredCards.length === 0" class="row">
+  <div class="col-xs-12">
+    <div class="alert alert-info">No cards found matching your criteria.</div>
+  </div>
+</div>
+<div ng-if="!vm.loading && vm.filteredCards.length > 0" class="row">
+  <div class="col-xs-12">
+    <div ng-if="vm.selectedCards.length > 0" style="margin-bottom: 15px;">
+      <button class="btn btn-primary" ng-click="vm.compareCards()">Compare Selected Cards ({{vm.selectedCards.length}})</button>
+    </div>
+  </div>
+  <div class="col-xs-12 col-md-6" ng-repeat="card in vm.filteredCards track by card.cardId">
+    <card-item card="card" on-select="vm.toggleCardSelection(card)" on-view-analysis="vm.viewCardAnalysis(card.cardId)"></card-item>
+  </div>
+</div>
+<div ng-if="vm.selectedCardAnalysis" class="row">
+  <div class="col-xs-12">
+    <div class="chart-container">
+      <h4>Card Spend Analysis</h4>
+      <button class="btn btn-sm btn-default pull-right" ng-click="vm.selectedCardAnalysis = null">Close</button>
+      <pre>{{vm.selectedCardAnalysis | json}}</pre>
+    </div>
+  </div>
+</div>
+<div ng-if="vm.comparisonData" class="row">
+  <div class="col-xs-12">
+    <div class="chart-container">
+      <h4>Card Comparison</h4>
+      <button class="btn btn-sm btn-default pull-right" ng-click="vm.comparisonData = null">Close</button>
+      <pre>{{vm.comparisonData | json}}</pre>
+    </div>
+  </div>
+</div>
