@@ -1,0 +1,64 @@
+<div class="multi-card-container">
+  <div class="row">
+    <div class="col-md-12">
+      <h2>My Credit Cards</h2>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-12">
+      <div class="filter-panel">
+        <form class="form-inline">
+          <div class="form-group">
+            <label>Status:</label>
+            <select class="form-control" ng-model="vm.filterCriteria.status" ng-change="vm.applyFilter()">
+              <option value="All">All</option>
+              <option value="Active">Active</option>
+              <option value="Blocked">Blocked</option>
+              <option value="Expired">Expired</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-left: 15px;">
+            <label>Sort By:</label>
+            <select class="form-control" ng-model="vm.filterCriteria.sortBy" ng-change="vm.applyFilter()">
+              <option value="cardNumber">Card Number</option>
+              <option value="creditLimit">Credit Limit</option>
+              <option value="utilization">Utilization</option>
+            </select>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="row" ng-if="!vm.loading">
+    <div class="col-md-4 col-sm-6" ng-repeat="card in vm.filteredCards">
+      <card-list card="card" on-select="vm.selectCard(card)"></card-list>
+    </div>
+  </div>
+  <div class="row" ng-if="vm.loading">
+    <div class="col-md-12 text-center">
+      <p><span class="glyphicon glyphicon-refresh glyphicon-spin"></span> Loading cards...</p>
+    </div>
+  </div>
+  <div class="row" ng-if="vm.selectedCard">
+    <div class="col-md-12">
+      <div class="panel panel-info">
+        <div class="panel-heading"><h4>Card Details: {{vm.selectedCard.cardNumber}}</h4></div>
+        <div class="panel-body">
+          <table class="table table-bordered">
+            <tr><th>Card Holder</th><td>{{vm.selectedCard.cardHolderName}}</td></tr>
+            <tr><th>Card Type</th><td>{{vm.selectedCard.cardType}}</td></tr>
+            <tr><th>Issuer</th><td>{{vm.selectedCard.issuerName}}</td></tr>
+            <tr><th>Credit Limit</th><td>${{vm.selectedCard.creditLimit | number:2}}</td></tr>
+            <tr><th>Available Credit</th><td>${{vm.selectedCard.availableCredit | number:2}}</td></tr>
+            <tr><th>Outstanding Balance</th><td>${{vm.selectedCard.outstandingBalance | number:2}}</td></tr>
+            <tr><th>Monthly Spend</th><td>${{vm.selectedCard.monthlySpend | number:2}}</td></tr>
+            <tr><th>Utilization</th><td>{{vm.selectedCard.utilizationPercent}}%</td></tr>
+            <tr><th>Spend Trend</th><td><span class="label" ng-class="{'label-danger': vm.selectedCard.spendTrend === 'High', 'label-warning': vm.selectedCard.spendTrend === 'Medium', 'label-success': vm.selectedCard.spendTrend === 'Low'}">{{vm.selectedCard.spendTrend}}</span></td></tr>
+            <tr><th>Expiry Date</th><td>{{vm.selectedCard.expiryDate}}</td></tr>
+            <tr><th>Status</th><td><span class="label label-success">{{vm.selectedCard.status}}</span></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
