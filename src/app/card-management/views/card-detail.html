@@ -1,0 +1,58 @@
+<div class="dashboard-card">
+<button class="btn btn-default" ng-click="vm.backToList()">← Back to Card List</button>
+<div ng-if="vm.loading" class="loading">Loading card details...</div>
+<div ng-if="vm.error" class="error-msg">{{vm.error}}</div>
+<div ng-if="!vm.loading && vm.selectedCard">
+<h2>{{vm.selectedCard.cardType}} - {{vm.selectedCard.cardNumber}}</h2>
+<div class="row" style="margin-top:20px">
+<div class="col-md-6">
+<div class="kpi-box">
+<div class="kpi-label">Card Holder</div>
+<div class="kpi-value" style="font-size:20px">{{vm.selectedCard.cardHolderName}}</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="kpi-box">
+<div class="kpi-label">Expiry Date</div>
+<div class="kpi-value" style="font-size:20px">{{vm.selectedCard.expiryDate}}</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-3 col-sm-6">
+<div class="kpi-box">
+<div class="kpi-value">{{vm.selectedCard.creditLimit | currency}}</div>
+<div class="kpi-label">Credit Limit</div>
+</div>
+</div>
+<div class="col-md-3 col-sm-6">
+<div class="kpi-box">
+<div class="kpi-value">{{vm.selectedCard.availableCredit | currency}}</div>
+<div class="kpi-label">Available Credit</div>
+</div>
+</div>
+<div class="col-md-3 col-sm-6">
+<div class="kpi-box">
+<div class="kpi-value">{{vm.selectedCard.outstandingAmount | currency}}</div>
+<div class="kpi-label">Outstanding</div>
+</div>
+</div>
+<div class="col-md-3 col-sm-6">
+<div class="kpi-box">
+<div class="kpi-value">{{vm.selectedCard.currentMonthSpend | currency}}</div>
+<div class="kpi-label">This Month</div>
+</div>
+</div>
+</div>
+<h3 style="margin-top:30px">Spend Analysis</h3>
+<div ng-if="vm.cardAnalysis">
+<p><strong>Total Monthly Spend:</strong> {{vm.cardAnalysis.monthlySpend | currency}}</p>
+<p><strong>Transaction Count:</strong> {{vm.cardAnalysis.transactionCount}}</p>
+<h4>Category Breakdown</h4>
+<div ng-repeat="cat in vm.cardAnalysis.categoryBreakdown" class="category-bar" ng-style="{width: (cat.amount/vm.cardAnalysis.monthlySpend*100)+'%'}">
+{{cat.category}}: {{cat.amount | currency}}
+</div>
+</div>
+<div class="last-updated">Last Transaction: {{vm.selectedCard.lastTransactionDate | date:'medium'}}</div>
+</div>
+</div>

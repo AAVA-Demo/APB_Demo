@@ -1,0 +1,57 @@
+<div class="dashboard-card">
+<h2>Spending Analytics & Transaction Insights</h2>
+<div ng-if="vm.loading" class="loading">Loading analytics data...</div>
+<div ng-if="vm.error" class="error-msg">{{vm.error}}</div>
+<div ng-if="!vm.loading && vm.categoryData">
+<ul class="nav nav-tabs">
+<li ng-class="{active: vm.chartType==='category'}"><a href="" ng-click="vm.renderCategoryChart()">Category Breakdown</a></li>
+<li ng-class="{active: vm.chartType==='monthly'}"><a href="" ng-click="vm.renderMonthlyChart()">Monthly Trends</a></li>
+</ul>
+<div ng-if="vm.selectedCategory" style="margin:15px 0">
+<span class="label label-info">Filtered by: {{vm.selectedCategory}}</span>
+<button class="btn btn-xs btn-default" ng-click="vm.clearFilter()" style="margin-left:10px">Clear Filter</button>
+</div>
+<div class="chart-container">
+<spending-chart data="vm.chartType==='category'?vm.categoryData:vm.monthlyTrends" chart-type="{{vm.chartType}}"></spending-chart>
+</div>
+<h3>Category Summary</h3>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Total Spend</th>
+<th>Transactions</th>
+<th>% of Total</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.categoryData">
+<td>{{cat.categoryName}}</td>
+<td>{{cat.totalSpend | currency}}</td>
+<td>{{cat.transactionCount}}</td>
+<td>{{cat.percentageOfTotal | number:1}}%</td>
+<td><button class="btn btn-xs btn-primary" ng-click="vm.applyFilter(cat.categoryName)">Filter</button></td>
+</tr>
+</tbody>
+</table>
+<h3>Monthly Trends</h3>
+<table class="table table-bordered">
+<thead>
+<tr>
+<th>Month</th>
+<th>Total Spend</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="month in vm.monthlyTrends">
+<td>{{month.month}}</td>
+<td>{{month.totalSpend | currency}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="text-center" style="margin-top:20px">
+<a href="#/dashboard" class="btn btn-default">Back to Dashboard</a>
+</div>
+</div>

@@ -1,0 +1,46 @@
+<div class="dashboard-card">
+<h2>Financial Overview Dashboard</h2>
+<div ng-if="vm.loading" class="loading">Loading dashboard data...</div>
+<div ng-if="vm.error" class="error-msg">{{vm.error}}</div>
+<div ng-if="vm.kpis && !vm.loading">
+<div class="row">
+<div class="col-md-3 col-sm-6">
+<div class="kpi-box">
+<div class="kpi-value">{{vm.kpis.totalMonthlySpend | currency}}</div>
+<div class="kpi-label">Monthly Spend</div>
+</div>
+</div>
+<div class="col-md-3 col-sm-6">
+<div class="kpi-box">
+<div class="kpi-value">{{vm.kpis.totalCreditLimit | currency}}</div>
+<div class="kpi-label">Total Credit Limit</div>
+</div>
+</div>
+<div class="col-md-3 col-sm-6">
+<div class="kpi-box">
+<div class="kpi-value">{{vm.kpis.totalAvailableCredit | currency}}</div>
+<div class="kpi-label">Available Credit</div>
+</div>
+</div>
+<div class="col-md-3 col-sm-6">
+<div class="kpi-box">
+<div class="kpi-value">{{vm.kpis.totalOutstandingAmount | currency}}</div>
+<div class="kpi-label">Outstanding Amount</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<div class="kpi-box">
+<div class="kpi-value">{{vm.kpis.cardCount}}</div>
+<div class="kpi-label">Total Cards Registered</div>
+</div>
+</div>
+</div>
+<div class="last-updated">Last Updated: {{vm.kpis.lastUpdated | date:'medium'}}</div>
+<div class="text-center" style="margin-top:30px">
+<a href="#/cards" class="btn btn-primary">Manage Cards</a>
+<a href="#/analytics" class="btn btn-info">View Analytics</a>
+</div>
+</div>
+</div>

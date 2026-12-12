@@ -1,0 +1,59 @@
+<div class="dashboard-card">
+<h2>My Credit Cards</h2>
+<button class="btn btn-success" ng-click="vm.toggleRegistrationMode()" ng-if="!vm.registrationMode">Register New Card</button>
+<div ng-if="vm.registrationMode" style="margin:20px 0;padding:20px;border:1px solid #ddd;border-radius:5px;background:#f9f9f9">
+<h3>Register New Credit Card</h3>
+<form ng-submit="vm.registerCard()">
+<div class="form-group">
+<label>Card Number *</label>
+<input type="text" class="form-control" ng-model="vm.newCard.cardNumber" required placeholder="1234567812345678">
+</div>
+<div class="form-group">
+<label>Card Holder Name *</label>
+<input type="text" class="form-control" ng-model="vm.newCard.cardHolderName" required placeholder="John Doe">
+</div>
+<div class="form-group">
+<label>Card Type *</label>
+<select class="form-control" ng-model="vm.newCard.cardType" required>
+<option value="">Select Type</option>
+<option value="Visa">Visa</option>
+<option value="MasterCard">MasterCard</option>
+<option value="Amex">American Express</option>
+<option value="Discover">Discover</option>
+</select>
+</div>
+<div class="form-group">
+<label>Expiry Date (MM/YY)</label>
+<input type="text" class="form-control" ng-model="vm.newCard.expiryDate" placeholder="12/25">
+</div>
+<div class="form-group">
+<label>Credit Limit</label>
+<input type="number" class="form-control" ng-model="vm.newCard.creditLimit" placeholder="50000">
+</div>
+<button type="submit" class="btn btn-primary">Register Card</button>
+<button type="button" class="btn btn-default" ng-click="vm.toggleRegistrationMode()">Cancel</button>
+</form>
+</div>
+<div ng-if="vm.loading" class="loading">Loading cards...</div>
+<div ng-if="vm.error" class="error-msg">{{vm.error}}</div>
+<div ng-if="!vm.loading && vm.cards.length>0">
+<div class="card-item" ng-repeat="card in vm.cards" ng-click="vm.selectCard(card.cardId)">
+<div class="row">
+<div class="col-md-8">
+<h4>{{card.cardType}} - {{card.cardNumber}}</h4>
+<p>Credit Limit: {{card.creditLimit | currency}} | Available: {{card.availableCredit | currency}}</p>
+</div>
+<div class="col-md-4 text-right">
+<p><strong>Outstanding:</strong> {{card.outstandingAmount | currency}}</p>
+<p><strong>This Month:</strong> {{card.currentMonthSpend | currency}}</p>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="!vm.loading && vm.cards.length===0" class="text-center" style="padding:50px">
+<p>No cards registered. Click "Register New Card" to add your first card.</p>
+</div>
+<div class="text-center" style="margin-top:20px">
+<a href="#/dashboard" class="btn btn-default">Back to Dashboard</a>
+</div>
+</div>
