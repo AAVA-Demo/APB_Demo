@@ -1,0 +1,36 @@
+<div ng-controller="TransactionController as vm">
+<div class="row">
+<div class="col-md-12">
+<h2>Transaction Management</h2>
+</div>
+</div>
+<div ng-if="vm.loading" class="loading">
+<span class="glyphicon glyphicon-refresh glyphicon-spin"></span> Loading transactions...
+</div>
+<div ng-if="vm.error" class="alert alert-danger error-alert">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="filter-panel">
+<div class="row">
+<div class="col-md-4 col-sm-6 col-xs-12">
+<label>Filter by Card:</label>
+<select class="form-control" ng-model="vm.selectedCard" ng-change="vm.filterByCard()">
+<option value="all">All Cards</option>
+<option ng-repeat="card in vm.cards" value="{{card.cardId}}">{{card.cardType}} - {{card.cardNumber}}</option>
+</select>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<transaction-list transactions="vm.filteredTransactions"></transaction-list>
+</div>
+</div>
+<div class="row" ng-if="vm.filteredTransactions.length>0">
+<div class="col-md-12 text-center">
+<button class="btn btn-default" ng-click="vm.loadMore()">Load More</button>
+</div>
+</div>
+</div>
+</div>

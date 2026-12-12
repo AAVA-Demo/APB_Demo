@@ -1,0 +1,59 @@
+<div ng-controller="AnalyticsController as vm">
+<div class="row">
+<div class="col-md-12">
+<h2>Spending Analytics & Insights</h2>
+</div>
+</div>
+<div ng-if="vm.loading" class="loading">
+<span class="glyphicon glyphicon-refresh glyphicon-spin"></span> Loading analytics...
+</div>
+<div ng-if="vm.error" class="alert alert-danger error-alert">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="filter-panel">
+<div class="row">
+<div class="col-md-4 col-sm-6 col-xs-12">
+<label>Filter by Card:</label>
+<select class="form-control" ng-model="vm.selectedCard" ng-change="vm.filterByCard()">
+<option value="all">All Cards</option>
+<option ng-repeat="card in vm.cards" value="{{card.cardId}}">{{card.cardType}} - {{card.cardNumber}}</option>
+</select>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-6 col-xs-12">
+<h3>Category-wise Spending</h3>
+<spending-chart data="vm.analyticsData.categorySpending" type="category"></spending-chart>
+</div>
+<div class="col-md-6 col-xs-12">
+<h3>Monthly Spend Trends</h3>
+<spending-chart data="vm.analyticsData.monthlyTrends" type="monthly"></spending-chart>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<h3>Category Breakdown</h3>
+<div class="table-responsive">
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Amount</th>
+<th>Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="item in vm.analyticsData.categorySpending">
+<td>{{item.category}}</td>
+<td>{{item.amount | currency}}</td>
+<td>{{item.percentage}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>

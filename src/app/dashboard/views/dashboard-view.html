@@ -1,0 +1,51 @@
+<div ng-controller="DashboardController as vm">
+<div class="row">
+<div class="col-md-12">
+<h2>Credit Card Portfolio Dashboard</h2>
+<button class="btn btn-primary pull-right" ng-click="vm.refreshData()" ng-disabled="vm.loading">Refresh</button>
+</div>
+</div>
+<div ng-if="vm.loading" class="loading">
+<span class="glyphicon glyphicon-refresh glyphicon-spin"></span> Loading dashboard...
+</div>
+<div ng-if="vm.error" class="alert alert-danger error-alert">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row">
+<div class="col-md-3 col-sm-6 col-xs-12">
+<kpi-card label="Monthly Spend" value="vm.kpis.monthlySpend" icon="glyphicon-credit-card"></kpi-card>
+</div>
+<div class="col-md-3 col-sm-6 col-xs-12">
+<kpi-card label="Total Credit Limit" value="vm.kpis.totalCreditLimit" icon="glyphicon-stats"></kpi-card>
+</div>
+<div class="col-md-3 col-sm-6 col-xs-12">
+<kpi-card label="Available Credit" value="vm.kpis.availableCredit" icon="glyphicon-ok-circle"></kpi-card>
+</div>
+<div class="col-md-3 col-sm-6 col-xs-12">
+<kpi-card label="Outstanding Amount" value="vm.kpis.outstandingAmount" icon="glyphicon-exclamation-sign"></kpi-card>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<h3>My Credit Cards</h3>
+</div>
+</div>
+<div class="row">
+<div class="col-md-4 col-sm-6 col-xs-12" ng-repeat="card in vm.cards">
+<div class="card-item">
+<h4>{{card.cardType}} - {{card.bankName}}</h4>
+<div class="card-details">
+<p><strong>Card Number:</strong> {{card.cardNumber}}</p>
+<p><strong>Cardholder:</strong> {{card.cardHolderName}}</p>
+<p><strong>Credit Limit:</strong> {{card.creditLimit | currency}}</p>
+<p><strong>Available:</strong> {{card.availableCredit | currency}}</p>
+</div>
+<div class="card-balance">
+Balance: {{card.currentBalance | currency}}
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
