@@ -1,0 +1,55 @@
+<div class="card-detail-container">
+  <div ng-if="vm.loading" class="text-center">
+    <h3>Loading Card Details...</h3>
+    <div class="spinner"></div>
+  </div>
+  <div ng-if="!vm.loading && vm.selectedCard">
+    <div class="page-header">
+      <button class="btn btn-default" ng-click="vm.backToList()">
+        <span class="glyphicon glyphicon-arrow-left"></span> Back to Cards
+      </button>
+      <h2>{{vm.selectedCard.cardName}}</h2>
+    </div>
+    <div class="row">
+      <div class="col-md-6">
+        <div class="panel panel-primary">
+          <div class="panel-heading">
+            <h3 class="panel-title">Card Details</h3>
+          </div>
+          <div class="panel-body">
+            <table class="table">
+              <tr><th>Card Number</th><td>{{vm.selectedCard.cardNumber}}</td></tr>
+              <tr><th>Card Type</th><td>{{vm.selectedCard.cardType}}</td></tr>
+              <tr><th>Credit Limit</th><td>${{vm.selectedCard.creditLimit | number:2}}</td></tr>
+              <tr><th>Current Balance</th><td>${{vm.selectedCard.currentBalance | number:2}}</td></tr>
+              <tr><th>Available Credit</th><td>${{vm.selectedCard.availableCredit | number:2}}</td></tr>
+              <tr><th>Utilization Rate</th><td>{{vm.selectedCard.utilizationRate}}%</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="panel panel-info" ng-if="vm.spendData">
+          <div class="panel-heading">
+            <h3 class="panel-title">Spending Analysis</h3>
+          </div>
+          <div class="panel-body">
+            <h4>Total Spend: ${{vm.spendData.totalSpend | number:2}}</h4>
+            <h5>Top Categories:</h5>
+            <ul class="list-group">
+              <li class="list-group-item" ng-repeat="cat in vm.spendData.categories | limitTo:5">
+                <strong>{{cat.name}}:</strong> ${{cat.amount | number:2}}
+              </li>
+            </ul>
+            <h5>Top Merchants:</h5>
+            <ul class="list-group">
+              <li class="list-group-item" ng-repeat="merchant in vm.spendData.topMerchants | limitTo:5">
+                <strong>{{merchant.name}}:</strong> ${{merchant.amount | number:2}}
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

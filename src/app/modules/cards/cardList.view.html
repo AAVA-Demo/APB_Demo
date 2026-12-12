@@ -1,0 +1,40 @@
+<div class="cards-container">
+  <div ng-if="vm.loading" class="text-center">
+    <h3>Loading Cards...</h3>
+    <div class="spinner"></div>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    <strong>Error:</strong> {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="page-header">
+      <h2>My Credit Cards <span class="badge">{{vm.userCards.length}}</span></h2>
+    </div>
+    <div class="row">
+      <div class="col-lg-4 col-md-6 col-sm-12" ng-repeat="card in vm.userCards track by card.cardId">
+        <div class="card-item panel panel-default" ng-click="vm.selectCard(card.cardId)" style="cursor: pointer;">
+          <div class="panel-heading">
+            <h3 class="panel-title">
+              <span class="glyphicon glyphicon-credit-card"></span> {{card.cardName}}
+            </h3>
+          </div>
+          <div class="panel-body">
+            <p><strong>Card Number:</strong> {{card.cardNumber}}</p>
+            <p><strong>Type:</strong> {{card.cardType}}</p>
+            <p><strong>Credit Limit:</strong> ${{card.creditLimit | number:2}}</p>
+            <p><strong>Current Balance:</strong> ${{card.currentBalance | number:2}}</p>
+            <p><strong>Available Credit:</strong> ${{card.availableCredit | number:2}}</p>
+            <div class="progress">
+              <div class="progress-bar" role="progressbar" 
+                   ng-class="{'progress-bar-success': card.utilizationRate < 30, 'progress-bar-warning': card.utilizationRate >= 30 && card.utilizationRate < 70, 'progress-bar-danger': card.utilizationRate >= 70}"
+                   ng-style="{width: card.utilizationRate + '%'}">
+                {{card.utilizationRate}}%
+              </div>
+            </div>
+            <p class="text-muted">Utilization Rate</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
