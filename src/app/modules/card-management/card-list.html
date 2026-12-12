@@ -1,0 +1,26 @@
+<div class="card-management-container">
+  <h2>My Credit Cards</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading your cards...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{ vm.error }}
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row">
+      <div class="col-xs-12 col-md-6">
+        <div class="form-group">
+          <input type="text" class="form-control" ng-model="vm.searchText" placeholder="Search cards by type, issuer, or number...">
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div ng-repeat="card in vm.cards | filter:vm.filterCards track by card.cardId" class="col-xs-12 col-sm-6 col-md-4">
+        <cc-card-item card="card"></cc-card-item>
+      </div>
+    </div>
+    <div ng-if="(vm.cards | filter:vm.filterCards).length === 0" class="alert alert-info">
+      No cards found matching your search.
+    </div>
+  </div>
+</div>
