@@ -1,0 +1,100 @@
+<div class="card-management-container">
+  <div class="page-header">
+    <h1>My Credit Cards</h1>
+    <p class="text-muted">Manage and monitor all your credit cards</p>
+  </div>
+  <div ng-if="vm.loading" class="text-center">
+    <div class="spinner">Loading...</div>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger" role="alert">
+    <strong>Error:</strong> {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row">
+      <div class="col-xs-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title">Portfolio Summary</h3>
+          </div>
+          <div class="panel-body">
+            <div class="row">
+              <div class="col-xs-12 col-sm-4">
+                <strong>Total Limit:</strong> ${{vm.aggregatedKpis.totalLimit | number:2}}
+              </div>
+              <div class="col-xs-12 col-sm-4">
+                <strong>Total Outstanding:</strong> ${{vm.aggregatedKpis.totalOutstanding | number:2}}
+              </div>
+              <div class="col-xs-12 col-sm-4">
+                <strong>Total Available:</strong> ${{vm.aggregatedKpis.totalAvailableCredit | number:2}}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xs-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title">Filter Cards</h3>
+          </div>
+          <div class="panel-body">
+            <form class="form-inline">
+              <div class="form-group">
+                <label>Card Type:</label>
+                <select class="form-control" ng-model="vm.filters.cardType" ng-change="vm.applyFilters()">
+                  <option value="">All</option>
+                  <option value="Visa">Visa</option>
+                  <option value="Mastercard">Mastercard</option>
+                  <option value="Amex">Amex</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Issuer:</label>
+                <select class="form-control" ng-model="vm.filters.issuer" ng-change="vm.applyFilters()">
+                  <option value="">All</option>
+                  <option value="Chase">Chase</option>
+                  <option value="Citi">Citi</option>
+                  <option value="BofA">BofA</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Status:</label>
+                <select class="form-control" ng-model="vm.filters.status" ng-change="vm.applyFilters()">
+                  <option value="">All</option>
+                  <option value="Active">Active</option>
+                  <option value="Inactive">Inactive</option>
+                </select>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div ng-repeat="card in vm.filteredCards track by card.cardId" class="col-xs-12 col-sm-6 col-md-4 col-lg-3">
+        <card-list-item card="card" on-select="vm.selectCard(card)"></card-list-item>
+      </div>
+    </div>
+    <div ng-if="vm.filteredCards.length === 0" class="alert alert-info">
+      No cards match the selected filters.
+    </div>
+    <div ng-if="vm.selectedCard" class="row">
+      <div class="col-xs-12">
+        <div class="panel panel-info">
+          <div class="panel-heading">
+            <h3 class="panel-title">Card Details: {{vm.selectedCard.cardNumber}}</h3>
+          </div>
+          <div class="panel-body">
+            <p><strong>Holder:</strong> {{vm.selectedCard.cardHolderName}}</p>
+            <p><strong>Type:</strong> {{vm.selectedCard.cardType}}</p>
+            <p><strong>Credit Limit:</strong> ${{vm.selectedCard.creditLimit | number:2}}</p>
+            <p><strong>Outstanding Balance:</strong> ${{vm.selectedCard.outstandingBalance | number:2}}</p>
+            <p><strong>Available Credit:</strong> ${{vm.selectedCard.availableCredit | number:2}}</p>
+            <p><strong>Monthly Spend:</strong> ${{vm.selectedCard.monthlySpend | number:2}}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
