@@ -1,0 +1,1 @@
+angular.module('creditCardApp').service('TransactionDataService',['ApiFactory','$q',function(ApiFactory,$q){var self=this;self.getCategorizedTransactions=function(){return ApiFactory.get('/api/transactions/categorized').then(function(data){return data;},function(error){console.error('Error fetching categorized transactions:',error);return $q.reject(error);});};}]);

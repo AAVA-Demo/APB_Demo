@@ -1,0 +1,15 @@
+<div class="comparison-container">
+<h2>Card Comparison</h2>
+<button ng-click="vm.goBack()" class="btn btn-default">Back to My Cards</button>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading comparison data...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading&&!vm.error" class="row">
+<div class="col-xs-12 col-md-6" ng-repeat="data in vm.comparisonData">
+<card-compare data="data"></card-compare>
+</div>
+</div>
+</div>

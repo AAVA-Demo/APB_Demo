@@ -1,0 +1,1 @@
+angular.module('creditCardApp').directive('chartDirective',[function(){return{restrict:'E',scope:{data:'=',labels:'=',type:'@'},template:'<canvas id="{{chartId}}"></canvas>',link:function(scope,element,attrs){scope.chartId='chart-'+Math.random().toString(36).substr(2,9);}};}]);

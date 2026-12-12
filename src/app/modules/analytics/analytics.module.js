@@ -1,0 +1,1 @@
+angular.module('spendingAnalytics',['ngRoute','chart.js','ui.bootstrap']);

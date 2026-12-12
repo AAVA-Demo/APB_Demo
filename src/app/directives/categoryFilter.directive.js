@@ -1,0 +1,1 @@
+angular.module('creditCardApp').directive('categoryFilter',[function(){return{restrict:'E',scope:{categories:'=',selected:'='},template:'<div class="category-filter"><label>Filter by Category:</label><select ng-model="selected" ng-options="cat for cat in categories"><option value="">All Categories</option></select></div>'};}]);

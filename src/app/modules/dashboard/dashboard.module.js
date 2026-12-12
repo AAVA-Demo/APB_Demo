@@ -1,0 +1,1 @@
+angular.module('creditCardDashboard',['ngRoute','ui.bootstrap']);

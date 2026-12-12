@@ -1,0 +1,1 @@
+angular.module('cardManagement',['ngRoute','ngAnimate','ui.bootstrap']);

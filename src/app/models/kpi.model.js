@@ -1,0 +1,1 @@
+angular.module('creditCardApp').factory('KpiModel',[function(){function KpiModel(){this.monthlySpend=0;this.totalCreditLimit=0;this.availableCredit=0;this.outstandingAmount=0;this.lastUpdated=null;}return KpiModel;}]);

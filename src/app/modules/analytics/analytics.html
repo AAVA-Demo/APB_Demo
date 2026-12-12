@@ -1,0 +1,35 @@
+<div class="analytics-container">
+<h2>Spending Analytics and Insights</h2>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading analytics data...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading&&!vm.error">
+<div class="row">
+<div class="col-xs-12 col-md-6">
+<div class="chart-container">
+<h3>Category-Wise Spending</h3>
+<canvas id="categoryChart" class="chart chart-pie" chart-data="vm.categoryData" chart-labels="vm.categoryLabels" chart-colors="vm.categoryColors" chart-click="vm.onCategoryClick"></canvas>
+</div>
+</div>
+<div class="col-xs-12 col-md-6">
+<div class="chart-container">
+<h3>Monthly Spend Trends</h3>
+<canvas id="monthlyChart" class="chart chart-bar" chart-data="vm.monthData" chart-labels="vm.monthLabels"></canvas>
+</div>
+</div>
+</div>
+<div class="row" ng-if="vm.selectedCategory">
+<div class="col-xs-12">
+<div class="category-detail">
+<h4>{{vm.selectedCategory.category}} Details</h4>
+<p><strong>Total Amount:</strong> ${{vm.selectedCategory.amount|number:2}}</p>
+<p><strong>Percentage:</strong> {{vm.selectedCategory.percentage|number:1}}%</p>
+<p><strong>Transactions:</strong> {{vm.selectedCategory.transactionCount}}</p>
+</div>
+</div>
+</div>
+</div>
+</div>

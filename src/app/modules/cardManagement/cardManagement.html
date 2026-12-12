@@ -1,0 +1,32 @@
+<div class="card-management-container">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading cards...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading&&!vm.error">
+<div class="row">
+<div class="col-xs-12 col-md-6">
+<div class="form-group">
+<label>Filter by Card Type:</label>
+<select ng-model="vm.filterType" ng-change="vm.filterCards()" class="form-control">
+<option value="">All Cards</option>
+<option value="Visa">Visa</option>
+<option value="MasterCard">MasterCard</option>
+<option value="Amex">American Express</option>
+</select>
+</div>
+</div>
+<div class="col-xs-12 col-md-6 text-right">
+<button ng-click="vm.compareCards()" ng-disabled="vm.selectedCards.length<2" class="btn btn-primary">Compare Selected Cards ({{vm.selectedCards.length}})</button>
+</div>
+</div>
+<div class="row">
+<div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.filteredCards">
+<card-tile card="card" selected="vm.isCardSelected(card.cardId)" on-select="vm.toggleCardSelection(card)"></card-tile>
+</div>
+</div>
+</div>
+</div>

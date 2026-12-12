@@ -1,0 +1,1 @@
+angular.module('creditCardApp').service('CreditCardDataService',['ApiFactory','$q',function(ApiFactory,$q){var self=this;self.fetchCards=function(){return ApiFactory.get('/api/cards').then(function(data){return data;},function(error){console.error('Error fetching cards:',error);return $q.reject(error);});};}]);

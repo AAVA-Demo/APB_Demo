@@ -1,0 +1,1 @@
+angular.module('creditCardApp').directive('kpiCard',[function(){return{restrict:'E',scope:{title:'=',value:'=',type:'='},template:'<div class="kpi-card"><h4>{{title}}</h4><div class="value" ng-class="{currency:type===\'currency\'}">{{value|number:2}}</div></div>'};}]);
