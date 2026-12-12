@@ -1,0 +1,56 @@
+<div class="card-detail-container">
+<div class="page-header">
+<a href="#/cards" class="btn btn-default"><i class="glyphicon glyphicon-arrow-left"></i> Back</a>
+<h2>Card Details</h2>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<div class="spinner"><i class="glyphicon glyphicon-refresh spinning"></i> Loading...</div>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="vm.card&&!vm.loading" class="row">
+<div class="col-md-6">
+<div class="panel panel-primary">
+<div class="panel-heading"><h4>{{vm.card.cardType}} - {{vm.card.issuer}}</h4></div>
+<div class="panel-body">
+<p><strong>Card Number:</strong> {{vm.card.cardNumber}}</p>
+<p><strong>Card Holder:</strong> {{vm.card.cardHolderName}}</p>
+<p><strong>Expiry:</strong> {{vm.card.expiryDate}}</p>
+<p><strong>Status:</strong> <span class="label label-success">{{vm.card.status}}</span></p>
+<hr>
+<p><strong>Credit Limit:</strong> {{vm.card.creditLimit|currency}}</p>
+<p><strong>Available Credit:</strong> {{vm.card.availableCredit|currency}}</p>
+<p><strong>Outstanding:</strong> {{vm.card.outstandingAmount|currency}}</p>
+<p><strong>Utilization:</strong> {{vm.card.utilizationRate}}%</p>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading"><h4>Recent Transactions</h4></div>
+<div class="panel-body">
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Date</th>
+<th>Merchant</th>
+<th>Category</th>
+<th>Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="txn in vm.transactions">
+<td>{{txn.transactionDate|date:'short'}}</td>
+<td>{{txn.merchantName}}</td>
+<td>{{txn.category}}</td>
+<td>{{txn.amount|currency}}</td>
+</tr>
+<tr ng-if="vm.transactions.length===0">
+<td colspan="4" class="text-center">No transactions found</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>

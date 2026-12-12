@@ -1,0 +1,35 @@
+<div class="dashboard-container">
+<div class="page-header">
+<h2>Credit Card Dashboard</h2>
+<p class="text-muted" ng-if="vm.kpis">Last updated: {{vm.kpis.lastRefreshed|date:'short'}}</p>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<div class="spinner"><i class="glyphicon glyphicon-refresh spinning"></i> Loading...</div>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="vm.kpis&&!vm.loading" class="row">
+<div class="col-md-3 col-sm-6">
+<kpi-card title="'Monthly Spend'" value="vm.kpis.monthlySpend" format="'currency'" icon="'glyphicon-credit-card'"></kpi-card>
+</div>
+<div class="col-md-3 col-sm-6">
+<kpi-card title="'Total Credit Limit'" value="vm.kpis.totalCreditLimit" format="'currency'" icon="'glyphicon-stats'"></kpi-card>
+</div>
+<div class="col-md-3 col-sm-6">
+<kpi-card title="'Available Credit'" value="vm.kpis.totalAvailableCredit" format="'currency'" icon="'glyphicon-ok-circle'"></kpi-card>
+</div>
+<div class="col-md-3 col-sm-6">
+<kpi-card title="'Outstanding Amount'" value="vm.kpis.totalOutstanding" format="'currency'" icon="'glyphicon-exclamation-sign'"></kpi-card>
+</div>
+</div>
+<div ng-if="vm.kpis&&!vm.loading" class="row" style="margin-top:20px;">
+<div class="col-md-12">
+<div class="panel panel-default">
+<div class="panel-heading"><h4>Portfolio Summary</h4></div>
+<div class="panel-body">
+<p><strong>Total Cards:</strong> {{vm.kpis.cardCount}}</p>
+<p><strong>Overall Utilization:</strong> {{((vm.kpis.totalOutstanding/vm.kpis.totalCreditLimit)*100).toFixed(1)}}%</p>
+</div>
+</div>
+</div>
+</div>
+</div>

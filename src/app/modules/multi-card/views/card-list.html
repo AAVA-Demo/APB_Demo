@@ -1,0 +1,21 @@
+<div class="multi-card-container">
+<div class="page-header">
+<h2>My Credit Cards</h2>
+<div class="form-group">
+<input type="text" class="form-control" ng-model="vm.searchText" placeholder="Search cards...">
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<div class="spinner"><i class="glyphicon glyphicon-refresh spinning"></i> Loading...</div>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading&&vm.cards.length>0" class="row">
+<div class="col-md-4 col-sm-6" ng-repeat="card in vm.cards|filter:vm.searchText">
+<card-tile card="card" on-click="vm.viewCardDetail" on-select="vm.toggleCardSelection"></card-tile>
+</div>
+</div>
+<div ng-if="vm.selectedCards.length>1" class="comparison-section">
+<h3>Card Comparison</h3>
+<card-comparison-chart comparison-data="vm.comparisonData"></card-comparison-chart>
+</div>
+</div>

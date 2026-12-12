@@ -1,0 +1,10 @@
+<div class="kpi-card panel panel-primary">
+<div class="panel-body">
+<div class="kpi-icon"><i class="glyphicon" ng-class="icon"></i></div>
+<div class="kpi-content">
+<h4>{{title}}</h4>
+<h2 ng-if="format==='currency'">{{value|currency}}</h2>
+<h2 ng-if="format!=='currency'">{{value}}</h2>
+</div>
+</div>
+</div>

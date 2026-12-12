@@ -1,0 +1,80 @@
+<div class="spending-analytics-container">
+<div class="page-header">
+<h2>Spending Analytics</h2>
+<div class="btn-group" role="group">
+<button class="btn btn-default" ng-class="{'active':vm.selectedView==='category'}" ng-click="vm.setView('category')">Category View</button>
+<button class="btn btn-default" ng-class="{'active':vm.selectedView==='trend'}" ng-click="vm.setView('trend')">Monthly Trends</button>
+<button class="btn btn-default" ng-class="{'active':vm.selectedView==='transactions'}" ng-click="vm.setView('transactions')">Transactions</button>
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<div class="spinner"><i class="glyphicon glyphicon-refresh spinning"></i> Loading...</div>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="vm.analytics&&!vm.loading">
+<div ng-if="vm.selectedView==='category'" class="row">
+<div class="col-md-6">
+<spending-chart chart-type="'pie'" chart-data="vm.analytics.categoryBreakdown" chart-title="'Category-wise Spending'"></spending-chart>
+</div>
+<div class="col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading"><h4>Spending Breakdown</h4></div>
+<div class="panel-body">
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Amount</th>
+<th>Transactions</th>
+<th>%</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.analytics.categoryBreakdown">
+<td>{{cat.categoryName}}</td>
+<td>{{cat.totalAmount|currency}}</td>
+<td>{{cat.transactionCount}}</td>
+<td>{{cat.percentage}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="vm.selectedView==='trend'" class="row">
+<div class="col-md-12">
+<spending-chart chart-type="'line'" chart-data="vm.analytics.monthlyTrends" chart-title="'Monthly Spending Trends'"></spending-chart>
+</div>
+</div>
+<div ng-if="vm.selectedView==='transactions'" class="row">
+<div class="col-md-12">
+<div class="panel panel-default">
+<div class="panel-heading"><h4>Transaction History</h4></div>
+<div class="panel-body">
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Date</th>
+<th>Merchant</th>
+<th>Category</th>
+<th>Amount</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="txn in vm.analytics.transactions">
+<td>{{txn.transactionDate|date:'short'}}</td>
+<td>{{txn.merchantName}}</td>
+<td>{{txn.category}}</td>
+<td>{{txn.amount|currency}}</td>
+<td><span class="label label-success">{{txn.status}}</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
