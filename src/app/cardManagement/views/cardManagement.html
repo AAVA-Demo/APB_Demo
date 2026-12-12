@@ -1,0 +1,39 @@
+<div class="card-management-container">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading cards...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row">
+<div class="col-md-4 col-xs-12" ng-repeat="card in vm.cards">
+<div class="panel" ng-class="{'panel-primary':card.isActive,'panel-default':!card.isActive}" ng-click="vm.selectCard(card)" style="cursor:pointer;">
+<div class="panel-heading">
+<h4>{{card.cardType}}</h4>
+</div>
+<div class="panel-body">
+<p><strong>Card Number:</strong> {{card.cardNumber}}</p>
+<p><strong>Credit Limit:</strong> ${{card.creditLimit | number:2}}</p>
+<p><strong>Current Balance:</strong> ${{card.currentBalance | number:2}}</p>
+<p><strong>Available Credit:</strong> ${{card.availableCredit | number:2}}</p>
+<p ng-if="card.expiryDate"><strong>Expires:</strong> {{card.expiryDate}}</p>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="vm.selectedCard" class="row" style="margin-top:20px;">
+<div class="col-md-12">
+<div class="panel panel-info">
+<div class="panel-heading"><h4>Selected Card Details</h4></div>
+<div class="panel-body">
+<p><strong>Card ID:</strong> {{vm.selectedCard.cardId}}</p>
+<p><strong>Card Type:</strong> {{vm.selectedCard.cardType}}</p>
+<p><strong>Card Number:</strong> {{vm.selectedCard.cardNumber}}</p>
+<p><strong>Credit Limit:</strong> ${{vm.selectedCard.creditLimit | number:2}}</p>
+<p><strong>Current Balance:</strong> ${{vm.selectedCard.currentBalance | number:2}}</p>
+<p><strong>Available Credit:</strong> ${{vm.selectedCard.availableCredit | number:2}}</p>
+<p ng-if="vm.selectedCard.expiryDate"><strong>Expiry Date:</strong> {{vm.selectedCard.expiryDate}}</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
