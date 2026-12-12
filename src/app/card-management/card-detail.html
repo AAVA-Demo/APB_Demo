@@ -1,0 +1,65 @@
+<div class="card-detail-container">
+  <button class="btn btn-default" ng-click="vm.backToList()">&larr; Back to Cards</button>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading card details...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && !vm.error && vm.selectedCard" class="card-detail">
+    <h2>{{vm.selectedCard.issuer}} {{vm.selectedCard.cardType}}</h2>
+    <div class="card-info">
+      <div class="row">
+        <div class="col-md-6">
+          <div class="info-box">
+            <label>Card Number</label>
+            <p>{{vm.selectedCard.cardNumber}}</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="info-box">
+            <label>Expiry Date</label>
+            <p>{{vm.selectedCard.expiryDate}}</p>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-4">
+          <div class="info-box">
+            <label>Credit Limit</label>
+            <p class="amount">{{vm.selectedCard.creditLimit | currency}}</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="info-box">
+            <label>Available Credit</label>
+            <p class="amount">{{vm.selectedCard.availableCredit | currency}}</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="info-box">
+            <label>Current Balance</label>
+            <p class="amount">{{vm.selectedCard.currentBalance | currency}}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div ng-if="vm.selectedCardSpend" class="card-spend">
+      <h3>Spending Summary</h3>
+      <div class="row">
+        <div class="col-md-6">
+          <div class="info-box">
+            <label>Total Spend</label>
+            <p class="amount">{{vm.selectedCardSpend.totalSpend | currency}}</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="info-box">
+            <label>Monthly Average</label>
+            <p class="amount">{{vm.selectedCardSpend.monthlyAverage | currency}}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,56 @@
+<div class="analytics-container">
+  <h2>Spending Analytics</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading analytics...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && !vm.error && vm.analytics" class="analytics-content">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="filter-section">
+          <button class="btn btn-sm btn-default" ng-click="vm.clearFilter()" ng-if="vm.selectedCategory">Clear Filter</button>
+          <span ng-if="vm.selectedCategory" class="filter-label">Filtered by: {{vm.selectedCategory}}</span>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-6">
+        <div class="chart-container">
+          <h3>Category-Wise Spending</h3>
+          <spending-chart chart-type="category" chart-id="categoryChart"></spending-chart>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="chart-container">
+          <h3>Monthly Spending Trend</h3>
+          <spending-chart chart-type="trend" chart-id="trendChart"></spending-chart>
+        </div>
+      </div>
+    </div>
+    <div class="row" style="margin-top: 30px;">
+      <div class="col-md-12">
+        <h3>Category Breakdown</h3>
+        <div class="table-responsive">
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Amount</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="(category, amount) in vm.analytics.categorySpend">
+                <td>{{category}}</td>
+                <td>{{amount | currency}}</td>
+                <td><button class="btn btn-xs btn-info" ng-click="vm.applyFilter(category)">Filter</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

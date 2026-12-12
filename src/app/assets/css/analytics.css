@@ -1,0 +1,6 @@
+.analytics-container { padding: 20px; }
+.analytics-content { margin-top: 20px; }
+.chart-container { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+.chart-container h3 { margin-top: 0; font-size: 18px; }
+.filter-section { margin-bottom: 15px; }
+.filter-label { margin-left: 10px; font-weight: bold; color: #333; }
