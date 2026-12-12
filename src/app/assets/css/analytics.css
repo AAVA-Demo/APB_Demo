@@ -1,0 +1,7 @@
+.analytics-container { padding: 20px; }
+.spending-chart { height: 400px; margin-bottom: 30px; }
+.transaction-list { margin-top: 30px; }
+.transaction-list table { background-color: white; }
+@media (max-width: 768px) {
+  .spending-chart { height: 300px; }
+}

@@ -1,0 +1,25 @@
+<div class="card-management-container">
+  <h2>My Credit Cards</h2>
+  <div ng-if="vm.loading" class="alert alert-info">Loading cards...</div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error">
+    <card-filter></card-filter>
+    <div class="row">
+      <div class="col-md-4 col-sm-6" ng-repeat="card in vm.cards">
+        <card-tile card="card" on-select="vm.selectCard(card)"></card-tile>
+      </div>
+    </div>
+    <div ng-if="vm.selectedCard" class="selected-card-details">
+      <h3>Selected Card: {{vm.selectedCard.cardName}}</h3>
+      <div ng-if="vm.cardKPIs">
+        <h4>Card KPIs</h4>
+        <p>Monthly Spend: {{vm.cardKPIs.monthlySpend | currency}}</p>
+        <p>Total Transactions: {{vm.cardKPIs.totalTransactions}}</p>
+        <h5>Category Breakdown:</h5>
+        <ul>
+          <li ng-repeat="cat in vm.cardKPIs.categoryBreakdown">{{cat.category}}: {{cat.amount | currency}}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

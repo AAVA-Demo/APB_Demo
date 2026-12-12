@@ -1,0 +1,10 @@
+.card-management-container { padding: 20px; }
+.card-filter { margin-bottom: 20px; }
+.card-tile { cursor: pointer; transition: all 0.3s; margin-bottom: 20px; }
+.card-tile:hover { box-shadow: 0 4px 8px rgba(0,0,0,0.2); transform: translateY(-5px); }
+.card-tile .panel-heading { background-color: #337ab7; color: white; }
+.card-tile .panel-body p { margin: 5px 0; }
+.selected-card-details { margin-top: 30px; padding: 20px; background-color: #f9f9f9; border: 1px solid #ddd; border-radius: 4px; }
+@media (max-width: 768px) {
+  .card-tile { margin-bottom: 15px; }
+}

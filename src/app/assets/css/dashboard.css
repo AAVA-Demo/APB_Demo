@@ -1,0 +1,11 @@
+.dashboard-container { padding: 20px; }
+.kpi-card { cursor: pointer; transition: all 0.3s; }
+.kpi-card:hover { box-shadow: 0 4px 8px rgba(0,0,0,0.2); transform: translateY(-5px); }
+.kpi-card .panel-body { display: flex; align-items: center; }
+.kpi-icon { font-size: 48px; margin-right: 20px; color: #337ab7; }
+.kpi-content h4 { margin: 0; color: #666; }
+.kpi-content h2 { margin: 10px 0 0 0; color: #333; font-weight: bold; }
+@media (max-width: 768px) {
+  .kpi-card .panel-body { flex-direction: column; text-align: center; }
+  .kpi-icon { margin-right: 0; margin-bottom: 10px; }
+}
