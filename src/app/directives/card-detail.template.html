@@ -1,0 +1,15 @@
+<div class="card-detail-box">
+<div class="card-header">
+<h4>{{card.cardType||'Credit Card'}}</h4>
+<p class="card-number">****{{card.cardNumber.slice(-4)}}</p>
+</div>
+<div class="card-body">
+<p><strong>Cardholder:</strong> {{card.cardHolderName}}</p>
+<p ng-if="detailed"><strong>Expiry:</strong> {{card.expiryDate|date:'MM/yyyy'}}</p>
+<p><strong>Credit Limit:</strong> {{card.creditLimit|currency}}</p>
+<p><strong>Available Credit:</strong> {{card.availableCredit|currency}}</p>
+<p><strong>Current Balance:</strong> {{card.currentBalance|currency}}</p>
+<p ng-if="detailed"><strong>Monthly Spend:</strong> {{card.monthlySpend|currency}}</p>
+<p ng-if="detailed&&card.lastTransactionDate"><strong>Last Transaction:</strong> {{card.lastTransactionDate|date:'short'}}</p>
+</div>
+</div>
