@@ -1,12 +1,17 @@
 (function(){
 'use strict';
 angular.module('creditCardApp')
-.service('dashboardService',['kpiAggregationService','cardDataFactory','$q',function(kpiAggregationService,cardDataFactory,$q){
+.service('DashboardService',['KPIAggregationService','CardDataFactory','$q',function(KPIAggregationService,CardDataFactory,$q){
 var self=this;
 self.loadKPIs=function(){
-return cardDataFactory.fetchAllCardsData().then(function(cards){
-return kpiAggregationService.computeKPIs(cards);
+var deferred=$q.defer();
+CardDataFactory.fetchAllCardsData().then(function(cards){
+var kpis=KPIAggregationService.computeKPIs(cards);
+deferred.resolve(kpis);
+},function(error){
+deferred.reject(error);
 });
+return deferred.promise;
 };
 }]);
 })();

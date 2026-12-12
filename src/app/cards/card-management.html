@@ -1,0 +1,37 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Card Management</h2>
+<div ng-if="loading" class="alert alert-info">Loading your cards...</div>
+<div ng-if="error" class="alert alert-danger">{{error}}</div>
+</div>
+</div>
+<div class="row" ng-if="!loading && !error">
+<div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in cards track by card.cardId">
+<card-item card="card"></card-item>
+<label><input type="checkbox" ng-model="card.selected" ng-change="toggleCardSelection(card)"> Select</label>
+</div>
+</div>
+<div class="row" ng-if="!loading && !error">
+<div class="col-md-12">
+<button class="btn btn-success" ng-click="compareSelectedCards()">Compare Selected</button>
+</div>
+</div>
+<div class="row" ng-if="comparisonData">
+<div class="col-md-12">
+<h3>Card-Wise Spend Analysis</h3>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Card</th>
+<th>Total Spend</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="item in comparisonData">
+<td>****{{item.cardNumber.slice(-4)}}</td>
+<td>{{item.totalSpend | currency}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>

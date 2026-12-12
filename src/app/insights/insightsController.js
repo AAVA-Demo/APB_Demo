@@ -1,39 +1,38 @@
 (function(){
 'use strict';
 angular.module('creditCardApp')
-.controller('InsightsController',['$scope','insightsService',function($scope,insightsService){
+.controller('InsightsController',['$scope','InsightsService',function($scope,InsightsService){
 var vm=this;
 $scope.insights={};
 $scope.loading=true;
+$scope.error=null;
 $scope.chartData={};
 function loadInsights(){
-insightsService.generateInsights().then(function(data){
+$scope.loading=true;
+InsightsService.generateInsights().then(function(data){
 $scope.insights=data;
-$scope.loading=false;
 prepareCharts(data);
+$scope.loading=false;
 },function(error){
 $scope.error='Failed to load insights';
 $scope.loading=false;
 });
 }
 function prepareCharts(data){
-var categories=Object.keys(data.categoryBreakdown);
-var amounts=categories.map(function(cat){
-return data.categoryBreakdown[cat];
-});
-$scope.chartData.categoryChart={
-labels:categories,
-data:amounts,
+$scope.chartData.categoryBreakdown={
+labels:Object.keys(data.categoryBreakdown),
+data:Object.values(data.categoryBreakdown),
 type:'pie'
 };
-var months=data.monthlyTrends.map(function(t){return t.month;});
-var spends=data.monthlyTrends.map(function(t){return t.spend;});
-$scope.chartData.trendChart={
-labels:months,
-data:spends,
+$scope.chartData.monthlyTrends={
+labels:data.monthlyTrends.map(function(t){return t.month;}),
+data:data.monthlyTrends.map(function(t){return t.spend;}),
 type:'line'
 };
 }
 loadInsights();
+$scope.$watch('filters',function(newVal,oldVal){
+if(newVal!==oldVal){loadInsights();}
+},true);
 }]);
 })();

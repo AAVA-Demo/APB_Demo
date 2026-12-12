@@ -1,25 +1,36 @@
 (function(){
 'use strict';
 angular.module('creditCardApp')
-.service('kpiService',['creditCardDataFactory','$q',function(creditCardDataFactory,$q){
+.service('KPIService',['CreditCardDataFactory','$q',function(CreditCardDataFactory,$q){
 var self=this;
 self.getKPIs=function(){
-return creditCardDataFactory.fetchAllCards().then(function(cards){
-var kpis={
-monthlySpend:0,
-totalCreditLimit:0,
-totalAvailableCredit:0,
-totalOutstanding:0,
+var deferred=$q.defer();
+CreditCardDataFactory.fetchAllCards().then(function(cards){
+var kpis=self.aggregateKPIs(cards);
+deferred.resolve(kpis);
+},function(error){
+deferred.reject(error);
+});
+return deferred.promise;
+};
+self.aggregateKPIs=function(cards){
+var totalCreditLimit=0;
+var totalAvailableCredit=0;
+var totalOutstanding=0;
+var monthlySpend=0;
+angular.forEach(cards,function(card){
+totalCreditLimit+=(card.creditLimit||0);
+totalAvailableCredit+=(card.availableCredit||0);
+totalOutstanding+=(card.outstandingAmount||card.currentBalance||0);
+monthlySpend+=(card.monthlySpend||0);
+});
+return{
+monthlySpend:monthlySpend,
+totalCreditLimit:totalCreditLimit,
+totalAvailableCredit:totalAvailableCredit,
+totalOutstanding:totalOutstanding,
 lastUpdated:new Date()
 };
-angular.forEach(cards,function(card){
-kpis.totalCreditLimit+=card.creditLimit||0;
-kpis.totalAvailableCredit+=card.availableCredit||0;
-kpis.totalOutstanding+=card.outstandingAmount||0;
-kpis.monthlySpend+=card.currentBalance||0;
-});
-return kpis;
-});
 };
 }]);
 })();

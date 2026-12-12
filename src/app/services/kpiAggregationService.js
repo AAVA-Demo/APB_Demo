@@ -1,26 +1,26 @@
 (function(){
 'use strict';
 angular.module('creditCardApp')
-.service('kpiAggregationService',[function(){
+.service('KPIAggregationService',[function(){
 var self=this;
 self.computeKPIs=function(cards){
-var kpi={
-monthlySpend:0,
-totalCreditLimit:0,
-totalAvailableCredit:0,
-totalOutstanding:0,
+var totalCreditLimit=0;
+var totalAvailableCredit=0;
+var totalOutstanding=0;
+var monthlySpend=0;
+angular.forEach(cards,function(card){
+totalCreditLimit+=(card.creditLimit||0);
+totalAvailableCredit+=(card.availableCredit||0);
+totalOutstanding+=(card.outstandingAmount||card.balance||0);
+monthlySpend+=(card.monthlySpend||0);
+});
+return{
+monthlySpend:monthlySpend,
+totalCreditLimit:totalCreditLimit,
+totalAvailableCredit:totalAvailableCredit,
+totalOutstanding:totalOutstanding,
 lastRefresh:new Date()
 };
-if(!cards||!cards.length){
-return kpi;
-}
-angular.forEach(cards,function(card){
-kpi.monthlySpend+=card.balance||0;
-kpi.totalCreditLimit+=card.creditLimit||0;
-kpi.totalAvailableCredit+=card.availableCredit||0;
-kpi.totalOutstanding+=card.outstandingAmount||0;
-});
-return kpi;
 };
 }]);
 })();

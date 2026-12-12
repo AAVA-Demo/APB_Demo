@@ -1,14 +1,15 @@
 (function(){
 'use strict';
 angular.module('creditCardApp')
-.controller('CardListController',['$scope','cardMonitoringService','$location',function($scope,cardMonitoringService,$location){
+.controller('CardListController',['$scope','CardMonitoringService',function($scope,CardMonitoringService){
 var vm=this;
 $scope.cards=[];
 $scope.loading=true;
-$scope.selectedCards=[];
-$scope.showComparison=false;
+$scope.error=null;
+$scope.selectedCard=null;
 function loadCards(){
-cardMonitoringService.getUserCards().then(function(cards){
+$scope.loading=true;
+CardMonitoringService.getUserCards().then(function(cards){
 $scope.cards=cards;
 $scope.loading=false;
 },function(error){
@@ -18,23 +19,12 @@ $scope.loading=false;
 }
 loadCards();
 $scope.selectCard=function(card){
-$location.path('/card-detail/'+card.cardId);
-};
-$scope.toggleCardSelection=function(card){
-var idx=$scope.selectedCards.indexOf(card.cardId);
-if(idx>-1){
-$scope.selectedCards.splice(idx,1);
-}else{
-$scope.selectedCards.push(card.cardId);
-}
+$scope.selectedCard=card;
 };
 $scope.compareCards=function(){
-if($scope.selectedCards.length>=2){
-$scope.showComparison=true;
-$scope.comparisonData=$scope.cards.filter(function(c){
-return $scope.selectedCards.indexOf(c.cardId)!==-1;
-});
-}
+var selected=$scope.cards.filter(function(c){return c.selected;});
+if(selected.length<2){alert('Please select at least 2 cards');return;}
+$scope.comparisonData=selected;
 };
 }]);
 })();

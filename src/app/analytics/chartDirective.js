@@ -4,36 +4,28 @@ angular.module('creditCardApp')
 .directive('chartDirective',[function(){
 return{
 restrict:'E',
-scope:{
-data:'=',
-type:'@'
-},
-template:'<canvas id="{{chartId}}" width="400" height="200"></canvas>',
+scope:{data:'=',type:'@'},
+template:'<canvas id="{{chartId}}"></canvas>',
 link:function(scope,element,attrs){
 scope.chartId='chart-'+Math.random().toString(36).substr(2,9);
-scope.$watch('data',function(newVal){
-if(newVal&&newVal.labels&&newVal.data){
-var ctx=document.getElementById(scope.chartId);
-if(ctx){
-new Chart(ctx,{
+var canvas=element.find('canvas')[0];
+var ctx=canvas.getContext('2d');
+var chart=null;
+scope.$watch('data',function(newData){
+if(!newData)return;
+if(chart){chart.destroy();}
+var config={
 type:scope.type||'bar',
 data:{
-labels:newVal.labels,
-datasets:[{
-label:'Spending',
-data:newVal.data,
-backgroundColor:'rgba(75,192,192,0.6)',
-borderColor:'rgba(75,192,192,1)',
-borderWidth:1
-}]
+labels:newData.labels||[],
+datasets:[{data:newData.data||[],backgroundColor:['#FF6384','#36A2EB','#FFCE56','#4BC0C0','#9966FF','#FF9F40','#FF6384','#C9CBCF','#4BC0C0']}]
 },
-options:{
-responsive:true,
-maintainAspectRatio:false
-}
-});
-}
-}
+options:{responsive:true,maintainAspectRatio:false}
+};
+chart=new Chart(ctx,config);
+},true);
+scope.$on('$destroy',function(){
+if(chart){chart.destroy();}
 });
 }
 };

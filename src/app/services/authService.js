@@ -1,25 +1,31 @@
 (function(){
 'use strict';
 angular.module('creditCardApp')
-.service('authService',['$http','$window','$q',function($http,$window,$q){
+.service('AuthService',['$http','$window','$q',function($http,$window,$q){
 var self=this;
-self.validateToken=function(){
+self.isAuthenticated=function(){
 var token=$window.sessionStorage.getItem('authToken');
-if(!token){
-return $q.reject('No token found');
-}
-return $http.get('/api/auth/validate').then(function(response){
-return response.data;
-},function(error){
+return!!token;
+};
+self.validateToken=function(){
+var deferred=$q.defer();
+var token=$window.sessionStorage.getItem('authToken');
+if(!token){deferred.reject('No token');return deferred.promise;}
+$http.post('/api/auth/validate',{token:token}).then(function(response){
+if(response.data.valid){deferred.resolve(true);}else{deferred.reject('Invalid token');}
+},function(error){deferred.reject(error);});
+return deferred.promise;
+};
+self.login=function(credentials){
+var deferred=$q.defer();
+$http.post('/api/auth/login',credentials).then(function(response){
+$window.sessionStorage.setItem('authToken',response.data.token);
+deferred.resolve(response.data);
+},function(error){deferred.reject(error);});
+return deferred.promise;
+};
+self.logout=function(){
 $window.sessionStorage.removeItem('authToken');
-return $q.reject(error);
-});
-};
-self.getToken=function(){
-return $window.sessionStorage.getItem('authToken');
-};
-self.setToken=function(token){
-$window.sessionStorage.setItem('authToken',token);
 };
 }]);
 })();

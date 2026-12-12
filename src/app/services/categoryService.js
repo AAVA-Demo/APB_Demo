@@ -1,36 +1,38 @@
 (function(){
 'use strict';
 angular.module('creditCardApp')
-.service('categoryService',[function(){
+.service('CategoryService',[function(){
 var self=this;
-var categoryMap={
-'Food & Dining':['restaurant','cafe','food','dining'],
-'Fuel':['fuel','gas','petrol'],
-'Shopping':['shop','store','mall','amazon'],
-'Travel':['travel','flight','hotel','taxi'],
-'Entertainment':['movie','cinema','netflix','game'],
-'Utilities':['electric','water','internet','bill'],
-'Healthcare':['hospital','clinic','pharmacy','medical'],
-'Education':['school','college','university','book'],
+var categoryRules={
+'Food & Dining':['restaurant','cafe','food','dining','pizza','burger','starbucks'],
+'Fuel':['gas','fuel','petrol','diesel','shell','bp'],
+'Shopping':['shop','store','mall','retail','amazon','flipkart','walmart'],
+'Travel':['flight','hotel','travel','airline','booking','airbnb'],
+'Entertainment':['movie','cinema','entertainment','netflix','spotify','theater'],
+'Utilities':['electric','water','utility','bill','phone','internet'],
+'Healthcare':['hospital','pharmacy','health','medical','doctor','clinic'],
+'Education':['school','college','university','education','course','udemy'],
 'Miscellaneous':[]
 };
 self.assignCategories=function(transactions){
-return transactions.map(function(txn){
-var category='Miscellaneous';
-var merchant=(txn.merchantName||'').toLowerCase();
-for(var cat in categoryMap){
-var keywords=categoryMap[cat];
+var categorized=[];
+angular.forEach(transactions,function(txn){
+var cat='Miscellaneous';
+var merchant=(txn.merchantName||txn.merchant||'').toLowerCase();
+for(var category in categoryRules){
+var keywords=categoryRules[category];
 for(var i=0;i<keywords.length;i++){
 if(merchant.indexOf(keywords[i])!==-1){
-category=cat;
+cat=category;
 break;
 }
 }
-if(category!=='Miscellaneous')break;
+if(cat!=='Miscellaneous')break;
 }
-txn.category=category;
-return txn;
+txn.category=cat;
+categorized.push(txn);
 });
+return categorized;
 };
 }]);
 })();

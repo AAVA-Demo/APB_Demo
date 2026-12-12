@@ -1,28 +1,37 @@
 (function(){
 'use strict';
 angular.module('creditCardApp')
-.service('cardManagementService',['cardRepositoryFactory','profileService','$q',function(cardRepositoryFactory,profileService,$q){
+.service('CardManagementService',['CardRepositoryFactory','ProfileService','$q',function(CardRepositoryFactory,ProfileService,$q){
 var self=this;
 self.getUserCards=function(){
-return profileService.getProfile().then(function(profile){
+var deferred=$q.defer();
+ProfileService.getProfile().then(function(profile){
 var cardIds=profile.registeredCardIds||[];
-var promises=cardIds.map(function(cardId){
-return cardRepositoryFactory.getCardById(cardId);
+var promises=[];
+angular.forEach(cardIds,function(cardId){
+promises.push(CardRepositoryFactory.getCardById(cardId));
 });
-return $q.all(promises);
+$q.all(promises).then(function(cards){
+deferred.resolve(cards);
+},function(error){
+deferred.reject(error);
 });
+},function(error){
+deferred.reject(error);
+});
+return deferred.promise;
 };
-self.getCardWiseSpendAnalysis=function(){
-return self.getUserCards().then(function(cards){
-return cards.map(function(card){
-return{
+self.getCardWiseSpendAnalysis=function(cards){
+var analysis=[];
+angular.forEach(cards,function(card){
+analysis.push({
 cardId:card.cardId,
 cardNumber:card.cardNumber,
-monthlySpend:card.currentBalance||0,
-percentage:card.creditLimit>0?((card.currentBalance/card.creditLimit)*100).toFixed(2):0
-};
+totalSpend:card.currentBalance||0,
+categories:{}
 });
 });
+return analysis;
 };
 }]);
 })();

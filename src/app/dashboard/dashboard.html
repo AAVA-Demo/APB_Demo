@@ -1,14 +1,11 @@
 <div class="row">
 <div class="col-md-12">
 <h2>Credit Card Dashboard</h2>
-<div ng-if="loading" class="text-center">
-<p>Loading dashboard...</p>
+<div ng-if="loading" class="alert alert-info">Loading KPIs...</div>
+<div ng-if="error" class="alert alert-danger">{{error}}</div>
 </div>
-<div ng-if="error" class="alert alert-danger">
-{{error}}
 </div>
-<div ng-if="!loading && !error">
-<div class="row">
+<div class="row" ng-if="!loading && !error">
 <div class="col-xs-12 col-sm-6 col-md-3">
 <div class="kpi-card">
 <h3>Monthly Spend</h3>
@@ -34,11 +31,8 @@
 </div>
 </div>
 </div>
-<div class="row">
+<div class="row" ng-if="!loading && !error">
 <div class="col-md-12">
-<p class="text-muted text-right">Last updated: {{kpis.lastUpdated | date:'medium'}}</p>
-</div>
-</div>
-</div>
+<p class="text-muted">Last updated: {{kpis.lastUpdated | date:'medium'}}</p>
 </div>
 </div>
