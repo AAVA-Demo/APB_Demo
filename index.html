@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html ng-app="creditCardApp">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Credit Card Analysis Dashboard</title>
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+<link rel="stylesheet" href="src/app/styles/app.css">
+</head>
+<body>
+<nav class="navbar navbar-default">
+<div class="container-fluid">
+<div class="navbar-header">
+<a class="navbar-brand" href="#!/dashboard">Credit Card Dashboard</a>
+</div>
+<ul class="nav navbar-nav">
+<li><a href="#!/dashboard">Dashboard</a></li>
+<li><a href="#!/trends">Spend Trends</a></li>
+<li><a href="#!/analytics">Category Analytics</a></li>
+</ul>
+</div>
+</nav>
+<div class="container-fluid">
+<div ng-view></div>
+</div>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular-route.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.min.js"></script>
+<script src="src/app/app.module.js"></script>
+<script src="src/app/app.config.js"></script>
+<script src="src/app/services/api.config.js"></script>
+<script src="src/app/services/creditCardService.js"></script>
+<script src="src/app/services/kpiAggregationService.js"></script>
+<script src="src/app/services/transactionDataFactory.js"></script>
+<script src="src/app/services/trendAnalyticsService.js"></script>
+<script src="src/app/services/analyticsService.js"></script>
+<script src="src/app/services/transactionCategorizationFactory.js"></script>
+<script src="src/app/dashboard/dashboard.module.js"></script>
+<script src="src/app/dashboard/controllers/dashboardController.js"></script>
+<script src="src/app/dashboard/components/kpiCardComponent.js"></script>
+<script src="src/app/dashboard/components/creditCardListComponent.js"></script>
+<script src="src/app/trends/trends.module.js"></script>
+<script src="src/app/trends/controllers/spendTrendsController.js"></script>
+<script src="src/app/trends/directives/trendChartDirective.js"></script>
+<script src="src/app/analytics/analytics.module.js"></script>
+<script src="src/app/analytics/controllers/categorySpendingController.js"></script>
+<script src="src/app/analytics/directives/categoryChartDirective.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+(function(){
+'use strict';
+angular.module('dashboard.module').component('creditCardList',{bindings:{cards:'<'},template:'<div class="row"><div class="col-md-6" ng-repeat="card in $ctrl.cards track by card.cardId"><div class="panel panel-default"><div class="panel-heading"><strong>{{card.cardType}}</strong> - {{card.cardNumber}}</div><div class="panel-body"><p><strong>Credit Limit:</strong> {{card.creditLimit | currency}}</p><p><strong>Available Credit:</strong> {{card.availableCredit | currency}}</p><p><strong>Outstanding:</strong> {{card.outstandingAmount | currency}}</p><p><strong>Monthly Spend:</strong> {{card.monthlySpend | currency}}</p></div></div></div></div>'});
+})();

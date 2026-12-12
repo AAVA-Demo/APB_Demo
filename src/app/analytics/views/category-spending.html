@@ -1,0 +1,56 @@
+<div ng-controller="categorySpendingController as vm">
+<h1>Category-wise Spending Analytics</h1>
+<div ng-if="vm.loading" class="alert alert-info">Loading analytics...</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row">
+<div class="col-md-8">
+<div class="panel panel-default">
+<div class="panel-heading">Spending by Category</div>
+<div class="panel-body">
+<category-chart data="vm.categoryData" on-category-click="vm.onCategoryClick(category)"></category-chart>
+</div>
+</div>
+</div>
+<div class="col-md-4">
+<div class="panel panel-info">
+<div class="panel-heading">Category Details</div>
+<div class="panel-body">
+<div ng-if="!vm.selectedCategory">
+<p>Click on a category to view details</p>
+</div>
+<div ng-if="vm.selectedCategory">
+<h4>{{vm.selectedCategory.categoryName}}</h4>
+<p><strong>Total Spent:</strong> {{vm.selectedCategory.totalSpent | currency}}</p>
+<p><strong>Transactions:</strong> {{vm.selectedCategory.transactionCount}}</p>
+<p><strong>Percentage:</strong> {{vm.selectedCategory.percentage | number:2}}%</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<h3>All Categories</h3>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Total Spent</th>
+<th>Transactions</th>
+<th>Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.categoryData.categories track by cat.categoryName" ng-click="vm.onCategoryClick(cat)" style="cursor:pointer;">
+<td>{{cat.categoryName}}</td>
+<td>{{cat.totalSpent | currency}}</td>
+<td>{{cat.transactionCount}}</td>
+<td>{{cat.percentage | number:2}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>

@@ -1,0 +1,38 @@
+<div ng-controller="spendTrendsController as vm">
+<h1>Monthly Spend Trends</h1>
+<div ng-if="vm.loading" class="alert alert-info">Loading trends...</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row">
+<div class="col-md-12">
+<div class="panel panel-default">
+<div class="panel-heading">Spend Trends - Last 12 Months</div>
+<div class="panel-body">
+<trend-chart data="vm.trendData"></trend-chart>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<h3>Card-wise Comparison</h3>
+<table class="table table-striped" ng-if="vm.cardComparison">
+<thead>
+<tr>
+<th>Card</th>
+<th>Total Spend</th>
+<th>Average Monthly Spend</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="card in vm.cardComparison track by card.cardId">
+<td>{{card.cardName}}</td>
+<td>{{card.totalSpend | currency}}</td>
+<td>{{card.averageMonthlySpend | currency}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
