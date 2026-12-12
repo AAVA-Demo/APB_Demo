@@ -1,0 +1,1 @@
+angular.module('creditCardApp').service('AuthService',['$window','$q',function($window,$q){var currentUser={userId:'user123',name:'John Doe',email:'john.doe@example.com'};this.getCurrentUser=function(){var deferred=$q.defer();deferred.resolve(currentUser.userId);return deferred.promise;};}]);

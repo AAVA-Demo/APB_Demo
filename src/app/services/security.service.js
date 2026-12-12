@@ -1,0 +1,1 @@
+angular.module('creditCardApp').service('SecurityService',[function(){this.maskCardNumber=function(cardNumber){if(!cardNumber||cardNumber.length<4)return'**** **** **** ****';return cardNumber.replace(/\d(?=\d{4})/g,'*');};}]);

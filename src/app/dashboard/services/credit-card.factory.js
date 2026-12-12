@@ -1,0 +1,1 @@
+angular.module('dashboard.module').factory('CreditCardFactory',['ApiService','$q',function(ApiService,$q){return{getAllCards:function(userId){return ApiService.get('/api/creditcards',{userId:userId}).then(function(response){return response.data;});}};}]);

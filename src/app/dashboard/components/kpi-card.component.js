@@ -1,0 +1,1 @@
+angular.module('dashboard.module').component('kpiCard',{bindings:{label:'@',value:'<',icon:'@'},template:'<div class="kpi-card"><div class="kpi-icon"><span class="glyphicon" ng-class="$ctrl.icon"></span></div><div class="kpi-content"><div class="kpi-label">{{$ctrl.label}}</div><div class="kpi-value">{{$ctrl.value | currency}}</div></div></div>'});
