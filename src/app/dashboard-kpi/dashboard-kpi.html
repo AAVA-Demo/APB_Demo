@@ -1,0 +1,69 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>KPI Dashboard</h2>
+    <p class="text-muted">Real-time key performance indicators with auto-refresh</p>
+  </div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+  <p>Loading KPI dashboard...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+  {{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error">
+  <div class="row">
+    <div class="col-lg-3 col-md-6 col-sm-6">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Monthly Spend</div>
+        <div class="kpi-value">${{vm.kpiMetrics.totalMonthlySpend | number:0}}</div>
+      </div>
+    </div>
+    <div class="col-lg-3 col-md-6 col-sm-6">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Credit Limit</div>
+        <div class="kpi-value">${{vm.kpiMetrics.totalCreditLimit | number:0}}</div>
+      </div>
+    </div>
+    <div class="col-lg-3 col-md-6 col-sm-6">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Available Credit</div>
+        <div class="kpi-value">${{vm.kpiMetrics.totalAvailableCredit | number:0}}</div>
+      </div>
+    </div>
+    <div class="col-lg-3 col-md-6 col-sm-6">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Outstanding</div>
+        <div class="kpi-value">${{vm.kpiMetrics.totalOutstandingAmount | number:0}}</div>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-lg-3 col-md-6 col-sm-6">
+      <div class="kpi-card">
+        <div class="kpi-label">Credit Utilization Rate</div>
+        <div class="kpi-value">{{vm.kpiMetrics.creditUtilizationRate}}%</div>
+      </div>
+    </div>
+    <div class="col-lg-3 col-md-6 col-sm-6">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Cards</div>
+        <div class="kpi-value">{{vm.kpiMetrics.cardCount}}</div>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-12">
+      <h3>Credit Card Portfolio</h3>
+      <div ng-repeat="card in vm.cards" class="card-item">
+        <div class="row">
+          <div class="col-md-3"><strong>{{card.cardName}}</strong><br><small>{{card.cardNumber}}</small></div>
+          <div class="col-md-2">Limit<br><strong>${{card.creditLimit | number:0}}</strong></div>
+          <div class="col-md-2">Available<br><strong>${{card.availableCredit | number:0}}</strong></div>
+          <div class="col-md-2">Outstanding<br><strong>${{card.outstandingAmount | number:0}}</strong></div>
+          <div class="col-md-2">Monthly Spend<br><strong>${{card.monthlySpend | number:0}}</strong></div>
+          <div class="col-md-1"><small>Updated: {{card.lastUpdated | date:'short'}}</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

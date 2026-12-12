@@ -1,0 +1,82 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>Spending Analytics</h2>
+    <p class="text-muted">Interactive visualization of your spending patterns</p>
+  </div>
+</div>
+<div class="row">
+  <div class="col-md-12">
+    <div class="panel panel-default">
+      <div class="panel-heading"><strong>Filters</strong></div>
+      <div class="panel-body">
+        <form class="form-inline">
+          <div class="form-group">
+            <label>Card:</label>
+            <select class="form-control" ng-model="vm.filters.cardId">
+              <option value="">All Cards</option>
+              <option value="C001">****1234</option>
+              <option value="C002">****5678</option>
+              <option value="C003">****9012</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Date Range:</label>
+            <select class="form-control" ng-model="vm.filters.dateRange">
+              <option value="3">Last 3 months</option>
+              <option value="6">Last 6 months</option>
+              <option value="12">Last 12 months</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-primary" ng-click="vm.applyFilters()">Apply</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+  <p>Loading analytics...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+  {{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error">
+  <div class="row">
+    <div class="col-md-6">
+      <div class="chart-container">
+        <spending-chart data="vm.analyticsData" on-category-click="vm.onCategorySelected(category)"></spending-chart>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <h4>Category Breakdown</h4>
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Total Amount</th>
+            <th>Transactions</th>
+            <th>Percentage</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="cat in vm.analyticsData">
+            <td><span class="glyphicon" ng-class="cat.icon" ng-style="{color: cat.color}"></span> {{cat.category}}</td>
+            <td>${{cat.totalAmount | number:2}}</td>
+            <td>{{cat.transactionCount}}</td>
+            <td>{{cat.percentage}}%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="row" ng-if="vm.selectedCategoryDetails">
+    <div class="col-md-12">
+      <div class="panel panel-info">
+        <div class="panel-heading"><strong>{{vm.selectedCategoryDetails.category}} Details</strong></div>
+        <div class="panel-body">
+          <p>Total Transactions: {{vm.selectedCategoryDetails.transactions.length}}</p>
+          <p>Total Amount: ${{vm.selectedCategoryDetails.totalAmount | number:2}}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

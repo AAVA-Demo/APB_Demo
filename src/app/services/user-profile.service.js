@@ -1,14 +1,16 @@
-(function(){
-'use strict';
-angular.module('creditCardApp').factory('UserProfileService',['$http','$q','AuthenticationService',function($http,$q,AuthenticationService){
-function getUserProfile(){
-var token=AuthenticationService.getToken();
-return $http.get('/api/users/profile',{headers:{Authorization:'Bearer '+token}}).then(function(response){
-return response.data;
-},function(error){
-return $q.reject(error);
-});
-}
-return{getUserProfile:getUserProfile};
-}]);
+(function() {
+  'use strict';
+  angular.module('creditCardApp')
+    .factory('UserProfileService', ['$http', '$q', function($http, $q) {
+      var mockProfile = {userId: 'U001', name: 'John Doe', email: 'john.doe@example.com'};
+      return {
+        getUserProfile: function() {
+          var deferred = $q.defer();
+          setTimeout(function() {
+            deferred.resolve(angular.copy(mockProfile));
+          }, 150);
+          return deferred.promise;
+        }
+      };
+    }]);
 })();

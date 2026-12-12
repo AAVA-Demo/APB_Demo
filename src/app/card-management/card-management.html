@@ -1,0 +1,61 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>Credit Card Management</h2>
+    <p class="text-muted">View and manage all your credit cards</p>
+  </div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+  <p>Loading credit cards...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+  {{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error">
+  <div class="row">
+    <div class="col-md-12">
+      <div class="panel panel-default">
+        <div class="panel-heading"><strong>Portfolio Summary</strong></div>
+        <div class="panel-body">
+          <div class="row">
+            <div class="col-md-4">Total Cards: <strong>{{vm.portfolio.totalCards}}</strong></div>
+            <div class="col-md-4">Total Credit Limit: <strong>${{vm.portfolio.totalCreditLimit | number:0}}</strong></div>
+            <div class="col-md-4">Total Available: <strong>${{vm.portfolio.totalAvailableCredit | number:0}}</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-4">
+      <h4>Your Cards</h4>
+      <card-selector cards="vm.cards" selected-card="vm.selectedCard" on-select="vm.selectCard(card)"></card-selector>
+    </div>
+    <div class="col-md-8">
+      <h4>Card Details</h4>
+      <div ng-if="vm.selectedCard" class="panel panel-info">
+        <div class="panel-heading"><strong>{{vm.selectedCard.cardName}}</strong></div>
+        <div class="panel-body">
+          <div class="row">
+            <div class="col-md-6"><strong>Card Number:</strong> {{vm.selectedCard.cardNumber}}</div>
+            <div class="col-md-6"><strong>Cardholder:</strong> {{vm.selectedCard.cardholderName}}</div>
+          </div>
+          <div class="row">
+            <div class="col-md-6"><strong>Type:</strong> {{vm.selectedCard.cardType}}</div>
+            <div class="col-md-6"><strong>Issuer:</strong> {{vm.selectedCard.issuer}}</div>
+          </div>
+          <div class="row">
+            <div class="col-md-6"><strong>Credit Limit:</strong> ${{vm.selectedCard.creditLimit | number:0}}</div>
+            <div class="col-md-6"><strong>Available Credit:</strong> ${{vm.selectedCard.availableCredit | number:0}}</div>
+          </div>
+          <div class="row">
+            <div class="col-md-6"><strong>Current Balance:</strong> ${{vm.selectedCard.currentBalance | number:0}}</div>
+            <div class="col-md-6"><strong>Status:</strong> <span class="label label-success">{{vm.selectedCard.status}}</span></div>
+          </div>
+          <div class="row">
+            <div class="col-md-6"><strong>Expiry Date:</strong> {{vm.selectedCard.expiryDate | date:'MM/yyyy'}}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

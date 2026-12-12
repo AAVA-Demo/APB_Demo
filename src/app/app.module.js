@@ -1,16 +1,53 @@
-(function(){
-'use strict';
-angular.module('creditCardApp',['ngRoute']).config(['$routeProvider',function($routeProvider){
-$routeProvider
-.when('/dashboard',{templateUrl:'src/app/dashboard-kpi/dashboard-kpi.view.html',controller:'DashboardKPIController',controllerAs:'vm'})
-.when('/dashboard-unified',{templateUrl:'src/app/dashboard/dashboard.view.html',controller:'DashboardController',controllerAs:'vm'})
-.when('/cards',{templateUrl:'src/app/card-management/card-management.view.html',controller:'CardManagementController',controllerAs:'vm'})
-.when('/analytics',{templateUrl:'src/app/analytics/analytics.view.html',controller:'AnalyticsController',controllerAs:'vm'})
-.when('/category-insights',{templateUrl:'src/app/category-insights/category-insights.view.html',controller:'CategoryInsightsController',controllerAs:'vm'})
-.when('/transactions',{templateUrl:'src/app/transactions/transaction-list.view.html',controller:'TransactionListController',controllerAs:'vm'})
-.when('/transactions/:id',{templateUrl:'src/app/transactions/transaction-detail.view.html',controller:'TransactionDetailController',controllerAs:'vm'})
-.otherwise({redirectTo:'/dashboard'});
-}]).run(['AuthenticationService',function(AuthenticationService){
-AuthenticationService.validateSession();
-}]);
+(function() {
+  'use strict';
+  angular.module('creditCardApp', ['ngRoute'])
+    .config(['$routeProvider', '$locationProvider', function($routeProvider, $locationProvider) {
+      $routeProvider
+        .when('/dashboard', {
+          templateUrl: 'src/app/dashboard/dashboard.html',
+          controller: 'DashboardController',
+          controllerAs: 'vm'
+        })
+        .when('/dashboard-kpi', {
+          templateUrl: 'src/app/dashboard-kpi/dashboard-kpi.html',
+          controller: 'DashboardKPIController',
+          controllerAs: 'vm'
+        })
+        .when('/cards', {
+          templateUrl: 'src/app/card-management/card-management.html',
+          controller: 'CardManagementController',
+          controllerAs: 'vm'
+        })
+        .when('/transactions', {
+          templateUrl: 'src/app/transactions/transaction-list.html',
+          controller: 'TransactionListController',
+          controllerAs: 'vm'
+        })
+        .when('/transactions/:transactionId', {
+          templateUrl: 'src/app/transactions/transaction-detail.html',
+          controller: 'TransactionDetailController',
+          controllerAs: 'vm'
+        })
+        .when('/analytics', {
+          templateUrl: 'src/app/analytics/analytics.html',
+          controller: 'AnalyticsController',
+          controllerAs: 'vm'
+        })
+        .when('/category-insights', {
+          templateUrl: 'src/app/category-insights/category-insights.html',
+          controller: 'CategoryInsightsController',
+          controllerAs: 'vm'
+        })
+        .otherwise({
+          redirectTo: '/dashboard'
+        });
+    }])
+    .run(['$rootScope', '$location', 'AuthService', function($rootScope, $location, AuthService) {
+      $rootScope.$on('$routeChangeStart', function(event, next, current) {
+        if (!AuthService.isAuthenticated()) {
+          console.log('User not authenticated, mock session created');
+          AuthService.mockLogin();
+        }
+      });
+    }]);
 })();

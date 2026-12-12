@@ -1,0 +1,86 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>Category Insights</h2>
+    <p class="text-muted">Detailed spending analysis across nine categories</p>
+  </div>
+</div>
+<div class="row">
+  <div class="col-md-12">
+    <div class="panel panel-default">
+      <div class="panel-heading"><strong>Filters</strong></div>
+      <div class="panel-body">
+        <form class="form-inline">
+          <div class="form-group">
+            <label>Card:</label>
+            <select class="form-control" ng-model="vm.filters.cardId">
+              <option value="">All Cards</option>
+              <option value="C001">****1234</option>
+              <option value="C002">****5678</option>
+              <option value="C003">****9012</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-primary" ng-click="vm.applyFilters()">Apply</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+  <p>Loading category insights...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+  {{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error">
+  <div class="row">
+    <div class="col-md-6">
+      <div class="chart-container">
+        <category-chart data="vm.categoryInsights" on-drill-down="vm.onCategoryDrillDown(category)"></category-chart>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <h4>Category Summary</h4>
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Total Spend</th>
+            <th>Transactions</th>
+            <th>% of Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="insight in vm.categoryInsights" style="cursor: pointer;" ng-click="vm.onCategoryDrillDown(insight.category)">
+            <td><span class="glyphicon" ng-class="insight.icon" ng-style="{color: insight.color}"></span> {{insight.category}}</td>
+            <td>${{insight.totalSpend | number:2}}</td>
+            <td>{{insight.transactionCount}}</td>
+            <td>{{insight.percentageOfTotal}}%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="row" ng-if="vm.selectedCategoryDetails">
+    <div class="col-md-12">
+      <div class="panel panel-success">
+        <div class="panel-heading"><strong>{{vm.selectedCategoryDetails.category}} - Detailed Analysis</strong></div>
+        <div class="panel-body">
+          <p>Total Spend: ${{vm.selectedCategoryDetails.totalSpend | number:2}}</p>
+          <p>Total Transactions: {{vm.selectedCategoryDetails.transactions.length}}</p>
+          <h5>Monthly Trend</h5>
+          <table class="table table-sm">
+            <thead>
+              <tr><th>Month</th><th>Amount</th></tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="trend in vm.selectedCategoryDetails.monthlyTrend">
+                <td>{{trend.month}}</td>
+                <td>${{trend.amount | number:2}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

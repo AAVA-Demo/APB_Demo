@@ -1,0 +1,58 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>Transaction Details</h2>
+    <button class="btn btn-default" ng-click="vm.goBack()">Back to Transactions</button>
+  </div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+  <p>Loading transaction details...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+  {{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error && vm.transactionDetail">
+  <div class="row">
+    <div class="col-md-8 col-md-offset-2">
+      <div class="panel panel-primary">
+        <div class="panel-heading">
+          <h3 class="panel-title">Transaction {{vm.transactionDetail.transactionId}}</h3>
+        </div>
+        <div class="panel-body">
+          <div class="row">
+            <div class="col-md-6"><strong>Merchant Name:</strong></div>
+            <div class="col-md-6">{{vm.transactionDetail.merchantName}}</div>
+          </div>
+          <div class="row">
+            <div class="col-md-6"><strong>Transaction Date:</strong></div>
+            <div class="col-md-6">{{vm.transactionDetail.date | date:'MM/dd/yyyy HH:mm:ss'}}</div>
+          </div>
+          <div class="row">
+            <div class="col-md-6"><strong>Amount:</strong></div>
+            <div class="col-md-6">${{vm.transactionDetail.amount | number:2}} {{vm.transactionDetail.currency}}</div>
+          </div>
+          <div class="row">
+            <div class="col-md-6"><strong>Category:</strong></div>
+            <div class="col-md-6">
+              <span class="label label-info" ng-style="{backgroundColor: vm.transactionDetail.categoryColor}">
+                <span class="glyphicon" ng-class="vm.transactionDetail.categoryIcon"></span>
+                {{vm.transactionDetail.category}}
+              </span>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-6"><strong>Card Used:</strong></div>
+            <div class="col-md-6">{{vm.transactionDetail.cardId}}</div>
+          </div>
+          <div class="row">
+            <div class="col-md-6"><strong>Description:</strong></div>
+            <div class="col-md-6">{{vm.transactionDetail.description}}</div>
+          </div>
+          <div class="row">
+            <div class="col-md-6"><strong>Transaction Status:</strong></div>
+            <div class="col-md-6"><span class="label label-success">{{vm.transactionDetail.status}}</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

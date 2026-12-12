@@ -1,30 +1,30 @@
-(function(){
-'use strict';
-angular.module('creditCardApp').factory('AuthenticationService',['$http','$window','$q',function($http,$window,$q){
-var token=null;
-function validateSession(){
-var storedToken=$window.sessionStorage.getItem('authToken');
-if(storedToken){
-token=storedToken;
-return $q.resolve(token);
-}
-return $http.get('/api/auth/validate').then(function(response){
-token=response.data.token;
-$window.sessionStorage.setItem('authToken',token);
-return token;
-},function(error){
-$window.location.href='/login';
-return $q.reject(error);
-});
-}
-function getToken(){
-return token||$window.sessionStorage.getItem('authToken');
-}
-function logout(){
-$window.sessionStorage.removeItem('authToken');
-token=null;
-$window.location.href='/login';
-}
-return{validateSession:validateSession,getToken:getToken,logout:logout};
-}]);
+(function() {
+  'use strict';
+  angular.module('creditCardApp')
+    .factory('AuthService', ['$window', '$q', function($window, $q) {
+      var token = null;
+      return {
+        validateSession: function() {
+          var deferred = $q.defer();
+          if (token || $window.sessionStorage.getItem('authToken')) {
+            token = token || $window.sessionStorage.getItem('authToken');
+            deferred.resolve(token);
+          } else {
+            deferred.reject('No valid session');
+          }
+          return deferred.promise;
+        },
+        getToken: function() {
+          return token || $window.sessionStorage.getItem('authToken');
+        },
+        isAuthenticated: function() {
+          return !!(token || $window.sessionStorage.getItem('authToken'));
+        },
+        mockLogin: function() {
+          token = 'mock-jwt-token-' + Date.now();
+          $window.sessionStorage.setItem('authToken', token);
+          return token;
+        }
+      };
+    }]);
 })();

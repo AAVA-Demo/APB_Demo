@@ -1,32 +1,40 @@
-(function(){
-'use strict';
-angular.module('creditCardApp').factory('AnalyticsEngine',[function(){
-function aggregateByCategory(transactions){
-var categoryMap={};
-transactions.forEach(function(txn){
-var cat=txn.category||'Miscellaneous';
-if(!categoryMap[cat]){
-categoryMap[cat]={category:cat,totalSpend:0,transactionCount:0,monthlyTrend:[]};
-}
-categoryMap[cat].totalSpend+=txn.amount;
-categoryMap[cat].transactionCount++;
-});
-var insights=Object.keys(categoryMap).map(function(key){return categoryMap[key];});
-var total=insights.reduce(function(sum,item){return sum+item.totalSpend;},0);
-insights.forEach(function(item){
-item.percentageOfTotal=total>0?((item.totalSpend/total)*100).toFixed(2):0;
-});
-return insights;
-}
-function calculateCategoryTotals(data){
-return aggregateByCategory(data);
-}
-function filterByCategory(category,transactions){
-return transactions.filter(function(txn){return txn.category===category;});
-}
-function filterByCard(cardId,transactions){
-return transactions.filter(function(txn){return txn.cardId===cardId;});
-}
-return{aggregateByCategory:aggregateByCategory,calculateCategoryTotals:calculateCategoryTotals,filterByCategory:filterByCategory,filterByCard:filterByCard};
-}]);
+(function() {
+  'use strict';
+  angular.module('creditCardApp')
+    .factory('AnalyticsEngine', [function() {
+      return {
+        aggregateByCategory: function(transactions) {
+          var categoryMap = {};
+          transactions.forEach(function(t) {
+            if (!categoryMap[t.category]) {
+              categoryMap[t.category] = {category: t.category, totalSpend: 0, transactionCount: 0, monthlyTrend: []};
+            }
+            categoryMap[t.category].totalSpend += t.amount;
+            categoryMap[t.category].transactionCount++;
+          });
+          var total = Object.keys(categoryMap).reduce(function(sum, key) {
+            return sum + categoryMap[key].totalSpend;
+          }, 0);
+          return Object.keys(categoryMap).map(function(key) {
+            var cat = categoryMap[key];
+            cat.percentageOfTotal = total > 0 ? (cat.totalSpend / total * 100).toFixed(2) : 0;
+            return cat;
+          });
+        },
+        filterByCategory: function(transactions, category) {
+          return transactions.filter(function(t) { return t.category === category; });
+        },
+        calculateMonthlyTrends: function(transactions) {
+          var monthMap = {};
+          transactions.forEach(function(t) {
+            var monthKey = t.date.getFullYear() + '-' + (t.date.getMonth() + 1);
+            if (!monthMap[monthKey]) {
+              monthMap[monthKey] = {month: monthKey, amount: 0};
+            }
+            monthMap[monthKey].amount += t.amount;
+          });
+          return Object.keys(monthMap).map(function(key) { return monthMap[key]; });
+        }
+      };
+    }]);
 })();
