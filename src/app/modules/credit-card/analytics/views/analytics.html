@@ -1,0 +1,44 @@
+<div class="analytics-container">
+<h2>Transaction Analytics & Spending Insights</h2>
+<div ng-if="vm.isLoading" class="text-center"><i class="fa fa-spinner fa-spin fa-3x"></i><p>Loading analytics...</p></div>
+<div ng-if="!vm.isLoading">
+<div class="row">
+<div class="col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading"><h4>Category-Wise Spending</h4></div>
+<div class="panel-body">
+<cc-spending-chart data="vm.categorySpending" chart-type="pie"></cc-spending-chart>
+<table class="table table-striped">
+<thead><tr><th>Category</th><th>Amount</th><th>Transactions</th><th>%</th></tr></thead>
+<tbody>
+<tr ng-repeat="cat in vm.categorySpending">
+<td>{{cat.category}}</td>
+<td>{{cat.totalAmount | currency:"$":0}}</td>
+<td>{{cat.transactionCount}}</td>
+<td>{{cat.percentage}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading"><h4>Monthly Spend Trends</h4></div>
+<div class="panel-body">
+<cc-spending-chart data="vm.monthlyTrends" chart-type="line"></cc-spending-chart>
+<table class="table table-striped">
+<thead><tr><th>Month</th><th>Total Spend</th></tr></thead>
+<tbody>
+<tr ng-repeat="trend in vm.monthlyTrends">
+<td>{{trend.month}}</td>
+<td>{{trend.totalSpend | currency:"$":0}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

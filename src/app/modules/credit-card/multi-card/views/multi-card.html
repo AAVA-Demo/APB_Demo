@@ -1,0 +1,26 @@
+<div class="multi-card-container">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.isLoading" class="text-center"><i class="fa fa-spinner fa-spin fa-3x"></i><p>Loading cards...</p></div>
+<div ng-if="!vm.isLoading">
+<div class="portfolio-summary">
+<h4>Portfolio Summary</h4>
+<div class="row">
+<div class="col-md-4"><strong>Total Credit Limit:</strong> {{vm.totalCreditLimit | currency:"$":0}}</div>
+<div class="col-md-4"><strong>Total Available:</strong> {{vm.totalAvailableCredit | currency:"$":0}}</div>
+<div class="col-md-4"><strong>Total Outstanding:</strong> {{vm.totalOutstanding | currency:"$":0}}</div>
+</div>
+</div>
+<cc-card-list cards="vm.cards" on-select="vm.selectCard(cardId)"></cc-card-list>
+<div ng-if="vm.selectedCard" class="card-analytics-panel">
+<h3>Card Analytics: {{vm.selectedCard.cardNumber}}</h3>
+<div ng-if="vm.cardAnalytics">
+<p><strong>Total Spend:</strong> {{vm.cardAnalytics.totalSpend | currency:"$":0}}</p>
+<p><strong>Usage:</strong> {{vm.cardAnalytics.usagePercentage}}%</p>
+<h4>Category Breakdown</h4>
+<ul>
+<li ng-repeat="cat in vm.cardAnalytics.categoryBreakdown">{{cat.category}}: {{cat.amount | currency:"$":0}}</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
