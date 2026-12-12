@@ -1,0 +1,22 @@
+<div ng-if="vm.loading" class="text-center"><h3>Loading card details...</h3></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error">
+<a href="#!/cards" class="btn btn-default">Back to Cards</a>
+<card-detail-directive card="vm.card" monthly-spend="vm.monthlySpend"></card-detail-directive>
+<div class="panel panel-default">
+<div class="panel-heading"><h4>Transaction History</h4></div>
+<div class="panel-body">
+<table class="table table-striped">
+<thead><tr><th>Date</th><th>Merchant</th><th>Category</th><th>Amount</th></tr></thead>
+<tbody>
+<tr ng-repeat="txn in vm.transactions|orderBy:'-transactionDate'">
+<td>{{txn.transactionDate|date:'short'}}</td>
+<td>{{txn.merchant}}</td>
+<td>{{txn.category}}</td>
+<td>{{txn.amount|currency}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>

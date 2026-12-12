@@ -1,0 +1,11 @@
+<div ng-if="vm.loading" class="text-center"><h3>Loading cards...</h3></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error">
+<h2>My Credit Cards</h2>
+<card-list-directive cards="vm.getPageCards()" on-card-click="vm.viewCardDetails(cardId)"></card-list-directive>
+<div class="text-center" ng-if="vm.cards.length>vm.pageSize">
+<button class="btn btn-default" ng-click="vm.prevPage()" ng-disabled="vm.currentPage===0">Previous</button>
+<span style="margin:0 15px;">Page {{vm.currentPage+1}}</span>
+<button class="btn btn-default" ng-click="vm.nextPage()" ng-disabled="(vm.currentPage+1)*vm.pageSize>=vm.cards.length">Next</button>
+</div>
+</div>
