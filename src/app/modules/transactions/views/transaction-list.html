@@ -1,0 +1,74 @@
+<div class="transaction-list-container">
+<div class="alert alert-danger" ng-if="vm.errorMessage">{{vm.errorMessage}}</div>
+<div class="loading-spinner" ng-show="vm.isLoading"><i class="glyphicon glyphicon-refresh spinning"></i> Loading...</div>
+<div ng-hide="vm.isLoading">
+<h2>Transaction Management</h2>
+<div class="filter-panel panel panel-default">
+<div class="panel-heading">Search & Filter</div>
+<div class="panel-body">
+<div class="row">
+<div class="col-md-4">
+<label>Search</label>
+<input type="text" class="form-control" ng-model="vm.filterCriteria.searchText" placeholder="Search by description, merchant, or ID">
+</div>
+<div class="col-md-3">
+<label>Status</label>
+<select class="form-control" ng-model="vm.filterCriteria.status">
+<option value="">All</option>
+<option value="posted">Posted</option>
+<option value="pending">Pending</option>
+</select>
+</div>
+<div class="col-md-3">
+<label>Category</label>
+<select class="form-control" ng-model="vm.filterCriteria.categories" multiple>
+<option ng-repeat="cat in vm.availableCategories" value="{{cat}}">{{cat}}</option>
+</select>
+</div>
+<div class="col-md-2">
+<label>&nbsp;</label>
+<button class="btn btn-default btn-block" ng-click="vm.clearFilters()">Clear Filters</button>
+</div>
+</div>
+</div>
+</div>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+<thead>
+<tr>
+<th>Transaction ID</th>
+<th>Date</th>
+<th>Card</th>
+<th>Merchant</th>
+<th>Category</th>
+<th>Amount</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="txn in vm.filteredTransactions">
+<td>{{txn.transactionId}}</td>
+<td>{{txn.date | transactionDate}}</td>
+<td>{{txn.cardName}}</td>
+<td>{{txn.merchantName}}</td>
+<td>{{txn.category}}</td>
+<td>{{txn.amount | transactionCurrency:txn.currency}}</td>
+<td><span class="label" ng-class="{'label-success': txn.status === 'posted', 'label-warning': txn.status === 'pending'}">{{txn.status | transactionStatus}}</span></td>
+<td><button class="btn btn-sm btn-primary" ng-click="vm.viewTransactionDetail(txn.transactionId)">View</button></td>
+</tr>
+<tr ng-if="vm.filteredTransactions.length === 0">
+<td colspan="8" class="text-center">No transactions found</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="pagination-controls" ng-if="vm.pagination.totalPages > 1">
+<ul class="pagination">
+<li ng-class="{disabled: vm.pagination.currentPage === 1}"><a ng-click="vm.changePage(vm.pagination.currentPage - 1)">&laquo;</a></li>
+<li ng-repeat="page in [] | range:vm.pagination.totalPages" ng-class="{active: page === vm.pagination.currentPage}"><a ng-click="vm.changePage(page)">{{page}}</a></li>
+<li ng-class="{disabled: vm.pagination.currentPage === vm.pagination.totalPages}"><a ng-click="vm.changePage(vm.pagination.currentPage + 1)">&raquo;</a></li>
+</ul>
+</div>
+</div>
+</div>

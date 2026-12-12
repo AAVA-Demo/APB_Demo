@@ -1,0 +1,32 @@
+<div class="transaction-detail-container">
+<div class="alert alert-danger" ng-if="vm.errorMessage">{{vm.errorMessage}}</div>
+<div class="loading-spinner" ng-show="vm.isLoading"><i class="glyphicon glyphicon-refresh spinning"></i> Loading...</div>
+<div ng-hide="vm.isLoading" ng-if="vm.transaction">
+<h2>Transaction Details</h2>
+<button class="btn btn-default" ng-click="vm.goBack()"><i class="glyphicon glyphicon-arrow-left"></i> Back to List</button>
+<div class="panel panel-default" style="margin-top: 20px;">
+<div class="panel-heading"><strong>Transaction ID:</strong> {{vm.transaction.transactionId}}</div>
+<div class="panel-body">
+<div class="row">
+<div class="col-md-6">
+<dl class="dl-horizontal">
+<dt>Card Name:</dt><dd>{{vm.transaction.cardName}}</dd>
+<dt>Card ID:</dt><dd>{{vm.transaction.cardId}}</dd>
+<dt>Merchant:</dt><dd>{{vm.transaction.merchantName}}</dd>
+<dt>Description:</dt><dd>{{vm.transaction.description}}</dd>
+<dt>Category:</dt><dd>{{vm.transaction.category}}</dd>
+</dl>
+</div>
+<div class="col-md-6">
+<dl class="dl-horizontal">
+<dt>Amount:</dt><dd>{{vm.transaction.amount | transactionCurrency:vm.transaction.currency}}</dd>
+<dt>Date:</dt><dd>{{vm.transaction.date | transactionDate}}</dd>
+<dt>Status:</dt><dd><span class="label" ng-class="{'label-success': vm.transaction.status === 'posted', 'label-warning': vm.transaction.status === 'pending'}">{{vm.transaction.status | transactionStatus}}</span></dd>
+<dt>Type:</dt><dd>{{vm.transaction.transactionType}}</dd>
+</dl>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
