@@ -1,0 +1,19 @@
+<div class="card-management-view">
+<h2>My Credit Cards</h2>
+<div class="row" ng-if="isLoading">
+<div class="col-md-12 text-center">
+<p>Loading cards...</p>
+</div>
+</div>
+<div class="row" ng-if="!isLoading">
+<div class="col-md-12">
+<card-manager cards="cards" on-select="selectCard(cardId)"></card-manager>
+</div>
+</div>
+<div class="row" ng-if="selectedCard">
+<div class="col-md-12">
+<h3>Card Details</h3>
+<card-details card="selectedCard" analysis="spendAnalysis"></card-details>
+</div>
+</div>
+</div>

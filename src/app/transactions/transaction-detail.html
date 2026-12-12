@@ -1,0 +1,33 @@
+<div class="transaction-detail-view">
+<h2>Transaction Details</h2>
+<div ng-if="transaction">
+<div class="kpi-card">
+<div class="row">
+<div class="col-md-6">
+<h4>Transaction Information</h4>
+<p><strong>Transaction ID:</strong> {{transaction.transactionId}}</p>
+<p><strong>Merchant:</strong> {{transaction.merchantName}}</p>
+<p><strong>Category:</strong> <span class="category-badge" style="background:#27ae60;color:#fff">{{transaction.category}}</span></p>
+<p><strong>Amount:</strong> {{transaction.amount|currency}}</p>
+<p><strong>Date:</strong> {{transaction.transactionDate|date:'medium'}}</p>
+<p><strong>Status:</strong> {{transaction.status}}</p>
+</div>
+<div class="col-md-6">
+<h4>Card Information</h4>
+<p><strong>Card:</strong> ****{{transaction.cardLastFour}}</p>
+<p><strong>Card ID:</strong> {{transaction.cardId}}</p>
+<p><strong>Currency:</strong> {{transaction.currency}}</p>
+<p><strong>Description:</strong> {{transaction.description}}</p>
+</div>
+</div>
+</div>
+<div class="row" style="margin-top:20px">
+<div class="col-md-12">
+<a href="#!/transactions" class="btn btn-primary">Back to Transactions</a>
+</div>
+</div>
+</div>
+<div ng-if="!transaction" class="text-center">
+<p>Transaction not found</p>
+</div>
+</div>

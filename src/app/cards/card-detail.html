@@ -1,0 +1,40 @@
+<div class="card-detail-view">
+<div ng-if="selectedCard">
+<h2>{{selectedCard.cardName}} ****{{selectedCard.lastFour}}</h2>
+<div class="row">
+<div class="col-md-6">
+<div class="kpi-card">
+<h4>Card Information</h4>
+<p><strong>Card Type:</strong> {{selectedCard.cardType}}</p>
+<p><strong>Issuer:</strong> {{selectedCard.issuer}}</p>
+<p><strong>Card Holder:</strong> {{selectedCard.cardHolderName}}</p>
+<p><strong>Expiry Date:</strong> {{selectedCard.expiryDate|date:'MM/yyyy'}}</p>
+<p><strong>Status:</strong> <span ng-class="{'text-success':selectedCard.isActive,'text-danger':!selectedCard.isActive}">{{selectedCard.isActive?'Active':'Inactive'}}</span></p>
+</div>
+</div>
+<div class="col-md-6">
+<div class="kpi-card">
+<h4>Financial Summary</h4>
+<p><strong>Credit Limit:</strong> {{selectedCard.creditLimit|currency}}</p>
+<p><strong>Available Credit:</strong> {{selectedCard.availableCredit|currency}}</p>
+<p><strong>Outstanding Balance:</strong> {{selectedCard.outstandingBalance|currency}}</p>
+<p><strong>Utilization:</strong> {{spendAnalysis.utilizationPercentage|number:1}}%</p>
+</div>
+</div>
+</div>
+<div class="row" ng-if="spendAnalysis">
+<div class="col-md-12">
+<div class="chart-container">
+<h4>Spending by Category</h4>
+<div ng-repeat="cat in spendAnalysis.categoryBreakdown">
+<span class="category-badge" style="background:#3498db;color:#fff">{{cat.category}}</span>
+<span>{{cat.amount|currency}}</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="!selectedCard" class="text-center">
+<p>Card not found</p>
+</div>
+</div>

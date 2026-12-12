@@ -1,0 +1,18 @@
+<div class="transaction-list-view">
+<h2>Transaction History</h2>
+<div class="row" ng-if="isLoading">
+<div class="col-md-12 text-center">
+<p>Loading transactions...</p>
+</div>
+</div>
+<div class="row" ng-if="!isLoading">
+<div class="col-md-12">
+<transaction-list transactions="transactions" on-select="viewTransaction(transactionId)"></transaction-list>
+</div>
+</div>
+<div class="pagination-controls" ng-if="pagination.totalPages>1">
+<button class="btn btn-default" ng-click="previousPage()" ng-disabled="pagination.currentPage===1">Previous</button>
+<span style="margin:0 15px">Page {{pagination.currentPage}} of {{pagination.totalPages}}</span>
+<button class="btn btn-default" ng-click="nextPage()" ng-disabled="pagination.currentPage===pagination.totalPages">Next</button>
+</div>
+</div>

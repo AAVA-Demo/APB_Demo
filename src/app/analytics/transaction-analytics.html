@@ -1,0 +1,27 @@
+<div class="transaction-analytics-view">
+<h2>Transaction Analytics & Insights</h2>
+<div class="row" ng-if="isLoading">
+<div class="col-md-12 text-center">
+<p>Loading insights...</p>
+</div>
+</div>
+<div class="row" ng-if="!isLoading">
+<div class="col-md-8">
+<div class="chart-container">
+<h4>Spending by Category</h4>
+<spending-insights data="insights"></spending-insights>
+</div>
+</div>
+<div class="col-md-4">
+<category-breakdown categories="insights.categories"></category-breakdown>
+</div>
+</div>
+<div class="row" ng-if="selectedCategoryTrend">
+<div class="col-md-12">
+<div class="chart-container">
+<h4>Monthly Trend for {{selectedCategory}}</h4>
+<canvas id="trendCanvas" width="400" height="200"></canvas>
+</div>
+</div>
+</div>
+</div>

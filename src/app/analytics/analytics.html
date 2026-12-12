@@ -1,0 +1,42 @@
+<div class="analytics-view">
+<h2>Spending Analytics</h2>
+<div class="row">
+<div class="col-md-12">
+<div class="form-inline" style="margin-bottom:20px">
+<label>Filter by Date Range:</label>
+<input type="date" class="form-control" ng-model="filter.startDate">
+<span style="margin:0 10px">to</span>
+<input type="date" class="form-control" ng-model="filter.endDate">
+<button class="btn btn-primary" ng-click="applyFilter()">Apply</button>
+</div>
+</div>
+</div>
+<div class="row" ng-if="isLoading">
+<div class="col-md-12 text-center">
+<p>Loading analytics...</p>
+</div>
+</div>
+<div class="row" ng-if="!isLoading">
+<div class="col-md-6">
+<div class="chart-container">
+<h4>Category-wise Spending</h4>
+<category-chart data="categoryData"></category-chart>
+</div>
+</div>
+<div class="col-md-6">
+<div class="chart-container">
+<h4>Monthly Spend Trends</h4>
+<trend-chart data="trendData"></trend-chart>
+</div>
+</div>
+</div>
+<div class="row" ng-if="patterns">
+<div class="col-md-12">
+<div class="kpi-card">
+<h4>Spending Patterns</h4>
+<p><strong>Highest Spend Category:</strong> {{patterns.topCategory}}</p>
+<p><strong>Recurring Expenses:</strong> {{patterns.recurringCount}} transactions</p>
+</div>
+</div>
+</div>
+</div>

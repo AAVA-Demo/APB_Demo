@@ -1,0 +1,6 @@
+(function(){'use strict';angular.module('creditCardApp').directive('spendingInsights',[function(){return{restrict:'E',scope:{data:'='},template:'<div class="spending-insights">'+
+'<div ng-if="data.categories.length>0">'+
+'<canvas id="categoryPieChart" width="400" height="400"></canvas>'+
+'</div>'+
+'<div ng-if="data.categories.length===0" class="text-center"><p>No spending data available</p></div>'+
+'</div>',link:function(scope,element){scope.$watch('data',function(newData){if(newData&&newData.categories&&newData.categories.length>0){const ctx=element.find('#categoryPieChart')[0];if(!ctx)return;const labels=newData.categories.map(function(c){return c.categoryName;});const amounts=newData.categories.map(function(c){return c.totalAmount;});const colors=['#e74c3c','#3498db','#2ecc71','#f39c12','#9b59b6','#1abc9c','#34495e','#e67e22','#95a5a6'];new Chart(ctx,{type:'pie',data:{labels:labels,datasets:[{data:amounts,backgroundColor:colors}]},options:{responsive:true,legend:{position:'bottom'}}});}});}};} ]);})();
