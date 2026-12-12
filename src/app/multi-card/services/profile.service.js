@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp.multiCard').service('ProfileService',['$http','$q',function($http,$q){const self=this;self.getUserProfile=function(){return $http.get('/api/user/profile').then(function(response){return response.data;}).catch(function(error){return $q.reject(error);});};}]);})();

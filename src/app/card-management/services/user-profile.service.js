@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp.cardManagement').service('UserProfileService',['$http','$q',function($http,$q){const self=this;self.getUserCards=function(){return $http.get('/api/user/cards').then(function(response){return response.data.cardIds||[];}).catch(function(error){return $q.reject(error);});};}]);})();

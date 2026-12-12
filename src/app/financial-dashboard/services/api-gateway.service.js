@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp.financialDashboard').service('ApiGatewayService',['$http','$q',function($http,$q){const self=this;self.getCreditCardData=function(){return $http.get('/api/cards/summary').then(function(response){return response.data;}).catch(function(error){return $q.reject(error);});};}]);})();
