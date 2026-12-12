@@ -1,0 +1,86 @@
+<div>
+  <div class="row">
+    <div class="col-md-12">
+      <h2>Spending Analytics
+        <button class="btn btn-sm btn-primary pull-right" ng-click="vm.refreshAnalytics()" ng-disabled="vm.isLoading">
+          <span class="glyphicon glyphicon-refresh" ng-class="{'glyphicon-refresh-animate': vm.isLoading}"></span> Refresh
+        </button>
+      </h2>
+      <hr>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-12">
+      <div class="filter-panel">
+        <form class="form-inline">
+          <div class="form-group" style="margin-right: 20px;">
+            <label for="cardFilter" style="margin-right: 10px;">Card:</label>
+            <select id="cardFilter" class="form-control" ng-model="vm.selectedCard" ng-change="vm.onFilterChange()">
+              <option value="all">All Cards</option>
+              <option ng-repeat="card in vm.cards" value="{{card.cardId}}">{{card.cardNumber}} - {{card.bankName}}</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="periodFilter" style="margin-right: 10px;">Period:</label>
+            <select id="periodFilter" class="form-control" ng-model="vm.selectedPeriod" ng-change="vm.onFilterChange()">
+              <option ng-repeat="period in vm.periodOptions" value="{{period.value}}">{{period.label}}</option>
+            </select>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div ng-if="vm.errorMessage" class="row">
+    <div class="col-md-12">
+      <div class="alert alert-danger error-alert">
+        <strong>Error:</strong> {{vm.errorMessage}}
+      </div>
+    </div>
+  </div>
+  <div ng-if="vm.isLoading" class="loading-spinner">
+    <span class="glyphicon glyphicon-refresh glyphicon-refresh-animate" style="font-size: 48px;"></span>
+    <p>Loading analytics...</p>
+  </div>
+  <div ng-if="!vm.isLoading && vm.categorySpends.length > 0">
+    <div class="row">
+      <div class="col-md-6">
+        <spending-chart chart-data="vm.categorySpends" chart-type="doughnut" chart-title="Category-Wise Spending Distribution"></spending-chart>
+      </div>
+      <div class="col-md-6">
+        <div class="chart-container">
+          <h4>Category Breakdown</h4>
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th class="text-right">Amount</th>
+                <th class="text-right">Transactions</th>
+                <th class="text-right">%</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="cat in vm.categorySpends">
+                <td>{{cat.category}}</td>
+                <td class="text-right">${{cat.totalSpend | number:2}}</td>
+                <td class="text-right">{{cat.transactionCount}}</td>
+                <td class="text-right">{{cat.percentage}}%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <spending-chart chart-data="vm.monthlyTrends" chart-type="line" chart-title="Monthly Spending Trends"></spending-chart>
+      </div>
+    </div>
+  </div>
+  <div ng-if="!vm.isLoading && vm.categorySpends.length === 0" class="row">
+    <div class="col-md-12">
+      <div class="alert alert-info">
+        No transaction data available for the selected filters.
+      </div>
+    </div>
+  </div>
+</div>

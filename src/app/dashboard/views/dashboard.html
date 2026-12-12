@@ -1,0 +1,65 @@
+<div>
+  <div class="row">
+    <div class="col-md-12">
+      <h2>Financial Dashboard
+        <button class="btn btn-sm btn-primary pull-right" ng-click="vm.refreshKpis()" ng-disabled="vm.isLoading">
+          <span class="glyphicon glyphicon-refresh" ng-class="{'glyphicon-refresh-animate': vm.isLoading}"></span> Refresh
+        </button>
+        <button class="btn btn-sm" ng-class="vm.autoRefreshEnabled ? 'btn-success' : 'btn-default'" ng-click="vm.toggleAutoRefresh()" style="margin-right: 10px;" class="pull-right">
+          <span class="glyphicon glyphicon-time"></span> Auto-Refresh: {{vm.autoRefreshEnabled ? 'ON' : 'OFF'}}
+        </button>
+      </h2>
+      <hr>
+    </div>
+  </div>
+  <div ng-if="vm.errorMessage" class="row">
+    <div class="col-md-12">
+      <div class="alert alert-danger error-alert">
+        <strong>Error:</strong> {{vm.errorMessage}}
+      </div>
+    </div>
+  </div>
+  <div ng-if="vm.isLoading && !vm.kpis" class="loading-spinner">
+    <span class="glyphicon glyphicon-refresh glyphicon-refresh-animate" style="font-size: 48px;"></span>
+    <p>Loading dashboard...</p>
+  </div>
+  <div ng-if="vm.kpis">
+    <div class="row">
+      <div class="col-md-3">
+        <div class="kpi-card">
+          <div class="kpi-value">${{vm.kpis.monthlySpend | number:2}}</div>
+          <div class="kpi-label">Monthly Spend</div>
+          <small class="text-muted">Current month total</small>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="kpi-card">
+          <div class="kpi-value">${{vm.kpis.totalCreditLimit | number:0}}</div>
+          <div class="kpi-label">Total Credit Limit</div>
+          <small class="text-muted">Across all cards</small>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="kpi-card">
+          <div class="kpi-value" ng-class="vm.kpis.availableCredit < 5000 ? 'text-danger' : 'text-success'">${{vm.kpis.availableCredit | number:0}}</div>
+          <div class="kpi-label">Available Credit</div>
+          <small class="text-muted">Ready to use</small>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="kpi-card">
+          <div class="kpi-value" ng-class="vm.kpis.outstandingAmount > 10000 ? 'text-warning' : ''">${{vm.kpis.outstandingAmount | number:0}}</div>
+          <div class="kpi-label">Outstanding Amount</div>
+          <small class="text-muted">Total balance due</small>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <div class="kpi-card">
+          <small class="text-muted">Last updated: {{vm.kpis.lastUpdated | date:'medium'}}</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
