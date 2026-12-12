@@ -1,0 +1,46 @@
+<div class="analytics-container">
+<h2>Transaction Analytics</h2>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading analytics...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading&&!vm.error" class="row">
+<div class="col-xs-12 col-md-6">
+<div class="chart-container">
+<h3>Category-Wise Spending</h3>
+<chart-canvas chart-data="vm.chartDataCategory" chart-type="pie"></chart-canvas>
+</div>
+</div>
+<div class="col-xs-12 col-md-6">
+<div class="chart-container">
+<h3>Monthly Spend Trends</h3>
+<chart-canvas chart-data="vm.chartDataMonthly" chart-type="line"></chart-canvas>
+</div>
+</div>
+</div>
+<div ng-if="!vm.loading&&!vm.error" class="row">
+<div class="col-xs-12">
+<h3>Spending Breakdown</h3>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Total Spend</th>
+<th>Transactions</th>
+<th>Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.categorySpend track by cat.category">
+<td>{{cat.category}}</td>
+<td>{{cat.totalSpend|currency}}</td>
+<td>{{cat.transactionCount}}</td>
+<td>{{cat.percentage|number:2}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>

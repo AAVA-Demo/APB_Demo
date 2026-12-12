@@ -1,0 +1,36 @@
+<div class="card-management-container">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading cards...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading&&!vm.error" class="row">
+<div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.cards track by card.cardId">
+<div class="card-tile" ng-class="{'selected':vm.isCardSelected(card.cardId)}" ng-click="vm.selectCard(card.cardId)">
+<h4>{{card.cardType}}</h4>
+<p class="card-number">{{card.cardNumber}}</p>
+<p><strong>Holder:</strong> {{card.cardHolderName}}</p>
+<p><strong>Status:</strong> <span class="badge" ng-class="{'badge-success':card.status==='Active','badge-danger':card.status!=='Active'}">{{card.status}}</span></p>
+<hr>
+<p><strong>Total Limit:</strong> {{card.totalLimit|currency}}</p>
+<p><strong>Available Credit:</strong> {{card.availableCredit|currency}}</p>
+<p><strong>Outstanding:</strong> {{card.outstandingAmount|currency}}</p>
+<p class="text-muted"><small>Expires: {{card.expiryDate}}</small></p>
+</div>
+</div>
+</div>
+<div ng-if="!vm.loading&&!vm.error&&vm.selectedCardId" class="row">
+<div class="col-xs-12">
+<div class="card-details-panel">
+<h3>Card Details</h3>
+<p>Selected Card ID: {{vm.selectedCardId}}</p>
+<div ng-repeat="card in vm.cards|filter:{cardId:vm.selectedCardId}">
+<h4>Detailed Spend Analysis</h4>
+<p>This section displays detailed spend analysis and transaction history for card {{card.cardNumber}}.</p>
+</div>
+</div>
+</div>
+</div>
+</div>

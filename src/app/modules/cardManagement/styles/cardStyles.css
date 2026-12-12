@@ -1,0 +1,12 @@
+.card-management-container{padding:20px;}
+.card-tile{background:#fff;border:2px solid #ddd;border-radius:8px;padding:20px;margin-bottom:20px;cursor:pointer;transition:all 0.3s ease;box-shadow:0 2px 4px rgba(0,0,0,0.1);}
+.card-tile:hover{box-shadow:0 4px 8px rgba(0,0,0,0.2);transform:translateY(-2px);}
+.card-tile.selected{border-color:#007bff;background:#e7f3ff;box-shadow:0 4px 12px rgba(0,123,255,0.3);}
+.card-tile h4{margin-top:0;color:#007bff;}
+.card-tile .card-number{font-size:18px;font-weight:bold;letter-spacing:2px;}
+.card-details-panel{background:#f9f9f9;border:1px solid #ddd;border-radius:4px;padding:20px;margin-top:20px;}
+.badge-success{background-color:#5cb85c;}
+.badge-danger{background-color:#d9534f;}
+@media(max-width:768px){
+.card-tile{margin-bottom:15px;}
+}
