@@ -1,0 +1,1 @@
+<div class="trend-analytics"><h2>Monthly Spend Trends</h2><div ng-if="vm.loading" class="text-center"><p>Loading trends...</p></div><div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div><div ng-if="!vm.loading&&!vm.error"><div class="row"><div class="col-md-12"><trend-chart data="vm.trendData"></trend-chart></div></div></div></div>

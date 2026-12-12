@@ -1,0 +1,1 @@
+angular.module('creditCard.cardManagement').service('CardRepositoryService',['$cacheFactory',function($cacheFactory){var self=this;var cache=$cacheFactory('cardCache');self.cacheCard=function(cardId,cardData){cache.put(cardId,cardData);};self.getCachedCard=function(cardId){return cache.get(cardId);};self.clearCache=function(){cache.removeAll();};}]);

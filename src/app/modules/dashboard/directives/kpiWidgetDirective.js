@@ -1,0 +1,1 @@
+angular.module('creditCard.dashboard').directive('kpiWidget',[function(){return{restrict:'E',scope:{label:'@',value:'=',icon:'@'},template:'<div class="kpi-widget"><div class="kpi-icon"><i class="glyphicon {{icon}}"></i></div><div class="kpi-content"><h4>{{label}}</h4><h2>{{value|currency}}</h2></div></div>'};}]);
