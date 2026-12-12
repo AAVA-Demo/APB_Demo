@@ -1,0 +1,81 @@
+<div class="transactions-container">
+<h2>Transaction Management</h2>
+<div class="transaction-filters">
+<h4>Search & Filter</h4>
+<div class="row">
+<div class="col-md-3">
+<label>Card</label>
+<select class="form-control" ng-model="vm.filters.cardId" ng-change="vm.applyFilters()">
+<option value="">All Cards</option>
+<option ng-repeat="card in vm.cards" value="{{ card.cardId }}">{{ card.cardName }}</option>
+</select>
+</div>
+<div class="col-md-2">
+<label>Start Date</label>
+<input type="date" class="form-control" ng-model="vm.filters.startDate" ng-change="vm.applyFilters()" ng-model-options="{ debounce: 500 }">
+</div>
+<div class="col-md-2">
+<label>End Date</label>
+<input type="date" class="form-control" ng-model="vm.filters.endDate" ng-change="vm.applyFilters()" ng-model-options="{ debounce: 500 }">
+</div>
+<div class="col-md-3">
+<label>Merchant</label>
+<input type="text" class="form-control" ng-model="vm.filters.merchant" ng-change="vm.applyFilters()" ng-model-options="{ debounce: 500 }" placeholder="Search merchant...">
+</div>
+<div class="col-md-2">
+<label>Category</label>
+<select class="form-control" ng-model="vm.filters.category" ng-change="vm.applyFilters()">
+<option value="">All Categories</option>
+<option value="Food & Dining">Food & Dining</option>
+<option value="Fuel">Fuel</option>
+<option value="Shopping">Shopping</option>
+<option value="Travel">Travel</option>
+<option value="Entertainment">Entertainment</option>
+<option value="Utilities">Utilities</option>
+<option value="Healthcare">Healthcare</option>
+<option value="Education">Education</option>
+<option value="Miscellaneous">Miscellaneous</option>
+</select>
+</div>
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading transactions...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{ vm.error }}
+</div>
+<div ng-if="!vm.loading && !vm.error">
+<div ng-if="vm.transactions.length === 0" class="alert alert-info">
+No transactions found.
+</div>
+<div ng-if="vm.transactions.length > 0">
+<table class="table table-striped transaction-table">
+<thead>
+<tr>
+<th>Date</th>
+<th>Merchant</th>
+<th>Category</th>
+<th>Card</th>
+<th>Amount</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="txn in vm.transactions" class="transaction-row" ng-click="vm.viewTransactionDetail(txn)">
+<td>{{ txn.transactionDate | date:'MMM dd, yyyy' }}</td>
+<td>{{ txn.merchant }}</td>
+<td>{{ txn.category }}</td>
+<td>{{ txn.cardName }}</td>
+<td>{{ txn.currency }} {{ txn.amount | number:2 }}</td>
+<td><span class="label" ng-class="{'label-success': txn.status === 'Posted', 'label-warning': txn.status === 'Pending'}">{{ txn.status }}</span></td>
+</tr>
+</tbody>
+</table>
+<div class="text-center">
+<custom-pagination current-page="vm.pagination.currentPage" total-pages="vm.pagination.totalPages" on-page-change="vm.changePage(page)"></custom-pagination>
+<p>Showing {{ vm.transactions.length }} of {{ vm.pagination.totalCount }} transactions</p>
+</div>
+</div>
+</div>
+</div>

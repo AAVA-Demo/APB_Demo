@@ -1,0 +1,8 @@
+.transaction-filters { background: #f8f9fa; padding: 15px; border-radius: 4px; margin-bottom: 20px; }
+.transaction-table { background: #fff; border: 1px solid #ddd; border-radius: 4px; }
+.transaction-table th { background: #007bff; color: #fff; }
+.transaction-row { cursor: pointer; }
+.transaction-row:hover { background: #f1f1f1; }
+.transaction-detail { background: #fff; padding: 20px; border: 1px solid #ddd; border-radius: 4px; }
+.transaction-detail .detail-label { font-weight: bold; color: #666; }
+.transaction-detail .detail-value { font-size: 18px; color: #333; }

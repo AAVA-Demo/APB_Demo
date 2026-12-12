@@ -1,0 +1,8 @@
+.kpi-card { background: #fff; border: 1px solid #ddd; border-radius: 4px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+.kpi-card h3 { margin-top: 0; color: #333; font-size: 16px; }
+.kpi-card .value { font-size: 32px; font-weight: bold; color: #007bff; }
+.card-item { background: #fff; border: 1px solid #ddd; border-radius: 4px; padding: 15px; margin-bottom: 15px; }
+.card-item .card-number { font-family: monospace; font-size: 18px; }
+.card-item .card-type { color: #666; font-size: 14px; }
+.card-item .card-balance { font-size: 20px; font-weight: bold; color: #28a745; }
+.last-updated { color: #999; font-size: 12px; text-align: right; margin-top: 10px; }

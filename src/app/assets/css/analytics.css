@@ -1,0 +1,8 @@
+.analytics-container { padding: 20px; }
+.chart-container { background: #fff; border: 1px solid #ddd; border-radius: 4px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+.chart-container h3 { margin-top: 0; color: #333; }
+.analytics-filters { background: #f8f9fa; padding: 15px; border-radius: 4px; margin-bottom: 20px; }
+.category-legend { list-style: none; padding: 0; }
+.category-legend li { padding: 5px 0; border-bottom: 1px solid #eee; }
+.category-legend .category-name { font-weight: bold; }
+.category-legend .category-amount { float: right; color: #007bff; }

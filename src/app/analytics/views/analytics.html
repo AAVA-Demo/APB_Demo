@@ -1,0 +1,72 @@
+<div class="analytics-container">
+<h2>Spending Analytics & Insights</h2>
+<div class="analytics-filters">
+<h4>Date Range Filter</h4>
+<div class="row">
+<div class="col-md-3">
+<label>Start Date</label>
+<input type="date" class="form-control" ng-model="vm.dateRange.startDate">
+</div>
+<div class="col-md-3">
+<label>End Date</label>
+<input type="date" class="form-control" ng-model="vm.dateRange.endDate">
+</div>
+<div class="col-md-2">
+<label>&nbsp;</label>
+<button class="btn btn-primary form-control" ng-click="vm.applyDateFilter()">Apply Filter</button>
+</div>
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading analytics...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{ vm.error }}
+</div>
+<div ng-if="!vm.loading && !vm.error && vm.analytics">
+<div class="row">
+<div class="col-md-6">
+<div class="chart-container">
+<h3>Category-wise Spending</h3>
+<chart-canvas type="pie" data="vm.categoryChartData" options="{}"></chart-canvas>
+<ul class="category-legend">
+<li ng-repeat="cat in vm.analytics.categorySpending" ng-if="cat.amount > 0">
+<span class="category-name">{{ cat.category }}</span>
+<span class="category-amount">${{ cat.amount | number:2 }} ({{ cat.percentage | number:1 }}%)</span>
+</li>
+</ul>
+</div>
+</div>
+<div class="col-md-6">
+<div class="chart-container">
+<h3>Monthly Spend Trends</h3>
+<chart-canvas type="line" data="vm.monthlyTrendChartData" options="{ scales: { yAxes: [{ ticks: { beginAtZero: true } }] } }"></chart-canvas>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<div class="chart-container">
+<h3>Card-wise Spend Analysis</h3>
+<chart-canvas type="bar" data="vm.cardWiseChartData" options="{ scales: { yAxes: [{ ticks: { beginAtZero: true } }] } }"></chart-canvas>
+<table class="table table-striped" style="margin-top: 20px;">
+<thead>
+<tr>
+<th>Card Name</th>
+<th>Total Spend</th>
+<th>Top Category</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="card in vm.analytics.cardWiseSpending">
+<td>{{ card.cardName }}</td>
+<td>${{ card.totalSpend | number:2 }}</td>
+<td>{{ getTopCategory(card.categoryBreakdown) }}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
