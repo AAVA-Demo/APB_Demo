@@ -1,9 +1,6 @@
 <div class="analytics-container">
-<div class="page-header">
-<h1>Spending Analytics & Insights</h1>
-</div>
+<h2>Spending Analytics</h2>
 <div class="filter-panel">
-<div class="form-group">
 <label>Select Period:</label>
 <select class="form-control" ng-model="vm.selectedPeriod" ng-change="vm.filterData(vm.selectedPeriod)">
 <option value="2024-08">August 2024</option>
@@ -13,32 +10,26 @@
 <option value="2024-12">December 2024</option>
 </select>
 </div>
-</div>
-<div ng-if="vm.loading" class="text-center">
-<div class="spinner">Loading...</div>
-</div>
+<div ng-if="vm.loading" class="text-center"><p>Loading analytics...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
 <div ng-if="!vm.loading">
 <div class="row">
 <div class="col-md-6">
 <div class="chart-container">
-<h3>Category-Wise Spending</h3>
-<category-chart data="vm.categoryData"></category-chart>
+<h4>Category-Wise Spending</h4>
+<category-chart chart-data="vm.categoryData"></category-chart>
 </div>
 </div>
 <div class="col-md-6">
 <div class="chart-container">
-<h3>Monthly Spend Trends</h3>
-<trend-chart data="vm.trendData"></trend-chart>
+<h4>Monthly Spend Trends</h4>
+<trend-chart chart-data="vm.trendData"></trend-chart>
 </div>
 </div>
 </div>
-<div class="row" style="margin-top:20px">
+<div class="row" style="margin-top:30px;">
 <div class="col-md-12">
-<div class="panel panel-default">
-<div class="panel-heading">
-<h3 class="panel-title">Category Breakdown</h3>
-</div>
-<div class="panel-body">
+<h4>Category Breakdown</h4>
 <table class="table table-striped">
 <thead>
 <tr>
@@ -48,15 +39,13 @@
 </tr>
 </thead>
 <tbody>
-<tr ng-repeat="cat in vm.categoryData track by cat.categoryName">
+<tr ng-repeat="cat in vm.categoryData.categories track by cat.categoryName">
 <td>{{cat.categoryName}}</td>
-<td>{{cat.amount | currency}}</td>
+<td>{{cat.amount|currency}}</td>
 <td>{{cat.percentage}}%</td>
 </tr>
 </tbody>
 </table>
-</div>
-</div>
 </div>
 </div>
 </div>

@@ -1,5 +1,1 @@
-(function(){'use strict';angular.module('ccDashboardModule').directive('kpiWidget',[function(){return{restrict:'E',scope:{icon:'@',label:'@',value:'@'},template:'<div class="kpi-card">'+
-'<div class="kpi-icon">{{icon}}</div>'+
-'<div class="kpi-label">{{label}}</div>'+
-'<div class="kpi-value">{{value}}</div>'+
-'</div>'};}]);})();
+(function(){'use strict';angular.module('ccDashboardModule').directive('kpiWidget',function(){return{restrict:'E',scope:{label:'=',value:'=',format:'='},template:'<div class="kpi-widget"><h4>{{label}}</h4><div class="kpi-value">{{formattedValue}}</div></div>',link:function(scope,element,attrs){scope.$watch('value',function(newVal){if(scope.format==='currency'){scope.formattedValue='$'+(newVal||0).toFixed(2).replace(/\d(?=(\d{3})+\.)/g,'$&,');}else{scope.formattedValue=(newVal||0).toLocaleString();}});scope.$watch('format',function(){if(scope.value!==undefined){if(scope.format==='currency'){scope.formattedValue='$'+(scope.value||0).toFixed(2).replace(/\d(?=(\d{3})+\.)/g,'$&,');}else{scope.formattedValue=(scope.value||0).toLocaleString();}}});}};});})();

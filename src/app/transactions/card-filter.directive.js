@@ -1,7 +1,1 @@
-(function(){'use strict';angular.module('ccTransactionModule').directive('cardFilter',['CardDataService',function(CardDataService){return{restrict:'E',scope:{onFilter:'&'},template:'<div class="form-group">'+
-'<label>Filter by Card:</label>'+
-'<select class="form-control" ng-model="selectedCard" ng-change="applyFilter()">'+
-'<option value="">All Cards</option>'+
-'<option ng-repeat="card in cards track by card.cardId" value="{{card.cardId}}">{{card.cardType}} {{card.cardNumber}}</option>'+
-'</select>'+
-'</div>',link:function(scope,element,attrs){scope.cards=[];scope.selectedCard='';CardDataService.getUserCards().then(function(data){scope.cards=data.cards;});scope.applyFilter=function(){scope.onFilter({cardId:scope.selectedCard||null});};}};}]);})();
+(function(){'use strict';angular.module('ccTransactionModule').directive('cardFilter',['CardManagementService',function(CardManagementService){return{restrict:'E',scope:{onFilter:'&',onClear:'&'},template:'<div><label>Filter by Card:</label><select class="form-control" ng-model="selectedCard" ng-change="applyFilter()"><option value="">All Cards</option><option ng-repeat="card in cards track by card.cardId" value="{{card.cardId}}">{{card.cardType}} {{card.cardNumber}}</option></select><button class="btn btn-sm btn-default" ng-click="clearFilter()" style="margin-top:10px;">Clear Filter</button></div>',link:function(scope,element,attrs){scope.cards=[];scope.selectedCard='';CardManagementService.getUserCards().then(function(response){scope.cards=response.cards;});scope.applyFilter=function(){if(scope.selectedCard){scope.onFilter({cardId:scope.selectedCard});}else{scope.onClear();}};scope.clearFilter=function(){scope.selectedCard='';scope.onClear();};}};]});})();

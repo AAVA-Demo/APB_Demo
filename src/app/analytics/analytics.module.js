@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('ccAnalyticsModule',['ui.bootstrap']);})();

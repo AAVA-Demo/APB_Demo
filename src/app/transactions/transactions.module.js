@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('ccTransactionModule',['ngRoute','ui.bootstrap']);})();
