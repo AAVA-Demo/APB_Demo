@@ -1,0 +1,44 @@
+<div class="analytics-container">
+<div class="page-header">
+<h2>Transaction Analytics</h2>
+</div>
+<div class="alert alert-danger" ng-show="vm.error">{{vm.error}}</div>
+<div class="loading-spinner" ng-show="vm.isLoading">
+<span class="glyphicon glyphicon-refresh spinning"></span> Loading analytics...
+</div>
+<div ng-hide="vm.isLoading">
+<div class="row">
+<div class="col-md-3">
+<category-filter filter-obj="vm.filterObj" categories="vm.categories" on-apply="vm.applyFilter()" on-clear="vm.clearFilter()"></category-filter>
+</div>
+<div class="col-md-9">
+<div class="chart-container">
+<h3>Category-wise Spending Breakdown</h3>
+<category-chart data="vm.categorySpending" chart-type="pie" on-segment-click="vm.showTransactionsByCategory(category)"></category-chart>
+</div>
+<div class="spending-table">
+<h4>Spending Summary</h4>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Total Spend</th>
+<th>Transactions</th>
+<th>Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="item in vm.categorySpending">
+<td>{{item.category}}</td>
+<td>{{item.totalSpend | customCurrency}}</td>
+<td>{{item.transactionCount}}</td>
+<td>{{item.percentage | number:2}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

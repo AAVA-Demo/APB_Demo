@@ -1,0 +1,52 @@
+<div class="card-details-container">
+<div class="page-header">
+<button class="btn btn-default" ng-click="vm.goBack()"><span class="glyphicon glyphicon-arrow-left"></span> Back to Cards</button>
+<h2>Card Details</h2>
+</div>
+<div class="alert alert-danger" ng-show="vm.error">{{vm.error}}</div>
+<div class="loading-spinner" ng-show="vm.isLoading">
+<span class="glyphicon glyphicon-refresh spinning"></span> Loading card details...
+</div>
+<div ng-hide="vm.isLoading" ng-if="vm.selectedCard">
+<div class="card-detail-panel">
+<div class="row">
+<div class="col-md-6">
+<div class="detail-group">
+<label>Card Type:</label>
+<span>{{vm.selectedCard.cardType}}</span>
+</div>
+<div class="detail-group">
+<label>Card Number:</label>
+<span>{{vm.selectedCard.cardNumber}}</span>
+</div>
+<div class="detail-group">
+<label>Card Holder:</label>
+<span>{{vm.selectedCard.cardHolderName}}</span>
+</div>
+<div class="detail-group">
+<label>Expiry Date:</label>
+<span>{{vm.selectedCard.expiryDate}}</span>
+</div>
+</div>
+<div class="col-md-6">
+<div class="detail-group">
+<label>Credit Limit:</label>
+<span>{{vm.selectedCard.creditLimit | customCurrency}}</span>
+</div>
+<div class="detail-group">
+<label>Available Credit:</label>
+<span>{{vm.selectedCard.availableCredit | customCurrency}}</span>
+</div>
+<div class="detail-group">
+<label>Outstanding Balance:</label>
+<span>{{vm.selectedCard.outstandingBalance | customCurrency}}</span>
+</div>
+<div class="detail-group">
+<label>Monthly Spend:</label>
+<span>{{vm.selectedCard.monthlySpend | customCurrency}}</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

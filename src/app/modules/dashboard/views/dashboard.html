@@ -1,0 +1,26 @@
+<div class="dashboard-container">
+<div class="page-header">
+<h2>Financial Overview Dashboard</h2>
+<refresh-indicator is-loading="vm.isLoading"></refresh-indicator>
+</div>
+<div class="alert alert-danger" ng-show="vm.error">{{vm.error}}</div>
+<div class="row kpi-row">
+<div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+<kpi-card label="Monthly Spend" value="vm.kpis.monthlySpend" icon="glyphicon-shopping-cart" color-class="kpi-primary"></kpi-card>
+</div>
+<div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+<kpi-card label="Total Credit Limit" value="vm.kpis.totalCreditLimit" icon="glyphicon-credit-card" color-class="kpi-success"></kpi-card>
+</div>
+<div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+<kpi-card label="Available Credit" value="vm.kpis.availableCredit" icon="glyphicon-ok-circle" color-class="kpi-info"></kpi-card>
+</div>
+<div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+<kpi-card label="Outstanding Amount" value="vm.kpis.outstandingAmount" icon="glyphicon-exclamation-sign" color-class="kpi-warning"></kpi-card>
+</div>
+</div>
+<div class="row" style="margin-top:20px;">
+<div class="col-md-12">
+<p class="text-muted text-right"><small>Last updated: {{vm.kpis.lastUpdated | date:'short'}}</small></p>
+</div>
+</div>
+</div>
