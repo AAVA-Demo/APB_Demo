@@ -1,0 +1,36 @@
+<div>
+  <h2>My Credit Cards</h2>
+  <div ng-if="vm.loading" class="loading-spinner">
+    <i class="fa fa-spinner fa-spin fa-3x"></i>
+    <p>Loading cards...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    <strong>Error:</strong> {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && vm.cards.length === 0" class="alert alert-info">
+    No credit cards found.
+  </div>
+  <div ng-if="!vm.loading && vm.cards.length > 0" class="row">
+    <div class="col-md-4 col-sm-6 col-xs-12" ng-repeat="card in vm.cards">
+      <div class="card-item" ng-class="{selected: vm.isSelected(card.id)}" ng-click="vm.selectCard(card.id)">
+        <div class="card-number">
+          <i class="fa fa-credit-card"></i> {{card.cardNumber}}
+        </div>
+        <div style="margin-top: 10px;">
+          <strong>{{card.cardType}}</strong> - {{card.cardholderName}}
+        </div>
+        <div style="margin-top: 10px;">
+          <div><small>Credit Limit:</small> <strong>₹{{card.creditLimit | number:2}}</strong></div>
+          <div><small>Available:</small> <strong>₹{{card.availableCredit | number:2}}</strong></div>
+          <div><small>Outstanding:</small> <strong>₹{{card.outstandingAmount | number:2}}</strong></div>
+          <div><small>Utilization:</small> <strong>{{vm.getUtilization(card)}}%</strong></div>
+        </div>
+        <div style="margin-top: 10px;">
+          <span class="label" ng-class="card.isActive ? 'label-success' : 'label-default'">
+            {{card.isActive ? 'Active' : 'Inactive'}}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

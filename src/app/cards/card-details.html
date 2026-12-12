@@ -1,0 +1,62 @@
+<div>
+  <h2>Card Details</h2>
+  <div ng-if="vm.loading" class="loading-spinner">
+    <i class="fa fa-spinner fa-spin fa-3x"></i>
+    <p>Loading card details...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    <strong>Error:</strong> {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && vm.selectedCard">
+    <div class="panel panel-primary">
+      <div class="panel-heading">
+        <h3 class="panel-title">{{vm.selectedCard.cardNumber}} - {{vm.selectedCard.cardType}}</h3>
+      </div>
+      <div class="panel-body">
+        <div class="row">
+          <div class="col-md-6">
+            <p><strong>Cardholder:</strong> {{vm.selectedCard.cardholderName}}</p>
+            <p><strong>Expiry:</strong> {{vm.selectedCard.expiryDate}}</p>
+            <p><strong>Credit Limit:</strong> ₹{{vm.selectedCard.creditLimit | number:2}}</p>
+            <p><strong>Available Credit:</strong> ₹{{vm.selectedCard.availableCredit | number:2}}</p>
+          </div>
+          <div class="col-md-6">
+            <p><strong>Outstanding Amount:</strong> ₹{{vm.selectedCard.outstandingAmount | number:2}}</p>
+            <p><strong>Monthly Spend:</strong> ₹{{vm.selectedCard.monthlySpend | number:2}}</p>
+            <p><strong>Utilization:</strong> {{vm.getUtilization(vm.selectedCard)}}%</p>
+            <p><strong>Status:</strong> <span class="label" ng-class="vm.selectedCard.isActive ? 'label-success' : 'label-default'">{{vm.selectedCard.isActive ? 'Active' : 'Inactive'}}</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div ng-if="vm.cardAnalysis" class="panel panel-default">
+      <div class="panel-heading">
+        <h3 class="panel-title">Spending Analysis (Last 12 Months)</h3>
+      </div>
+      <div class="panel-body">
+        <p><strong>Total Spend:</strong> ₹{{vm.cardAnalysis.totalSpend | number:2}}</p>
+        <p><strong>Total Transactions:</strong> {{vm.cardAnalysis.transactionCount}}</p>
+        <h4>Category Breakdown</h4>
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Amount</th>
+              <th>Transactions</th>
+              <th>Percentage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="cat in vm.cardAnalysis.categorySpend | orderBy:'-totalAmount'">
+              <td>{{cat.category}}</td>
+              <td>₹{{cat.totalAmount | number:2}}</td>
+              <td>{{cat.transactionCount}}</td>
+              <td>{{cat.percentage}}%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <a href="#/cards" class="btn btn-default">Back to Portfolio</a>
+  </div>
+</div>

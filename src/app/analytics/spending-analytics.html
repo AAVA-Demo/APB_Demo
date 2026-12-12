@@ -1,0 +1,73 @@
+<div>
+  <h2>Spending Analytics & Insights</h2>
+  <div class="panel panel-default">
+    <div class="panel-body">
+      <form class="form-inline">
+        <div class="form-group">
+          <label>Start Date:</label>
+          <input type="date" class="form-control" ng-model="vm.dateRange.start">
+        </div>
+        <div class="form-group" style="margin-left: 10px;">
+          <label>End Date:</label>
+          <input type="date" class="form-control" ng-model="vm.dateRange.end">
+        </div>
+        <div class="form-group" style="margin-left: 10px;">
+          <label>Category:</label>
+          <select class="form-control" ng-model="vm.selectedCategory">
+            <option ng-repeat="cat in vm.categories" value="{{cat}}">{{cat}}</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn-primary" style="margin-left: 10px;" ng-click="vm.loadAnalytics()">
+          <i class="fa fa-refresh"></i> Refresh
+        </button>
+      </form>
+    </div>
+  </div>
+  <div ng-if="vm.loading" class="loading-spinner">
+    <i class="fa fa-spinner fa-spin fa-3x"></i>
+    <p>Loading analytics...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    <strong>Error:</strong> {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && vm.analytics">
+    <div class="row">
+      <div class="col-md-6">
+        <div class="chart-container">
+          <h4>Category-Wise Spending</h4>
+          <spending-chart chart-data="vm.analytics.categorySpend" chart-type="pie"></spending-chart>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="chart-container">
+          <h4>Monthly Spend Trends</h4>
+          <spending-chart chart-data="vm.analytics.monthlyTrends" chart-type="line"></spending-chart>
+        </div>
+      </div>
+    </div>
+    <div class="chart-container">
+      <h4>Category Breakdown</h4>
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Total Amount</th>
+            <th>Transactions</th>
+            <th>Percentage</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="cat in vm.analytics.categorySpend | orderBy:'-totalAmount'">
+            <td>
+              <i class="fa" ng-class="vm.getCategoryMetadata(cat.category).icon"></i>
+              {{cat.category}}
+            </td>
+            <td>₹{{cat.totalAmount | number:2}}</td>
+            <td>{{cat.transactionCount}}</td>
+            <td>{{cat.percentage}}%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

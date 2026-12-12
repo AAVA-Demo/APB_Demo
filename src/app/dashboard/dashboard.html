@@ -1,0 +1,43 @@
+<div>
+  <h2>Credit Card Dashboard</h2>
+  <div ng-if="vm.loading" class="loading-spinner">
+    <i class="fa fa-spinner fa-spin fa-3x"></i>
+    <p>Loading dashboard...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    <strong>Error:</strong> {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && vm.kpis" class="row">
+    <div class="col-md-3 col-sm-6 col-xs-12">
+      <div class="kpi-card">
+        <div class="kpi-icon"><i class="fa fa-calendar"></i></div>
+        <div class="kpi-value">₹{{vm.kpis.monthlySpend | number:2}}</div>
+        <div class="kpi-label">Monthly Spend</div>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-6 col-xs-12">
+      <div class="kpi-card">
+        <div class="kpi-icon"><i class="fa fa-credit-card"></i></div>
+        <div class="kpi-value">₹{{vm.kpis.totalCreditLimit | number:2}}</div>
+        <div class="kpi-label">Total Credit Limit</div>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-6 col-xs-12">
+      <div class="kpi-card">
+        <div class="kpi-icon"><i class="fa fa-check-circle"></i></div>
+        <div class="kpi-value">₹{{vm.kpis.availableCredit | number:2}}</div>
+        <div class="kpi-label">Available Credit</div>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-6 col-xs-12">
+      <div class="kpi-card">
+        <div class="kpi-icon"><i class="fa fa-exclamation-circle"></i></div>
+        <div class="kpi-value">₹{{vm.kpis.outstandingAmount | number:2}}</div>
+        <div class="kpi-label">Outstanding Amount</div>
+      </div>
+    </div>
+  </div>
+  <div ng-if="!vm.loading && vm.kpis" class="text-muted text-center" style="margin-top: 20px;">
+    <small>Last updated: {{vm.kpis.lastUpdated | date:'medium'}}</small>
+  </div>
+</div>
