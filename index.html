@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html ng-app="creditCardApp">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Credit Card Dashboard</title>
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<link rel="stylesheet" href="src/app/styles/app.css">
+</head>
+<body>
+<nav class="navbar navbar-inverse">
+<div class="container-fluid">
+<div class="navbar-header">
+<a class="navbar-brand" href="#/">Credit Card Dashboard</a>
+</div>
+<ul class="nav navbar-nav">
+<li><a href="#/dashboard">Dashboard</a></li>
+<li><a href="#/cards">My Cards</a></li>
+<li><a href="#/analytics">Spending Analytics</a></li>
+</ul>
+</div>
+</nav>
+<div class="container-fluid">
+<div ng-view></div>
+</div>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular-route.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/angular-ui-bootstrap/2.5.0/ui-bootstrap-tpls.min.js"></script>
+<script src="src/app/app.module.js"></script>
+<script src="src/app/app.config.js"></script>
+<script src="src/app/app.routes.js"></script>
+<script src="src/app/services/api.config.js"></script>
+<script src="src/app/dashboard/dashboard.module.js"></script>
+<script src="src/app/dashboard/services/kpi-calculation.service.js"></script>
+<script src="src/app/dashboard/services/credit-card-data.factory.js"></script>
+<script src="src/app/dashboard/services/transaction-aggregation.service.js"></script>
+<script src="src/app/dashboard/controllers/dashboard.controller.js"></script>
+<script src="src/app/dashboard/directives/kpi-card.directive.js"></script>
+<script src="src/app/card-management/card-management.module.js"></script>
+<script src="src/app/card-management/services/card-management.service.js"></script>
+<script src="src/app/card-management/services/card-account-linking.service.js"></script>
+<script src="src/app/card-management/services/card-issuer-data.factory.js"></script>
+<script src="src/app/card-management/services/transaction-categorization.factory.js"></script>
+<script src="src/app/card-management/controllers/card-management.controller.js"></script>
+<script src="src/app/card-management/directives/card-list-item.directive.js"></script>
+<script src="src/app/card-management/filters/card.filter.js"></script>
+<script src="src/app/spending-analytics/spending-analytics.module.js"></script>
+<script src="src/app/spending-analytics/services/analytics.service.js"></script>
+<script src="src/app/spending-analytics/services/transaction-data.factory.js"></script>
+<script src="src/app/spending-analytics/services/data-aggregation.service.js"></script>
+<script src="src/app/spending-analytics/controllers/spending-analytics.controller.js"></script>
+<script src="src/app/spending-analytics/directives/category-chart.directive.js"></script>
+<script src="src/app/spending-analytics/directives/trend-chart.directive.js"></script>
+</body>
+</html>

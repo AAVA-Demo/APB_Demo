@@ -1,0 +1,74 @@
+<div class="card-management-container">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="text-center"><i class="fa fa-spinner fa-spin fa-3x"></i><p>Loading cards...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.selectedCard">
+<div class="row">
+<div class="col-md-6">
+<input type="text" class="form-control" ng-model="vm.filterText" placeholder="Search cards...">
+</div>
+<div class="col-md-3">
+<select class="form-control" ng-model="vm.filterType">
+<option value="">All Card Types</option>
+<option value="Visa">Visa</option>
+<option value="MasterCard">MasterCard</option>
+<option value="Amex">Amex</option>
+</select>
+</div>
+</div>
+<div class="row" style="margin-top:20px;">
+<div class="col-md-4 col-sm-6" ng-repeat="card in vm.getFilteredCards()">
+<card-list-item card="card" on-select="vm.selectCard(cardId)"></card-list-item>
+</div>
+</div>
+<div ng-if="vm.getFilteredCards().length===0" class="alert alert-info">No cards found matching your criteria.</div>
+</div>
+<div ng-if="vm.selectedCard && !vm.loading">
+<button class="btn btn-default" ng-click="vm.clearSelection()"><i class="fa fa-arrow-left"></i> Back to Cards</button>
+<div class="panel panel-primary" style="margin-top:20px;">
+<div class="panel-heading"><h3>{{vm.selectedCard.card.cardType}} - {{vm.selectedCard.card.cardNumber}}</h3></div>
+<div class="panel-body">
+<div class="row">
+<div class="col-md-6">
+<h4>Card Details</h4>
+<p><strong>Issuer:</strong> {{vm.selectedCard.card.issuer}}</p>
+<p><strong>Status:</strong> {{vm.selectedCard.card.status}}</p>
+<p><strong>Expiry:</strong> {{vm.selectedCard.card.expiryDate}}</p>
+<p><strong>Total Limit:</strong> {{vm.selectedCard.card.totalLimit | currency}}</p>
+<p><strong>Available Credit:</strong> {{vm.selectedCard.card.availableCredit | currency}}</p>
+<p><strong>Outstanding:</strong> {{vm.selectedCard.card.outstandingAmount | currency}}</p>
+</div>
+<div class="col-md-6">
+<h4>Spend Analysis</h4>
+<p><strong>Current Month:</strong> {{vm.selectedCard.spendAnalysis.currentMonthSpend | currency}}</p>
+<p><strong>Previous Month:</strong> {{vm.selectedCard.spendAnalysis.previousMonthSpend | currency}}</p>
+<p><strong>Trend:</strong> <span class="label" ng-class="{\"label-success\":vm.selectedCard.spendAnalysis.spendTrend===\"Decreasing\",\"label-warning\":vm.selectedCard.spendAnalysis.spendTrend===\"Stable\",\"label-danger\":vm.selectedCard.spendAnalysis.spendTrend===\"Increasing\"}">{{vm.selectedCard.spendAnalysis.spendTrend}}</span></p>
+<p><strong>Top Category:</strong> {{vm.selectedCard.spendAnalysis.topCategory}}</p>
+<h5>Category-Wise Breakdown</h5>
+<ul>
+<li ng-repeat="cat in vm.selectedCard.spendAnalysis.categoryWiseSpend">{{cat.category}}: {{cat.amount | currency}}</li>
+</ul>
+</div>
+</div>
+<div class="row" style="margin-top:20px;">
+<div class="col-md-12">
+<h4>Recent Transactions</h4>
+<table class="table table-striped">
+<thead>
+<tr><th>Date</th><th>Description</th><th>Category</th><th>Amount</th></tr>
+</thead>
+<tbody>
+<tr ng-repeat="txn in vm.selectedCard.recentTransactions">
+<td>{{txn.date | date:'short'}}</td>
+<td>{{txn.description}}</td>
+<td>{{txn.category}}</td>
+<td>{{txn.amount | currency}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

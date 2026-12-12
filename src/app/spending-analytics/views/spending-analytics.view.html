@@ -1,0 +1,65 @@
+<div class="spending-analytics-container">
+<h2>Spending Analytics</h2>
+<div ng-if="vm.loading" class="text-center"><i class="fa fa-spinner fa-spin fa-3x"></i><p>Loading analytics...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && vm.analyticsData">
+<div class="row">
+<div class="col-md-12">
+<div class="panel panel-default">
+<div class="panel-heading"><h4>Filter by Date Range</h4></div>
+<div class="panel-body">
+<form class="form-inline">
+<div class="form-group">
+<label>From:</label>
+<input type="date" class="form-control" ng-model="vm.dateRange.from">
+</div>
+<div class="form-group">
+<label>To:</label>
+<input type="date" class="form-control" ng-model="vm.dateRange.to">
+</div>
+<button type="button" class="btn btn-primary" ng-click="vm.applyDateFilter()">Apply Filter</button>
+</form>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-6">
+<div class="panel panel-primary">
+<div class="panel-heading"><h4>Category-Wise Spending</h4></div>
+<div class="panel-body">
+<category-chart data="vm.analyticsData.categorySpend"></category-chart>
+<table class="table table-striped" style="margin-top:20px;">
+<thead>
+<tr><th>Category</th><th>Amount</th><th>Transactions</th><th>%</th></tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.analyticsData.categorySpend | orderBy:'-totalAmount'">
+<td>{{cat.category}}</td>
+<td>{{cat.totalAmount | currency}}</td>
+<td>{{cat.transactionCount}}</td>
+<td>{{cat.percentage}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="panel panel-success">
+<div class="panel-heading"><h4>Monthly Spend Trend</h4></div>
+<div class="panel-body">
+<trend-chart data="vm.analyticsData.monthlyTrends"></trend-chart>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<div class="panel panel-info">
+<div class="panel-heading"><h4>Total Spend: {{vm.analyticsData.totalSpend | currency}}</h4></div>
+</div>
+</div>
+</div>
+</div>
+</div>
