@@ -1,0 +1,66 @@
+<div class="row">
+<div class="col-xs-12">
+<h2>My Credit Cards</h2>
+<p class="text-muted">Manage and compare your credit card portfolio</p>
+</div>
+</div>
+<div ng-if="vm.loading" class="row">
+<div class="col-xs-12 text-center">
+<p>Loading cards...</p>
+</div>
+</div>
+<div ng-if="vm.error" class="row">
+<div class="col-xs-12">
+<div class="alert alert-danger">{{vm.error}}</div>
+</div>
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+<div class="col-xs-12">
+<div class="filter-panel">
+<h4>Filter Cards</h4>
+<form class="form-inline">
+<div class="form-group">
+<label>Card Type:</label>
+<select class="form-control" ng-model="vm.filterCriteria.cardType">
+<option value="">All Types</option>
+<option value="Visa">Visa</option>
+<option value="Mastercard">Mastercard</option>
+<option value="Amex">Amex</option>
+</select>
+</div>
+<div class="form-group">
+<label>Min Available Credit:</label>
+<input type="number" class="form-control" ng-model="vm.filterCriteria.minAvailableCredit" placeholder="0">
+</div>
+<button type="button" class="btn btn-primary" ng-click="vm.applyFilter()">Apply Filter</button>
+<button type="button" class="btn btn-default" ng-click="vm.clearFilter()">Clear</button>
+</form>
+</div>
+</div>
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+<div class="col-xs-12">
+<h4>Total Cards: {{vm.filteredCards.length}}</h4>
+<p><strong>Total Credit Limit:</strong> ₹{{vm.portfolio.totalCreditLimit | number}} | <strong>Total Available:</strong> ₹{{vm.portfolio.totalAvailableCredit | number}} | <strong>Total Outstanding:</strong> ₹{{vm.portfolio.totalOutstanding | number}}</p>
+</div>
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+<div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.filteredCards">
+<div class="card-item" ng-class="{'selected-card':vm.isCardSelected(card)}">
+<h4>{{card.cardType}} <span class="pull-right" ng-if="card.isActive"><span class="label label-success">Active</span></span></h4>
+<p class="card-number">{{card.cardNumber}}</p>
+<div class="card-detail"><strong>Cardholder:</strong> {{card.cardHolderName}}</div>
+<div class="card-detail"><strong>Expiry:</strong> {{card.expiryDate}}</div>
+<div class="card-detail"><strong>Credit Limit:</strong> ₹{{card.creditLimit | number}}</div>
+<div class="card-detail"><strong>Current Balance:</strong> ₹{{card.currentBalance | number}}</div>
+<div class="card-detail"><strong>Available Credit:</strong> ₹{{card.availableCredit | number}}</div>
+<div class="card-detail"><strong>Monthly Spend:</strong> ₹{{card.monthlySpend | number}}</div>
+<button class="btn btn-sm btn-compare" ng-class="vm.isCardSelected(card)?'btn-warning':'btn-default'" ng-click="vm.toggleCardSelection(card)">{{vm.isCardSelected(card)?'Remove from Comparison':'Compare'}}</button>
+</div>
+</div>
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+<div class="col-xs-12">
+<card-comparison cards="vm.selectedCards"></card-comparison>
+</div>
+</div>

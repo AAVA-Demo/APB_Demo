@@ -1,0 +1,59 @@
+<div class="row">
+<div class="col-xs-12">
+<h2>Spending Analytics & Insights</h2>
+<p class="text-muted">Analyze your spending patterns and trends</p>
+</div>
+</div>
+<div ng-if="vm.loading" class="row">
+<div class="col-xs-12 text-center">
+<p>Loading analytics...</p>
+</div>
+</div>
+<div ng-if="vm.error" class="row">
+<div class="col-xs-12">
+<div class="alert alert-danger">{{vm.error}}</div>
+</div>
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+<div class="col-xs-12 col-md-6">
+<div class="chart-container">
+<h4>Category-wise Spending</h4>
+<chart-canvas chart-data="vm.categoryChartData" chart-type="pie"></chart-canvas>
+</div>
+</div>
+<div class="col-xs-12 col-md-6">
+<div class="chart-container">
+<h4>Card-wise Spending Analysis</h4>
+<chart-canvas chart-data="vm.cardWiseChartData" chart-type="bar"></chart-canvas>
+</div>
+</div>
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+<div class="col-xs-12">
+<div class="chart-container">
+<h4>Monthly Spend Trend</h4>
+<chart-canvas chart-data="vm.trendChartData" chart-type="line"></chart-canvas>
+</div>
+</div>
+</div>
+<div ng-if="!vm.loading && !vm.error && vm.spendingSummary.categoryBreakdown" class="row">
+<div class="col-xs-12">
+<div class="chart-container">
+<h4>Category Breakdown Details</h4>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th class="text-right">Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="(category,amount) in vm.spendingSummary.categoryBreakdown">
+<td>{{category}}</td>
+<td class="text-right">₹{{amount | number}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
