@@ -1,0 +1,75 @@
+<div class="analytics-container">
+  <h2>Spending Analytics and Transaction Insights</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading analytics data...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    <strong>Error:</strong> {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title">Category-Wise Spending</h3>
+          </div>
+          <div class="panel-body">
+            <chart-directive chart-data="vm.analyticsData.categorySpending" chart-type="bar" on-category-click="vm.filterByCategory(category)"></chart-directive>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title">Monthly Spend Trends</h3>
+          </div>
+          <div class="panel-body">
+            <table class="table table-striped">
+              <thead>
+                <tr>
+                  <th>Month</th>
+                  <th>Total Spend</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr ng-repeat="trend in vm.analyticsData.monthlyTrends">
+                  <td>{{trend.month}}</td>
+                  <td>${{trend.totalSpend | number:2}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row" ng-if="vm.selectedCategory">
+      <div class="col-md-12">
+        <div class="panel panel-info">
+          <div class="panel-heading">
+            <h3 class="panel-title">Transactions for {{vm.selectedCategory}}</h3>
+          </div>
+          <div class="panel-body">
+            <table class="table table-bordered">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Description</th>
+                  <th>Amount</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr ng-repeat="txn in vm.filteredTransactions">
+                  <td>{{txn.date | date:'short'}}</td>
+                  <td>{{txn.description}}</td>
+                  <td>${{txn.amount | number:2}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

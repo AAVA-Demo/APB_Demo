@@ -1,0 +1,22 @@
+<div class="panel panel-default card-panel">
+  <div class="panel-heading">
+    <input type="checkbox" ng-model="card.isSelected" ng-change="selectCard()"> 
+    <strong>{{card.cardType}}</strong> - {{card.cardNumber}}
+  </div>
+  <div class="panel-body">
+    <p><strong>Card Holder:</strong> {{card.cardHolderName}}</p>
+    <p><strong>Expiry:</strong> {{card.expiryDate}}</p>
+    <p><strong>Credit Limit:</strong> ${{card.creditLimit | number:2}}</p>
+    <p><strong>Available Credit:</strong> ${{card.availableCredit | number:2}}</p>
+    <p><strong>Balance:</strong> ${{card.balance | number:2}}</p>
+    <div ng-if="card.spending">
+      <p><strong>Monthly Spend:</strong> ${{card.spending.monthlySpend | number:2}}</p>
+      <div ng-if="card.spending.categoryBreakdown.length > 0">
+        <p><strong>Top Categories:</strong></p>
+        <ul>
+          <li ng-repeat="cat in card.spending.categoryBreakdown">{{cat.category}}: ${{cat.amount | number:2}}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

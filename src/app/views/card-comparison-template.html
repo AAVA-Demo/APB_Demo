@@ -1,0 +1,42 @@
+<div class="panel panel-primary">
+  <div class="panel-heading">
+    <h3 class="panel-title">Card Comparison</h3>
+  </div>
+  <div class="panel-body">
+    <div ng-if="!hasCards" class="text-center">
+      <p>Select cards to compare</p>
+    </div>
+    <div ng-if="hasCards">
+      <table class="table table-bordered table-hover">
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th ng-repeat="card in selectedCards">{{card.cardNumber}}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Card Type</strong></td>
+            <td ng-repeat="card in selectedCards">{{card.cardType}}</td>
+          </tr>
+          <tr>
+            <td><strong>Credit Limit</strong></td>
+            <td ng-repeat="card in selectedCards">${{card.creditLimit | number:2}}</td>
+          </tr>
+          <tr>
+            <td><strong>Available Credit</strong></td>
+            <td ng-repeat="card in selectedCards">${{card.availableCredit | number:2}}</td>
+          </tr>
+          <tr>
+            <td><strong>Balance</strong></td>
+            <td ng-repeat="card in selectedCards">${{card.balance | number:2}}</td>
+          </tr>
+          <tr>
+            <td><strong>Monthly Spend</strong></td>
+            <td ng-repeat="card in selectedCards">${{card.spending.monthlySpend | number:2}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

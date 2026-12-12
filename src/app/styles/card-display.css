@@ -1,0 +1,5 @@
+.multi-card-container { padding: 20px; }
+.card-panel { margin-bottom: 20px; min-height: 300px; transition: transform 0.2s; }
+.card-panel:hover { transform: translateY(-5px); box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+.panel-body p { margin: 5px 0; }
+.panel-body ul { padding-left: 20px; }
