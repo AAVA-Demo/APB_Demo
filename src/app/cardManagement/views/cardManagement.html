@@ -1,0 +1,47 @@
+<div class="row">
+<div class="col-xs-12">
+<h2>My Credit Cards</h2>
+</div>
+</div>
+<div ng-if="vm.loading" class="row">
+<div class="col-xs-12">
+<p>Loading cards...</p>
+</div>
+</div>
+<div ng-if="vm.error" class="row">
+<div class="col-xs-12">
+<div class="alert alert-danger">{{vm.error}}</div>
+</div>
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+<div class="col-xs-12 col-md-6">
+<h3>All Cards</h3>
+<div ng-repeat="card in vm.cards" class="card-item" ng-class="{selected:vm.isSelected(card.cardId)}" ng-click="vm.selectCard(card.cardId)">
+<div class="card-number">{{card.cardNumber}}</div>
+<p><strong>{{card.cardType}}</strong> | Expires: {{card.expiryDate}}</p>
+<p>Credit Limit: {{card.creditLimit | currency:'₹'}} | Available: {{card.availableCredit | currency:'₹'}}</p>
+</div>
+</div>
+<div class="col-xs-12 col-md-6" ng-if="vm.selectedCard">
+<h3>Card Details</h3>
+<div class="kpi-card">
+<h4>{{vm.selectedCard.cardNumber}}</h4>
+<p><strong>Card Holder:</strong> {{vm.selectedCard.cardHolderName}}</p>
+<p><strong>Type:</strong> {{vm.selectedCard.cardType}}</p>
+<p><strong>Expiry:</strong> {{vm.selectedCard.expiryDate}}</p>
+<p><strong>Credit Limit:</strong> {{vm.selectedCard.creditLimit | currency:'₹'}}</p>
+<p><strong>Available Credit:</strong> {{vm.selectedCard.availableCredit | currency:'₹'}}</p>
+<p><strong>Outstanding:</strong> {{vm.selectedCard.outstandingAmount | currency:'₹'}}</p>
+</div>
+<div class="kpi-card" ng-if="vm.cardAnalytics">
+<h4>Spend Analysis</h4>
+<p><strong>Monthly Spend:</strong> {{vm.cardAnalytics.monthlySpend | currency:'₹'}}</p>
+<div ng-if="vm.cardAnalytics.categoryBreakdown.length>0">
+<h5>Category Breakdown</h5>
+<ul>
+<li ng-repeat="cat in vm.cardAnalytics.categoryBreakdown">{{cat.category}}: {{cat.amount | currency:'₹'}}</li>
+</ul>
+</div>
+</div>
+</div>
+</div>

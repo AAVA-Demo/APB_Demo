@@ -1,0 +1,6 @@
+<div>
+<select class="form-control" ng-model="selectedCardId" ng-change="selectCard(selectedCardId)">
+<option value="">-- Select a Card --</option>
+<option ng-repeat="card in cards" value="{{card.cardId}}">{{card.cardNumber}} ({{card.cardType}})</option>
+</select>
+</div>

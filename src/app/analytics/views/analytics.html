@@ -1,0 +1,63 @@
+<div class="row">
+<div class="col-xs-12">
+<h2>Transaction Analytics & Spending Insights</h2>
+</div>
+</div>
+<div ng-if="vm.loading" class="row">
+<div class="col-xs-12">
+<p>Loading analytics...</p>
+</div>
+</div>
+<div ng-if="vm.error" class="row">
+<div class="col-xs-12">
+<div class="alert alert-danger">{{vm.error}}</div>
+</div>
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+<div class="col-xs-12 col-md-6">
+<h3>Category-Wise Spending</h3>
+<category-chart data="vm.categoryData"></category-chart>
+<div class="kpi-card">
+<h4>Category Breakdown</h4>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Amount</th>
+<th>Transactions</th>
+<th>%</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.categoryData">
+<td>{{cat.category}}</td>
+<td>{{cat.totalAmount | currency:'₹'}}</td>
+<td>{{cat.transactionCount}}</td>
+<td>{{cat.percentage}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="col-xs-12 col-md-6">
+<h3>Monthly Spend Trend</h3>
+<trend-chart data="vm.trendData"></trend-chart>
+<div class="kpi-card">
+<h4>Monthly Summary</h4>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Month</th>
+<th>Total Spend</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="month in vm.trendData">
+<td>{{month.month}}</td>
+<td>{{month.totalSpend | currency:'₹'}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
