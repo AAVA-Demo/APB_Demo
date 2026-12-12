@@ -1,0 +1,47 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>My Credit Cards</h2>
+    <button class="btn btn-info" ng-click="vm.compareCards()" ng-disabled="!vm.userProfile || vm.userProfile.cards.length < 2">
+      <span class="glyphicon glyphicon-stats"></span> Compare Cards
+    </button>
+  </div>
+</div>
+<div ng-if="vm.loading" class="loading-spinner">
+  <span class="glyphicon glyphicon-refresh glyphicon-refresh-animate" style="font-size: 48px;"></span>
+  <p>Loading cards...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+  {{vm.error}}
+</div>
+<div ng-if="!vm.loading && vm.userProfile" class="row" style="margin-top: 20px;">
+  <div class="col-md-12">
+    <div ng-repeat="card in vm.userProfile.cards track by card.cardId" class="card-item" ng-class="{selected: vm.selectedCard.cardId === card.cardId}" ng-click="vm.selectCard(card)">
+      <div class="row">
+        <div class="col-sm-8">
+          <h4>{{card.cardType}} - {{card.bankName}}</h4>
+          <p><strong>Card Number:</strong> {{card.cardNumber}}</p>
+          <p><strong>Cardholder:</strong> {{card.cardHolderName}}</p>
+          <p><strong>Expiry:</strong> {{card.expiryDate}}</p>
+        </div>
+        <div class="col-sm-4 text-right">
+          <p><strong>Credit Limit:</strong> ${{card.creditLimit | number:2}}</p>
+          <p><strong>Available:</strong> ${{card.availableCredit | number:2}}</p>
+          <p><strong>Outstanding:</strong> ${{card.outstandingAmount | number:2}}</p>
+          <p><strong>Monthly Spend:</strong> ${{card.monthlySpend | number:2}}</p>
+          <button class="btn btn-sm btn-primary" ng-click="vm.viewDetails(card.cardId); $event.stopPropagation();">View Details</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div ng-if="!vm.loading && vm.userProfile" class="row" style="margin-top: 20px;">
+  <div class="col-md-12">
+    <div class="kpi-widget">
+      <h4>Portfolio Summary</h4>
+      <p><strong>Total Cards:</strong> {{vm.userProfile.cards.length}}</p>
+      <p><strong>Total Credit Limit:</strong> ${{vm.userProfile.totalCreditLimit | number:2}}</p>
+      <p><strong>Total Available Credit:</strong> ${{vm.userProfile.totalAvailableCredit | number:2}}</p>
+      <p><strong>Total Outstanding:</strong> ${{vm.userProfile.totalOutstanding | number:2}}</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,41 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>Card Comparison</h2>
+    <a href="#/cards" class="btn btn-default"><span class="glyphicon glyphicon-arrow-left"></span> Back to Cards</a>
+  </div>
+</div>
+<div ng-if="vm.loading" class="loading-spinner">
+  <span class="glyphicon glyphicon-refresh glyphicon-refresh-animate" style="font-size: 48px;"></span>
+  <p>Loading cards...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+  {{vm.error}}
+</div>
+<div ng-if="!vm.loading" class="row" style="margin-top: 20px;">
+  <div class="col-md-12">
+    <div class="kpi-widget">
+      <h4>Select Cards to Compare (up to 3)</h4>
+      <div ng-repeat="card in vm.cards track by card.cardId" style="display: inline-block; margin-right: 15px;">
+        <label>
+          <input type="checkbox" ng-checked="vm.isSelected(card)" ng-click="vm.toggleCardSelection(card)" ng-disabled="!vm.isSelected(card) && vm.selectedCards.length >= 3">
+          {{card.cardType}} - {{card.cardNumber}}
+        </label>
+      </div>
+    </div>
+  </div>
+</div>
+<div ng-if="!vm.loading && vm.selectedCards.length > 0" class="row" style="margin-top: 20px;">
+  <div class="col-md-{{12 / vm.selectedCards.length}}" ng-repeat="card in vm.selectedCards track by card.cardId">
+    <div class="kpi-widget">
+      <h4>{{card.cardType}}</h4>
+      <p><strong>Bank:</strong> {{card.bankName}}</p>
+      <p><strong>Card Number:</strong> {{card.cardNumber}}</p>
+      <hr>
+      <p><strong>Credit Limit:</strong> ${{card.creditLimit | number:2}}</p>
+      <p><strong>Available:</strong> ${{card.availableCredit | number:2}}</p>
+      <p><strong>Outstanding:</strong> ${{card.outstandingAmount | number:2}}</p>
+      <p><strong>Monthly Spend:</strong> ${{card.monthlySpend | number:2}}</p>
+      <p><strong>Utilization:</strong> {{((card.outstandingAmount / card.creditLimit) * 100) | number:1}}%</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,56 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>Transaction History</h2>
+    <a href="#/analytics" class="btn btn-default"><span class="glyphicon glyphicon-arrow-left"></span> Back to Analytics</a>
+  </div>
+</div>
+<div ng-if="vm.loading" class="loading-spinner">
+  <span class="glyphicon glyphicon-refresh glyphicon-refresh-animate" style="font-size: 48px;"></span>
+  <p>Loading transactions...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+  {{vm.error}}
+</div>
+<div ng-if="!vm.loading" class="row" style="margin-top: 20px;">
+  <div class="col-md-12">
+    <div class="kpi-widget">
+      <h4>Filter Transactions</h4>
+      <div class="form-inline">
+        <label>Category:</label>
+        <select class="form-control" ng-model="vm.categoryFilter" ng-change="vm.applyFilter()">
+          <option value="">All Categories</option>
+          <option ng-repeat="cat in vm.categories" value="{{cat}}">{{cat}}</option>
+        </select>
+      </div>
+      <p style="margin-top: 10px;"><strong>Showing {{vm.filteredTransactions.length}} of {{vm.transactions.length}} transactions</strong></p>
+    </div>
+  </div>
+</div>
+<div ng-if="!vm.loading" class="row" style="margin-top: 20px;">
+  <div class="col-md-12">
+    <div class="kpi-widget">
+      <table class="table table-striped table-hover">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Merchant</th>
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Card</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="trans in vm.filteredTransactions | orderBy:'-transactionDate' | limitTo:100">
+            <td>{{trans.transactionDate | date:'short'}}</td>
+            <td>{{trans.merchantName}}</td>
+            <td><span class="label label-info">{{trans.category}}</span></td>
+            <td>${{trans.amount | number:2}}</td>
+            <td>{{trans.cardId}}</td>
+            <td>{{trans.description}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
