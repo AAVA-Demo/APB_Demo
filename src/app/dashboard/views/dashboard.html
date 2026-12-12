@@ -1,0 +1,71 @@
+<div>
+  <div class="loading-spinner" ng-if="vm.isLoading">
+    <h3>Loading dashboard...</h3>
+  </div>
+  <div class="error-message" ng-if="vm.error">{{ vm.error }}</div>
+  <div ng-if="!vm.isLoading && !vm.error">
+    <div class="row">
+      <div class="col-md-12">
+        <h2>Dashboard Overview <button class="btn btn-sm btn-default pull-right" ng-click="vm.onRefresh()">Refresh</button></h2>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-3">
+        <div class="kpi-card">
+          <h3>Monthly Spend</h3>
+          <div class="kpi-value">₹{{ vm.kpis.totalMonthlySpend | number:0 }}</div>
+          <small style="color: {{ vm.getSpendTrendColor() }}">
+            {{ vm.getSpendTrendIcon() }} vs previous month (₹{{ vm.previousMonthSpend | number:0 }})
+          </small>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="kpi-card">
+          <h3>Total Credit Limit</h3>
+          <div class="kpi-value">₹{{ vm.kpis.totalCreditLimit | number:0 }}</div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="kpi-card">
+          <h3>Available Credit</h3>
+          <div class="kpi-value">₹{{ vm.kpis.totalAvailableCredit | number:0 }}</div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="kpi-card">
+          <h3>Outstanding Amount</h3>
+          <div class="kpi-value">₹{{ vm.kpis.totalOutstandingAmount | number:0 }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <div class="chart-container">
+          <h3>Credit Cards</h3>
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Card Number</th>
+                <th>Card Type</th>
+                <th>Credit Limit</th>
+                <th>Available Credit</th>
+                <th>Outstanding</th>
+                <th>Monthly Spend</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="card in vm.creditCards">
+                <td>{{ card.cardNumber }}</td>
+                <td>{{ card.cardType }}</td>
+                <td>₹{{ card.creditLimit | number:0 }}</td>
+                <td>₹{{ card.availableCredit | number:0 }}</td>
+                <td>₹{{ card.outstandingAmount | number:0 }}</td>
+                <td>₹{{ card.monthlySpend | number:0 }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

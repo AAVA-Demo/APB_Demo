@@ -1,0 +1,64 @@
+<div>
+  <div class="loading-spinner" ng-if="vm.isLoading">
+    <h3>Loading analytics...</h3>
+  </div>
+  <div class="error-message" ng-if="vm.error">{{ vm.error }}</div>
+  <div ng-if="!vm.isLoading && !vm.error">
+    <div class="row">
+      <div class="col-md-12">
+        <h2>Spending Analytics</h2>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <div class="filter-controls">
+          <label>Time Range:</label>
+          <button class="btn btn-sm" ng-class="{'btn-primary': vm.selectedTimeRange === '3months', 'btn-default': vm.selectedTimeRange !== '3months'}" ng-click="vm.onTimeRangeChange('3months')">3 Months</button>
+          <button class="btn btn-sm" ng-class="{'btn-primary': vm.selectedTimeRange === '6months', 'btn-default': vm.selectedTimeRange !== '6months'}" ng-click="vm.onTimeRangeChange('6months')">6 Months</button>
+          <button class="btn btn-sm" ng-class="{'btn-primary': vm.selectedTimeRange === '12months', 'btn-default': vm.selectedTimeRange !== '12months'}" ng-click="vm.onTimeRangeChange('12months')">12 Months</button>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-6">
+        <div class="chart-container">
+          <h3>Monthly Spend Trends</h3>
+          <spending-chart chart-data="vm.monthlyTrends" chart-type="line" chart-title="Monthly Spending Trends"></spending-chart>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="chart-container">
+          <h3>Category-Wise Spending</h3>
+          <spending-chart chart-data="vm.categorySpending" chart-type="pie" chart-title="Spending by Category"></spending-chart>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <div class="chart-container">
+          <h3>Transaction Details</h3>
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Merchant</th>
+                <th>Category</th>
+                <th>Amount</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="txn in vm.transactions | orderBy:'-date'">
+                <td>{{ txn.date | date:'dd MMM yyyy' }}</td>
+                <td>{{ txn.merchant }}</td>
+                <td>{{ txn.category }}</td>
+                <td>₹{{ txn.amount | number:2 }}</td>
+                <td>{{ txn.description }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

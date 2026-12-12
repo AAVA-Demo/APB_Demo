@@ -1,0 +1,71 @@
+<div>
+  <div class="loading-spinner" ng-if="vm.isLoading">
+    <h3>Loading card management...</h3>
+  </div>
+  <div class="error-message" ng-if="vm.error">{{ vm.error }}</div>
+  <div ng-if="!vm.isLoading && !vm.error">
+    <div class="row">
+      <div class="col-md-12">
+        <h2>Card Management</h2>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <div class="filter-controls">
+          <label>Time Period:</label>
+          <button class="btn btn-sm" ng-class="{'btn-primary': vm.selectedTimePeriod === 'monthly', 'btn-default': vm.selectedTimePeriod !== 'monthly'}" ng-click="vm.onTimePeriodChange('monthly')">Monthly</button>
+          <button class="btn btn-sm" ng-class="{'btn-primary': vm.selectedTimePeriod === 'quarterly', 'btn-default': vm.selectedTimePeriod !== 'quarterly'}" ng-click="vm.onTimePeriodChange('quarterly')">Quarterly</button>
+          <button class="btn btn-sm" ng-class="{'btn-primary': vm.selectedTimePeriod === 'yearly', 'btn-default': vm.selectedTimePeriod !== 'yearly'}" ng-click="vm.onTimePeriodChange('yearly')">Yearly</button>
+          <span class="pull-right" ng-if="vm.comparisonMode"><strong>Comparison Mode:</strong> {{ vm.selectedCards.length }} card(s) selected</span>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-4" ng-repeat="card in vm.creditCards">
+        <div class="card-item" ng-class="{'selected': vm.isCardSelected(card.cardId)}" ng-click="vm.onCardSelect(card.cardId)">
+          <h4>{{ card.cardType }} - {{ card.cardNumber }}</h4>
+          <p><strong>Credit Limit:</strong> ₹{{ card.creditLimit | number:0 }}</p>
+          <p><strong>Available Credit:</strong> ₹{{ card.availableCredit | number:0 }}</p>
+          <p><strong>Outstanding:</strong> ₹{{ card.outstandingAmount | number:0 }}</p>
+          <div ng-if="vm.getCardSpend(card.cardId)">
+            <hr>
+            <h5>Spend Analysis ({{ vm.selectedTimePeriod }})</h5>
+            <p><strong>Total Spend:</strong> ₹{{ vm.getCardSpend(card.cardId).totalSpend | number:0 }}</p>
+            <p><strong>Transactions:</strong> {{ vm.getCardSpend(card.cardId).transactionCount }}</p>
+            <p><strong>Top Categories:</strong></p>
+            <ul style="font-size: 12px;">
+              <li ng-repeat="(cat, amt) in vm.getCardSpend(card.cardId).categoryBreakdown">{{ cat }}: ₹{{ amt | number:0 }}</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row" ng-if="vm.comparisonMode">
+      <div class="col-md-12">
+        <div class="chart-container">
+          <h3>Card Comparison</h3>
+          <table class="table table-bordered">
+            <thead>
+              <tr>
+                <th>Card</th>
+                <th>Total Spend</th>
+                <th>Transactions</th>
+                <th>Top Category</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="cardId in vm.selectedCards">
+                <td>{{ (vm.creditCards | filter:{cardId:cardId})[0].cardNumber }}</td>
+                <td>₹{{ vm.getCardSpend(cardId).totalSpend | number:0 }}</td>
+                <td>{{ vm.getCardSpend(cardId).transactionCount }}</td>
+                <td>
+                  <span ng-repeat="(cat, amt) in vm.getCardSpend(cardId).categoryBreakdown" ng-if="$first">{{ cat }} (₹{{ amt | number:0 }})</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
