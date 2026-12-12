@@ -1,0 +1,58 @@
+<div class="card-detail-container">
+<div class="page-header">
+<button class="btn btn-default" ng-click="vm.goBack()"><i class="glyphicon glyphicon-arrow-left"></i> Back to Cards</button>
+<h1>Card Details</h1>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<div class="spinner"><i class="glyphicon glyphicon-refresh spinning"></i> Loading card details...</div>
+</div>
+<div ng-if="vm.error" class="alert alert-danger" role="alert">
+{{vm.error}}
+</div>
+<div ng-if="vm.card&&!vm.loading" class="row">
+<div class="col-md-6">
+<div class="panel panel-primary">
+<div class="panel-heading">
+<h3 class="panel-title">Card Information</h3>
+</div>
+<div class="panel-body">
+<dl class="dl-horizontal">
+<dt>Card Type:</dt><dd>{{vm.card.cardType}}</dd>
+<dt>Card Number:</dt><dd>{{vm.maskCardNumber(vm.card.cardNumber)}}</dd>
+<dt>Issuer:</dt><dd>{{vm.card.issuer}}</dd>
+<dt>Expiry Date:</dt><dd>{{vm.card.expiryDate}}</dd>
+<dt>Status:</dt><dd><span class="label" ng-class="{'label-success':vm.card.status==='Active','label-danger':vm.card.status==='Blocked','label-default':vm.card.status==='Inactive'}">{{vm.card.status}}</span></dd>
+</dl>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="panel panel-info">
+<div class="panel-heading">
+<h3 class="panel-title">Financial Summary</h3>
+</div>
+<div class="panel-body">
+<dl class="dl-horizontal">
+<dt>Credit Limit:</dt><dd>${{vm.card.creditLimit|number:2}}</dd>
+<dt>Current Balance:</dt><dd>${{vm.card.currentBalance|number:2}}</dd>
+<dt>Available Credit:</dt><dd>${{vm.card.availableCredit|number:2}}</dd>
+<dt>Outstanding Amount:</dt><dd>${{vm.card.outstandingAmount|number:2}}</dd>
+<dt>Monthly Spend:</dt><dd>${{vm.card.monthlySpend|number:2}}</dd>
+</dl>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="vm.card" class="row">
+<div class="col-xs-12">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h3 class="panel-title">Spending Analysis</h3>
+</div>
+<div class="panel-body">
+<p>Detailed spending breakdown and transaction history for this card will be displayed here.</p>
+</div>
+</div>
+</div>
+</div>
+</div>

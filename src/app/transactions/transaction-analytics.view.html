@@ -1,0 +1,77 @@
+<div class="transaction-analytics-container">
+<div class="page-header">
+<h1>Transaction Analytics</h1>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<div class="spinner"><i class="glyphicon glyphicon-refresh spinning"></i> Loading transaction analytics...</div>
+</div>
+<div ng-if="vm.error" class="alert alert-danger" role="alert">
+{{vm.error}}
+</div>
+<div ng-if="vm.analyticsData&&!vm.loading" class="row">
+<div class="col-md-8">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h3 class="panel-title">Monthly Spend Trends</h3>
+</div>
+<div class="panel-body">
+<spending-chart-directive chart-data="vm.analyticsData.monthlyTrends" chart-type="line"></spending-chart-directive>
+</div>
+</div>
+</div>
+<div class="col-md-4">
+<div class="panel panel-info">
+<div class="panel-heading">
+<h3 class="panel-title">Summary</h3>
+</div>
+<div class="panel-body">
+<dl>
+<dt>Total Spend:</dt><dd>${{vm.analyticsData.totalSpend}}</dd>
+<dt>Average Transaction:</dt><dd>${{vm.analyticsData.averageTransaction}}</dd>
+<dt>Total Transactions:</dt><dd>{{vm.analyticsData.transactions.length}}</dd>
+</dl>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="vm.analyticsData" class="row">
+<div class="col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h3 class="panel-title">Category Breakdown</h3>
+</div>
+<div class="panel-body">
+<spending-chart-directive chart-data="vm.analyticsData.categoryBreakdown" chart-type="pie" on-click="vm.filterByCategory"></spending-chart-directive>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h3 class="panel-title">Transaction History <span ng-if="vm.selectedCategory" class="label label-info">{{vm.selectedCategory}}</span></h3>
+<button ng-if="vm.selectedCategory" class="btn btn-xs btn-default pull-right" ng-click="vm.filterByCategory(null)">Clear Filter</button>
+</div>
+<div class="panel-body" style="max-height:400px;overflow-y:auto;">
+<table class="table table-condensed table-striped">
+<thead>
+<tr>
+<th>Date</th>
+<th>Merchant</th>
+<th>Category</th>
+<th>Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="tx in vm.filteredTransactions|limitTo:50">
+<td>{{tx.transactionDate|date:'short'}}</td>
+<td>{{tx.merchant}}</td>
+<td>{{tx.category}}</td>
+<td>${{tx.amount|number:2}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
