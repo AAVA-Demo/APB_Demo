@@ -1,0 +1,59 @@
+<div>
+<h2>Transaction History</h2>
+<div class="filter-panel">
+<div class="row">
+<div class="col-md-3">
+<label>Card ID</label>
+<input type="text" class="form-control" ng-model="vm.filters.cardId" placeholder="Card ID">
+</div>
+<div class="col-md-2">
+<label>Start Date</label>
+<input type="date" class="form-control" ng-model="vm.filters.startDate">
+</div>
+<div class="col-md-2">
+<label>End Date</label>
+<input type="date" class="form-control" ng-model="vm.filters.endDate">
+</div>
+<div class="col-md-2">
+<label>Status</label>
+<select class="form-control" ng-model="vm.filters.status">
+<option value="">All</option>
+<option value="Completed">Completed</option>
+<option value="Pending">Pending</option>
+<option value="Failed">Failed</option>
+</select>
+</div>
+<div class="col-md-3">
+<label>&nbsp;</label>
+<button class="btn btn-primary btn-block" ng-click="vm.applyFilter()">Apply Filter</button>
+</div>
+</div>
+</div>
+<div ng-if="vm.loading" class="alert alert-info">Loading transactions...</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error">
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Date</th>
+<th>Card</th>
+<th>Merchant</th>
+<th>Amount</th>
+<th>Status</th>
+<th>Category</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="t in vm.transactions|filter:vm.filters.searchTerm" class="transaction-row" ng-click="vm.selectTransaction(t.id)">
+<td>{{t.date|date:'short'}}</td>
+<td>{{t.cardName}}</td>
+<td>{{t.merchant}}</td>
+<td>${{t.amount|number:2}}</td>
+<td>{{t.status}}</td>
+<td>{{t.category}}</td>
+</tr>
+</tbody>
+</table>
+<div ng-if="vm.transactions.length===0" class="alert alert-warning">No transactions found.</div>
+</div>
+</div>

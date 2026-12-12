@@ -1,0 +1,60 @@
+<div>
+<h2>Spending Analytics and Insights</h2>
+<div class="filter-panel">
+<div class="row">
+<div class="col-md-3">
+<label>Card ID</label>
+<input type="text" class="form-control" ng-model="vm.filters.cardId" placeholder="Card ID">
+</div>
+<div class="col-md-3">
+<label>Start Date</label>
+<input type="date" class="form-control" ng-model="vm.filters.startDate">
+</div>
+<div class="col-md-3">
+<label>End Date</label>
+<input type="date" class="form-control" ng-model="vm.filters.endDate">
+</div>
+<div class="col-md-3">
+<label>&nbsp;</label>
+<button class="btn btn-primary btn-block" ng-click="vm.applyFilter()">Apply Filter</button>
+</div>
+</div>
+</div>
+<div ng-if="vm.loading" class="alert alert-info">Loading analytics...</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error && vm.analytics">
+<div class="chart-container">
+<h3>Monthly Spend Trends</h3>
+<spending-chart chart-data="vm.analytics.monthlyTrends" chart-type="line" chart-label="Monthly Spend"></spending-chart>
+</div>
+<div class="chart-container">
+<h3>Card-Wise Spend Analysis</h3>
+<spending-chart chart-data="vm.analytics.cardWiseSpend" chart-type="bar" chart-label="Card Spend"></spending-chart>
+</div>
+<div class="chart-container">
+<h3>Category-Wise Spending Breakdown</h3>
+<spending-chart chart-data="vm.analytics.categoryWiseSpend" chart-type="pie" chart-label="Category Spend"></spending-chart>
+</div>
+<div class="row">
+<div class="col-md-12">
+<h3>Category Details</h3>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Amount</th>
+<th>Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.analytics.categoryWiseSpend">
+<td>{{cat.category}}</td>
+<td>${{cat.amount|number:2}}</td>
+<td>{{cat.percentage}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
