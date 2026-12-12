@@ -1,0 +1,39 @@
+<div class="card-management-container">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading cards...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row">
+<div class="col-md-4 col-sm-6" ng-repeat="card in vm.cards">
+<div class="card-item" ng-click="vm.viewCardDetail(card.cardId)">
+<h4>{{card.cardType}} - {{card.issuer}}</h4>
+<p><strong>Card Number:</strong> {{card.cardNumber}}</p>
+<p><strong>Credit Limit:</strong> {{card.creditLimit | currency}}</p>
+<p><strong>Available Credit:</strong> {{card.availableCredit | currency}}</p>
+<p><strong>Current Balance:</strong> {{card.currentBalance | currency}}</p>
+<p><strong>Status:</strong> <span class="label label-success" ng-if="card.status === 'Active'">{{card.status}}</span><span class="label label-default" ng-if="card.status !== 'Active'">{{card.status}}</span></p>
+<label><input type="checkbox" ng-click="$event.stopPropagation(); vm.toggleCardSelection(card)"> Compare</label>
+</div>
+</div>
+</div>
+<div ng-if="vm.selectedCards.length > 1" class="text-center" style="margin-top:20px;">
+<button class="btn btn-primary" ng-click="vm.compareCards()">Compare Selected Cards</button>
+</div>
+<div ng-if="vm.comparisonResult" class="comparison-result" style="margin-top:20px;">
+<h3>Card Comparison</h3>
+<table class="table table-bordered">
+<thead><tr><th>Card</th><th>Issuer</th><th>Credit Limit</th><th>Current Balance</th><th>Available Credit</th><th>Utilization %</th></tr></thead>
+<tbody>
+<tr ng-repeat="comp in vm.comparisonResult">
+<td>{{comp.cardType}}</td>
+<td>{{comp.issuer}}</td>
+<td>{{comp.creditLimit | currency}}</td>
+<td>{{comp.currentBalance | currency}}</td>
+<td>{{comp.availableCredit | currency}}</td>
+<td>{{comp.utilizationPercentage}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>

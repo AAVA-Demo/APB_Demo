@@ -1,0 +1,31 @@
+<div class="card-detail-container">
+<h2>Card Details</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading card details...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="panel panel-default">
+<div class="panel-heading"><h3>{{vm.cardDetails.cardType}} - {{vm.cardDetails.issuer}}</h3></div>
+<div class="panel-body">
+<p><strong>Card Number:</strong> {{vm.cardDetails.cardNumber}}</p>
+<p><strong>Credit Limit:</strong> {{vm.cardDetails.creditLimit | currency}}</p>
+<p><strong>Current Balance:</strong> {{vm.cardDetails.currentBalance | currency}}</p>
+<p><strong>Available Credit:</strong> {{vm.cardDetails.availableCredit | currency}}</p>
+<p><strong>Expiry Date:</strong> {{vm.cardDetails.expiryDate}}</p>
+<p><strong>Status:</strong> {{vm.cardDetails.status}}</p>
+</div>
+</div>
+<div class="panel panel-info" ng-if="vm.spendSummary">
+<div class="panel-heading"><h3>Card-Wise Spend Analysis</h3></div>
+<div class="panel-body">
+<p><strong>Monthly Spend:</strong> {{vm.spendSummary.monthlySpend | currency}}</p>
+<p><strong>Total Transactions:</strong> {{vm.spendSummary.totalTransactions}}</p>
+<p><strong>Utilization:</strong> {{vm.spendSummary.utilizationPercentage}}%</p>
+<h4>Category Breakdown</h4>
+<ul>
+<li ng-repeat="cat in vm.spendSummary.categoryBreakdown">{{cat.category}}: {{cat.amount | currency}}</li>
+</ul>
+</div>
+</div>
+<a href="#!/cards" class="btn btn-default">Back to Cards</a>
+</div>
+</div>

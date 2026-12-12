@@ -1,0 +1,11 @@
+<div class="dashboard-container">
+<h2>Financial Overview</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading dashboard...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+<div class="col-md-3 col-sm-6"><kpi-card title="Monthly Spend" value="vm.kpiData.monthlySpend" icon="credit-card"></kpi-card></div>
+<div class="col-md-3 col-sm-6"><kpi-card title="Total Credit Limit" value="vm.kpiData.totalCreditLimit" icon="piggy-bank"></kpi-card></div>
+<div class="col-md-3 col-sm-6"><kpi-card title="Available Credit" value="vm.kpiData.availableCredit" icon="ok-circle"></kpi-card></div>
+<div class="col-md-3 col-sm-6"><kpi-card title="Outstanding Amount" value="vm.kpiData.outstandingAmount" icon="exclamation-sign"></kpi-card></div>
+</div>
+</div>
