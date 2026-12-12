@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCard.analytics').filter('categoryFilter',categoryFilter);function categoryFilter(){return function(transactions,category){if(!category||category==='all'){return transactions;}return transactions.filter(function(t){return t.category===category;});};}})();
