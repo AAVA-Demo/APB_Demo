@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('dashboard.module').service('DataAggregationService',[function(){var self=this;self.aggregateCardData=function(cardSummaries){if(!cardSummaries||!Array.isArray(cardSummaries)){return{cards:[]};}return{cards:cardSummaries,totalCards:cardSummaries.length,aggregatedAt:new Date()};};}]);DataAggregationService.$inject=[];})();

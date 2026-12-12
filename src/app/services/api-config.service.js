@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').constant('API_CONFIG',{BASE_URL:'https://api.creditcard.mock',ENDPOINTS:{DASHBOARD_KPIS:'/api/dashboard/kpis',CARDS:'/api/cards',CARD_DETAILS:'/api/cards/:cardId/details',TRANSACTIONS:'/api/transactions'},REFRESH_INTERVAL:30000});})();
