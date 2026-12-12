@@ -1,0 +1,53 @@
+<div class="row" ng-if="vm.loading">
+<div class="col-md-12 text-center">
+<p>Loading dashboard...</p>
+</div>
+</div>
+<div class="row" ng-if="vm.error">
+<div class="col-md-12">
+<div class="alert alert-danger">{{vm.error}}</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading && !vm.error">
+<div class="col-md-3 col-sm-6 col-xs-12">
+<div class="kpi-card">
+<div class="kpi-label">Monthly Spend</div>
+<div class="kpi-value">${{vm.kpiData.totalMonthlySpend|number:2}}</div>
+</div>
+</div>
+<div class="col-md-3 col-sm-6 col-xs-12">
+<div class="kpi-card">
+<div class="kpi-label">Total Credit Limit</div>
+<div class="kpi-value">${{vm.kpiData.totalCreditLimit|number:2}}</div>
+</div>
+</div>
+<div class="col-md-3 col-sm-6 col-xs-12">
+<div class="kpi-card">
+<div class="kpi-label">Available Credit</div>
+<div class="kpi-value">${{vm.kpiData.totalAvailableCredit|number:2}}</div>
+</div>
+</div>
+<div class="col-md-3 col-sm-6 col-xs-12">
+<div class="kpi-card">
+<div class="kpi-label">Outstanding Amount</div>
+<div class="kpi-value">${{vm.kpiData.totalOutstandingAmount|number:2}}</div>
+</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading && !vm.error">
+<div class="col-md-12">
+<h3>All Credit Cards</h3>
+<div class="card-item" ng-repeat="card in vm.cards">
+<div class="row">
+<div class="col-sm-8">
+<strong>{{card.cardName}}</strong><br>
+<small>****{{card.cardNumber.slice(-4)}}</small>
+</div>
+<div class="col-sm-4 text-right">
+<div>${{card.currentBalance|number:2}}</div>
+<small>Limit: ${{card.creditLimit|number:2}}</small>
+</div>
+</div>
+</div>
+</div>
+</div>

@@ -1,0 +1,43 @@
+<div class="row" ng-if="vm.loading">
+<div class="col-md-12 text-center">
+<p>Loading credit cards...</p>
+</div>
+</div>
+<div class="row" ng-if="vm.error">
+<div class="col-md-12">
+<div class="alert alert-danger">{{vm.error}}</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading && !vm.error">
+<div class="col-md-4">
+<h3>My Credit Cards ({{vm.cards.length}})</h3>
+<div card-selector cards="vm.cards" selected-card="vm.selectedCard" on-select="vm.selectCard(card)"></div>
+<div class="card-item" ng-repeat="card in vm.cards" ng-class="{active:vm.selectedCard.cardId===card.cardId}" ng-click="vm.selectCard(card)">
+<strong>{{card.cardName}}</strong><br>
+<small>****{{card.cardNumber.slice(-4)}}</small><br>
+<span class="label label-success" ng-if="card.status==='Active'">{{card.status}}</span>
+<span class="label label-default" ng-if="card.status!=='Active'">{{card.status}}</span>
+</div>
+</div>
+<div class="col-md-8" ng-if="vm.selectedCard">
+<h3>Card Details</h3>
+<div class="panel panel-default">
+<div class="panel-body">
+<div class="row">
+<div class="col-sm-6">
+<p><strong>Card Number:</strong> ****{{vm.selectedCard.cardNumber.slice(-4)}}</p>
+<p><strong>Cardholder:</strong> {{vm.selectedCard.cardholderName}}</p>
+<p><strong>Card Type:</strong> {{vm.selectedCard.cardType}}</p>
+<p><strong>Issuer:</strong> {{vm.selectedCard.issuer}}</p>
+</div>
+<div class="col-sm-6">
+<p><strong>Credit Limit:</strong> ${{vm.selectedCard.creditLimit|number:2}}</p>
+<p><strong>Available Credit:</strong> ${{vm.selectedCard.availableCredit|number:2}}</p>
+<p><strong>Current Balance:</strong> ${{vm.selectedCard.currentBalance|number:2}}</p>
+<p><strong>Status:</strong> {{vm.selectedCard.status}}</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
