@@ -1,0 +1,50 @@
+(function(){
+'use strict';
+angular.module('transactionManagement').controller('TransactionController',['TransactionService','$scope','$timeout',function(TransactionService,$scope,$timeout){
+var vm=this;
+vm.transactions=[];
+vm.totalCount=0;
+vm.currentPage=1;
+vm.pageSize=20;
+vm.loading=true;
+vm.error=null;
+vm.filters={searchText:'',cardId:null,category:null};
+vm.searchTimeout=null;
+vm.loadTransactions=function(){
+vm.loading=true;
+var pagination={currentPage:vm.currentPage,pageSize:vm.pageSize};
+TransactionService.getTransactions('user1',vm.filters,pagination).then(function(result){
+vm.transactions=result.transactions;
+vm.totalCount=result.totalCount;
+vm.loading=false;
+},function(error){
+vm.error='Failed to load transactions';
+vm.loading=false;
+});
+};
+vm.onSearchChange=function(){
+if(vm.searchTimeout){$timeout.cancel(vm.searchTimeout);}
+vm.searchTimeout=$timeout(function(){
+vm.currentPage=1;
+vm.loadTransactions();
+},500);
+};
+vm.onFilterChange=function(){
+vm.currentPage=1;
+vm.loadTransactions();
+};
+vm.nextPage=function(){
+if(vm.currentPage*vm.pageSize<vm.totalCount){
+vm.currentPage++;
+vm.loadTransactions();
+}
+};
+vm.prevPage=function(){
+if(vm.currentPage>1){
+vm.currentPage--;
+vm.loadTransactions();
+}
+};
+vm.loadTransactions();
+}]);
+})();

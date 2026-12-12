@@ -1,0 +1,47 @@
+<div class="card-management">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading cards...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading" class="row">
+<div class="col-md-4">
+<h3>Card List</h3>
+<div ng-repeat="card in vm.cards" class="card-item" ng-class="{selected:vm.isSelected(card)}" ng-click="vm.selectCard(card)">
+<div class="card-number">{{card.cardNumber}}</div>
+<div><strong>{{card.cardType}}</strong></div>
+<div>Limit: ₹{{card.creditLimit|number:2}}</div>
+<div>Available: ₹{{card.availableCredit|number:2}}</div>
+<div><span class="label label-success">{{card.status}}</span></div>
+</div>
+</div>
+<div class="col-md-8">
+<h3>Card Details</h3>
+<div ng-if="vm.selectedCardDetails" class="kpi-card">
+<h4>{{vm.selectedCardDetails.card.cardNumber}} - {{vm.selectedCardDetails.card.cardType}}</h4>
+<div class="row">
+<div class="col-sm-6">
+<p><strong>Card Holder:</strong> {{vm.selectedCardDetails.card.cardHolderName}}</p>
+<p><strong>Credit Limit:</strong> ₹{{vm.selectedCardDetails.card.creditLimit|number:2}}</p>
+<p><strong>Current Balance:</strong> ₹{{vm.selectedCardDetails.card.currentBalance|number:2}}</p>
+<p><strong>Available Credit:</strong> ₹{{vm.selectedCardDetails.card.availableCredit|number:2}}</p>
+</div>
+<div class="col-sm-6">
+<p><strong>Status:</strong> <span class="label label-success">{{vm.selectedCardDetails.card.status}}</span></p>
+<p><strong>Expiry Date:</strong> {{vm.selectedCardDetails.card.expiryDate|date:'MM/yyyy'}}</p>
+<p><strong>Last Transaction:</strong> {{vm.selectedCardDetails.card.lastTransactionDate|date:'short'}}</p>
+</div>
+</div>
+<hr>
+<h4>Monthly Spending</h4>
+<p><strong>Total Spend:</strong> ₹{{vm.selectedCardDetails.spend.monthlySpend|number:2}}</p>
+<h5>Category Breakdown</h5>
+<ul>
+<li ng-repeat="cat in vm.selectedCardDetails.spend.categoryBreakdown">{{cat.category}}: ₹{{cat.amount|number:2}}</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
