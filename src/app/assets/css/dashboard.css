@@ -1,0 +1,22 @@
+.dashboard-container{padding:20px;}
+.kpi-card{background:#fff;border-radius:8px;box-shadow:0 2px 4px rgba(0,0,0,0.1);padding:20px;margin-bottom:20px;display:flex;align-items:center;transition:transform 0.2s;}
+.kpi-card:hover{transform:translateY(-5px);box-shadow:0 4px 8px rgba(0,0,0,0.15);}
+.kpi-icon{font-size:48px;margin-right:20px;}
+.kpi-content h4{margin:0 0 10px 0;color:#666;font-size:14px;text-transform:uppercase;}
+.kpi-content h2{margin:0;color:#333;font-size:32px;font-weight:bold;}
+.kpi-primary{border-left:4px solid #337ab7;}
+.kpi-primary .kpi-icon{color:#337ab7;}
+.kpi-success{border-left:4px solid #5cb85c;}
+.kpi-success .kpi-icon{color:#5cb85c;}
+.kpi-info{border-left:4px solid #5bc0de;}
+.kpi-info .kpi-icon{color:#5bc0de;}
+.kpi-warning{border-left:4px solid #f0ad4e;}
+.kpi-warning .kpi-icon{color:#f0ad4e;}
+.credit-summary{background:#fff;border-radius:8px;box-shadow:0 2px 4px rgba(0,0,0,0.1);padding:20px;}
+.credit-summary h3{margin-top:0;margin-bottom:20px;color:#333;}
+.card-summary-tile{background:#f9f9f9;border:1px solid #ddd;border-radius:6px;padding:15px;margin-bottom:15px;transition:background 0.2s;}
+.card-summary-tile:hover{background:#f0f0f0;}
+.card-summary-tile h5{margin-top:0;color:#337ab7;}
+.card-summary-tile p{margin:5px 0;}
+.badge-success{background-color:#5cb85c;}
+.badge-danger{background-color:#d9534f;}

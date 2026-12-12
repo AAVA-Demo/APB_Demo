@@ -1,0 +1,44 @@
+<div class="card-details-container">
+<div ng-if="vm.loading" class="text-center"><p>Loading card details...</p></div>
+<div ng-if="!vm.loading&&vm.card">
+<h2>Card Details</h2>
+<div class="panel panel-default">
+<div class="panel-heading">
+<h3 class="panel-title">{{vm.card.cardType}} - {{vm.card.cardNumber}}</h3>
+</div>
+<div class="panel-body">
+<div class="row">
+<div class="col-md-6">
+<p><strong>Card Holder:</strong> {{vm.card.cardHolderName}}</p>
+<p><strong>Status:</strong> <span class="badge" ng-class="{"badge-success":vm.card.status===\'Active\',"badge-danger":vm.card.status!==\'Active\'}">{{vm.card.status}}</span></p>
+<p><strong>Expiry Date:</strong> {{vm.card.expiryDate}}</p>
+</div>
+<div class="col-md-6">
+<p><strong>Total Limit:</strong> {{vm.card.totalLimit|currency:'₹':0}}</p>
+<p><strong>Available Credit:</strong> {{vm.card.availableCredit|currency:'₹':0}}</p>
+<p><strong>Outstanding Amount:</strong> {{vm.card.outstandingAmount|currency:'₹':0}}</p>
+<p><strong>Monthly Spend:</strong> {{vm.card.monthlySpend|currency:'₹':0}}</p>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="vm.spendAnalysis" style="margin-top:20px;">
+<h3>Spend Analysis</h3>
+<div class="panel panel-default">
+<div class="panel-body">
+<p><strong>Total Monthly Spend:</strong> {{vm.spendAnalysis.monthlySpend|currency:'₹':0}}</p>
+<h4>Category Breakdown</h4>
+<ul class="list-group">
+<li class="list-group-item" ng-repeat="cat in vm.spendAnalysis.categories">
+<span class="badge">{{cat.amount|currency:'₹':0}}</span>
+{{cat.name}}
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div style="margin-top:20px;">
+<a href="#/cards" class="btn btn-default">Back to Cards</a>
+</div>
+</div>
+</div>
