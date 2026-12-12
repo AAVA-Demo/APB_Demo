@@ -1,0 +1,70 @@
+<div class="analytics-container">
+  <h2>Spending Analytics</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading analytics...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{ vm.error }}
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h4>Monthly Spend Trends</h4>
+          </div>
+          <div class="panel-body">
+            <cc-chart 
+              chart-type="line" 
+              chart-data="vm.analytics.monthlyTrends.map(function(m) { return m.totalSpend; })" 
+              chart-labels="vm.analytics.monthlyTrends.map(function(m) { return m.month; })">
+            </cc-chart>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-6">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h4>Category-Wise Spending</h4>
+          </div>
+          <div class="panel-body">
+            <cc-chart 
+              chart-type="pie" 
+              chart-data="vm.analytics.categoryBreakdown.map(function(c) { return c.totalAmount; })" 
+              chart-labels="vm.analytics.categoryBreakdown.map(function(c) { return c.category; })">
+            </cc-chart>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h4>Category Breakdown</h4>
+          </div>
+          <div class="panel-body">
+            <table class="table table-striped">
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Amount</th>
+                  <th>Percentage</th>
+                  <th>Transactions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr ng-repeat="cat in vm.analytics.categoryBreakdown">
+                  <td>{{ cat.category }}</td>
+                  <td>₹{{ cat.totalAmount | number:2 }}</td>
+                  <td>{{ cat.percentage }}%</td>
+                  <td>{{ cat.transactionCount }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

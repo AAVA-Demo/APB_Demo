@@ -1,0 +1,31 @@
+<div class="cards-container">
+  <h2>My Credit Cards</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading cards...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{ vm.error }}
+  </div>
+  <div ng-if="!vm.loading && !vm.error" class="row">
+    <div ng-repeat="card in vm.cards track by card.cardId" class="col-xs-12 col-sm-6 col-md-4">
+      <div class="panel panel-default card-panel">
+        <div class="panel-heading">
+          <h4>{{ card.cardType }} - {{ card.issuer }}</h4>
+        </div>
+        <div class="panel-body">
+          <p><strong>Card Number:</strong> **** **** **** {{ card.cardNumber.slice(-4) }}</p>
+          <p><strong>Cardholder:</strong> {{ card.cardholderName }}</p>
+          <p><strong>Credit Limit:</strong> ₹{{ card.creditLimit | number:2 }}</p>
+          <p><strong>Available Credit:</strong> ₹{{ card.availableCredit | number:2 }}</p>
+          <p><strong>Outstanding:</strong> ₹{{ card.outstandingAmount | number:2 }}</p>
+          <p><strong>Expiry:</strong> {{ card.expiryDate }}</p>
+          <p><strong>Status:</strong> <span class="label label-success">{{ card.status }}</span></p>
+          <a href="#!/cards/{{ card.cardId }}" class="btn btn-primary btn-sm">View Details</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div ng-if="!vm.loading && !vm.error && vm.cards.length === 0" class="alert alert-info">
+    No credit cards found.
+  </div>
+</div>
