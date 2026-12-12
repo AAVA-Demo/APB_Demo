@@ -1,0 +1,52 @@
+<div>
+<div class="row">
+<div class="col-md-12">
+<h2>Spending Analytics & Insights</h2>
+</div>
+</div>
+<div class="filter-panel">
+<h4>Date Range</h4>
+<div class="row">
+<div class="col-md-3">
+<label>Start Date</label>
+<input type="date" class="form-control" ng-model="vm.dateRange.startDate">
+</div>
+<div class="col-md-3">
+<label>End Date</label>
+<input type="date" class="form-control" ng-model="vm.dateRange.endDate">
+</div>
+<div class="col-md-2">
+<label>&nbsp;</label>
+<button class="btn btn-primary btn-block" ng-click="vm.applyDateRange()">Apply</button>
+</div>
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading analytics...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row">
+<div class="col-md-12">
+<h3>Monthly Spend Trend</h3>
+<div class="chart-container">
+<chart-canvas chart-data="vm.monthlyTrendData" chart-type="line"></chart-canvas>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-6">
+<h3>Card-Wise Spend</h3>
+<div class="chart-container">
+<chart-canvas chart-data="vm.cardWiseData" chart-type="bar"></chart-canvas>
+</div>
+</div>
+<div class="col-md-6">
+<h3>Category-Wise Spending</h3>
+<div class="chart-container">
+<chart-canvas chart-data="vm.categoryData" chart-type="pie"></chart-canvas>
+</div>
+</div>
+</div>
+</div>
+</div>
