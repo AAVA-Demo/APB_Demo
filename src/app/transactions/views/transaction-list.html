@@ -1,0 +1,30 @@
+<div class="transaction-container">
+<h2>Transaction Management</h2>
+<div ng-if="vm.loading" class="alert alert-info">Loading transactions...</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error">
+<div class="panel panel-default">
+<div class="panel-heading">Filter Transactions</div>
+<div class="panel-body">
+<form class="form-inline">
+<div class="form-group">
+<label>Start Date:</label>
+<input type="date" class="form-control" ng-model="vm.filters.startDate" ng-model-options="{debounce:300}">
+</div>
+<div class="form-group">
+<label>End Date:</label>
+<input type="date" class="form-control" ng-model="vm.filters.endDate" ng-model-options="{debounce:300}">
+</div>
+<div class="form-group">
+<label>Merchant:</label>
+<input type="text" class="form-control" ng-model="vm.filters.merchantName" placeholder="Search merchant" ng-model-options="{debounce:300}">
+</div>
+<button type="button" class="btn btn-primary" ng-click="vm.applyFilters()">Apply</button>
+<button type="button" class="btn btn-default" ng-click="vm.clearFilters()">Clear</button>
+</form>
+</div>
+</div>
+<h3>Transactions ({{vm.totalCount}})</h3>
+<transaction-list transactions="vm.transactions" on-select="vm.viewDetail(transaction.transactionId)"></transaction-list>
+</div>
+</div>
