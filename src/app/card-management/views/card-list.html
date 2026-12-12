@@ -1,0 +1,49 @@
+<div class="card-management-container">
+<div class="page-header">
+<h1>My Credit Cards</h1>
+<p class="text-muted">Manage and monitor your credit card portfolio</p>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<div class="spinner"><i class="glyphicon glyphicon-refresh spinning"></i> Loading cards...</div>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+<strong>Error:</strong> {{vm.error}}
+</div>
+<div ng-if="!vm.loading&&!vm.error" class="card-list">
+<div class="row filter-row">
+<div class="col-xs-12 col-sm-6">
+<input type="text" class="form-control" ng-model="vm.filterText" placeholder="Search cards...">
+</div>
+<div class="col-xs-12 col-sm-6">
+<select class="form-control" ng-model="vm.sortBy">
+<option value="cardType">Sort by Card Type</option>
+<option value="creditLimit">Sort by Credit Limit</option>
+<option value="outstandingBalance">Sort by Outstanding Balance</option>
+</select>
+</div>
+</div>
+<div class="row card-grid">
+<div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.getFilteredCards() track by card.cardId">
+<div class="panel panel-default card-panel">
+<div class="panel-heading">
+<h3 class="panel-title">{{card.cardType}} - {{card.issuer}}</h3>
+</div>
+<div class="panel-body">
+<p><strong>Card Number:</strong> **** **** **** {{card.cardNumber.slice(-4)}}</p>
+<p><strong>Credit Limit:</strong> ${{card.creditLimit|number:2}}</p>
+<p><strong>Available Credit:</strong> ${{card.availableCredit|number:2}}</p>
+<p><strong>Outstanding Balance:</strong> ${{card.outstandingBalance|number:2}}</p>
+<div ng-if="vm.getSpendForCard(card.cardId).totalSpend">
+<hr>
+<p><strong>Monthly Spend:</strong> ${{vm.getSpendForCard(card.cardId).monthlySpend|number:2}}</p>
+<p><strong>Utilization:</strong> {{vm.getSpendForCard(card.cardId).utilizationPercentage|number:1}}%</p>
+</div>
+</div>
+<div class="panel-footer">
+<a href="#!/cards/{{card.cardId}}" class="btn btn-primary btn-sm">View Details</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
