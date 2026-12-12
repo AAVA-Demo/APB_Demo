@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').constant('ApiConfig',{baseUrl:'https://api.creditcard.demo/v1',endpoints:{dashboardKpis:'/api/dashboard/kpis',cards:'/api/cards',cardAnalytics:'/api/cards/:cardId/analytics',spendingAnalytics:'/api/analytics/spending'}});})();
