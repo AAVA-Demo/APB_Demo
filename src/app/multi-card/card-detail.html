@@ -1,0 +1,28 @@
+<div class="card-detail-container">
+<div class="page-header">
+<h1>Card Details <a href="#/cards" class="btn btn-default btn-sm pull-right">Back to Cards</a></h1>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading card details...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error && vm.card">
+<div class="panel panel-primary">
+<div class="panel-heading"><h3 class="panel-title">{{vm.card.cardType}} - {{vm.card.cardNumber}}</h3></div>
+<div class="panel-body">
+<div class="row">
+<div class="col-xs-12 col-sm-6">
+<p><strong>Credit Limit:</strong> ₹{{vm.card.creditLimit | number}}</p>
+<p><strong>Outstanding Amount:</strong> ₹{{vm.card.outstandingAmount | number}}</p>
+<p><strong>Available Credit:</strong> ₹{{vm.card.availableCredit | number}}</p>
+</div>
+<div class="col-xs-12 col-sm-6">
+<p><strong>Monthly Spend:</strong> ₹{{vm.card.monthlySpend | number}}</p>
+<p><strong>Utilization:</strong> {{vm.card.utilizationPercentage}}%</p>
+<p><strong>Status:</strong> <span class="label label-success" ng-if="vm.card.isActive">Active</span><span class="label label-default" ng-if="!vm.card.isActive">Inactive</span></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
