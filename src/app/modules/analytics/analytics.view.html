@@ -1,0 +1,73 @@
+<div class="analytics-container">
+  <h2>Spending Analytics & Insights</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading analytics...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row">
+      <div class="col-md-12">
+        <label>Period:</label>
+        <select class="form-control" ng-model="vm.selectedPeriod" ng-change="vm.changePeriod()">
+          <option value="3months">Last 3 Months</option>
+          <option value="6months">Last 6 Months</option>
+          <option value="12months">Last 12 Months</option>
+        </select>
+      </div>
+    </div>
+    <div class="row" style="margin-top: 20px;">
+      <div class="col-md-6">
+        <div class="panel panel-default">
+          <div class="panel-heading">Monthly Spend Trends</div>
+          <div class="panel-body">
+            <chart-visualization chart-data="vm.analytics.monthlyTrends" chart-type="line" chart-label="Monthly Spend"></chart-visualization>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="panel panel-default">
+          <div class="panel-heading">Category-Wise Spending</div>
+          <div class="panel-body">
+            <chart-visualization chart-data="vm.analytics.categoryBreakdown" chart-type="pie" chart-label="Category Breakdown"></chart-visualization>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <div class="panel panel-info">
+          <div class="panel-heading">Spending Summary</div>
+          <div class="panel-body">
+            <p><strong>Total Spend:</strong> {{vm.analytics.totalSpend | currency}}</p>
+            <p><strong>Average Monthly Spend:</strong> {{vm.analytics.averageMonthlySpend | currency}}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <h4>Category Details</h4>
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Total Spend</th>
+              <th>Percentage</th>
+              <th>Transaction Count</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="cat in vm.analytics.categoryBreakdown">
+              <td>{{cat.category}}</td>
+              <td>{{cat.totalSpend | currency}}</td>
+              <td>{{cat.percentage}}%</td>
+              <td>{{cat.transactionCount}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

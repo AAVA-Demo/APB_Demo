@@ -1,0 +1,14 @@
+.dashboard-container {
+  padding: 20px;
+}
+.panel {
+  margin-bottom: 20px;
+}
+.panel-body h3 {
+  margin: 0 0 10px 0;
+  font-size: 28px;
+  font-weight: bold;
+}
+.panel-body small {
+  color: #666;
+}

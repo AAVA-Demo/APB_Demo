@@ -1,0 +1,16 @@
+<div class="panel panel-default" ng-class="{'panel-success': $ctrl.isSelected}">
+  <div class="panel-heading">
+    <input type="checkbox" ng-checked="$ctrl.isSelected" ng-click="$ctrl.selectCard()">
+    {{$ctrl.card.cardType}} - {{$ctrl.card.cardNumber}}
+  </div>
+  <div class="panel-body">
+    <p><strong>Holder:</strong> {{$ctrl.card.cardHolderName}}</p>
+    <p><strong>Expiry:</strong> {{$ctrl.card.expiryDate}}</p>
+    <p><strong>Credit Limit:</strong> {{$ctrl.card.creditLimit | currency}}</p>
+    <p><strong>Available Credit:</strong> {{$ctrl.card.availableCredit | currency}}</p>
+    <p><strong>Outstanding:</strong> {{$ctrl.card.outstandingBalance | currency}}</p>
+    <p><strong>Utilization:</strong> {{$ctrl.card.utilizationRate}}%</p>
+    <p><strong>Monthly Spend:</strong> {{$ctrl.card.monthlySpend | currency}}</p>
+    <p><span class="label" ng-class="$ctrl.card.isActive ? 'label-success' : 'label-danger'">{{$ctrl.card.isActive ? 'Active' : 'Inactive'}}</span></p>
+  </div>
+</div>

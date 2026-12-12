@@ -1,0 +1,27 @@
+<div class="panel panel-info">
+  <div class="panel-heading">Card Comparison</div>
+  <div class="panel-body">
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Metric</th>
+          <th ng-repeat="card in $ctrl.comparison.cards">{{card.cardType}} {{card.cardNumber}}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Credit Limit</strong></td>
+          <td ng-repeat="limit in $ctrl.comparison.comparisonMetrics.creditLimit">{{limit | currency}}</td>
+        </tr>
+        <tr>
+          <td><strong>Utilization Rate</strong></td>
+          <td ng-repeat="util in $ctrl.comparison.comparisonMetrics.utilization">{{util}}%</td>
+        </tr>
+        <tr>
+          <td><strong>Monthly Spend</strong></td>
+          <td ng-repeat="spend in $ctrl.comparison.comparisonMetrics.monthlySpend">{{spend | currency}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

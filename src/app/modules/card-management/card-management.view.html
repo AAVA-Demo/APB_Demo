@@ -1,0 +1,32 @@
+<div class="card-management-container">
+  <h2>My Credit Cards</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading cards...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row">
+      <div class="col-md-12">
+        <input type="text" class="form-control" placeholder="Filter cards..." ng-model="vm.filterText">
+      </div>
+    </div>
+    <div class="row" style="margin-top: 20px;">
+      <div class="col-md-4" ng-repeat="card in vm.cards | filter:vm.filterText">
+        <card-detail card="card" on-select="vm.toggleCardSelection(card)" is-selected="vm.selectedCards.indexOf(card) > -1"></card-detail>
+      </div>
+    </div>
+    <div class="row" style="margin-top: 20px;" ng-if="vm.selectedCards.length >= 2">
+      <div class="col-md-12">
+        <button class="btn btn-primary" ng-click="vm.compareSelectedCards()">Compare Selected Cards</button>
+        <button class="btn btn-default" ng-click="vm.clearComparison()">Clear Selection</button>
+      </div>
+    </div>
+    <div class="row" style="margin-top: 20px;" ng-if="vm.comparison">
+      <div class="col-md-12">
+        <card-comparison comparison="vm.comparison"></card-comparison>
+      </div>
+    </div>
+  </div>
+</div>
