@@ -1,0 +1,55 @@
+(function(){
+'use strict';
+angular.module('app.transactions').controller('TransactionController',['$scope','$filter','TransactionService','CreditCardService','AnalyticsIntegrationService',function($scope,$filter,TransactionService,CreditCardService,AnalyticsIntegrationService){
+var vm=this;
+vm.transactions=[];
+vm.creditCards=[];
+vm.loading=true;
+vm.error=null;
+vm.query={userId:'user123',page:1,pageSize:20,cardId:null,startDate:null,endDate:null,category:null};
+vm.selectedTransaction=null;
+vm.pagination={currentPage:1,totalPages:1,totalItems:0};
+vm.init=function(){
+CreditCardService.fetchCreditCards(vm.query.userId).then(function(cards){
+vm.creditCards=cards;
+vm.loadTransactions();
+},function(error){
+vm.error='Failed to load credit cards';
+vm.loading=false;
+});
+};
+vm.loadTransactions=function(){
+vm.loading=true;
+TransactionService.fetchTransactions(vm.query).then(function(data){
+vm.transactions=data.transactions||[];
+vm.pagination.currentPage=data.page||1;
+vm.pagination.totalPages=data.totalPages||1;
+vm.pagination.totalItems=data.totalItems||0;
+vm.loading=false;
+$scope.$apply();
+},function(error){
+vm.error='Failed to load transactions';
+vm.loading=false;
+$scope.$apply();
+});
+};
+vm.updateFilter=function(){
+vm.query.page=1;
+vm.loadTransactions();
+};
+vm.changePage=function(page){
+vm.query.page=page;
+vm.loadTransactions();
+};
+vm.viewDetails=function(transaction){
+vm.selectedTransaction=transaction;
+};
+vm.closeDetails=function(){
+vm.selectedTransaction=null;
+};
+vm.navigateToAnalytics=function(category){
+AnalyticsIntegrationService.navigateToAnalytics({category:category});
+};
+vm.init();
+}]);
+})();
