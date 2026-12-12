@@ -1,0 +1,6 @@
+(function(){
+'use strict';
+angular.module('creditCardModule').directive('cardItem',function(){
+return{restrict:'E',scope:{card:'=',onSelect:'&'},template:'<div class="card-item" ng-click="onSelect({cardId:card.cardId})"><div class="card-header"><span class="card-type">{{card.cardType}}</span><span class="card-bank">{{card.issuerBank}}</span></div><div class="card-number">{{card.maskedCardNumber}}</div><div class="card-holder">{{card.cardHolderName}}</div><div class="card-details"><div class="detail-item"><span class="label">Credit Limit:</span><span class="value">{{card.creditLimit|currency:"$":0}}</span></div><div class="detail-item"><span class="label">Available:</span><span class="value">{{card.availableCredit|currency:"$":0}}</span></div><div class="detail-item"><span class="label">Outstanding:</span><span class="value">{{card.outstandingAmount|currency:"$":0}}</span></div><div class="detail-item"><span class="label">Monthly Spend:</span><span class="value">{{card.monthlySpend|currency:"$":2}}</span></div></div></div>'};
+});
+})();

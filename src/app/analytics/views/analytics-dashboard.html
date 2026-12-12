@@ -1,0 +1,50 @@
+<div class="analytics-container">
+<h2>Spending Analytics & Trends</h2>
+<div ng-if="vm.isLoading" class="text-center"><i class="glyphicon glyphicon-refresh spinning"></i> Loading analytics...</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.isLoading" class="analytics-content">
+<div class="row">
+<div class="col-md-12">
+<div class="chart-panel">
+<h3>Monthly Spend Trends (Last 12 Months)</h3>
+<chart-directive chart-type="line" chart-data="vm.monthlyTrends.map(function(t){return t.totalSpend;})" chart-labels="vm.monthlyTrends.map(function(t){return t.month;})" chart-options="{scales:{yAxes:[{ticks:{beginAtZero:true}}]}}"></chart-directive>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-6">
+<div class="chart-panel">
+<h3>Category-wise Spending Breakdown</h3>
+<chart-directive chart-type="pie" chart-data="vm.categoryData.map(function(c){return c.totalSpend;})" chart-labels="vm.categoryData.map(function(c){return c.category;})"></chart-directive>
+</div>
+</div>
+<div class="col-md-6">
+<div class="category-list">
+<h3>Spending by Category</h3>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Amount</th>
+<th>%</th>
+<th>Transactions</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.categoryData" ng-click="vm.filterByCategory(cat.category)" style="cursor:pointer;">
+<td>{{cat.category}}</td>
+<td>{{cat.totalSpend|currency:"$":2}}</td>
+<td>{{cat.percentage}}%</td>
+<td>{{cat.transactionCount}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div ng-if="vm.selectedCategory" class="filtered-view">
+<h3>Filtered by: {{vm.selectedCategory}}</h3>
+<button class="btn btn-default" ng-click="vm.selectedCategory=null;vm.filteredData=null;">Clear Filter</button>
+</div>
+</div>
+</div>

@@ -1,0 +1,38 @@
+<div class="card-detail-container">
+<h2>Card Details</h2>
+<div ng-if="vm.isLoading" class="text-center"><i class="glyphicon glyphicon-refresh spinning"></i> Loading card details...</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.isLoading&&vm.card" class="card-detail-content">
+<div class="row">
+<div class="col-md-6">
+<div class="detail-panel">
+<h3>Card Information</h3>
+<div class="detail-row"><span class="label">Card Type:</span><span class="value">{{vm.card.cardType}}</span></div>
+<div class="detail-row"><span class="label">Card Number:</span><span class="value">{{vm.card.maskedCardNumber}}</span></div>
+<div class="detail-row"><span class="label">Card Holder:</span><span class="value">{{vm.card.cardHolderName}}</span></div>
+<div class="detail-row"><span class="label">Expiry Date:</span><span class="value">{{vm.card.expiryDate}}</span></div>
+<div class="detail-row"><span class="label">Issuer Bank:</span><span class="value">{{vm.card.issuerBank}}</span></div>
+<div class="detail-row"><span class="label">Status:</span><span class="value">{{vm.card.status}}</span></div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="detail-panel">
+<h3>Financial Summary</h3>
+<div class="detail-row"><span class="label">Credit Limit:</span><span class="value">{{vm.card.creditLimit|currency:"$":0}}</span></div>
+<div class="detail-row"><span class="label">Available Credit:</span><span class="value">{{vm.card.availableCredit|currency:"$":0}}</span></div>
+<div class="detail-row"><span class="label">Outstanding Amount:</span><span class="value">{{vm.card.outstandingAmount|currency:"$":0}}</span></div>
+<div class="detail-row"><span class="label">Monthly Spend:</span><span class="value">{{vm.card.monthlySpend|currency:"$":2}}</span></div>
+</div>
+</div>
+</div>
+<div ng-if="vm.spending" class="spending-panel">
+<h3>Spending Analysis</h3>
+<div class="detail-row"><span class="label">Total Spend ({{vm.spending.month}}):</span><span class="value">{{vm.spending.totalSpend|currency:"$":2}}</span></div>
+<div class="detail-row"><span class="label">Transaction Count:</span><span class="value">{{vm.spending.transactionCount}}</span></div>
+<div class="detail-row"><span class="label">Last Updated:</span><span class="value">{{vm.spending.lastUpdated|date:'short'}}</span></div>
+</div>
+</div>
+<div class="action-buttons">
+<a href="#!/cards" class="btn btn-default">Back to Cards</a>
+</div>
+</div>
