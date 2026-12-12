@@ -1,0 +1,2 @@
+(function(){'use strict';angular.module('creditCardApp').service('CardKPIService',[function(){this.calculateCardKPIs=function(card){if(!card){return null;}
+const creditUtilization=card.creditLimit>0?(card.outstandingAmount/card.creditLimit)*100:0;return{cardId:card.cardId,monthlySpend:card.monthlySpend||0,creditUtilization:creditUtilization.toFixed(2),availableCredit:card.availableCredit||0,outstandingAmount:card.outstandingAmount||0};};}]);})();

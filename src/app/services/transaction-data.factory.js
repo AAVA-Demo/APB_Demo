@@ -1,0 +1,6 @@
+(function(){'use strict';angular.module('creditCardApp').factory('TransactionDataFactory',['$http','$q',function($http,$q){const API_BASE='/api';function getTransactions(dateRange){const params={};if(dateRange&&dateRange.from){params.from=dateRange.from;}
+if(dateRange&&dateRange.to){params.to=dateRange.to;}
+return $http.get(API_BASE+'/transactions',{params:params}).then(function(response){return response.data;}).catch(function(error){console.error('Failed to fetch transactions:',error);return $q.reject(error);});}
+function getMockTransactions(){const categories=['Food & Dining','Fuel','Shopping','Travel','Entertainment','Utilities','Healthcare','Education','Miscellaneous'];const mockData=[];const now=new Date();for(let i=0;i<6;i++){const month=new Date(now.getFullYear(),now.getMonth()-i,1);for(let j=0;j<20;j++){mockData.push({transactionId:'TXN'+i+'-'+j,cardId:'CC00'+(Math.floor(Math.random()*5)+1),amount:Math.floor(Math.random()*5000)+100,category:categories[Math.floor(Math.random()*categories.length)],date:new Date(month.getFullYear(),month.getMonth(),Math.floor(Math.random()*28)+1),description:'Transaction '+(i*20+j)});}}
+return $q.resolve(mockData);}
+return{getTransactions:function(dateRange){return getMockTransactions();}};}]);})();

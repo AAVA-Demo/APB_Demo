@@ -1,0 +1,2 @@
+(function(){'use strict';angular.module('dashboardModule').controller('DashboardController',['CreditCardDataFactory','KPICalculationService','$scope',function(CreditCardDataFactory,KPICalculationService,$scope){const vm=this;vm.kpis={};vm.loading=true;vm.error=null;function init(){vm.loading=true;CreditCardDataFactory.getAllCards().then(function(cards){vm.kpis=KPICalculationService.calculateKPIs(cards);vm.loading=false;}).catch(function(error){vm.error='Failed to load dashboard data';vm.loading=false;console.error(error);});}
+init();}]);})();

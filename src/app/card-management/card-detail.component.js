@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('cardManagementModule').component('cardDetail',{bindings:{card:'<'},template:'<div class="card-detail-component"><h4>{{$ctrl.card.issuer}} {{$ctrl.card.cardType}}</h4><p>{{$ctrl.card.cardNumber}}</p><p>Limit: ₹{{$ctrl.card.creditLimit|number:0}}</p><p>Available: ₹{{$ctrl.card.availableCredit|number:0}}</p></div>'});})();
