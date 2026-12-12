@@ -1,0 +1,56 @@
+<div class="analytics-container">
+  <div class="page-header">
+    <h1>Spending Analytics & Insights</h1>
+  </div>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading analytics...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row">
+      <div class="col-md-6">
+        <div class="panel panel-primary">
+          <div class="panel-heading">Category-wise Spending</div>
+          <div class="panel-body">
+            <spending-chart chart-data="vm.categoryData" chart-type="pie"></spending-chart>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="panel panel-info">
+          <div class="panel-heading">Monthly Spend Trends</div>
+          <div class="panel-body">
+            <spending-chart chart-data="vm.monthlyTrends" chart-type="line"></spending-chart>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">Category Details</div>
+          <div class="panel-body">
+            <table class="table table-striped">
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Total Spend</th>
+                  <th>Transaction Count</th>
+                  <th>Percentage</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr ng-repeat="cat in vm.categoryData track by cat.category" ng-click="vm.filterByCategory(cat.category)" style="cursor:pointer;">
+                  <td>{{cat.category}}</td>
+                  <td>{{cat.totalSpend | currency}}</td>
+                  <td>{{cat.transactionCount}}</td>
+                  <td>{{cat.percentage}}%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
