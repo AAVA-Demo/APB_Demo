@@ -1,0 +1,38 @@
+<div class="card-detail-wrapper">
+<div class="detail-row">
+<span class="label">Card Number:</span>
+<span class="value">{{card.cardNumber}}</span>
+</div>
+<div class="detail-row">
+<span class="label">Card Type:</span>
+<span class="value">{{card.cardType}}</span>
+</div>
+<div class="detail-row">
+<span class="label">Issuer:</span>
+<span class="value">{{card.issuer}}</span>
+</div>
+<div class="detail-row">
+<span class="label">Expiry Date:</span>
+<span class="value">{{card.expiryDate}}</span>
+</div>
+<div class="detail-row">
+<span class="label">Total Limit:</span>
+<span class="value">${{card.totalLimit|number:2}}</span>
+</div>
+<div class="detail-row">
+<span class="label">Available Credit:</span>
+<span class="value">${{card.availableCredit|number:2}}</span>
+</div>
+<div class="detail-row">
+<span class="label">Outstanding Amount:</span>
+<span class="value">${{card.outstandingAmount|number:2}}</span>
+</div>
+<div class="detail-row">
+<span class="label">Monthly Spend:</span>
+<span class="value">${{card.monthlySpend|number:2}}</span>
+</div>
+<div class="detail-row">
+<span class="label">Status:</span>
+<span class="value" ng-class="{'status-active':card.status==='Active','status-blocked':card.status==='Blocked','status-expired':card.status==='Expired'}">{{card.status}}</span>
+</div>
+</div>

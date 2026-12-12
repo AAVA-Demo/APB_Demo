@@ -1,0 +1,16 @@
+(function(){
+'use strict';
+angular.module('creditCardApp').service('MockDataService',MockDataService);
+MockDataService.$inject=['$q'];
+function MockDataService($q){
+var creditCards=[{cardId:'card1',cardNumber:'**** **** **** 1234',cardType:'Visa',issuer:'Chase Bank',expiryDate:'12/25',totalLimit:10000,availableCredit:7500,outstandingAmount:2500,monthlySpend:1200,status:'Active',lastFourDigits:'1234'},{cardId:'card2',cardNumber:'**** **** **** 5678',cardType:'MasterCard',issuer:'Citibank',expiryDate:'08/26',totalLimit:15000,availableCredit:12000,outstandingAmount:3000,monthlySpend:1800,status:'Active',lastFourDigits:'5678'},{cardId:'card3',cardNumber:'**** **** **** 9012',cardType:'Amex',issuer:'American Express',expiryDate:'03/24',totalLimit:20000,availableCredit:15000,outstandingAmount:5000,monthlySpend:2500,status:'Active',lastFourDigits:'9012'}];
+var transactions=[{transactionId:'txn1',cardId:'card1',amount:45.50,category:'Food & Dining',date:'2024-01-15T10:30:00Z',merchant:'Starbucks',description:'Coffee'},{transactionId:'txn2',cardId:'card1',amount:60.00,category:'Fuel',date:'2024-01-16T08:00:00Z',merchant:'Shell',description:'Gas'},{transactionId:'txn3',cardId:'card1',amount:120.00,category:'Shopping',date:'2024-01-17T14:20:00Z',merchant:'Amazon',description:'Electronics'},{transactionId:'txn4',cardId:'card1',amount:200.00,category:'Travel',date:'2024-01-18T06:00:00Z',merchant:'United Airlines',description:'Flight ticket'},{transactionId:'txn5',cardId:'card1',amount:50.00,category:'Entertainment',date:'2024-01-19T19:00:00Z',merchant:'AMC Theaters',description:'Movie tickets'},{transactionId:'txn6',cardId:'card1',amount:80.00,category:'Utilities',date:'2024-01-20T12:00:00Z',merchant:'Electric Company',description:'Electricity bill'},{transactionId:'txn7',cardId:'card1',amount:150.00,category:'Healthcare',date:'2024-01-21T09:30:00Z',merchant:'CVS Pharmacy',description:'Prescription'},{transactionId:'txn8',cardId:'card1',amount:300.00,category:'Education',date:'2024-01-22T11:00:00Z',merchant:'Coursera',description:'Online course'},{transactionId:'txn9',cardId:'card1',amount:25.00,category:'Miscellaneous',date:'2024-01-23T15:45:00Z',merchant:'Local Store',description:'Misc items'},{transactionId:'txn10',cardId:'card1',amount:75.00,category:'Food & Dining',date:'2024-02-10T12:30:00Z',merchant:'Chipotle',description:'Lunch'},{transactionId:'txn11',cardId:'card1',amount:90.00,category:'Fuel',date:'2024-02-12T07:00:00Z',merchant:'BP',description:'Gas'},{transactionId:'txn12',cardId:'card1',amount:250.00,category:'Shopping',date:'2024-02-14T16:00:00Z',merchant:'Best Buy',description:'Gadgets'},{transactionId:'txn13',cardId:'card2',amount:100.00,category:'Food & Dining',date:'2024-01-10T18:00:00Z',merchant:'Olive Garden',description:'Dinner'},{transactionId:'txn14',cardId:'card2',amount:55.00,category:'Fuel',date:'2024-01-12T08:30:00Z',merchant:'Exxon',description:'Gas'},{transactionId:'txn15',cardId:'card2',amount:180.00,category:'Shopping',date:'2024-01-14T13:00:00Z',merchant:'Target',description:'Groceries'}];
+this.getCreditCards=function(){
+return $q.resolve(creditCards);
+};
+this.getTransactions=function(cardId){
+var filtered=transactions.filter(function(txn){return txn.cardId===cardId;});
+return $q.resolve(filtered);
+};
+}
+})();

@@ -1,0 +1,7 @@
+<div class="card-list-wrapper">
+<div class="card-item" ng-repeat="card in cards track by card.cardId" ng-click="selectCard(card.cardId)">
+<div class="card-number">{{card.cardNumber}}</div>
+<div class="card-type">{{card.cardType}}</div>
+<div class="card-status">{{card.status}}</div>
+</div>
+</div>
