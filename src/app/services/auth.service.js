@@ -1,10 +1,1 @@
-(function(){
-'use strict';
-angular.module('creditCardApp').service('AuthService',['$window',function($window){
-var vm=this;
-vm.getToken=function(){return $window.localStorage.getItem('authToken')||'demo-token-12345';};
-vm.setToken=function(token){$window.localStorage.setItem('authToken',token);};
-vm.clearToken=function(){$window.localStorage.removeItem('authToken');};
-vm.isAuthenticated=function(){return!!vm.getToken();};
-}]);
-})();
+angular.module('creditCardApp').service('AuthService',['$window',function($window){var token='mock-jwt-token-12345';this.getToken=function(){return token;};this.setToken=function(newToken){token=newToken;$window.localStorage.setItem('authToken',newToken);};this.clearToken=function(){token=null;$window.localStorage.removeItem('authToken');};this.isAuthenticated=function(){return!!token;};}]).factory('authInterceptor',['AuthService',function(AuthService){return{request:function(config){var token=AuthService.getToken();if(token){config.headers.Authorization='Bearer '+token;}return config;}};}]).config(['$httpProvider',function($httpProvider){$httpProvider.interceptors.push('authInterceptor');}]);

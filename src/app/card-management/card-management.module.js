@@ -1,4 +1,1 @@
-(function(){
-'use strict';
-angular.module('cardManagement',['ngRoute']);
-})();
+angular.module('multiCardManagement',['ngRoute']);

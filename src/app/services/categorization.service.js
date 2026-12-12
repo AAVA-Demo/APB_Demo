@@ -1,0 +1,1 @@
+angular.module('creditCardApp').service('CategorizationService',[function(){this.categorize=function(transactions){return transactions.map(function(t){return angular.extend({},t);});};}]);

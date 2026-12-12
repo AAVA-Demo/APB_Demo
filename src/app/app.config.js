@@ -1,11 +1,1 @@
-(function(){
-'use strict';
-angular.module('creditCardApp').config(['$routeProvider',function($routeProvider){
-$routeProvider
-.when('/dashboard',{templateUrl:'src/app/cc-dashboard/dashboard-kpi.html',controller:'DashboardKpiController',controllerAs:'vm'})
-.when('/cards',{templateUrl:'src/app/card-management/card-management.html',controller:'CardManagementController',controllerAs:'vm'})
-.when('/transactions',{templateUrl:'src/app/transactions/transactions.html',controller:'TransactionController',controllerAs:'vm'})
-.when('/analytics',{templateUrl:'src/app/spending-insights/insights.html',controller:'InsightsController',controllerAs:'vm'})
-.otherwise({redirectTo:'/dashboard'});
-}]);
-})();
+angular.module('creditCardApp').config(['$routeProvider','$locationProvider',function($routeProvider,$locationProvider){$routeProvider.when('/dashboard',{templateUrl:'src/app/dashboard/dashboard.html',controller:'DashboardController',controllerAs:'vm'}).when('/dashboard-kpi',{templateUrl:'src/app/dashboard-kpi/dashboard-kpi.html',controller:'DashboardKpiController',controllerAs:'vm'}).when('/cards',{templateUrl:'src/app/card-management/card-management.html',controller:'CardManagementController',controllerAs:'vm'}).when('/transactions',{templateUrl:'src/app/transactions/transactions.html',controller:'TransactionController',controllerAs:'vm'}).when('/analytics',{templateUrl:'src/app/analytics/analytics.html',controller:'AnalyticsController',controllerAs:'vm'}).when('/insights',{templateUrl:'src/app/insights/insights.html',controller:'InsightsController',controllerAs:'vm'}).otherwise({redirectTo:'/dashboard'});}]).run(['$rootScope',function($rootScope){$rootScope.currentUser={userId:'user123'};}]);
