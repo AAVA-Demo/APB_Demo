@@ -1,0 +1,1 @@
+angular.module('analyticsModule').service('CategorizationService',[function(){const self=this;const CATEGORIES=['Food & Dining','Fuel','Shopping','Travel','Entertainment','Utilities','Healthcare','Education','Miscellaneous'];self.validateCategory=function(category){return CATEGORIES.includes(category);};self.getCategories=function(){return CATEGORIES;};}]);

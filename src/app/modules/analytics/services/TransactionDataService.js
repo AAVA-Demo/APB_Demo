@@ -1,0 +1,1 @@
+angular.module('analyticsModule').service('TransactionDataService',['$http','$q',function($http,$q){const self=this;const API_BASE='/api/transactions';self.getTransactions=function(months){return $http.get(API_BASE+'?months='+months,{cache:true}).then(function(response){return response.data;}).catch(function(error){return $q.reject(error);});};}]);

@@ -1,0 +1,1 @@
+angular.module('dashboardModule').service('KPIAggregationService',['$http','$q',function($http,$q){const self=this;const API_BASE='/api/dashboard';self.fetchKPIs=function(){return $http.get(API_BASE+'/kpis',{cache:true}).then(function(response){return response.data;}).catch(function(error){return $q.reject(error);});};}]);

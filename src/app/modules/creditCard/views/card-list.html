@@ -1,0 +1,52 @@
+<div class="card-list-container">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading cards...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && vm.cards.length>0">
+<button class="btn btn-primary" ng-click="vm.compareCards()">Compare All Cards</button>
+<div class="row" style="margin-top:20px;">
+<div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.cards track by card.cardId">
+<div class="panel panel-info" ng-click="vm.selectCard(card.cardId)" style="cursor:pointer;">
+<div class="panel-heading"><h4>{{card.cardType}}</h4></div>
+<div class="panel-body">
+<p><strong>****{{card.cardNumber.slice(-4)}}</strong></p>
+<p>Limit: {{card.creditLimit|currency}}</p>
+<p>Available: {{card.availableCredit|currency}}</p>
+<p>Balance: {{card.outstandingBalance|currency}}</p>
+<p><span class="label" ng-class="{'label-success':card.status==='Active','label-danger':card.status!=='Active'}">{{card.status}}</span></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="vm.showComparison" class="comparison-section" style="margin-top:30px;">
+<h3>Card Comparison</h3>
+<table class="table table-bordered table-striped">
+<thead>
+<tr>
+<th>Card</th>
+<th>Type</th>
+<th>Credit Limit</th>
+<th>Available Credit</th>
+<th>Outstanding</th>
+<th>Utilization %</th>
+<th>Available %</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="comp in vm.comparisonData track by comp.cardId">
+<td>****{{comp.cardNumber.slice(-4)}}</td>
+<td>{{comp.cardType}}</td>
+<td>{{comp.creditLimit|currency}}</td>
+<td>{{comp.availableCredit|currency}}</td>
+<td>{{comp.outstandingBalance|currency}}</td>
+<td>{{comp.utilizationRate}}%</td>
+<td>{{comp.availableCreditPercent}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div ng-if="!vm.loading && vm.cards.length===0">
+<p>No credit cards found.</p>
+</div>
+</div>
