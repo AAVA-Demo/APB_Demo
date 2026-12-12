@@ -1,0 +1,32 @@
+<div class="card-management-container">
+  <div ng-if="vm.loading" class="text-center">
+    <h3>Loading cards...</h3>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <h2>My Credit Cards</h2>
+    <div class="row">
+      <div class="col-md-4" ng-repeat="card in vm.cards">
+        <div class="panel panel-info card-item" ng-class="{'selected': vm.isCardSelected(card.cardId)}">
+          <div class="panel-heading">
+            <h4>{{card.bankName}} {{card.cardType}}</h4>
+          </div>
+          <div class="panel-body">
+            <p><strong>Card Number:</strong> {{card.cardNumber}}</p>
+            <p><strong>Credit Limit:</strong> ${{card.creditLimit | number:2}}</p>
+            <p><strong>Available Credit:</strong> ${{card.availableCredit | number:2}}</p>
+            <p><strong>Outstanding:</strong> ${{card.outstandingAmount | number:2}}</p>
+            <p><strong>Monthly Spend:</strong> ${{vm.getSpendSummary(card.cardId).monthlySpend | number:2}}</p>
+            <button class="btn btn-primary btn-sm" ng-click="vm.viewCardDetails(card.cardId)">View Details</button>
+            <button class="btn btn-default btn-sm" ng-click="vm.toggleCardSelection(card.cardId)">{{vm.isCardSelected(card.cardId) ? 'Deselect' : 'Select'}}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div ng-if="vm.selectedCards.length > 1">
+      <card-comparison selected-cards="vm.selectedCards" all-cards="vm.cards" summaries="vm.spendSummaries"></card-comparison>
+    </div>
+  </div>
+</div>

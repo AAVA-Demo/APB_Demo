@@ -1,0 +1,50 @@
+<div class="card-details-container">
+  <div ng-if="vm.loading" class="text-center">
+    <h3>Loading card details...</h3>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && !vm.error && vm.card">
+    <h2>{{vm.card.bankName}} {{vm.card.cardType}}</h2>
+    <div class="panel panel-default">
+      <div class="panel-heading"><h4>Card Information</h4></div>
+      <div class="panel-body">
+        <div class="row">
+          <div class="col-md-6">
+            <p><strong>Card Number:</strong> {{vm.card.cardNumber}}</p>
+            <p><strong>Card Type:</strong> {{vm.card.cardType}}</p>
+            <p><strong>Bank:</strong> {{vm.card.bankName}}</p>
+            <p><strong>Expiry Date:</strong> {{vm.card.expiryDate | date:'MM/yyyy'}}</p>
+          </div>
+          <div class="col-md-6">
+            <p><strong>Credit Limit:</strong> ${{vm.card.creditLimit | number:2}}</p>
+            <p><strong>Available Credit:</strong> ${{vm.card.availableCredit | number:2}}</p>
+            <p><strong>Outstanding Amount:</strong> ${{vm.card.outstandingAmount | number:2}}</p>
+            <p><strong>Utilization:</strong> {{((vm.card.outstandingAmount / vm.card.creditLimit) * 100).toFixed(1)}}%</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="panel panel-default">
+      <div class="panel-heading"><h4>Monthly Spend Trends</h4></div>
+      <div class="panel-body">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th>Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="trend in vm.spendTrends">
+              <td>{{trend.month}}</td>
+              <td>${{trend.amount | number:2}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <a href="#!/cards" class="btn btn-default">Back to Cards</a>
+  </div>
+</div>
