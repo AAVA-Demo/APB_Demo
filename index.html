@@ -3,20 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Credit Card Dashboard</title>
+<title>Credit Card Analysis Dashboard</title>
 <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
 <style>
-.kpi-card{padding:20px;margin:10px 0;border-radius:8px;box-shadow:0 2px 4px rgba(0,0,0,0.1);background:#fff}
-.kpi-value{font-size:28px;font-weight:bold;color:#333;margin:10px 0}
-.kpi-label{font-size:14px;color:#666;text-transform:uppercase}
-.card-item{border:1px solid #ddd;border-radius:8px;padding:15px;margin:10px 0;cursor:pointer;transition:all 0.3s}
+.kpi-card{background:#fff;border:1px solid #ddd;border-radius:4px;padding:20px;margin-bottom:20px;box-shadow:0 2px 4px rgba(0,0,0,0.1)}
+.kpi-card h3{margin-top:0;color:#333;font-size:16px}
+.kpi-card .value{font-size:28px;font-weight:bold;color:#007bff}
+.card-item{border:1px solid #ddd;border-radius:4px;padding:15px;margin-bottom:15px;cursor:pointer;transition:all 0.3s}
 .card-item:hover{box-shadow:0 4px 8px rgba(0,0,0,0.15);transform:translateY(-2px)}
-.card-number{font-size:18px;font-weight:600;letter-spacing:2px}
-.status-badge{display:inline-block;padding:4px 12px;border-radius:12px;font-size:12px;font-weight:600}
-.status-active{background:#d4edda;color:#155724}
-.status-inactive{background:#f8d7da;color:#721c24}
-.status-blocked{background:#fff3cd;color:#856404}
+.card-item.selected{border-color:#007bff;background:#f0f8ff}
+.status-badge{display:inline-block;padding:4px 8px;border-radius:3px;font-size:12px}
+.status-active{background:#28a745;color:#fff}
+.status-inactive{background:#6c757d;color:#fff}
+.status-blocked{background:#dc3545;color:#fff}
 .chart-container{position:relative;height:300px;margin:20px 0}
+@media(max-width:768px){.kpi-card .value{font-size:24px}}
 </style>
 </head>
 <body>
@@ -39,11 +40,10 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/angular-ui-router/1.0.30/angular-ui-router.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@2.9.4/dist/Chart.min.js"></script>
 <script src="src/app/app.module.js"></script>
-<script src="src/app/services/auth.service.js"></script>
-<script src="src/app/services/credit-card-data.service.js"></script>
-<script src="src/app/services/transaction-data.service.js"></script>
-<script src="src/app/services/kpi-calculator.service.js"></script>
-<script src="src/app/services/analytics-engine.service.js"></script>
+<script src="src/app/services/credit-card.service.js"></script>
+<script src="src/app/services/transaction.service.js"></script>
+<script src="src/app/services/kpi-aggregation.service.js"></script>
+<script src="src/app/services/analytics.service.js"></script>
 <script src="src/app/services/user-profile.service.js"></script>
 <script src="src/app/dashboard/dashboard.module.js"></script>
 <script src="src/app/dashboard/dashboard.controller.js"></script>

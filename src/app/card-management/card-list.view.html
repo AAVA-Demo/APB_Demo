@@ -1,1 +1,36 @@
-<div class="row" ng-if="vm.loading"><div class="col-md-12 text-center"><h3>Loading cards...</h3></div></div><div class="row" ng-if="vm.error"><div class="col-md-12"><div class="alert alert-danger">{{vm.error}}</div></div></div><div class="row" ng-if="!vm.loading&&!vm.error"><div class="col-md-12"><h2>My Credit Cards</h2><p class="text-muted">Manage your credit card portfolio</p></div></div><div class="row" ng-if="!vm.loading&&!vm.error"><div class="col-md-4 col-sm-6" ng-repeat="card in vm.cards track by card.cardId"><div class="card-item" ng-click="vm.selectCard(card.cardId)"><div class="row"><div class="col-xs-8"><div class="card-number">{{card.cardNumber}}</div><div><strong>{{card.cardType}}</strong> - {{card.issuer}}</div></div><div class="col-xs-4 text-right"><span class="status-badge" ng-class="{'status-active':card.status==='Active','status-inactive':card.status==='Inactive','status-blocked':card.status==='Blocked'}">{{card.status}}</span></div></div><hr><div class="row"><div class="col-xs-6"><small class="text-muted">Credit Limit</small><div><strong>{{card.creditLimit|currency}}</strong></div></div><div class="col-xs-6"><small class="text-muted">Available</small><div><strong>{{card.availableCredit|currency}}</strong></div></div></div><div class="row" style="margin-top:10px"><div class="col-xs-12"><small class="text-muted">Outstanding</small><div><strong>{{card.outstandingAmount|currency}}</strong></div></div></div></div></div></div>
+<div class="row">
+<div class="col-md-12">
+<h2>My Credit Cards</h2>
+<p class="text-muted">Manage your credit card portfolio</p>
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading cards...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+<div class="col-md-12">
+<div class="form-group">
+<input type="text" class="form-control" placeholder="Filter by card type or issuer" ng-model="vm.filterText">
+</div>
+</div>
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+<div class="col-md-4 col-sm-6" ng-repeat="card in vm.filteredCards() track by card.cardId">
+<div class="card-item" ng-click="vm.selectCard(card.cardId)">
+<h4>{{card.cardType}} - {{card.issuer}}</h4>
+<p><strong>{{card.cardNumber}}</strong></p>
+<p>Credit Limit: <strong>{{card.creditLimit | currency}}</strong></p>
+<p>Available: <strong>{{card.availableCredit | currency}}</strong></p>
+<p>Outstanding: <strong>{{card.outstandingAmount | currency}}</strong></p>
+<span class="status-badge" ng-class="vm.getStatusClass(card.status)">{{card.status}}</span>
+</div>
+</div>
+</div>
+<div ng-if="!vm.loading && !vm.error && vm.cards.length===0" class="row">
+<div class="col-md-12">
+<div class="alert alert-info">No credit cards found</div>
+</div>
+</div>
