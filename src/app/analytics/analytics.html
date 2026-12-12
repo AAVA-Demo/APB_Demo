@@ -1,0 +1,72 @@
+<div class="analytics-container">
+  <h2>Spending Analytics and Insights</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading analytics data...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{ vm.error }}
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="panel panel-primary">
+          <div class="panel-heading">
+            <h3 class="panel-title">Monthly Spend Trends</h3>
+          </div>
+          <div class="panel-body">
+            <spend-chart chart-data="vm.trendData" chart-type="line" chart-title="Monthly Spending Trend"></spend-chart>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-6">
+        <div class="panel panel-success">
+          <div class="panel-heading">
+            <h3 class="panel-title">Category-wise Spending (Bar Chart)</h3>
+          </div>
+          <div class="panel-body">
+            <spend-chart chart-data="vm.categoryData" chart-type="bar" chart-title="Category Spending"></spend-chart>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="panel panel-info">
+          <div class="panel-heading">
+            <h3 class="panel-title">Category-wise Spending (Pie Chart)</h3>
+          </div>
+          <div class="panel-body">
+            <spend-chart chart-data="vm.categoryData" chart-type="pie" chart-title="Category Distribution"></spend-chart>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <div class="panel panel-warning">
+          <div class="panel-heading">
+            <h3 class="panel-title">Category Breakdown Table</h3>
+          </div>
+          <div class="panel-body">
+            <table class="table table-striped table-hover">
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Total Amount</th>
+                  <th>Percentage</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr ng-repeat="cat in vm.categoryData">
+                  <td>{{ cat.categoryName }}</td>
+                  <td>₹{{ cat.totalAmount | number:0 }}</td>
+                  <td>{{ cat.percentage }}%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

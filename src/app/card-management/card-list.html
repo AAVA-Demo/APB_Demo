@@ -1,0 +1,28 @@
+<div class="card-list-container">
+  <h2>My Credit Cards</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading your credit cards...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{ vm.error }}
+  </div>
+  <div ng-if="!vm.loading && !vm.error" class="row">
+    <div ng-repeat="card in vm.cards" class="col-xs-12 col-sm-6 col-md-4">
+      <div class="panel panel-default card-panel">
+        <div class="panel-heading card-header" ng-class="{'visa-card': card.cardType === 'Visa', 'mastercard-card': card.cardType === 'MasterCard', 'amex-card': card.cardType === 'American Express'}">
+          <h3 class="panel-title">{{ card.cardType }}</h3>
+        </div>
+        <div class="panel-body">
+          <p><strong>Card Number:</strong> {{ card.cardNumber }}</p>
+          <p><strong>Card Holder:</strong> {{ card.cardHolderName }}</p>
+          <p><strong>Expiry:</strong> {{ card.expiryDate }}</p>
+          <hr>
+          <p><strong>Credit Limit:</strong> ₹{{ card.creditLimit | number:0 }}</p>
+          <p><strong>Current Balance:</strong> ₹{{ card.currentBalance | number:0 }}</p>
+          <p><strong>Available:</strong> ₹{{ card.availableBalance | number:0 }}</p>
+          <a href="#!/cards/{{ card.cardId }}" class="btn btn-primary btn-block">View Details</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

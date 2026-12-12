@@ -1,0 +1,28 @@
+.card-list-container, .card-details-container {
+  padding: 20px;
+}
+.card-panel {
+  margin-bottom: 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  transition: transform 0.2s;
+}
+.card-panel:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+.card-header {
+  font-weight: bold;
+  color: white;
+}
+.visa-card {
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+}
+.mastercard-card {
+  background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+}
+.amex-card {
+  background: linear-gradient(135deg, #006fcf 0%, #0080e0 100%);
+}
+.card-details-container .panel {
+  margin-top: 20px;
+}
