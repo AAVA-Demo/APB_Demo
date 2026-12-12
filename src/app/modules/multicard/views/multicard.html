@@ -1,0 +1,15 @@
+<div class="multicard-container">
+  <h2>My Credit Cards</h2>
+  <div ng-show="vm.isLoading" class="text-center">
+    <i class="glyphicon glyphicon-refresh spinning"></i> Loading cards...
+  </div>
+  <div ng-show="vm.errorMessage" class="alert alert-danger">{{vm.errorMessage}}</div>
+  <div ng-hide="vm.isLoading" class="row">
+    <div class="col-xs-12 col-md-5">
+      <card-list cards="vm.cards" on-select="vm.onCardSelect(card)"></card-list>
+    </div>
+    <div class="col-xs-12 col-md-7">
+      <card-detail card="vm.selectedCard" analysis="vm.selectedCardAnalysis"></card-detail>
+    </div>
+  </div>
+</div>
