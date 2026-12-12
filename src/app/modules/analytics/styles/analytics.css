@@ -1,0 +1,7 @@
+.analytics-container { padding: 20px; }
+.chart-container { position: relative; height: 300px; }
+.panel { margin-top: 20px; }
+.panel-body.text-center h2 { margin: 10px 0; font-size: 32px; font-weight: bold; }
+@media (max-width: 768px) {
+  .chart-container { height: 250px; }
+}

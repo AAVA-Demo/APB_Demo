@@ -1,0 +1,8 @@
+.dashboard-container { padding: 20px; }
+.kpi-row { margin-top: 20px; }
+.kpi-card { margin-bottom: 20px; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+.kpi-card .panel-heading h4 { margin: 0; font-size: 16px; }
+.kpi-card .panel-body h2 { margin: 10px 0; font-size: 28px; font-weight: bold; }
+@media (max-width: 768px) {
+  .kpi-card .panel-body h2 { font-size: 22px; }
+}

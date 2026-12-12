@@ -1,0 +1,92 @@
+<div class="analytics-container">
+  <div class="row" ng-if="vm.loading">
+    <div class="col-md-12 text-center">
+      <h3>Loading Analytics...</h3>
+    </div>
+  </div>
+  <div class="row" ng-if="vm.error">
+    <div class="col-md-12">
+      <div class="alert alert-danger">{{vm.error}}</div>
+    </div>
+  </div>
+  <div class="row" ng-if="!vm.loading && vm.analytics">
+    <div class="col-xs-12">
+      <h2>Transaction Analytics</h2>
+      <p class="text-muted">Category-wise Spending Insights</p>
+    </div>
+  </div>
+  <div class="row" ng-if="!vm.loading && vm.analytics">
+    <div class="col-xs-12 col-md-4">
+      <div class="panel panel-info">
+        <div class="panel-heading"><h4>Total Spend</h4></div>
+        <div class="panel-body text-center">
+          <h2>₹{{vm.analytics.totalSpend | number:2}}</h2>
+        </div>
+      </div>
+    </div>
+    <div class="col-xs-12 col-md-4">
+      <div class="panel panel-success">
+        <div class="panel-heading"><h4>Top Category</h4></div>
+        <div class="panel-body text-center">
+          <h2>{{vm.analytics.topCategory}}</h2>
+        </div>
+      </div>
+    </div>
+    <div class="col-xs-12 col-md-4">
+      <div class="panel panel-warning">
+        <div class="panel-heading"><h4>Filter by Category</h4></div>
+        <div class="panel-body">
+          <select class="form-control" ng-model="vm.selectedCategory" ng-change="vm.applyFilter(vm.selectedCategory)">
+            <option value="">All Categories</option>
+            <option ng-repeat="cat in vm.originalAnalytics.categoryBreakdown" value="{{cat.category}}">{{cat.category}}</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row" ng-if="!vm.loading && vm.analytics">
+    <div class="col-xs-12 col-md-6">
+      <div class="panel panel-default">
+        <div class="panel-heading"><h4>Category-wise Spending Breakdown</h4></div>
+        <div class="panel-body">
+          <category-spending-chart analytics="vm.analytics"></category-spending-chart>
+        </div>
+      </div>
+    </div>
+    <div class="col-xs-12 col-md-6">
+      <div class="panel panel-default">
+        <div class="panel-heading"><h4>Monthly Spend Trends</h4></div>
+        <div class="panel-body">
+          <spending-visualization analytics="vm.analytics"></spending-visualization>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row" ng-if="!vm.loading && vm.analytics">
+    <div class="col-xs-12">
+      <div class="panel panel-default">
+        <div class="panel-heading"><h4>Category Breakdown Details</h4></div>
+        <div class="panel-body">
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Total Spend</th>
+                <th>Transaction Count</th>
+                <th>Percentage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="cat in vm.analytics.categoryBreakdown">
+                <td>{{cat.category}}</td>
+                <td>₹{{cat.totalSpend | number:2}}</td>
+                <td>{{cat.transactionCount}}</td>
+                <td>{{cat.percentage | number:1}}%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
