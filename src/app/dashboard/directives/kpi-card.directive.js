@@ -1,1 +1,1 @@
-(function(){'use strict';angular.module('app.dashboard').directive('kpiCard',[function(){return{restrict:'E',scope:{title:'@',value:'=',label:'@'},template:'<div class="kpi-card"><h3>{{title}}</h3><div class="kpi-value">{{value | currency}}</div><div class="kpi-label">{{label}}</div></div>'};}]);})();
+(function(){'use strict';angular.module('app.dashboard').directive('kpiCard',[function(){return{restrict:'E',scope:{title:'@',value:'@',icon:'@'},template:'<div class="kpi-card"><div class="kpi-title">{{title}}</div><div class="kpi-value">{{value}}</div></div>'};}]);})();
