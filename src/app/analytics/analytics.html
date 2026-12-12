@@ -1,0 +1,68 @@
+<div class="analytics-container">
+  <h2>Spending Analytics & Insights</h2>
+  <div class="filter-section">
+    <div class="row">
+      <div class="col-md-4">
+        <label>Time Period</label>
+        <select class="form-control" ng-model="vm.timeFilter" ng-change="vm.applyFilter()">
+          <option ng-repeat="filter in vm.timeFilters" value="{{ filter.value }}">{{ filter.label }}</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading analytics...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{ vm.error }}
+  </div>
+  <div ng-if="!vm.loading && vm.analytics">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="kpi-card">
+          <div class="kpi-title">Total Spend (Selected Period)</div>
+          <div class="kpi-value">₹{{ vm.analytics.totalSpend | number:2 }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-6">
+        <div class="chart-container">
+          <h4>Category-Wise Spending</h4>
+          <spending-chart chart-type="pie" chart-data="vm.analytics.categoryBreakdown" chart-id="categoryChart"></spending-chart>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="chart-container">
+          <h4>Monthly Spend Trend</h4>
+          <spending-chart chart-type="line" chart-data="vm.analytics.monthlyTrend" chart-id="monthlyChart"></spending-chart>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <div class="chart-container">
+          <h4>Category Breakdown Details</h4>
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Amount</th>
+                <th>Percentage</th>
+                <th>Transactions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="cat in vm.analytics.categoryBreakdown">
+                <td>{{ cat.category }}</td>
+                <td>₹{{ cat.amount | number:2 }}</td>
+                <td>{{ cat.percentage }}%</td>
+                <td>{{ cat.transactionCount }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

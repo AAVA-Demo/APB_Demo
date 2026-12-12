@@ -1,0 +1,24 @@
+<div class="credit-card-tile" ng-click="selectCard()" style="cursor: pointer;">
+  <div style="display: flex; justify-content: space-between;">
+    <span>{{ card.cardType }}</span>
+    <span>{{ card.issuer }}</span>
+  </div>
+  <div class="card-number">{{ card.cardNumber }}</div>
+  <div class="card-details">
+    <div class="card-detail-item">
+      <div class="card-detail-label">Credit Limit</div>
+      <div class="card-detail-value">₹{{ card.creditLimit | number:0 }}</div>
+    </div>
+    <div class="card-detail-item">
+      <div class="card-detail-label">Available</div>
+      <div class="card-detail-value">₹{{ card.availableCredit | number:0 }}</div>
+    </div>
+    <div class="card-detail-item">
+      <div class="card-detail-label">Outstanding</div>
+      <div class="card-detail-value">₹{{ card.outstandingBalance | number:0 }}</div>
+    </div>
+  </div>
+  <div style="margin-top: 10px; font-size: 12px;">
+    <span>Monthly Spend: ₹{{ card.monthlySpend | number:2 }}</span>
+  </div>
+</div>

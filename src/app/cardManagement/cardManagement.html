@@ -1,0 +1,78 @@
+<div class="card-management-container">
+  <h2>My Credit Cards</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading cards...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{ vm.error }}
+  </div>
+  <div ng-if="!vm.loading && vm.cards.length > 0">
+    <div class="filter-section">
+      <div class="row">
+        <div class="col-md-4">
+          <label>Card Type</label>
+          <select class="form-control" ng-model="vm.filters.cardType" ng-change="vm.applyFilters()">
+            <option value="">All Types</option>
+            <option value="Visa">Visa</option>
+            <option value="MasterCard">MasterCard</option>
+            <option value="Amex">Amex</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label>Sort By</label>
+          <select class="form-control" ng-model="vm.filters.sortBy" ng-change="vm.applyFilters()">
+            <option value="creditLimit">Credit Limit</option>
+            <option value="monthlySpend">Monthly Spend</option>
+            <option value="outstandingBalance">Outstanding Balance</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-4" ng-repeat="card in vm.filteredCards track by card.cardId">
+        <credit-card-tile card="card" on-select="vm.selectCard(card)"></credit-card-tile>
+      </div>
+    </div>
+    <div ng-if="vm.selectedCard" class="row" style="margin-top: 30px;">
+      <div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h4>Card Details: {{ vm.selectedCard.cardType }} - {{ vm.selectedCard.cardNumber }}</h4>
+            <button class="btn btn-sm btn-default pull-right" ng-click="vm.clearSelection()">Close</button>
+          </div>
+          <div class="panel-body">
+            <div class="row">
+              <div class="col-md-3">
+                <strong>Card Holder:</strong> {{ vm.selectedCard.cardHolderName }}
+              </div>
+              <div class="col-md-3">
+                <strong>Issuer:</strong> {{ vm.selectedCard.issuer }}
+              </div>
+              <div class="col-md-3">
+                <strong>Expiry:</strong> {{ vm.selectedCard.expiryDate }}
+              </div>
+              <div class="col-md-3">
+                <strong>Status:</strong> <span ng-if="vm.selectedCard.isActive" class="text-success">Active</span>
+              </div>
+            </div>
+            <hr>
+            <div class="row">
+              <div class="col-md-3">
+                <strong>Credit Limit:</strong> ₹{{ vm.selectedCard.creditLimit | number:2 }}
+              </div>
+              <div class="col-md-3">
+                <strong>Available Credit:</strong> ₹{{ vm.selectedCard.availableCredit | number:2 }}
+              </div>
+              <div class="col-md-3">
+                <strong>Outstanding Balance:</strong> ₹{{ vm.selectedCard.outstandingBalance | number:2 }}
+              </div>
+              <div class="col-md-3">
+                <strong>Monthly Spend:</strong> ₹{{ vm.selectedCard.monthlySpend | number:2 }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

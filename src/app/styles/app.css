@@ -1,0 +1,75 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f5f5f5;
+}
+.navbar-brand {
+  font-weight: bold;
+  color: #2c3e50 !important;
+}
+.kpi-card {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  transition: transform 0.2s;
+}
+.kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+.kpi-title {
+  font-size: 14px;
+  color: #7f8c8d;
+  margin-bottom: 10px;
+}
+.kpi-value {
+  font-size: 28px;
+  font-weight: bold;
+  color: #2c3e50;
+}
+.credit-card-tile {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  color: white;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+.card-number {
+  font-size: 18px;
+  letter-spacing: 2px;
+  margin: 15px 0;
+}
+.card-details {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+}
+.card-detail-item {
+  text-align: center;
+}
+.card-detail-label {
+  font-size: 11px;
+  opacity: 0.8;
+}
+.card-detail-value {
+  font-size: 16px;
+  font-weight: bold;
+}
+.chart-container {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.filter-section {
+  background: white;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 20px;
+}
+.btn-refresh {
+  margin-top: 20px;
+}
