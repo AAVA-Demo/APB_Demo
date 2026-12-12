@@ -1,0 +1,28 @@
+<div class="card-management-container">
+  <h2 class="mb-4">My Credit Cards</h2>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="vm.loading" class="text-center">
+    <div class="spinner-border" role="status"><span class="sr-only">Loading...</span></div>
+  </div>
+  <div ng-if="!vm.loading" class="row">
+    <div class="col-md-4">
+      <div class="list-group">
+        <a href="javascript:void(0)" 
+           class="list-group-item list-group-item-action card-item"
+           ng-repeat="card in vm.cards"
+           ng-click="vm.selectCard(card)"
+           ng-class="{'selected': vm.selectedCard.cardId === card.cardId}">
+          <div class="d-flex w-100 justify-content-between">
+            <h5 class="mb-1">{{card.cardType}}</h5>
+            <small>{{card.status}}</small>
+          </div>
+          <p class="mb-1">{{card.cardNumber}}</p>
+          <small>Limit: {{card.creditLimit | currency:'₹'}}</small>
+        </a>
+      </div>
+    </div>
+    <div class="col-md-8">
+      <div ng-if="vm.selectedCard" card-detail-view card="vm.selectedCard"></div>
+    </div>
+  </div>
+</div>

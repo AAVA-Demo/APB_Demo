@@ -1,0 +1,85 @@
+<div class="analytics-container">
+  <h2 class="mb-4">Spending Analytics</h2>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="vm.loading" class="text-center">
+    <div class="spinner-border" role="status"><span class="sr-only">Loading...</span></div>
+  </div>
+  <div ng-if="!vm.loading">
+    <div class="row">
+      <div class="col-md-6">
+        <div class="card mb-4">
+          <div class="card-header"><h5>Monthly Spend Trends</h5></div>
+          <div class="card-body">
+            <div spending-chart chart-data="vm.monthlyTrends" chart-type="line"></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card mb-4">
+          <div class="card-header"><h5>Category-Wise Spending</h5></div>
+          <div class="card-body">
+            <div spending-chart chart-data="vm.categoryBreakdown" chart-type="pie" on-click="vm.onCategoryClick"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <div class="card">
+          <div class="card-header"><h5>Category Breakdown</h5></div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table table-striped">
+                <thead>
+                  <tr>
+                    <th>Category</th>
+                    <th>Amount</th>
+                    <th>Percentage</th>
+                    <th>Transactions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr ng-repeat="cat in vm.categoryBreakdown" ng-click="vm.onCategoryClick(cat.category)" style="cursor:pointer;">
+                    <td>{{cat.category}}</td>
+                    <td>{{cat.amount | currency:'₹'}}</td>
+                    <td>{{cat.percentage}}%</td>
+                    <td>{{cat.transactionCount}}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div ng-if="vm.selectedCategory" class="row mt-4">
+      <div class="col-md-12">
+        <div class="card">
+          <div class="card-header"><h5>Transactions - {{vm.selectedCategory}}</h5></div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table table-sm">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Merchant</th>
+                    <th>Amount</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr ng-repeat="txn in vm.filteredTransactions">
+                    <td>{{txn.transactionDate | date:'dd/MM/yyyy'}}</td>
+                    <td>{{txn.merchant}}</td>
+                    <td>{{txn.amount | currency:'₹'}}</td>
+                    <td>{{txn.description}}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

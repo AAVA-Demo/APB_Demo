@@ -1,0 +1,64 @@
+<div class="dashboard-container">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Credit Card Dashboard</h2>
+    <button class="btn btn-primary" ng-click="vm.refreshData()" ng-disabled="vm.loading">
+      <span ng-if="!vm.loading">Refresh</span>
+      <span ng-if="vm.loading">Loading...</span>
+    </button>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="vm.loading && !vm.kpiData.monthlySpend" class="text-center">
+    <div class="spinner-border" role="status"><span class="sr-only">Loading...</span></div>
+  </div>
+  <div ng-if="!vm.loading || vm.kpiData.monthlySpend" class="row">
+    <div class="col-md-3 col-sm-6">
+      <div class="card kpi-card">
+        <div class="card-body text-center">
+          <div class="kpi-label">Monthly Spend</div>
+          <div class="kpi-value">{{vm.kpiData.monthlySpend | currency:'₹'}}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+      <div class="card kpi-card">
+        <div class="card-body text-center">
+          <div class="kpi-label">Total Credit Limit</div>
+          <div class="kpi-value">{{vm.kpiData.totalCreditLimit | currency:'₹'}}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+      <div class="card kpi-card">
+        <div class="card-body text-center">
+          <div class="kpi-label">Available Credit</div>
+          <div class="kpi-value">{{vm.kpiData.totalAvailableCredit | currency:'₹'}}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+      <div class="card kpi-card">
+        <div class="card-body text-center">
+          <div class="kpi-label">Outstanding Amount</div>
+          <div class="kpi-value">{{vm.kpiData.totalOutstandingAmount | currency:'₹'}}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div ng-if="vm.cards && vm.cards.length > 0" class="mt-4">
+    <h4>Your Credit Cards</h4>
+    <div class="row">
+      <div class="col-md-4" ng-repeat="card in vm.cards">
+        <div class="card mb-3">
+          <div class="card-body">
+            <h5 class="card-title">{{card.cardType}} - {{card.cardNumber}}</h5>
+            <p class="card-text">
+              <strong>Limit:</strong> {{card.creditLimit | currency:'₹'}}<br>
+              <strong>Available:</strong> {{card.availableCredit | currency:'₹'}}<br>
+              <strong>Outstanding:</strong> {{card.outstandingAmount | currency:'₹'}}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

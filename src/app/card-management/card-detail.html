@@ -1,0 +1,46 @@
+<div class="card">
+  <div class="card-header">
+    <h4>{{card.cardType}} - {{card.cardNumber}}</h4>
+  </div>
+  <div class="card-body">
+    <div class="row mb-3">
+      <div class="col-md-6">
+        <p><strong>Card Holder:</strong> {{card.cardHolderName}}</p>
+        <p><strong>Expiry Date:</strong> {{card.expiryDate}}</p>
+        <p><strong>Status:</strong> <span class="badge badge-success">{{card.status}}</span></p>
+      </div>
+      <div class="col-md-6">
+        <p><strong>Credit Limit:</strong> {{card.creditLimit | currency:'₹'}}</p>
+        <p><strong>Available Credit:</strong> {{card.availableCredit | currency:'₹'}}</p>
+        <p><strong>Outstanding Amount:</strong> {{card.outstandingAmount | currency:'₹'}}</p>
+      </div>
+    </div>
+    <hr>
+    <h5>Monthly Spend Analysis</h5>
+    <div ng-if="card.spendAnalysis">
+      <p><strong>Total Spend:</strong> {{card.spendAnalysis.monthlySpend | currency:'₹'}}</p>
+      <p><strong>Transactions:</strong> {{card.spendAnalysis.transactionCount}}</p>
+      <h6 class="mt-3">Category Breakdown</h6>
+      <div class="table-responsive">
+        <table class="table table-sm">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="(category, amount) in card.spendAnalysis.categoryBreakdown">
+              <td>{{category}}</td>
+              <td>{{amount | currency:'₹'}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div ng-if="!card.spendAnalysis" class="text-center">
+      <div class="spinner-border spinner-border-sm" role="status"></div>
+      <span class="ml-2">Loading spend analysis...</span>
+    </div>
+  </div>
+</div>

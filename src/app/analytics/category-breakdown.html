@@ -1,0 +1,23 @@
+<div class="category-breakdown">
+  <h5>Category Breakdown</h5>
+  <div class="table-responsive">
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>Amount</th>
+          <th>Percentage</th>
+          <th>Transactions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="cat in categoryData">
+          <td>{{cat.category}}</td>
+          <td>{{cat.amount | currency:'₹'}}</td>
+          <td>{{cat.percentage}}%</td>
+          <td>{{cat.transactionCount}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
