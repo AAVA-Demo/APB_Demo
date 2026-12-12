@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('app.dashboard').component('kpiCard',{bindings:{title:'@',value:'<',icon:'@'},template:'<div class="kpi-card"><h3>{{$ctrl.title}}</h3><div class="value">{{$ctrl.value | currency:"₹":0}}</div></div>'});})();

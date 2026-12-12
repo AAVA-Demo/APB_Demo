@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('app.cardManagement').service('UserService',['$http','$q','API_CONFIG',function($http,$q,API_CONFIG){this.authenticate=function(){return $q.resolve({userId:'user123',authToken:'mock-jwt-token'});};}]);})();
