@@ -1,0 +1,33 @@
+<div class="card-management-container">
+  <div ng-if="vm.loading" class="text-center">
+    <h3>Loading cards...</h3>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{ vm.error }}
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <h2>My Credit Cards</h2>
+    <div class="row">
+      <div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.cards">
+        <card-item card="card" spend="vm.getSpendForCard(card.cardId)" on-select="vm.selectCard(card)"></card-item>
+      </div>
+    </div>
+    <div ng-if="vm.selectedCard" class="row" style="margin-top: 30px;">
+      <div class="col-xs-12">
+        <h3>Card Details: {{ vm.selectedCard.cardNumber }}</h3>
+        <div class="panel panel-default">
+          <div class="panel-body">
+            <p><strong>Card Label:</strong> {{ vm.selectedCard.cardLabel }}</p>
+            <p><strong>Card Type:</strong> {{ vm.selectedCard.cardType }}</p>
+            <p><strong>Credit Limit:</strong> {{ vm.selectedCard.creditLimit | currencyFormat }}</p>
+            <p><strong>Available Credit:</strong> {{ vm.selectedCard.availableCredit | currencyFormat }}</p>
+            <p><strong>Outstanding Balance:</strong> {{ vm.selectedCard.outstandingBalance | currencyFormat }}</p>
+            <p><strong>Monthly Spend:</strong> {{ vm.getSpendForCard(vm.selectedCard.cardId).monthlySpend | currencyFormat }}</p>
+            <p><strong>Expiry Date:</strong> {{ vm.selectedCard.expiryDate }}</p>
+            <p><strong>Status:</strong> {{ vm.selectedCard.isActive ? 'Active' : 'Inactive' }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

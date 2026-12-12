@@ -1,0 +1,24 @@
+<div class="card-item" ng-click="selectCard()">
+  <div class="card-header">
+    <h4>{{ card.cardLabel || 'Credit Card' }}</h4>
+    <span class="card-number">{{ card.cardNumber }}</span>
+  </div>
+  <div class="card-body">
+    <div class="card-info">
+      <span class="label">Credit Limit:</span>
+      <span class="value">{{ card.creditLimit | currencyFormat }}</span>
+    </div>
+    <div class="card-info">
+      <span class="label">Available:</span>
+      <span class="value">{{ card.availableCredit | currencyFormat }}</span>
+    </div>
+    <div class="card-info">
+      <span class="label">Outstanding:</span>
+      <span class="value">{{ card.outstandingBalance | currencyFormat }}</span>
+    </div>
+    <div class="card-info">
+      <span class="label">Monthly Spend:</span>
+      <span class="value">{{ spend.monthlySpend | currencyFormat }}</span>
+    </div>
+  </div>
+</div>
