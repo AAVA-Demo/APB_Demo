@@ -1,0 +1,37 @@
+<div>
+<h2>Monthly Spend Trends and Analytics</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="chart-container">
+<h3>12-Month Spending Trend</h3>
+<spend-trend-chart trend-data="vm.trendData"></spend-trend-chart>
+</div>
+<div class="filter-panel">
+<h4>Compare Months</h4>
+<p>Select two or more months to compare spending trends:</p>
+<div class="row">
+<div ng-repeat="trend in vm.trendData" class="col-md-2">
+<label>
+<input type="checkbox" ng-click="vm.toggleComparison(trend.month)"> {{trend.month}}
+</label>
+</div>
+</div>
+<div ng-if="vm.comparisonMode" class="alert alert-info" style="margin-top:15px;">
+<h5>Comparison Results</h5>
+<table class="table table-bordered">
+<thead>
+<tr><th>Month</th><th>Total Spend</th><th>Transactions</th></tr>
+</thead>
+<tbody>
+<tr ng-repeat="comp in vm.getComparisonData()">
+<td>{{comp.month}}</td>
+<td>{{comp.totalSpend | currency:'₹':0}}</td>
+<td>{{comp.transactionCount}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>

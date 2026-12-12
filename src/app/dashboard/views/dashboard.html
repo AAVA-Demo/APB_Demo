@@ -1,0 +1,33 @@
+<div>
+<h2>Dashboard KPIs</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row">
+<div class="col-md-3">
+<kpi-card kpi="{label:'Monthly Spend',value:vm.kpis.totalMonthlySpend}"></kpi-card>
+</div>
+<div class="col-md-3">
+<kpi-card kpi="{label:'Total Credit Limit',value:vm.kpis.totalCreditLimit}"></kpi-card>
+</div>
+<div class="col-md-3">
+<kpi-card kpi="{label:'Available Credit',value:vm.kpis.totalAvailableCredit}"></kpi-card>
+</div>
+<div class="col-md-3">
+<kpi-card kpi="{label:'Outstanding Amount',value:vm.kpis.totalOutstanding}"></kpi-card>
+</div>
+</div>
+<div class="card-list">
+<h3>Credit Cards</h3>
+<div ng-repeat="card in vm.cards" class="card-item">
+<div class="row">
+<div class="col-md-3"><strong>{{card.cardType}}</strong><br>{{card.cardNumber}}</div>
+<div class="col-md-2">Credit Limit<br><strong>{{card.creditLimit | currency:'₹':0}}</strong></div>
+<div class="col-md-2">Available<br><strong>{{card.availableCredit | currency:'₹':0}}</strong></div>
+<div class="col-md-2">Outstanding<br><strong>{{card.outstandingAmount | currency:'₹':0}}</strong></div>
+<div class="col-md-3">Monthly Spend<br><strong>{{card.monthlySpend | currency:'₹':0}}</strong></div>
+</div>
+</div>
+</div>
+</div>
+</div>
