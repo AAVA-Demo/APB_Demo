@@ -1,0 +1,69 @@
+<div class="card-management-container">
+  <h2>My Credit Cards</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading cards...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{ vm.error }}
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row">
+      <div class="col-md-12">
+        <input type="text" class="form-control" ng-model="vm.searchTerm" placeholder="Search cards...">
+      </div>
+    </div>
+    <div class="row" style="margin-top: 20px;">
+      <div class="col-md-4 col-sm-6 col-xs-12" ng-repeat="card in vm.cards | cardFilter:vm.searchTerm track by card.cardId">
+        <div class="panel panel-default" ng-class="{'panel-primary': vm.selectedCard && vm.selectedCard.cardId === card.cardId}">
+          <div class="panel-heading">
+            <h3 class="panel-title">{{ card.cardType }} - {{ card.cardNumber }}</h3>
+          </div>
+          <div class="panel-body">
+            <p><strong>Credit Limit:</strong> ₹{{ card.creditLimit | number:0 }}</p>
+            <p><strong>Available Credit:</strong> ₹{{ card.availableCredit | number:0 }}</p>
+            <p><strong>Outstanding:</strong> ₹{{ card.outstandingAmount | number:0 }}</p>
+            <p><strong>Monthly Spend:</strong> ₹{{ card.monthlySpend | number:0 }}</p>
+            <p><strong>Status:</strong> {{ card.cardStatus }}</p>
+            <button class="btn btn-primary btn-sm" ng-click="vm.selectCard(card)">View Details</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div ng-if="vm.selectedCard" class="row" style="margin-top: 20px;">
+      <div class="col-md-12">
+        <div class="panel panel-info">
+          <div class="panel-heading">
+            <h3 class="panel-title">Card Details - {{ vm.selectedCard.cardType }} {{ vm.selectedCard.cardNumber }}
+              <button class="btn btn-xs btn-default pull-right" ng-click="vm.clearSelection()">Close</button>
+            </h3>
+          </div>
+          <div class="panel-body">
+            <div ng-if="!vm.spendAnalysis">
+              <p>Loading spend analysis...</p>
+            </div>
+            <div ng-if="vm.spendAnalysis">
+              <h4>Spend Analysis</h4>
+              <p><strong>Total Spend:</strong> ₹{{ vm.spendAnalysis.totalSpend | number:0 }}</p>
+              <p><strong>Average Monthly Spend:</strong> ₹{{ vm.spendAnalysis.averageMonthlySpend | number:0 }}</p>
+              <h5>Monthly Trends</h5>
+              <table class="table table-striped">
+                <thead>
+                  <tr>
+                    <th>Month</th>
+                    <th>Amount</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr ng-repeat="trend in vm.spendAnalysis.monthlySpendTrend">
+                    <td>{{ trend.month }}</td>
+                    <td>₹{{ trend.amount | number:0 }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

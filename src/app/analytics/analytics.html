@@ -1,0 +1,86 @@
+<div class="analytics-container">
+  <h2>Transaction Analytics</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading analytics...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{ vm.error }}
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row">
+      <div class="col-md-6">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title">Category-wise Spending</h3>
+          </div>
+          <div class="panel-body">
+            <canvas category-chart chart-data="vm.chartData"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title">Spending Summary</h3>
+          </div>
+          <div class="panel-body">
+            <table class="table table-striped">
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Amount</th>
+                  <th>Percentage</th>
+                  <th>Transactions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr ng-repeat="cat in vm.categorySpending" ng-click="vm.filterByCategory(cat.category)" style="cursor: pointer;">
+                  <td>{{ cat.category }}</td>
+                  <td>₹{{ cat.totalAmount | number:0 }}</td>
+                  <td>{{ cat.percentage }}%</td>
+                  <td>{{ cat.transactionCount }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row" style="margin-top: 20px;">
+      <div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title">
+              Transaction List
+              <span ng-if="vm.selectedCategory"> - {{ vm.selectedCategory }}
+                <button class="btn btn-xs btn-default" ng-click="vm.clearFilter()">Clear Filter</button>
+              </span>
+            </h3>
+          </div>
+          <div class="panel-body">
+            <table class="table table-bordered">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Merchant</th>
+                  <th>Category</th>
+                  <th>Amount</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr ng-repeat="tx in vm.getFilteredTransactions()">
+                  <td>{{ tx.transactionDate | date:'dd MMM yyyy' }}</td>
+                  <td>{{ tx.merchant }}</td>
+                  <td>{{ tx.category }}</td>
+                  <td>₹{{ tx.amount | number:0 }}</td>
+                  <td>{{ tx.description }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
