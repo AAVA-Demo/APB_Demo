@@ -1,0 +1,26 @@
+<div class="container-fluid">
+<h2>Credit Card Overview</h2>
+<div ng-if="vm.loading" class="loading-spinner"><i class="glyphicon glyphicon-refresh"></i> Loading overview...</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error" class="row">
+<div class="col-md-3 col-sm-6">
+<kpi-widget label="Monthly Spend" value="vm.kpiOverview.monthlySpend" format="currency"></kpi-widget>
+</div>
+<div class="col-md-3 col-sm-6">
+<kpi-widget label="Total Credit Limit" value="vm.kpiOverview.totalCreditLimit" format="currency"></kpi-widget>
+</div>
+<div class="col-md-3 col-sm-6">
+<kpi-widget label="Available Credit" value="vm.kpiOverview.availableCredit" format="currency"></kpi-widget>
+</div>
+<div class="col-md-3 col-sm-6">
+<kpi-widget label="Outstanding Amount" value="vm.kpiOverview.outstandingAmount" format="currency"></kpi-widget>
+</div>
+</div>
+<div ng-if="!vm.loading&&!vm.error" class="row">
+<div class="col-md-12">
+<div class="alert alert-info">
+<strong>Total Cards:</strong> {{vm.kpiOverview.cardCount}} | <strong>Last Refreshed:</strong> {{vm.kpiOverview.lastRefreshed|date:'medium'}}
+</div>
+</div>
+</div>
+</div>

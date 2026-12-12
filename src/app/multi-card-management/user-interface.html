@@ -1,0 +1,36 @@
+<div class="container-fluid">
+<h2>Credit Card Management</h2>
+<div ng-if="vm.loading" class="loading-spinner"><i class="glyphicon glyphicon-refresh"></i> Loading cards...</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error">
+<div class="row">
+<div class="col-md-12">
+<div class="alert alert-info">
+<strong>Total Cards:</strong> {{vm.portfolio.totalCards}} | <strong>Aggregate Credit Limit:</strong> ₹{{vm.portfolio.aggregateCreditLimit|number}} | <strong>Aggregate Available:</strong> ₹{{vm.portfolio.aggregateAvailableCredit|number}}
+</div>
+</div>
+</div>
+<h3>Your Credit Cards</h3>
+<card-selector cards="vm.portfolio.cards" selected-card="vm.selectedCard" on-select="vm.selectCard(cardId)"></card-selector>
+<div ng-if="vm.selectedCard" class="row" style="margin-top:30px">
+<div class="col-md-12">
+<h3>Card Details: {{vm.selectedCard.cardName}}</h3>
+<div class="panel panel-default">
+<div class="panel-body">
+<p><strong>Card Number:</strong> {{vm.selectedCard.cardNumber}}</p>
+<p><strong>Card Type:</strong> {{vm.selectedCard.cardType}}</p>
+<p><strong>Expiry:</strong> {{vm.selectedCard.expiryDate}}</p>
+<p><strong>Issuer:</strong> {{vm.selectedCard.issuer}}</p>
+<hr>
+<h4>Usage Pattern</h4>
+<p><strong>Monthly Spend:</strong> ₹{{vm.cardDetails.monthlySpend|number}}</p>
+<p><strong>Utilization Rate:</strong> {{vm.cardDetails.utilizationRate}}%</p>
+<p><strong>Transaction Count:</strong> {{vm.cardDetails.transactionCount}}</p>
+<p><strong>Avg Transaction:</strong> ₹{{vm.cardDetails.averageTransactionAmount|number}}</p>
+<p><strong>Last Transaction:</strong> {{vm.cardDetails.lastTransactionDate|date:'short'}}</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

@@ -1,0 +1,24 @@
+<div class="container-fluid">
+<h2>Financial Overview Dashboard</h2>
+<div ng-if="vm.loading" class="loading-spinner"><i class="glyphicon glyphicon-refresh"></i> Loading dashboard...</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error" class="row">
+<div class="col-md-3 col-sm-6">
+<kpi-card label="Monthly Spend" value="vm.kpis.monthlySpend" format="currency"></kpi-card>
+</div>
+<div class="col-md-3 col-sm-6">
+<kpi-card label="Total Credit Limit" value="vm.kpis.totalCreditLimit" format="currency"></kpi-card>
+</div>
+<div class="col-md-3 col-sm-6">
+<kpi-card label="Available Credit" value="vm.kpis.availableCredit" format="currency"></kpi-card>
+</div>
+<div class="col-md-3 col-sm-6">
+<kpi-card label="Outstanding Amount" value="vm.kpis.outstandingAmount" format="currency"></kpi-card>
+</div>
+</div>
+<div ng-if="!vm.loading&&!vm.error" class="row">
+<div class="col-md-12">
+<p class="text-muted">Last updated: {{vm.kpis.lastUpdated|date:'medium'}}</p>
+</div>
+</div>
+</div>

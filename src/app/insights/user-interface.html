@@ -1,0 +1,30 @@
+<div class="container-fluid">
+<h2>Spending Analytics & Insights</h2>
+<div ng-if="vm.loading" class="loading-spinner"><i class="glyphicon glyphicon-refresh"></i> Loading analytics...</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error">
+<div class="row">
+<div class="col-md-12">
+<div class="alert alert-success">
+<strong>Total Spend:</strong> ₹{{vm.insights.totalSpend|number}} | <strong>Avg Monthly:</strong> ₹{{vm.insights.averageMonthlySpend|number:0}} | <strong>Top Category:</strong> {{vm.insights.topSpendingCategory}}
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-6">
+<analytics-chart data="vm.insights.categoryWiseSpending" type="category" title="Category-Wise Spending"></analytics-chart>
+</div>
+<div class="col-md-6">
+<analytics-chart data="vm.insights.monthlyTrends" type="monthly" title="Monthly Spending Trends"></analytics-chart>
+</div>
+</div>
+<div class="row" style="margin-top:30px">
+<div class="col-md-12">
+<h3>Category Breakdown</h3>
+<div class="spending-category" ng-repeat="cat in vm.insights.categoryWiseSpending">
+<strong>{{cat.category}}</strong>: ₹{{cat.totalAmount|number}} ({{cat.percentage}}%) - {{cat.transactionCount}} transactions
+</div>
+</div>
+</div>
+</div>
+</div>
