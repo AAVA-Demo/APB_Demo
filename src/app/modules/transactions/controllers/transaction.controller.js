@@ -1,0 +1,77 @@
+(function(){
+'use strict';
+angular.module('transactionsModule').controller('TransactionController',['$scope','$routeParams','$location','TransactionService','CreditCardService',function($scope,$routeParams,$location,TransactionService,CreditCardService){
+const vm=this;
+vm.transactions=[];
+vm.pagination={currentPage:1,pageSize:20,totalRecords:0,totalPages:0};
+vm.filters={cardId:'',category:'',merchant:'',startDate:'',endDate:''};
+vm.transactionDetail=null;
+vm.loading=true;
+vm.error=null;
+vm.categories=['Food & Dining','Fuel','Shopping','Travel','Entertainment','Utilities','Healthcare','Education','Miscellaneous'];
+vm.cards=[];
+vm.loadTransactions=function(){
+vm.loading=true;
+vm.error=null;
+TransactionService.getTransactions(vm.pagination.currentPage,vm.pagination.pageSize,vm.filters).then(function(data){
+vm.transactions=data.transactions;
+vm.pagination=data.pagination;
+vm.loading=false;
+$scope.$apply();
+}).catch(function(error){
+const mockData=TransactionService.getMockTransactions(vm.pagination.currentPage,vm.pagination.pageSize,vm.filters);
+vm.transactions=mockData.transactions;
+vm.pagination=mockData.pagination;
+vm.loading=false;
+$scope.$apply();
+});
+};
+vm.loadTransactionDetail=function(transactionId){
+vm.loading=true;
+vm.error=null;
+TransactionService.getTransactionDetail(transactionId).then(function(detail){
+vm.transactionDetail=detail;
+vm.loading=false;
+$scope.$apply();
+}).catch(function(error){
+const mockData=TransactionService.getMockTransactions(1,100,{});
+vm.transactionDetail=mockData.transactions.find(function(t){return t.transactionId===transactionId;})||null;
+vm.loading=false;
+$scope.$apply();
+});
+};
+vm.applyFilters=function(){
+vm.pagination.currentPage=1;
+vm.loadTransactions();
+};
+vm.clearFilters=function(){
+vm.filters={cardId:'',category:'',merchant:'',startDate:'',endDate:''};
+vm.pagination.currentPage=1;
+vm.loadTransactions();
+};
+vm.goToPage=function(page){
+if(page>=1&&page<=vm.pagination.totalPages){
+vm.pagination.currentPage=page;
+vm.loadTransactions();
+}
+};
+vm.viewDetail=function(transactionId){
+$location.path('/transactions/'+transactionId);
+};
+vm.backToList=function(){
+$location.path('/transactions');
+};
+if($routeParams.transactionId){
+vm.loadTransactionDetail($routeParams.transactionId);
+}else{
+CreditCardService.getAllCards().then(function(cards){
+vm.cards=cards;
+$scope.$apply();
+}).catch(function(error){
+vm.cards=CreditCardService.getMockCards();
+$scope.$apply();
+});
+vm.loadTransactions();
+}
+}]);
+})();

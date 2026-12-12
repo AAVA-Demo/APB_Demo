@@ -1,0 +1,64 @@
+<div class="row">
+<div class="col-xs-12">
+<h2>Spending Analytics & Insights</h2>
+<div ng-if="vm.loading" class="alert alert-info">Loading analytics...</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-xs-12">
+<div class="filter-panel">
+<h4>Filter Analytics</h4>
+<form class="form-inline">
+<div class="form-group">
+<label>Card:</label>
+<select class="form-control" ng-model="vm.filters.cardId">
+<option value="">All Cards</option>
+<option ng-repeat="card in vm.cards" value="{{card.cardId}}">{{card.cardType}} {{card.cardNumber}}</option>
+</select>
+</div>
+<div class="form-group">
+<label>Start Date:</label>
+<input type="date" class="form-control" ng-model="vm.filters.startDate">
+</div>
+<div class="form-group">
+<label>End Date:</label>
+<input type="date" class="form-control" ng-model="vm.filters.endDate">
+</div>
+<button type="button" class="btn btn-primary" ng-click="vm.applyFilters()">Apply</button>
+<button type="button" class="btn btn-default" ng-click="vm.clearFilters()">Clear</button>
+</form>
+</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-xs-12 col-md-6">
+<div class="chart-container">
+<h4>Monthly Spend Trend (Last 12 Months)</h4>
+<spending-chart data="vm.analyticsData.monthlyTrends"></spending-chart>
+</div>
+</div>
+<div class="col-xs-12 col-md-6">
+<div class="chart-container">
+<h4>Category-wise Spending Breakdown</h4>
+<category-chart data="vm.analyticsData.categorySpending"></category-chart>
+</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-xs-12">
+<h3>Card-wise Spend Analysis</h3>
+<div class="row">
+<div class="col-xs-12 col-md-4" ng-repeat="cardSpend in vm.analyticsData.cardWiseSpending track by cardSpend.cardId">
+<div class="card-item">
+<h4>{{cardSpend.cardNumber}}</h4>
+<p><strong>Total Spend:</strong> ₹{{cardSpend.totalSpend|number:0}}</p>
+<h5>Category Breakdown:</h5>
+<ul>
+<li ng-repeat="cat in cardSpend.categoryBreakdown track by cat.category">{{cat.category}}: ₹{{cat.amount|number:0}}</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>

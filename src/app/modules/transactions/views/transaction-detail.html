@@ -1,0 +1,49 @@
+<div class="row">
+<div class="col-xs-12">
+<h2>Transaction Details</h2>
+<button class="btn btn-default" ng-click="vm.backToList()">← Back to List</button>
+<div ng-if="vm.loading" class="alert alert-info">Loading transaction details...</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading&&vm.transactionDetail">
+<div class="col-xs-12 col-md-8">
+<div class="card-item">
+<h3>{{vm.transactionDetail.merchantName}}</h3>
+<hr>
+<div class="row">
+<div class="col-xs-6"><strong>Transaction ID:</strong></div>
+<div class="col-xs-6">{{vm.transactionDetail.transactionId}}</div>
+</div>
+<div class="row">
+<div class="col-xs-6"><strong>Card ID:</strong></div>
+<div class="col-xs-6">{{vm.transactionDetail.cardId}}</div>
+</div>
+<div class="row">
+<div class="col-xs-6"><strong>Amount:</strong></div>
+<div class="col-xs-6">₹{{vm.transactionDetail.amount|number:0}}</div>
+</div>
+<div class="row">
+<div class="col-xs-6"><strong>Date:</strong></div>
+<div class="col-xs-6">{{vm.transactionDetail.transactionDate}}</div>
+</div>
+<div class="row">
+<div class="col-xs-6"><strong>Category:</strong></div>
+<div class="col-xs-6">{{vm.transactionDetail.category}}</div>
+</div>
+<div class="row">
+<div class="col-xs-6"><strong>Description:</strong></div>
+<div class="col-xs-6">{{vm.transactionDetail.description}}</div>
+</div>
+<div class="row">
+<div class="col-xs-6"><strong>Status:</strong></div>
+<div class="col-xs-6"><span class="label label-success">{{vm.transactionDetail.status}}</span></div>
+</div>
+</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading&&!vm.transactionDetail">
+<div class="col-xs-12">
+<div class="alert alert-warning">Transaction not found.</div>
+</div>
+</div>
