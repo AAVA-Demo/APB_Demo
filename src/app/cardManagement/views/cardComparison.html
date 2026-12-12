@@ -1,0 +1,41 @@
+<div class="card-comparison-container">
+  <h2>Compare Credit Cards</h2>
+  <div ng-if="vm.loading" class="text-center"><span class="glyphicon glyphicon-refresh spinning"></span> Loading...</div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error">
+    <p>Select up to 4 cards to compare:</p>
+    <div class="row">
+      <div class="col-xs-12 col-sm-6 col-md-3" ng-repeat="card in vm.cards">
+        <div class="checkbox">
+          <label>
+            <input type="checkbox" ng-checked="vm.isCardSelected(card)" ng-click="vm.toggleCardSelection(card)" ng-disabled="!vm.isCardSelected(card) && vm.selectedCards.length >= 4">
+            {{card.cardName}}
+          </label>
+        </div>
+      </div>
+    </div>
+    <div ng-if="vm.comparisonData.length > 0" style="margin-top: 30px;">
+      <h4>Comparison Results</h4>
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Card</th>
+            <th>Credit Limit</th>
+            <th>Available Credit</th>
+            <th>Current Month Spend</th>
+            <th>Utilization %</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="data in vm.comparisonData">
+            <td>{{data.cardName}}</td>
+            <td>₹{{data.creditLimit | number}}</td>
+            <td>₹{{data.availableCredit | number}}</td>
+            <td>₹{{data.currentMonthSpend | number}}</td>
+            <td>{{data.utilization}}%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

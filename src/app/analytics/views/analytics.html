@@ -1,0 +1,52 @@
+<div class="analytics-container">
+  <h2>Spending Analytics</h2>
+  <div ng-if="vm.loading" class="text-center"><span class="glyphicon glyphicon-refresh spinning"></span> Loading analytics...</div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row">
+      <div class="col-xs-12 col-md-6">
+        <div class="panel panel-default">
+          <div class="panel-heading"><h4>Category-wise Spending</h4></div>
+          <div class="panel-body" style="height: 400px;">
+            <category-chart data="vm.categoryData"></category-chart>
+          </div>
+        </div>
+      </div>
+      <div class="col-xs-12 col-md-6">
+        <div class="panel panel-default">
+          <div class="panel-heading"><h4>Monthly Spend Trends</h4></div>
+          <div class="panel-body" style="height: 400px;">
+            <trend-chart data="vm.trendData"></trend-chart>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row" style="margin-top: 30px;">
+      <div class="col-xs-12">
+        <div class="panel panel-info">
+          <div class="panel-heading"><h4>Category Breakdown</h4></div>
+          <div class="panel-body">
+            <table class="table table-striped">
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Total Amount</th>
+                  <th>Transactions</th>
+                  <th>Percentage</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr ng-repeat="cat in vm.categoryData">
+                  <td>{{cat.category}}</td>
+                  <td>₹{{cat.totalAmount | number}}</td>
+                  <td>{{cat.transactionCount}}</td>
+                  <td>{{cat.percentage}}%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

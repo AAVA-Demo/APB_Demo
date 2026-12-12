@@ -1,0 +1,43 @@
+<div class="card-management-container">
+  <h2>My Credit Cards</h2>
+  <div ng-if="vm.loading" class="text-center"><span class="glyphicon glyphicon-refresh spinning"></span> Loading...</div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row">
+      <div class="col-xs-12 col-md-6">
+        <input type="text" class="form-control" ng-model="vm.filterText" placeholder="Search cards...">
+      </div>
+      <div class="col-xs-12 col-md-6 text-right">
+        <button class="btn btn-info" ng-click="vm.compareCards()">Compare Cards</button>
+      </div>
+    </div>
+    <div class="row" style="margin-top: 20px;">
+      <div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.getFilteredCards()">
+        <card-tile card="card" on-select="vm.selectCard(card)"></card-tile>
+      </div>
+    </div>
+    <div ng-if="vm.selectedCard" class="row" style="margin-top: 30px;">
+      <div class="col-xs-12">
+        <div class="panel panel-success">
+          <div class="panel-heading"><h4>Card Analysis: {{vm.selectedCard.cardName}}</h4></div>
+          <div class="panel-body">
+            <div ng-if="vm.selectedCard.analysis">
+              <h5>Category Breakdown</h5>
+              <table class="table table-striped">
+                <thead><tr><th>Category</th><th>Amount</th><th>Percentage</th></tr></thead>
+                <tbody>
+                  <tr ng-repeat="cat in vm.selectedCard.analysis.categoryBreakdown">
+                    <td>{{cat.category}}</td>
+                    <td>₹{{cat.amount | number}}</td>
+                    <td>{{cat.percentage}}%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div ng-if="!vm.selectedCard.analysis" class="text-center"><span class="glyphicon glyphicon-refresh spinning"></span> Loading analysis...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
