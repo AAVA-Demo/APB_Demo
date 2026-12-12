@@ -1,0 +1,83 @@
+<div class="analytics-container">
+<h2>Spending Analytics</h2>
+<div class="filter-section">
+<div class="row">
+<div class="col-md-4">
+<label>From Date:</label>
+<input type="date" class="form-control" ng-model="vm.dateRange.from" ng-change="vm.updateFilter()">
+</div>
+<div class="col-md-4">
+<label>To Date:</label>
+<input type="date" class="form-control" ng-model="vm.dateRange.to" ng-change="vm.updateFilter()">
+</div>
+<div class="col-md-4">
+<label>Filter by Card:</label>
+<select class="form-control" ng-model="vm.selectedCardId" ng-change="vm.updateFilter()">
+<option value="">All Cards</option>
+<option value="card-001">Card ending 1234</option>
+<option value="card-002">Card ending 5678</option>
+<option value="card-003">Card ending 9012</option>
+<option value="card-004">Card ending 3456</option>
+<option value="card-005">Card ending 7890</option>
+</select>
+</div>
+</div>
+</div>
+<div ng-if="vm.loading" class="loading-spinner">
+<p><i class="glyphicon glyphicon-refresh glyphicon-spin"></i> Loading analytics...</p>
+</div>
+<div ng-if="vm.error" class="error-message">
+<strong>Error:</strong> {{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error && vm.analyticsData">
+<div class="row">
+<div class="col-md-12">
+<h4>Total Spend: ${{vm.analyticsData.totalSpend | number:0}}</h4>
+<p class="text-muted">Period: {{vm.analyticsData.period.startDate | date:'mediumDate'}} to {{vm.analyticsData.period.endDate | date:'mediumDate'}}</p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<h4>Monthly Spend Trends</h4>
+<div class="chart-container">
+<spending-chart chart-config="vm.chartConfigs.monthlyTrends" chart-id="monthlyTrendsChart"></spending-chart>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-6">
+<h4>Card-wise Spend Analysis</h4>
+<div class="chart-container">
+<spending-chart chart-config="vm.chartConfigs.cardWise" chart-id="cardWiseChart"></spending-chart>
+</div>
+</div>
+<div class="col-md-6">
+<h4>Category-wise Spending</h4>
+<div class="chart-container">
+<spending-chart chart-config="vm.chartConfigs.categoryWise" chart-id="categoryWiseChart"></spending-chart>
+</div>
+</div>
+</div>
+<div class="row" style="margin-top:30px;">
+<div class="col-md-12">
+<h4>Category Breakdown</h4>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Total Spend</th>
+<th>Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.analyticsData.categoryWiseSpend | orderBy:'-totalSpend'">
+<td>{{cat.category}}</td>
+<td>${{cat.totalSpend | number:0}}</td>
+<td>{{cat.percentage}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>

@@ -1,0 +1,46 @@
+<div class="card-management-container">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="loading-spinner">
+<p><i class="glyphicon glyphicon-refresh glyphicon-spin"></i> Loading cards...</p>
+</div>
+<div ng-if="vm.error" class="error-message">
+<strong>Error:</strong> {{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+<div class="col-md-4">
+<h4>Card List</h4>
+<div ng-repeat="card in vm.cards" class="card-item" ng-class="{active: vm.selectedCard.cardId === card.cardId}" ng-click="vm.selectCard(card.cardId)">
+<div><strong>{{card.cardType}}</strong> - {{card.cardNumber}}</div>
+<div><span class="card-status" ng-class="{active: card.status === 'Active', blocked: card.status === 'Blocked'}">{{card.status}}</span></div>
+<div class="text-muted"><small>{{card.issuer}}</small></div>
+</div>
+</div>
+<div class="col-md-8">
+<div ng-if="vm.selectedCard">
+<h4>Card Details</h4>
+<div class="panel panel-default">
+<div class="panel-body">
+<div class="row">
+<div class="col-sm-6">
+<p><strong>Card Number:</strong> {{vm.selectedCard.cardNumber}}</p>
+<p><strong>Card Holder:</strong> {{vm.selectedCard.cardHolderName}}</p>
+<p><strong>Card Type:</strong> {{vm.selectedCard.cardType}}</p>
+<p><strong>Issuer:</strong> {{vm.selectedCard.issuer}}</p>
+</div>
+<div class="col-sm-6">
+<p><strong>Status:</strong> <span class="card-status" ng-class="{active: vm.selectedCard.status === 'Active', blocked: vm.selectedCard.status === 'Blocked'}">{{vm.selectedCard.status}}</span></p>
+<p><strong>Expiry Date:</strong> {{vm.selectedCard.expiryDate | date:'MM/yyyy'}}</p>
+<p><strong>Credit Limit:</strong> ${{vm.selectedCard.creditLimit | number:0}}</p>
+<p><strong>Available Credit:</strong> ${{vm.selectedCard.availableCredit | number:0}}</p>
+<p><strong>Outstanding Balance:</strong> ${{vm.selectedCard.outstandingBalance | number:0}}</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="!vm.selectedCard">
+<p class="text-muted">Select a card to view details</p>
+</div>
+</div>
+</div>
+</div>
