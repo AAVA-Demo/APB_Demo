@@ -1,0 +1,29 @@
+<div>
+    <h2>Transaction Details</h2>
+    <button class="btn btn-default" ng-click="vm.backToList()">← Back to List</button>
+    <div ng-if="vm.loading" class="text-center">
+        <p>Loading transaction details...</p>
+    </div>
+    <div ng-if="!vm.loading && vm.selectedTransaction" class="kpi-card" style="margin-top: 20px;">
+        <div class="row">
+            <div class="col-md-6">
+                <h4>Transaction Information</h4>
+                <p><strong>Transaction ID:</strong> {{vm.selectedTransaction.transactionId}}</p>
+                <p><strong>Date:</strong> {{vm.selectedTransaction.date | date:'fullDate'}}</p>
+                <p><strong>Merchant:</strong> {{vm.selectedTransaction.merchant}}</p>
+                <p><strong>Category:</strong> {{vm.selectedTransaction.category}}</p>
+                <p><strong>Status:</strong> <span class="label label-info">{{vm.selectedTransaction.status}}</span></p>
+            </div>
+            <div class="col-md-6">
+                <h4>Payment Information</h4>
+                <p><strong>Credit Card:</strong> {{vm.selectedTransaction.cardName}}</p>
+                <p><strong>Card Number:</strong> {{vm.selectedTransaction.cardId}}</p>
+                <p><strong>Amount:</strong> <span class="transaction-amount">${{vm.selectedTransaction.amount | number:2}}</span></p>
+                <p><strong>Description:</strong> {{vm.selectedTransaction.description}}</p>
+            </div>
+        </div>
+    </div>
+    <div ng-if="!vm.loading && !vm.selectedTransaction" class="alert alert-warning">
+        Transaction not found.
+    </div>
+</div>

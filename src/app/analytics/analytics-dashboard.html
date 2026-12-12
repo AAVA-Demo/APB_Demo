@@ -1,0 +1,69 @@
+<div>
+    <h2>Spending Analytics and Insights</h2>
+    <div ng-if="vm.loading" class="text-center">
+        <p>Loading analytics...</p>
+    </div>
+    <div ng-if="!vm.loading && vm.spendingAnalytics">
+        <div class="btn-group" role="group" style="margin-bottom: 20px;">
+            <button type="button" class="btn btn-default" ng-class="{'btn-primary': vm.selectedView === 'category'}" ng-click="vm.switchView('category')">Category-wise</button>
+            <button type="button" class="btn btn-default" ng-class="{'btn-primary': vm.selectedView === 'monthly'}" ng-click="vm.switchView('monthly')">Monthly Trends</button>
+            <button type="button" class="btn btn-default" ng-class="{'btn-primary': vm.selectedView === 'cardwise'}" ng-click="vm.switchView('cardwise')">Card-wise</button>
+        </div>
+        <div class="chart-container" ng-if="vm.selectedView === 'category'">
+            <h4>Category-wise Spending</h4>
+            <spending-chart chart-data="vm.spendingAnalytics.categorySpending" chart-type="category"></spending-chart>
+            <table class="table table-striped" style="margin-top: 20px;">
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Amount</th>
+                        <th>Percentage</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="cat in vm.spendingAnalytics.categorySpending">
+                        <td>{{cat.category}}</td>
+                        <td>${{cat.amount | number:2}}</td>
+                        <td>{{cat.percentage}}%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="chart-container" ng-if="vm.selectedView === 'monthly'">
+            <h4>Monthly Spend Trends</h4>
+            <spending-chart chart-data="vm.spendingAnalytics.monthlyTrends" chart-type="monthly"></spending-chart>
+            <table class="table table-striped" style="margin-top: 20px;">
+                <thead>
+                    <tr>
+                        <th>Month</th>
+                        <th>Total Spend</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="month in vm.spendingAnalytics.monthlyTrends">
+                        <td>{{month.month}}</td>
+                        <td>${{month.totalSpend | number:2}}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="chart-container" ng-if="vm.selectedView === 'cardwise'">
+            <h4>Card-wise Spending Analysis</h4>
+            <spending-chart chart-data="vm.spendingAnalytics.cardWiseSpending" chart-type="cardwise"></spending-chart>
+            <table class="table table-striped" style="margin-top: 20px;">
+                <thead>
+                    <tr>
+                        <th>Card Name</th>
+                        <th>Total Spend</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="card in vm.spendingAnalytics.cardWiseSpending">
+                        <td>{{card.cardName}}</td>
+                        <td>${{card.totalSpend | number:2}}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
