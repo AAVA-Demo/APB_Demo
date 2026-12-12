@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').filter('customCurrency',function(){return function(amount,currencySymbol){if(amount===null||amount===undefined)return'N/A';const symbol=currencySymbol||'$';const formatted=parseFloat(amount).toFixed(2).replace(/\d(?=(\d{3})+\.)/g,'$&,');return symbol+formatted;};});})();
