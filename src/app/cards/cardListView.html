@@ -1,0 +1,27 @@
+<div class="card-management-container">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="alert alert-info">Loading cards...</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && vm.cards.length > 0" class="row">
+<div class="col-md-4">
+<h4>Card List</h4>
+<div class="list-group">
+<card-tile ng-repeat="card in vm.cards track by card.cardId" card="card" on-select="vm.selectCard(card.cardId)" is-selected="vm.isSelected(card.cardId)"></card-tile>
+</div>
+</div>
+<div class="col-md-8">
+<h4>Card Details</h4>
+<div ng-if="vm.selectedCard" class="panel panel-default">
+<div class="panel-heading"><strong>{{vm.selectedCard.cardType}} - {{vm.selectedCard.bankName}}</strong></div>
+<div class="panel-body">
+<p><strong>Card Number:</strong> {{vm.selectedCard.cardNumber}}</p>
+<p><strong>Credit Limit:</strong> {{vm.selectedCard.creditLimit | currency}}</p>
+<p><strong>Current Balance:</strong> {{vm.selectedCard.currentBalance | currency}}</p>
+<p><strong>Available Credit:</strong> {{vm.selectedCard.availableCredit | currency}}</p>
+<p><strong>Outstanding Amount:</strong> {{vm.selectedCard.outstandingAmount | currency}}</p>
+<p><strong>Monthly Spend:</strong> {{vm.selectedCard.monthlySpend | currency}}</p>
+</div>
+</div>
+</div>
+</div>
+</div>
