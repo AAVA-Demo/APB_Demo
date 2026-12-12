@@ -1,0 +1,31 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>My Credit Cards</h2>
+    <div ng-if="vm.loading" class="alert alert-info">Loading cards...</div>
+    <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  </div>
+</div>
+<div ng-if="!vm.loading && !vm.error">
+  <div class="row">
+    <div class="col-md-12">
+      <p class="text-muted">Click on cards to select for comparison (select 2 or more)</p>
+    </div>
+  </div>
+  <card-list cards="vm.cards" on-select="vm.selectCard(card)" is-selected="vm.isSelected(card)"></card-list>
+  <div class="comparison-view" ng-if="vm.comparison">
+    <h3>Card Comparison</h3>
+    <div class="row">
+      <div class="col-md-4" ng-repeat="card in vm.comparison.cards track by card.cardId">
+        <card-detail card="card"></card-detail>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <h4>Comparison Summary</h4>
+        <p><strong>Total Credit Limit:</strong> ₹{{vm.comparison.totalCreditLimit | number}}</p>
+        <p><strong>Total Available Credit:</strong> ₹{{vm.comparison.totalAvailableCredit | number}}</p>
+        <p><strong>Total Outstanding:</strong> ₹{{vm.comparison.totalOutstanding | number}}</p>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,54 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>Spending Analytics and Insights</h2>
+    <div ng-if="vm.loading" class="alert alert-info">Loading analytics...</div>
+    <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  </div>
+</div>
+<div ng-if="!vm.loading && !vm.error">
+  <div class="row">
+    <div class="col-md-6">
+      <div class="chart-container">
+        <h3>Monthly Spend Trends</h3>
+        <spending-chart data="vm.analytics.monthlyTrends"></spending-chart>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="chart-container">
+        <h3>Category-Wise Spending</h3>
+        <category-breakdown data="vm.analytics.categoryBreakdown"></category-breakdown>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-12">
+      <div class="chart-container">
+        <h3>Category Breakdown Details</h3>
+        <div class="category-item" ng-repeat="(category, data) in vm.analytics.categoryBreakdown">
+          <strong>{{category}}:</strong> ₹{{data.amount | number}} ({{data.percentage}}%) - {{data.transactionCount}} transactions
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-12">
+      <div class="chart-container">
+        <h3>Card-Wise Spend Analysis</h3>
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Card ID</th>
+              <th>Total Spend</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="card in vm.analytics.cardWiseSpend">
+              <td>{{card.cardName}}</td>
+              <td>₹{{card.totalSpend | number}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
