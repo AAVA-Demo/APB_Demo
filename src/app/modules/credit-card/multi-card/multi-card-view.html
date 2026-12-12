@@ -1,0 +1,63 @@
+<div class="multi-card-container">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading your credit cards...</p>
+</div>
+<div ng-if="!vm.loading && vm.cardPortfolio" class="row">
+<div class="col-md-12">
+<div class="panel panel-info">
+<div class="panel-heading">Portfolio Summary</div>
+<div class="panel-body">
+<div class="row">
+<div class="col-sm-4"><strong>Total Credit Limit:</strong> {{vm.cardPortfolio.totalCreditLimit | currency:'USD'}}</div>
+<div class="col-sm-4"><strong>Available Credit:</strong> {{vm.cardPortfolio.totalAvailableCredit | currency:'USD'}}</div>
+<div class="col-sm-4"><strong>Total Outstanding:</strong> {{vm.cardPortfolio.totalOutstanding | currency:'USD'}}</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="!vm.loading && vm.cardPortfolio" class="row">
+<div class="col-md-4 col-sm-6 col-xs-12" ng-repeat="card in vm.cardPortfolio.cards">
+<div class="panel panel-default" ng-click="vm.selectCard(card.cardId)" style="cursor:pointer;">
+<div class="panel-heading">
+<strong>{{card.cardType}}</strong> - {{card.cardNumber}}
+</div>
+<div class="panel-body">
+<p><strong>Holder:</strong> {{card.cardHolderName}}</p>
+<p><strong>Status:</strong> <span class="label" ng-class="{'label-success':card.status==='Active','label-danger':card.status==='Blocked','label-warning':card.status==='Expired'}">{{card.status}}</span></p>
+<p><strong>Credit Limit:</strong> {{card.creditLimit | currency:'USD'}}</p>
+<p><strong>Available:</strong> {{card.availableCredit | currency:'USD'}}</p>
+<p><strong>Outstanding:</strong> {{card.outstandingAmount | currency:'USD'}}</p>
+<p><strong>Expires:</strong> {{card.expiryDate}}</p>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="vm.selectedCard" class="row" style="margin-top:20px;">
+<div class="col-md-12">
+<div class="panel panel-primary">
+<div class="panel-heading">
+Card Details - {{vm.selectedCard.cardNumber}}
+<button class="btn btn-xs btn-default pull-right" ng-click="vm.clearSelection()">Close</button>
+</div>
+<div class="panel-body">
+<div class="row">
+<div class="col-sm-6">
+<p><strong>Card ID:</strong> {{vm.selectedCard.cardId}}</p>
+<p><strong>Card Type:</strong> {{vm.selectedCard.cardType}}</p>
+<p><strong>Holder Name:</strong> {{vm.selectedCard.cardHolderName}}</p>
+<p><strong>Issuing Bank:</strong> {{vm.selectedCard.issuingBank}}</p>
+</div>
+<div class="col-sm-6">
+<p><strong>Credit Limit:</strong> {{vm.selectedCard.creditLimit | currency:'USD'}}</p>
+<p><strong>Available Credit:</strong> {{vm.selectedCard.availableCredit | currency:'USD'}}</p>
+<p><strong>Outstanding:</strong> {{vm.selectedCard.outstandingAmount | currency:'USD'}}</p>
+<p><strong>Status:</strong> {{vm.selectedCard.status}}</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').filter('currency',['$filter',function($filter){return function(input,currencySymbol){if(!input)return'$0.00';return $filter('currency')(input,currencySymbol);};}]);})();

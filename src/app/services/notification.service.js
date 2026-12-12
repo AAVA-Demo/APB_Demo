@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').service('NotificationService',[function(){var self=this;self.showError=function(message){console.error('Notification:',message);alert('Error: '+message);};self.showSuccess=function(message){console.log('Notification:',message);};self.showInfo=function(message){console.info('Notification:',message);};}]);})();
