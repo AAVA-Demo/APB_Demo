@@ -1,0 +1,41 @@
+<div class="card-detail-container">
+  <button class="btn btn-default" ng-click="vm.backToList()">&larr; Back to Cards</button>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading card details...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{ vm.error }}
+  </div>
+  <div ng-if="!vm.loading && !vm.error && vm.selectedCard">
+    <h2>{{ vm.selectedCard.cardType }} - {{ vm.selectedCard.issuer }}</h2>
+    <div class="row">
+      <div class="col-md-6">
+        <div class="panel panel-info">
+          <div class="panel-heading">
+            <h3 class="panel-title">Card Information</h3>
+          </div>
+          <div class="panel-body">
+            <p><strong>Card Number:</strong> {{ vm.selectedCard.cardNumber }}</p>
+            <p><strong>Card Type:</strong> {{ vm.selectedCard.cardType }}</p>
+            <p><strong>Issuer:</strong> {{ vm.selectedCard.issuer }}</p>
+            <p><strong>Last Updated:</strong> {{ vm.selectedCard.lastUpdated | date:'medium' }}</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="panel panel-success">
+          <div class="panel-heading">
+            <h3 class="panel-title">Financial Summary</h3>
+          </div>
+          <div class="panel-body">
+            <p><strong>Total Credit Limit:</strong> ${{ vm.selectedCard.totalLimit | number:2 }}</p>
+            <p><strong>Current Balance:</strong> ${{ vm.selectedCard.currentBalance | number:2 }}</p>
+            <p><strong>Available Credit:</strong> ${{ vm.selectedCard.availableCredit | number:2 }}</p>
+            <p><strong>Outstanding Amount:</strong> ${{ vm.selectedCard.outstandingAmount | number:2 }}</p>
+            <p><strong>Monthly Spend:</strong> ${{ vm.selectedCard.monthlySpend | number:2 }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

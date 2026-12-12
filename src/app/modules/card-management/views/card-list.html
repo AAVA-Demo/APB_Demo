@@ -1,0 +1,44 @@
+<div class="card-list-container">
+  <h2>My Credit Cards</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading cards...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{ vm.error }}
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row filter-section">
+      <div class="col-md-4">
+        <label>Filter by Issuer:</label>
+        <select class="form-control" ng-model="vm.filterCriteria.issuer" ng-change="vm.applyFilters()">
+          <option ng-repeat="issuer in vm.issuers" value="{{ issuer }}">{{ issuer }}</option>
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label>Filter by Card Type:</label>
+        <select class="form-control" ng-model="vm.filterCriteria.cardType" ng-change="vm.applyFilters()">
+          <option ng-repeat="type in vm.cardTypes" value="{{ type }}">{{ type }}</option>
+        </select>
+      </div>
+    </div>
+    <div class="row card-grid">
+      <div class="col-md-4 col-sm-6 col-xs-12" ng-repeat="card in vm.filteredCards">
+        <div class="panel panel-default card-panel" ng-click="vm.selectCard(card)" style="cursor: pointer;">
+          <div class="panel-heading">
+            <h4>{{ card.cardType }} - {{ card.issuer }}</h4>
+          </div>
+          <div class="panel-body">
+            <p><strong>Card Number:</strong> {{ card.cardNumber }}</p>
+            <p><strong>Total Limit:</strong> ${{ card.totalLimit | number:2 }}</p>
+            <p><strong>Available Credit:</strong> ${{ card.availableCredit | number:2 }}</p>
+            <p><strong>Outstanding:</strong> ${{ card.outstandingAmount | number:2 }}</p>
+            <p><strong>Monthly Spend:</strong> ${{ card.monthlySpend | number:2 }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div ng-if="vm.filteredCards.length === 0" class="alert alert-info">
+      No cards match the selected filters.
+    </div>
+  </div>
+</div>
