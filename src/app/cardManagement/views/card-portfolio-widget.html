@@ -1,0 +1,19 @@
+<div class="card-portfolio-widget">
+  <div class="row">
+    <div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in cards track by card.cardId">
+      <div class="panel" ng-class="{'panel-primary': isSelected(card.cardId), 'panel-default': !isSelected(card.cardId)}" ng-click="selectCard(card)" style="cursor: pointer; transition: all 0.3s;">
+        <div class="panel-heading">
+          <h4 class="panel-title">{{ card.cardType }} - {{ card.cardNumber }}</h4>
+        </div>
+        <div class="panel-body">
+          <p><strong>Cardholder:</strong> {{ card.cardHolderName }}</p>
+          <p><strong>Credit Limit:</strong> ${{ card.creditLimit | number:2 }}</p>
+          <p><strong>Current Balance:</strong> ${{ card.currentBalance | number:2 }}</p>
+          <p><strong>Outstanding:</strong> ${{ card.outstandingAmount | number:2 }}</p>
+          <p><strong>Monthly Spend:</strong> ${{ card.monthlySpend | number:2 }}</p>
+          <span class="label" ng-class="{'label-success': card.isActive, 'label-danger': !card.isActive}">{{ card.isActive ? 'Active' : 'Inactive' }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

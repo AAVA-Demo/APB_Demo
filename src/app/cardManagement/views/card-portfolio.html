@@ -1,0 +1,27 @@
+<div class="card-management-container">
+  <div class="page-header">
+    <h1>My Credit Cards <button class="btn btn-sm btn-primary pull-right" ng-click="vm.refresh()" ng-disabled="vm.loading">Refresh</button></h1>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">{{ vm.error }}</div>
+  <div ng-if="vm.loading" class="text-center">
+    <i class="glyphicon glyphicon-refresh spinning"></i> Loading cards...
+  </div>
+  <div ng-if="!vm.loading">
+    <card-portfolio-widget cards="vm.cards" on-card-select="vm.onCardSelect(card)"></card-portfolio-widget>
+    <div ng-if="vm.selectedCard" class="panel panel-info" style="margin-top: 20px;">
+      <div class="panel-heading">
+        <h3 class="panel-title">Selected Card Details</h3>
+      </div>
+      <div class="panel-body">
+        <p><strong>Card ID:</strong> {{ vm.selectedCard.cardId }}</p>
+        <p><strong>Card Type:</strong> {{ vm.selectedCard.cardType }}</p>
+        <p><strong>Card Number:</strong> {{ vm.selectedCard.cardNumber }}</p>
+        <p><strong>Cardholder:</strong> {{ vm.selectedCard.cardHolderName }}</p>
+        <p><strong>Credit Limit:</strong> ${{ vm.selectedCard.creditLimit | number:2 }}</p>
+        <p><strong>Available Credit:</strong> ${{ (vm.selectedCard.creditLimit - vm.selectedCard.outstandingAmount) | number:2 }}</p>
+        <p><strong>Outstanding Amount:</strong> ${{ vm.selectedCard.outstandingAmount | number:2 }}</p>
+        <p><strong>Monthly Spend:</strong> ${{ vm.selectedCard.monthlySpend | number:2 }}</p>
+      </div>
+    </div>
+  </div>
+</div>
