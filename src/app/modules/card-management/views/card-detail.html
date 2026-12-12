@@ -1,0 +1,51 @@
+<div class="row">
+  <div class="col-md-12">
+    <a href="#/cards" class="btn btn-default">&larr; Back to Cards</a>
+    <h2>Card Details</h2>
+  </div>
+</div>
+<div class="row" ng-if="vm.isLoading">
+  <div class="col-md-12">
+    <div class="loading-spinner">
+      <i class="glyphicon glyphicon-refresh spinning"></i> Loading card details...
+    </div>
+  </div>
+</div>
+<div class="row" ng-if="!vm.isLoading && vm.card">
+  <div class="col-md-6">
+    <div class="panel panel-primary">
+      <div class="panel-heading">
+        <h3 class="panel-title">Card Information</h3>
+      </div>
+      <div class="panel-body">
+        <p><strong>Card Number:</strong> {{vm.card.cardNumber | cardMask}}</p>
+        <p><strong>Card Holder:</strong> {{vm.card.cardHolderName}}</p>
+        <p><strong>Card Type:</strong> <span class="card-type">{{vm.card.cardType}}</span></p>
+        <p><strong>Expiry Date:</strong> {{vm.card.expiryDate}}</p>
+        <p><strong>Status:</strong> <span class="label" ng-class="{\"label-success\": vm.card.status === \"active\", \"label-danger\": vm.card.status !== \"active\"}">{{vm.card.status}}</span></p>
+        <hr>
+        <p><strong>Credit Limit:</strong> {{vm.card.creditLimit | currency:"$":0}}</p>
+        <p><strong>Available Credit:</strong> {{vm.card.availableCredit | currency:"$":0}}</p>
+        <p><strong>Outstanding Amount:</strong> {{vm.card.outstandingAmount | currency:"$":0}}</p>
+        <p><strong>Monthly Spend:</strong> {{vm.card.monthlySpend | currency:"$":0}}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="panel panel-info">
+      <div class="panel-heading">
+        <h3 class="panel-title">Spending Analysis</h3>
+      </div>
+      <div class="panel-body" ng-if="vm.spendSummary">
+        <p><strong>Current Month Spend:</strong> {{vm.spendSummary.currentMonthSpend | currency:"$":0}}</p>
+        <p><strong>Last Month Spend:</strong> {{vm.spendSummary.lastMonthSpend | currency:"$":0}}</p>
+        <p><strong>Trend:</strong> <span class="label" ng-class="{\"label-success\": vm.spendSummary.spendTrend === \"down\", \"label-warning\": vm.spendSummary.spendTrend === \"stable\", \"label-danger\": vm.spendSummary.spendTrend === \"up\"}">{{vm.spendSummary.spendTrend}}</span></p>
+        <hr>
+        <h4>Top Categories</h4>
+        <div ng-repeat="cat in vm.spendSummary.topCategories">
+          <p><strong>{{cat.categoryName}}:</strong> {{cat.amount | currency:"$":0}}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

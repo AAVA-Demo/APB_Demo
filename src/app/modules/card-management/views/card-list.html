@@ -1,0 +1,32 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>My Credit Cards</h2>
+    <p class="text-muted">Manage and view all your registered credit cards</p>
+  </div>
+</div>
+<div class="row" ng-if="vm.cardListViewModel.isLoading">
+  <div class="col-md-12">
+    <div class="loading-spinner">
+      <i class="glyphicon glyphicon-refresh spinning"></i> Loading cards...
+    </div>
+  </div>
+</div>
+<div class="row" ng-if="!vm.cardListViewModel.isLoading">
+  <div class="col-md-12">
+    <div class="alert alert-info">
+      <strong>Portfolio Summary:</strong> {{vm.cardListViewModel.totalCards}} card(s) | Total Credit Limit: {{vm.cardListViewModel.totalCreditLimit | currency:"$":0}} | Available Credit: {{vm.cardListViewModel.totalAvailableCredit | currency:"$":0}}
+    </div>
+  </div>
+</div>
+<div class="row" ng-if="!vm.cardListViewModel.isLoading">
+  <div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.cardListViewModel.cards">
+    <card-tile card="card" on-select="vm.selectCard(cardId)"></card-tile>
+  </div>
+</div>
+<div class="row" ng-if="!vm.cardListViewModel.isLoading && vm.cardListViewModel.cards.length === 0">
+  <div class="col-md-12">
+    <div class="alert alert-warning">
+      No credit cards found. Please add a card to get started.
+    </div>
+  </div>
+</div>

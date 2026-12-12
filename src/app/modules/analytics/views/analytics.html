@@ -1,0 +1,56 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>Transaction Analytics</h2>
+    <p class="text-muted">Analyze your spending patterns across categories</p>
+  </div>
+</div>
+<div class="row">
+  <div class="col-md-12">
+    <div class="form-group">
+      <label>Time Period:</label>
+      <select class="form-control" ng-model="vm.analyticsData.timePeriod" ng-change="vm.onPeriodChange(vm.analyticsData.timePeriod)">
+        <option ng-repeat="period in vm.timePeriods" value="{{period.value}}">{{period.label}}</option>
+      </select>
+    </div>
+  </div>
+</div>
+<div class="row" ng-if="vm.analyticsData.isLoading">
+  <div class="col-md-12">
+    <div class="loading-spinner">
+      <i class="glyphicon glyphicon-refresh spinning"></i> Loading analytics...
+    </div>
+  </div>
+</div>
+<div class="row" ng-if="!vm.analyticsData.isLoading">
+  <div class="col-md-6">
+    <div class="chart-container">
+      <h3>Category-wise Spending</h3>
+      <category-chart chart-data="vm.analyticsData.chartData"></category-chart>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="chart-container">
+      <h3>Spending Breakdown</h3>
+      <p><strong>Total Spending:</strong> {{vm.analyticsData.totalSpending | currencyFormat}}</p>
+      <hr>
+      <div class="category-item" ng-repeat="summary in vm.analyticsData.categorySummaries">
+        <div class="row">
+          <div class="col-xs-6">
+            <strong>{{summary.categoryName}}</strong>
+          </div>
+          <div class="col-xs-3 text-right">
+            {{summary.totalSpent | currencyFormat}}
+          </div>
+          <div class="col-xs-3 text-right">
+            <span class="label label-info">{{summary.percentageOfTotal}}%</span>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-xs-12">
+            <small class="text-muted">{{summary.transactionCount}} transaction(s)</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
