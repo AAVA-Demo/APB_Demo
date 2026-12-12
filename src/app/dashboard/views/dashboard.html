@@ -1,0 +1,68 @@
+<div ng-cloak>
+<h1>Credit Card Dashboard</h1>
+<div ng-if="vm.isLoading" class="loading-spinner">
+<i class="glyphicon glyphicon-refresh spinning"></i> Loading...
+</div>
+<div ng-if="vm.error" class="alert alert-danger alert-custom">{{vm.error}}</div>
+<div ng-if="vm.dashboardData&&!vm.isLoading">
+<div class="row">
+<div class="col-md-3 col-sm-6">
+<kpi-card title="Monthly Spend" value="{{vm.dashboardData.kpiSummary.monthlySpend}}" format="currency"></kpi-card>
+</div>
+<div class="col-md-3 col-sm-6">
+<kpi-card title="Total Credit Limit" value="{{vm.dashboardData.kpiSummary.totalCreditLimit}}" format="currency"></kpi-card>
+</div>
+<div class="col-md-3 col-sm-6">
+<kpi-card title="Available Credit" value="{{vm.dashboardData.kpiSummary.availableCredit}}" format="currency"></kpi-card>
+</div>
+<div class="col-md-3 col-sm-6">
+<kpi-card title="Outstanding Amount" value="{{vm.dashboardData.kpiSummary.outstandingAmount}}" format="currency"></kpi-card>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<div class="kpi-card">
+<h3>Credit Utilization</h3>
+<div class="progress" style="height:30px;margin-top:10px">
+<div class="progress-bar" role="progressbar" style="width:{{vm.dashboardData.kpiSummary.utilizationPercentage}}%">{{vm.dashboardData.kpiSummary.utilizationPercentage}}%</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<h2>Your Credit Cards ({{vm.dashboardData.totalCards}})</h2>
+<div class="row">
+<div class="col-md-4" ng-repeat="card in vm.dashboardData.cards">
+<div class="card-item" ng-click="vm.goToCard(card.cardId)">
+<div class="card-type">{{card.cardType}}</div>
+<div class="card-number">{{card.maskedNumber}}</div>
+<div class="card-stats">
+<div class="stat">
+<div class="stat-label">Balance</div>
+<div class="stat-value">${{card.balance|number:2}}</div>
+</div>
+<div class="stat">
+<div class="stat-label">Limit</div>
+<div class="stat-value">${{card.creditLimit|number:0}}</div>
+</div>
+<div class="stat">
+<div class="stat-label">Available</div>
+<div class="stat-value">${{card.availableCredit|number:0}}</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row" style="margin-top:20px">
+<div class="col-md-6">
+<a href="#/cards" class="btn btn-primary btn-block">Manage Cards</a>
+</div>
+<div class="col-md-6">
+<a href="#/analytics" class="btn btn-success btn-block">View Analytics</a>
+</div>
+</div>
+</div>
+</div>

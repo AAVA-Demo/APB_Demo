@@ -1,0 +1,32 @@
+<div ng-cloak>
+<h1>My Credit Cards</h1>
+<div ng-if="vm.isLoading" class="loading-spinner">
+<i class="glyphicon glyphicon-refresh spinning"></i> Loading cards...
+</div>
+<div ng-if="vm.error" class="alert alert-danger alert-custom">{{vm.error}}</div>
+<div ng-if="!vm.isLoading&&vm.cards.length>0">
+<div class="row" style="margin-bottom:20px">
+<div class="col-md-6">
+<input type="text" class="form-control" placeholder="Filter by card type..." ng-model="vm.filterType">
+</div>
+<div class="col-md-6">
+<select class="form-control" ng-model="vm.sortBy">
+<option value="cardType">Sort by Type</option>
+<option value="creditLimit">Sort by Limit</option>
+<option value="currentBalance">Sort by Balance</option>
+</select>
+</div>
+</div>
+<div class="row">
+<div class="col-md-4" ng-repeat="card in vm.getFilteredCards()|orderBy:vm.sortBy">
+<card-item card="card" on-select="vm.selectCard(cardId)"></card-item>
+</div>
+</div>
+</div>
+<div ng-if="!vm.isLoading&&vm.cards.length===0">
+<div class="alert alert-info">No credit cards found.</div>
+</div>
+<div style="margin-top:20px">
+<a href="#/dashboard" class="btn btn-default">Back to Dashboard</a>
+</div>
+</div>

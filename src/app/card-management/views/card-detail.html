@@ -1,0 +1,70 @@
+<div ng-cloak>
+<h1>Card Details</h1>
+<div ng-if="vm.isLoading" class="loading-spinner">
+<i class="glyphicon glyphicon-refresh spinning"></i> Loading...
+</div>
+<div ng-if="vm.error" class="alert alert-danger alert-custom">{{vm.error}}</div>
+<div ng-if="vm.card&&!vm.isLoading">
+<div class="kpi-card">
+<h2>{{vm.card.cardType}}</h2>
+<p><strong>Card Number:</strong> {{vm.card.cardNumber}}</p>
+<p><strong>Cardholder:</strong> {{vm.card.cardHolderName}}</p>
+<p><strong>Expiry:</strong> {{vm.card.expiryDate}}</p>
+<p><strong>Status:</strong> <span ng-if="vm.card.isActive" class="label label-success">Active</span><span ng-if="!vm.card.isActive" class="label label-danger">Inactive</span></p>
+</div>
+<div class="row">
+<div class="col-md-3">
+<div class="kpi-card">
+<h3>Credit Limit</h3>
+<div class="value">${{vm.card.creditLimit|number:0}}</div>
+</div>
+</div>
+<div class="col-md-3">
+<div class="kpi-card">
+<h3>Current Balance</h3>
+<div class="value">${{vm.card.currentBalance|number:2}}</div>
+</div>
+</div>
+<div class="col-md-3">
+<div class="kpi-card">
+<h3>Available Credit</h3>
+<div class="value">${{vm.card.availableCredit|number:0}}</div>
+</div>
+</div>
+<div class="col-md-3">
+<div class="kpi-card">
+<h3>Monthly Spend</h3>
+<div class="value">${{vm.card.monthlySpend|number:2}}</div>
+</div>
+</div>
+</div>
+<div ng-if="vm.spending">
+<h2>Spending Analysis</h2>
+<div class="kpi-card">
+<h3>Total Spend: ${{vm.spending.totalSpend|number:2}}</h3>
+<p><strong>Transactions:</strong> {{vm.spending.transactionCount}}</p>
+<p><strong>Last Updated:</strong> {{vm.spending.lastUpdated|date:'short'}}</p>
+<h4 style="margin-top:20px">Category Breakdown</h4>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Amount</th>
+<th>Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.spending.categoryBreakdown">
+<td>{{cat.category}}</td>
+<td>${{cat.amount|number:2}}</td>
+<td>{{(cat.amount/vm.spending.totalSpend*100)|number:1}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div style="margin-top:20px">
+<button class="btn btn-default" ng-click="vm.goBack()">Back to Cards</button>
+</div>
+</div>
