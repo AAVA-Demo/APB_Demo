@@ -1,0 +1,98 @@
+<div class="transaction-container">
+<h2>Transaction Management</h2>
+<div class="row" style="margin-bottom: 20px;">
+<div class="col-md-12">
+<button class="btn btn-primary" ng-click="vm.switchView('list')" ng-class="{active: vm.viewMode === 'list'}">Transaction List</button>
+<button class="btn btn-primary" ng-click="vm.switchView('cardwise')" ng-class="{active: vm.viewMode === 'cardwise'}">Card-wise Spend</button>
+</div>
+</div>
+<div ng-if="vm.viewMode === 'list'">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h4>Search & Filter</h4>
+</div>
+<div class="panel-body">
+<div class="row">
+<div class="col-md-3">
+<input type="text" class="form-control" placeholder="Merchant Name" ng-model="vm.filterCriteria.merchant">
+</div>
+<div class="col-md-3">
+<select class="form-control" ng-model="vm.filterCriteria.cardId">
+<option value="">All Cards</option>
+<option ng-repeat="card in vm.cards" value="{{ card.cardId }}">{{ card.cardName }}</option>
+</select>
+</div>
+<div class="col-md-2">
+<input type="date" class="form-control" placeholder="Start Date" ng-model="vm.filterCriteria.startDate">
+</div>
+<div class="col-md-2">
+<input type="date" class="form-control" placeholder="End Date" ng-model="vm.filterCriteria.endDate">
+</div>
+<div class="col-md-2">
+<button class="btn btn-success btn-block" ng-click="vm.applyFilter()">Apply Filter</button>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading transactions...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{ vm.error }}
+</div>
+<div ng-if="!vm.loading && !vm.error" class="transaction-table">
+<table class="table table-striped table-hover">
+<thead>
+<tr>
+<th>Date</th>
+<th>Merchant</th>
+<th>Card</th>
+<th>Category</th>
+<th>Amount</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="txn in vm.transactions">
+<td>{{ txn.transactionDate | date:'dd/MM/yyyy' }}</td>
+<td>{{ txn.merchantName }}</td>
+<td>{{ txn.cardId }}</td>
+<td>{{ txn.category }}</td>
+<td>{{ txn.currency }} {{ txn.amount | number:2 }}</td>
+<td>{{ txn.description }}</td>
+</tr>
+</tbody>
+</table>
+<div class="text-center">
+<uib-pagination total-items="vm.paginationState.totalRecords" ng-model="vm.paginationState.currentPage" items-per-page="vm.paginationState.pageSize" ng-change="vm.pageChanged()" max-size="5" boundary-links="true"></uib-pagination>
+</div>
+</div>
+</div>
+<div ng-if="vm.viewMode === 'cardwise'">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h4>Card-wise Spend Breakdown</h4>
+</div>
+<div class="panel-body">
+<table class="table table-bordered">
+<thead>
+<tr>
+<th>Card Name</th>
+<th>Total Spend</th>
+<th>Transaction Count</th>
+<th>Average Transaction</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="item in vm.cardWiseSpend">
+<td>{{ item.cardName }}</td>
+<td>₹{{ item.totalSpend | number:2 }}</td>
+<td>{{ item.transactionCount }}</td>
+<td>₹{{ (item.totalSpend / item.transactionCount) | number:2 }}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>

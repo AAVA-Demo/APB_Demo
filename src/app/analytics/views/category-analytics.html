@@ -1,0 +1,64 @@
+<div class="analytics-container">
+<h2>Category-based Spending Analytics</h2>
+<div class="panel panel-default">
+<div class="panel-heading">
+<h4>Date Range Filter</h4>
+</div>
+<div class="panel-body">
+<div class="row">
+<div class="col-md-4">
+<label>Start Date</label>
+<input type="date" class="form-control" ng-model="vm.dateFilter.startDate">
+</div>
+<div class="col-md-4">
+<label>End Date</label>
+<input type="date" class="form-control" ng-model="vm.dateFilter.endDate">
+</div>
+<div class="col-md-4">
+<label>&nbsp;</label>
+<button class="btn btn-primary btn-block" ng-click="vm.applyDateFilter()">Apply Filter</button>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading analytics...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{ vm.error }}
+</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row">
+<div class="col-md-7">
+<div class="chart-container">
+<canvas category-chart chart-data="vm.chartData" on-click="vm.drillDown"></canvas>
+</div>
+</div>
+<div class="col-md-5">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h4>Category Breakdown</h4>
+</div>
+<div class="panel-body">
+<table class="table table-condensed">
+<thead>
+<tr>
+<th>Category</th>
+<th>Amount</th>
+<th>%</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="item in vm.categoryData" ng-click="vm.drillDown(item.category)" style="cursor: pointer;">
+<td>{{ item.category }}</td>
+<td>₹{{ item.totalSpend | number:2 }}</td>
+<td>{{ item.percentageOfTotal | number:1 }}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
