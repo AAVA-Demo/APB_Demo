@@ -1,29 +1,36 @@
 <div class="row">
 <div class="col-md-12">
 <h2>Credit Card Dashboard - KPI Overview</h2>
-<div ng-if="vm.loading" class="alert alert-info">Loading KPI data...</div>
-<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
-<div ng-if="!vm.loading && !vm.error && vm.kpiData">
-<div class="row">
-<div class="col-xs-12 col-sm-6 col-md-3">
-<kpi-card label="Monthly Spend" value="vm.kpiData.totalMonthlySpend" icon="glyphicon-credit-card"></kpi-card>
-</div>
-<div class="col-xs-12 col-sm-6 col-md-3">
-<kpi-card label="Total Credit Limit" value="vm.kpiData.totalCreditLimit" icon="glyphicon-stats"></kpi-card>
-</div>
-<div class="col-xs-12 col-sm-6 col-md-3">
-<kpi-card label="Available Credit" value="vm.kpiData.totalAvailableCredit" icon="glyphicon-ok-circle"></kpi-card>
-</div>
-<div class="col-xs-12 col-sm-6 col-md-3">
-<kpi-card label="Outstanding Amount" value="vm.kpiData.totalOutstanding" icon="glyphicon-warning-sign"></kpi-card>
+<button class="btn btn-primary pull-right" ng-click="vm.refresh()" ng-disabled="vm.loading">Refresh</button>
 </div>
 </div>
-<div class="row">
+<div class="row" ng-if="vm.loading">
+<div class="col-md-12 text-center">
+<p>Loading KPI data...</p>
+</div>
+</div>
+<div class="row" ng-if="vm.error">
 <div class="col-md-12">
-<p class="text-muted">Last refreshed: {{vm.kpiData.lastRefreshed | date:'medium'}}</p>
-<button class="btn btn-primary" ng-click="vm.refreshKpis()">Refresh Now</button>
+<div class="alert alert-danger">{{vm.error}}</div>
 </div>
 </div>
+<div class="row" ng-if="vm.kpiData">
+<div class="col-xs-12 col-sm-6 col-md-3">
+<kpi-card title="Monthly Spend" value="{{vm.kpiData.totalMonthlySpend | currency}}" icon="credit-card"></kpi-card>
 </div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<kpi-card title="Total Credit Limit" value="{{vm.kpiData.totalCreditLimit | currency}}" icon="piggy-bank"></kpi-card>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<kpi-card title="Available Credit" value="{{vm.kpiData.totalAvailableCredit | currency}}" icon="ok-circle"></kpi-card>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<kpi-card title="Outstanding Amount" value="{{vm.kpiData.totalOutstanding | currency}}" icon="exclamation-sign"></kpi-card>
+</div>
+</div>
+<div class="row" ng-if="vm.kpiData">
+<div class="col-md-12">
+<p class="text-muted">Last updated: {{vm.kpiData.lastRefreshed | date:'medium'}}</p>
+<p class="text-info">Total Cards: {{vm.kpiData.cardCount}}</p>
 </div>
 </div>

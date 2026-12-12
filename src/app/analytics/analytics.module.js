@@ -1,4 +1,4 @@
 (function(){
 'use strict';
-angular.module('creditCardApp.analytics',[]);
+angular.module('creditCardApp.analytics',['ngRoute','chart.js']);
 })();

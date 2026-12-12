@@ -1,10 +1,31 @@
 <div class="row">
 <div class="col-md-12">
 <h2>Card Details</h2>
-<div ng-if="vm.selectedCard">
-<card-item card="vm.selectedCard"></card-item>
 <a href="#!/cards" class="btn btn-default">Back to Card List</a>
 </div>
-<div ng-if="!vm.selectedCard" class="alert alert-warning">No card selected.</div>
+</div>
+<div class="row" ng-if="vm.selectedCard">
+<div class="col-md-8 col-md-offset-2">
+<div class="panel panel-primary">
+<div class="panel-heading">
+<h3 class="panel-title">{{vm.selectedCard.cardType}} - {{vm.selectedCard.issuer}}</h3>
+</div>
+<div class="panel-body">
+<div class="row">
+<div class="col-md-6">
+<p><strong>Card Number:</strong> {{vm.selectedCard.cardNumber}}</p>
+<p><strong>Card Type:</strong> {{vm.selectedCard.cardType}}</p>
+<p><strong>Issuer:</strong> {{vm.selectedCard.issuer}}</p>
+<p><strong>Status:</strong> <span class="label label-success">{{vm.selectedCard.status}}</span></p>
+</div>
+<div class="col-md-6">
+<p><strong>Credit Limit:</strong> {{vm.selectedCard.creditLimit | currency}}</p>
+<p><strong>Available Credit:</strong> {{vm.selectedCard.availableCredit | currency}}</p>
+<p><strong>Current Balance:</strong> {{vm.selectedCard.currentBalance | currency}}</p>
+<p><strong>Monthly Spend:</strong> {{vm.selectedCard.monthlySpend | currency}}</p>
+</div>
+</div>
+</div>
+</div>
 </div>
 </div>

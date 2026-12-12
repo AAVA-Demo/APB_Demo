@@ -2,10 +2,10 @@
 <html ng-app="creditCardApp">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Credit Card Analysis Dashboard</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Credit Card Dashboard</title>
 <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
-<link rel="stylesheet" href="src/app/assets/css/app.css">
+<link rel="stylesheet" href="src/app/assets/css/styles.css">
 </head>
 <body>
 <nav class="navbar navbar-default">
@@ -17,6 +17,7 @@
 <li><a href="#!/dashboard">Dashboard</a></li>
 <li><a href="#!/cards">My Cards</a></li>
 <li><a href="#!/analytics">Analytics</a></li>
+<li><a href="#!/transactions">Transactions</a></li>
 </ul>
 </div>
 </nav>
@@ -26,16 +27,17 @@
 <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular.min.js"></script>
 <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular-route.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/angular-chart.js/1.1.1/angular-chart.min.js"></script>
 <script src="src/app/app.module.js"></script>
 <script src="src/app/app.config.js"></script>
 <script src="src/app/services/authService.js"></script>
 <script src="src/app/services/creditCardDataFactory.js"></script>
 <script src="src/app/services/kpiCalculationService.js"></script>
+<script src="src/app/services/kpiAggregationService.js"></script>
 <script src="src/app/services/userProfileService.js"></script>
 <script src="src/app/services/transactionDataFactory.js"></script>
 <script src="src/app/services/analyticsEngineService.js"></script>
 <script src="src/app/services/categorizationService.js"></script>
-<script src="src/app/services/kpiAggregationService.js"></script>
 <script src="src/app/dashboard/dashboard.module.js"></script>
 <script src="src/app/dashboard/dashboardKpiController.js"></script>
 <script src="src/app/dashboard/kpiDashboardController.js"></script>
@@ -45,17 +47,15 @@
 <script src="src/app/cardManagement/cardManagementController.js"></script>
 <script src="src/app/cardManagement/multiCardController.js"></script>
 <script src="src/app/cardManagement/cardItemDirective.js"></script>
-<script src="src/app/cardManagement/cardCompareDirective.js"></script>
 <script src="src/app/cardManagement/cardListDirective.js"></script>
+<script src="src/app/cardManagement/cardCompareDirective.js"></script>
 <script src="src/app/cardManagement/cardComparisonDirective.js"></script>
 <script src="src/app/analytics/analytics.module.js"></script>
 <script src="src/app/analytics/analyticsController.js"></script>
-<script src="src/app/analytics/transactionAnalyticsController.js"></script>
 <script src="src/app/analytics/categoryChartDirective.js"></script>
 <script src="src/app/analytics/trendChartDirective.js"></script>
-<script src="src/app/analytics/spendingChartDirective.js"></script>
-<script src="src/app/shared/constants/categories.js"></script>
-<script src="src/app/shared/constants/spendingCategories.js"></script>
-<script src="src/app/shared/filters/currency.filter.js"></script>
+<script src="src/app/transactionAnalytics/transactionAnalytics.module.js"></script>
+<script src="src/app/transactionAnalytics/transactionAnalyticsController.js"></script>
+<script src="src/app/transactionAnalytics/spendingChartDirective.js"></script>
 </body>
 </html>

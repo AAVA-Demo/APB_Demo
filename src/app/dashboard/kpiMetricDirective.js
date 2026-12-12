@@ -1,20 +1,6 @@
 (function(){
 'use strict';
-angular.module('creditCardApp.dashboard').directive('kpiMetric',function(){
-return{
-restrict:'E',
-scope:{label:'@',value:'=',icon:'@',format:'@'},
-template:'<div class="kpi-metric"><div class="kpi-icon"><i class="glyphicon {{icon}}"></i></div><div class="kpi-content"><div class="kpi-label">{{label}}</div><div class="kpi-value">{{formatValue(value)}}</div></div></div>',
-link:function(scope){
-scope.formatValue=function(val){
-if(scope.format==='currency'){
-return'$'+val.toFixed(2).replace(/\d(?=(\d{3})+\.)/g,'$&,');
-}else if(scope.format==='percent'){
-return val.toFixed(2)+'%';
-}
-return val;
-};
-}
-};
+angular.module('creditCardApp.kpiDashboard').directive('kpiMetric',function(){
+return{restrict:'E',scope:{label:'@',value:'@',icon:'@'},template:'<div class="col-xs-12 col-sm-6 col-md-3"><div class="panel panel-info"><div class="panel-heading"><span class="glyphicon glyphicon-{{icon}}"></span> {{label}}</div><div class="panel-body text-center"><h3>{{value}}</h3></div></div></div>'};
 });
 })();

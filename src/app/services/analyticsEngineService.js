@@ -1,42 +1,35 @@
 (function(){
 'use strict';
-angular.module('creditCardApp').service('AnalyticsEngineService',['CategorizationService','CATEGORIES_CONSTANT',function(CategorizationService,CATEGORIES_CONSTANT){
-this.processTransactions=function(transactions){
-var categoryData={};
-var monthlyData={};
-CATEGORIES_CONSTANT.forEach(function(cat){
-categoryData[cat]={category:cat,totalAmount:0,transactionCount:0,percentage:0};
-});
+angular.module('creditCardApp').service('AnalyticsEngineService',['CategorizationService',function(CategorizationService){
+var self=this;
+self.processTransactions=function(transactions){
+var categorized=CategorizationService.categorizeTransactions(transactions);
+var categoryMap={};
+var monthlyMap={};
+angular.forEach(categorized,function(txn){
+if(!categoryMap[txn.category]){categoryMap[txn.category]={category:txn.category,totalAmount:0,transactionCount:0};}
+categoryMap[txn.category].totalAmount+=txn.amount;
+categoryMap[txn.category].transactionCount++;
+var monthKey=new Date(txn.date).toISOString().substring(0,7);
+if(!monthlyMap[monthKey]){monthlyMap[monthKey]={month:monthKey,totalSpend:0,categoryBreakdown:{}};}
+monthlyMap[monthKey].totalSpend+=txn.amount;
+if(!monthlyMap[monthKey].categoryBreakdown[txn.category]){
+monthlyMap[monthKey].categoryBreakdown[txn.category]={category:txn.category,totalAmount:0};}
+monthlyMap[monthKey].categoryBreakdown[txn.category].totalAmount+=txn.amount;});
 var totalSpend=0;
-transactions.forEach(function(txn){
-var category=txn.category||'Miscellaneous';
-if(!categoryData[category]){
-categoryData[category]={category:category,totalAmount:0,transactionCount:0,percentage:0};
-}
-categoryData[category].totalAmount+=txn.amount;
-categoryData[category].transactionCount++;
-totalSpend+=txn.amount;
-var monthKey=new Date(txn.transactionDate||txn.date).toISOString().substring(0,7);
-if(!monthlyData[monthKey]){
-monthlyData[monthKey]={month:monthKey,totalSpend:0,categoryBreakdown:{}};
-}
-monthlyData[monthKey].totalSpend+=txn.amount;
-if(!monthlyData[monthKey].categoryBreakdown[category]){
-monthlyData[monthKey].categoryBreakdown[category]=0;
-}
-monthlyData[monthKey].categoryBreakdown[category]+=txn.amount;
-});
-for(var cat in categoryData){
-if(totalSpend>0){
-categoryData[cat].percentage=(categoryData[cat].totalAmount/totalSpend*100).toFixed(2);
-}
-}
-var categoryArray=Object.keys(categoryData).map(function(key){return categoryData[key];});
-var monthlyArray=Object.keys(monthlyData).map(function(key){return monthlyData[key];}).sort(function(a,b){return a.month.localeCompare(b.month);});
-return{categorySpend:categoryArray,monthlyTrend:monthlyArray};
-};
-this.calculateInsights=function(categorizedTransactions){
-return this.processTransactions(categorizedTransactions);
-};
+angular.forEach(categoryMap,function(cat){
+totalSpend+=cat.totalAmount;});
+angular.forEach(categoryMap,function(cat){
+cat.percentage=(totalSpend>0?(cat.totalAmount/totalSpend*100).toFixed(2):0);});
+var categorySpend=Object.keys(categoryMap).map(function(key){return categoryMap[key];});
+var monthlyTrend=Object.keys(monthlyMap).map(function(key){
+var month=monthlyMap[key];
+month.categories=Object.keys(month.categoryBreakdown).map(function(catKey){
+return month.categoryBreakdown[catKey];});
+delete month.categoryBreakdown;
+return month;});
+return{categorySpend:categorySpend,monthlyTrend:monthlyTrend};};
+self.calculateInsights=function(categorizedTransactions){
+return self.processTransactions(categorizedTransactions);};
 }]);
 })();

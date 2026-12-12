@@ -11,15 +11,12 @@ vm.loadAnalytics=function(){
 vm.loading=true;
 vm.error=null;
 TransactionDataFactory.fetchTransactions(vm.dateRange).then(function(transactions){
-var results=AnalyticsEngineService.processTransactions(transactions);
-vm.categoryData=results.categorySpend;
-vm.trendData=results.monthlyTrend;
-vm.loading=false;
-},function(error){
+var insights=AnalyticsEngineService.processTransactions(transactions);
+vm.categoryData=insights.categorySpend;
+vm.trendData=insights.monthlyTrend;
+vm.loading=false;},function(error){
 vm.error='Failed to load analytics data.';
-vm.loading=false;
-});
-};
+vm.loading=false;});};
 vm.loadAnalytics();
 }]);
 })();

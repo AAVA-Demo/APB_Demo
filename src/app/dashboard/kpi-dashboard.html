@@ -1,35 +1,36 @@
 <div class="row">
 <div class="col-md-12">
-<h2>Consolidated KPI Dashboard</h2>
-<div ng-if="vm.loading" class="alert alert-info">Loading dashboard...</div>
-<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
-<div ng-if="!vm.loading && !vm.error && vm.kpiData">
-<div class="row">
-<div class="col-xs-12 col-sm-6 col-md-3">
-<kpi-metric label="Total Monthly Spend" value="vm.kpiData.totalMonthlySpend" icon="glyphicon-shopping-cart" format="currency"></kpi-metric>
-</div>
-<div class="col-xs-12 col-sm-6 col-md-3">
-<kpi-metric label="Total Credit Limit" value="vm.kpiData.totalCreditLimit" icon="glyphicon-piggy-bank" format="currency"></kpi-metric>
-</div>
-<div class="col-xs-12 col-sm-6 col-md-3">
-<kpi-metric label="Available Credit" value="vm.kpiData.totalAvailableCredit" icon="glyphicon-thumbs-up" format="currency"></kpi-metric>
-</div>
-<div class="col-xs-12 col-sm-6 col-md-3">
-<kpi-metric label="Outstanding" value="vm.kpiData.totalOutstanding" icon="glyphicon-exclamation-sign" format="currency"></kpi-metric>
+<h2>KPI Dashboard</h2>
+<button class="btn btn-success pull-right" ng-click="vm.triggerRefresh()" ng-disabled="vm.loading"><span class="glyphicon glyphicon-refresh"></span> Refresh</button>
 </div>
 </div>
-<div class="row">
+<div class="row" ng-if="vm.loading">
+<div class="col-md-12 text-center">
+<p><span class="glyphicon glyphicon-hourglass"></span> Loading KPI summary...</p>
+</div>
+</div>
+<div class="row" ng-if="vm.error">
+<div class="col-md-12">
+<div class="alert alert-danger alert-dismissible">
+<button type="button" class="close" data-dismiss="alert">&times;</button>
+{{vm.error}}
+</div>
+</div>
+</div>
+<div class="row" ng-if="vm.kpiData">
+<kpi-metric label="Monthly Spend" value="{{vm.kpiData.totalMonthlySpend | currency}}" icon="credit-card"></kpi-metric>
+<kpi-metric label="Total Credit Limit" value="{{vm.kpiData.totalCreditLimit | currency}}" icon="piggy-bank"></kpi-metric>
+<kpi-metric label="Available Credit" value="{{vm.kpiData.totalAvailableCredit | currency}}" icon="ok-circle"></kpi-metric>
+<kpi-metric label="Outstanding" value="{{vm.kpiData.totalOutstanding | currency}}" icon="exclamation-sign"></kpi-metric>
+</div>
+<div class="row" ng-if="vm.kpiData">
 <div class="col-md-12">
 <div class="panel panel-default">
-<div class="panel-heading">Portfolio Summary</div>
+<div class="panel-heading">Summary</div>
 <div class="panel-body">
 <p><strong>Total Cards:</strong> {{vm.kpiData.cardCount}}</p>
 <p><strong>Utilization Rate:</strong> {{vm.kpiData.utilizationRate}}%</p>
-<p><strong>Last Updated:</strong> {{vm.kpiData.lastRefreshed | date:'medium'}}</p>
-<button class="btn btn-success" ng-click="vm.triggerRefresh()"><i class="glyphicon glyphicon-refresh"></i> Refresh</button>
-</div>
-</div>
-</div>
+<p class="text-muted">Last refreshed: {{vm.kpiData.lastRefreshed | date:'medium'}}</p>
 </div>
 </div>
 </div>

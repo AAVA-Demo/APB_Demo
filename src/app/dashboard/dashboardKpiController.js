@@ -5,25 +5,21 @@ var vm=this;
 vm.kpiData=null;
 vm.loading=true;
 vm.error=null;
-vm.refreshKpis=function(){
+vm.loadKpis=function(){
 vm.loading=true;
 vm.error=null;
-KpiCalculationService.getKpis().then(function(data){
-vm.kpiData=data;
-vm.loading=false;
-},function(error){
+KpiCalculationService.getKpis().then(function(kpis){
+vm.kpiData=kpis;
+vm.loading=false;},function(error){
 vm.error='Failed to load KPI data. Please try again.';
-vm.loading=false;
-});
-};
-vm.refreshKpis();
+vm.loading=false;});};
+vm.refresh=function(){
+CreditCardDataFactory.clearCache();
+vm.loadKpis();};
+vm.loadKpis();
 var refreshInterval=$interval(function(){
-vm.refreshKpis();
-},30000);
+vm.refresh();},30000);
 $scope.$on('$destroy',function(){
-if(refreshInterval){
-$interval.cancel(refreshInterval);
-}
-});
+if(refreshInterval){$interval.cancel(refreshInterval);}});
 }]);
 })();

@@ -1,10 +1,6 @@
 (function(){
 'use strict';
-angular.module('creditCardApp.cardManagement').directive('cardComparison',function(){
-return{
-restrict:'E',
-scope:{comparisonData:'='},
-template:'<div ng-if="comparisonData"><h3>Card Comparison</h3><table class="table table-bordered"><thead><tr><th>Metric</th><th ng-repeat="card in comparisonData.cards">{{card.cardType}}</th></tr></thead><tbody><tr><td>Credit Limit</td><td ng-repeat="limit in comparisonData.comparisonMetrics.creditLimit">{{limit | currency}}</td></tr><tr><td>Utilization Rate</td><td ng-repeat="rate in comparisonData.comparisonMetrics.utilizationRate">{{rate | number:2}}%</td></tr><tr><td>Monthly Spend</td><td ng-repeat="spend in comparisonData.comparisonMetrics.monthlySpend">{{spend | currency}}</td></tr></tbody></table></div>'
-};
+angular.module('creditCardApp.multiCardManagement').directive('cardComparison',function(){
+return{restrict:'E',scope:{comparisonData:'='},template:'<div class="row"><div class="col-md-12"><h3>Card Comparison</h3></div></div><div class="row"><div class="col-md-4" ng-repeat="card in comparisonData.cards"><div class="panel panel-success"><div class="panel-heading">{{card.cardType}}</div><div class="panel-body"><p><strong>Issuer:</strong> {{card.issuer}}</p><p><strong>Credit Limit:</strong> {{card.creditLimit | currency}}</p><p><strong>Balance:</strong> {{card.currentBalance | currency}}</p><p><strong>Utilization:</strong> {{card.utilizationRate}}%</p><p><strong>Monthly Spend:</strong> {{card.monthlySpend | currency}}</p></div></div></div></div>'};
 });
 })();
