@@ -1,0 +1,11 @@
+<div class="card-list-directive">
+<div class="row">
+<div class="col-md-4 col-sm-6 col-xs-12" ng-repeat="card in cards">
+<div class="card-item" ng-click="selectCard(card)">
+<h4>{{card.cardType}}</h4>
+<p>{{card.cardNumber}}</p>
+<p><strong>Limit:</strong> {{card.creditLimit | currency}}</p>
+</div>
+</div>
+</div>
+</div>

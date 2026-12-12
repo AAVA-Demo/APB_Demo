@@ -1,0 +1,9 @@
+.card-management-container{padding:20px;}
+.filter-section{margin-bottom:20px;}
+.card-list{margin-top:20px;}
+.card-item{cursor:pointer;transition:all 0.3s;margin-bottom:15px;}
+.card-item:hover{box-shadow:0 4px 8px rgba(0,0,0,0.2);transform:translateY(-3px);}
+.card-number{font-family:monospace;font-size:16px;color:#666;}
+.card-details{margin-top:10px;}
+.card-details div{margin:5px 0;}
+.card-detail-container{padding:20px;}
