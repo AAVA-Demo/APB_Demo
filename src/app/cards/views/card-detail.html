@@ -1,0 +1,80 @@
+<div class="card-detail-container">
+  <div ng-if="vm.loading" class="text-center">
+    <div class="spinner-border" role="status">
+      <span class="sr-only">Loading...</span>
+    </div>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    <strong>Error:</strong> {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && !vm.error && vm.selectedCard">
+    <button class="btn btn-default" ng-click="vm.backToList()">&larr; Back to Cards</button>
+    <h2 style="margin-top: 20px;">Card Details</h2>
+    <div class="row">
+      <div class="col-md-8">
+        <div class="card-item" style="cursor: default;">
+          <div class="row">
+            <div class="col-xs-8">
+              <div class="card-number">{{vm.selectedCard.cardNumber}}</div>
+              <div style="margin-top: 5px;"><strong>{{vm.selectedCard.cardHolderName}}</strong></div>
+              <div style="margin-top: 5px;"><strong>{{vm.selectedCard.cardType}}</strong> - {{vm.selectedCard.issuer}}</div>
+              <div style="margin-top: 5px; font-size: 12px; color: #7f8c8d;">Expires: {{vm.selectedCard.expiryDate}}</div>
+            </div>
+            <div class="col-xs-4 text-right">
+              <span class="label label-success" ng-if="vm.selectedCard.status === 'Active'">{{vm.selectedCard.status}}</span>
+              <span class="label label-warning" ng-if="vm.selectedCard.status === 'Inactive'">{{vm.selectedCard.status}}</span>
+              <span class="label label-danger" ng-if="vm.selectedCard.status === 'Blocked'">{{vm.selectedCard.status}}</span>
+            </div>
+          </div>
+          <hr>
+          <div class="row">
+            <div class="col-md-3 col-sm-6">
+              <div class="kpi-card">
+                <div class="kpi-value" style="font-size: 24px;">${{vm.selectedCard.creditLimit | number:0}}</div>
+                <div class="kpi-label">Credit Limit</div>
+              </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+              <div class="kpi-card">
+                <div class="kpi-value" style="font-size: 24px; color: #27ae60;">${{vm.selectedCard.availableCredit | number:0}}</div>
+                <div class="kpi-label">Available Credit</div>
+              </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+              <div class="kpi-card">
+                <div class="kpi-value" style="font-size: 24px; color: #e74c3c;">${{vm.selectedCard.outstandingAmount | number:0}}</div>
+                <div class="kpi-label">Outstanding Amount</div>
+              </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+              <div class="kpi-card">
+                <div class="kpi-value" style="font-size: 24px;">${{vm.selectedCard.monthlySpend | number:0}}</div>
+                <div class="kpi-label">Monthly Spend</div>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top: 20px;">
+            <h4>Credit Utilization</h4>
+            <div class="progress" style="height: 25px;">
+              <div class="progress-bar" ng-class="{'progress-bar-success': vm.selectedCard.utilizationRate < 30, 'progress-bar-warning': vm.selectedCard.utilizationRate >= 30 && vm.selectedCard.utilizationRate < 70, 'progress-bar-danger': vm.selectedCard.utilizationRate >= 70}" role="progressbar" style="width: {{vm.selectedCard.utilizationRate}}%">
+                {{vm.selectedCard.utilizationRate}}%
+              </div>
+            </div>
+            <p class="text-muted" style="margin-top: 10px;">You are using {{vm.selectedCard.utilizationRate}}% of your credit limit on this card.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="alert alert-info">
+          <h4>Spending Analysis</h4>
+          <p><strong>This Month:</strong> ${{vm.selectedCard.monthlySpend | number:0}}</p>
+          <p><strong>Outstanding Balance:</strong> ${{vm.selectedCard.outstandingAmount | number:0}}</p>
+          <p><strong>Available for Spending:</strong> ${{vm.selectedCard.availableCredit | number:0}}</p>
+        </div>
+        <div class="alert alert-warning" ng-if="vm.selectedCard.utilizationRate >= 70">
+          <strong>Warning:</strong> High credit utilization may impact your credit score. Consider paying down your balance.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

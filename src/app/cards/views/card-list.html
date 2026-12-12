@@ -1,0 +1,70 @@
+<div class="cards-container">
+  <div ng-if="vm.loading" class="text-center">
+    <div class="spinner-border" role="status">
+      <span class="sr-only">Loading...</span>
+    </div>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    <strong>Error:</strong> {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <h2>My Credit Cards</h2>
+    <div ng-if="vm.cardSummary" class="row" style="margin-bottom: 20px;">
+      <div class="col-md-12">
+        <div class="alert alert-info">
+          <strong>Portfolio Summary:</strong> {{vm.cardSummary.totalCards}} cards | Total Limit: ${{vm.cardSummary.totalCreditLimit | number:0}} | Available: ${{vm.cardSummary.totalAvailableCredit | number:0}} | Outstanding: ${{vm.cardSummary.totalOutstanding | number:0}}
+        </div>
+      </div>
+    </div>
+    <div class="row" style="margin-bottom: 20px;">
+      <div class="col-md-6">
+        <input type="text" class="form-control" ng-model="vm.searchQuery" placeholder="Search by card number, type, or issuer...">
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-6" ng-repeat="card in vm.filterCards() track by card.cardId">
+        <div class="card-item" ng-click="vm.selectCard(card)">
+          <div class="row">
+            <div class="col-xs-8">
+              <div class="card-number">{{card.cardNumber}}</div>
+              <div style="margin-top: 5px;"><strong>{{card.cardType}}</strong> - {{card.issuer}}</div>
+              <div style="margin-top: 5px; font-size: 12px; color: #7f8c8d;">Expires: {{card.expiryDate}}</div>
+            </div>
+            <div class="col-xs-4 text-right">
+              <span class="label label-success" ng-if="card.status === 'Active'">{{card.status}}</span>
+              <span class="label label-warning" ng-if="card.status === 'Inactive'">{{card.status}}</span>
+              <span class="label label-danger" ng-if="card.status === 'Blocked'">{{card.status}}</span>
+            </div>
+          </div>
+          <hr style="margin: 10px 0;">
+          <div class="row">
+            <div class="col-xs-6">
+              <div style="font-size: 12px; color: #7f8c8d;">Credit Limit</div>
+              <div style="font-size: 16px; font-weight: bold;">${{card.creditLimit | number:0}}</div>
+            </div>
+            <div class="col-xs-6">
+              <div style="font-size: 12px; color: #7f8c8d;">Available</div>
+              <div style="font-size: 16px; font-weight: bold; color: #27ae60;">${{card.availableCredit | number:0}}</div>
+            </div>
+          </div>
+          <div class="row" style="margin-top: 10px;">
+            <div class="col-xs-6">
+              <div style="font-size: 12px; color: #7f8c8d;">Outstanding</div>
+              <div style="font-size: 16px; font-weight: bold; color: #e74c3c;">${{card.outstandingAmount | number:0}}</div>
+            </div>
+            <div class="col-xs-6">
+              <div style="font-size: 12px; color: #7f8c8d;">Monthly Spend</div>
+              <div style="font-size: 16px; font-weight: bold;">${{card.monthlySpend | number:0}}</div>
+            </div>
+          </div>
+          <div style="margin-top: 10px;">
+            <div style="font-size: 12px; color: #7f8c8d;">Utilization: {{card.utilizationRate}}%</div>
+            <div class="progress" style="margin-top: 5px; height: 8px;">
+              <div class="progress-bar" ng-class="{'progress-bar-success': card.utilizationRate < 30, 'progress-bar-warning': card.utilizationRate >= 30 && card.utilizationRate < 70, 'progress-bar-danger': card.utilizationRate >= 70}" role="progressbar" style="width: {{card.utilizationRate}}%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

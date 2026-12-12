@@ -1,0 +1,54 @@
+<div class="analytics-container">
+  <div ng-if="vm.loading" class="text-center">
+    <div class="spinner-border" role="status">
+      <span class="sr-only">Loading...</span>
+    </div>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    <strong>Error:</strong> {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && !vm.error && vm.analyticsData">
+    <h2>Spending Analytics</h2>
+    <div class="row" style="margin-bottom: 20px;">
+      <div class="col-md-12">
+        <div class="alert alert-info">
+          <strong>Overview:</strong> Total Transactions: {{vm.analyticsData.totalTransactions}} | Total Spend: ${{vm.analyticsData.totalSpend | number:0}}
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-6">
+        <div class="chart-container">
+          <h4>Category-Wise Spending</h4>
+          <spending-chart data="vm.analyticsData.categorySpending" type="category"></spending-chart>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="chart-container">
+          <h4>Monthly Spend Trends</h4>
+          <spending-chart data="vm.analyticsData.monthlyTrends" type="trend"></spending-chart>
+        </div>
+      </div>
+    </div>
+    <div class="row" style="margin-top: 20px;">
+      <div class="col-md-12">
+        <div class="chart-container">
+          <h4>Category Breakdown</h4>
+          <div ng-repeat="category in vm.analyticsData.categorySpending track by category.category">
+            <div class="category-item">
+              <div>
+                <strong>{{category.category}}</strong>
+                <span class="text-muted" style="margin-left: 10px;">{{category.transactionCount}} transactions</span>
+              </div>
+              <div>
+                <strong>${{category.totalAmount | number:0}}</strong>
+                <span class="text-muted" style="margin-left: 10px;">({{category.percentage}}%)</span>
+              </div>
+            </div>
+            <div class="category-bar" style="width: {{category.percentage}}%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

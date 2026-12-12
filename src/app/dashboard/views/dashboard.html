@@ -1,0 +1,47 @@
+<div class="dashboard-container">
+  <div ng-if="vm.loading" class="text-center">
+    <div class="spinner-border" role="status">
+      <span class="sr-only">Loading...</span>
+    </div>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    <strong>Error:</strong> {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && !vm.error && vm.kpiData">
+    <h2>Credit Card Dashboard</h2>
+    <p class="text-muted">Last updated: {{vm.kpiData.lastUpdated | date:'medium'}}</p>
+    <div class="row">
+      <div class="col-md-3 col-sm-6">
+        <div class="kpi-card">
+          <div class="kpi-value">${{vm.kpiData.monthlySpend | number:0}}</div>
+          <div class="kpi-label">Monthly Spend</div>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6">
+        <div class="kpi-card">
+          <div class="kpi-value">${{vm.kpiData.totalCreditLimit | number:0}}</div>
+          <div class="kpi-label">Total Credit Limit</div>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6">
+        <div class="kpi-card">
+          <div class="kpi-value">${{vm.kpiData.availableCredit | number:0}}</div>
+          <div class="kpi-label">Available Credit</div>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6">
+        <div class="kpi-card">
+          <div class="kpi-value">${{vm.kpiData.outstandingAmount | number:0}}</div>
+          <div class="kpi-label">Outstanding Amount</div>
+        </div>
+      </div>
+    </div>
+    <div class="row" style="margin-top: 30px;">
+      <div class="col-md-12">
+        <div class="alert alert-info">
+          <strong>Financial Health Summary:</strong> You have utilized {{((vm.kpiData.outstandingAmount / vm.kpiData.totalCreditLimit) * 100) | number:1}}% of your total credit limit across all cards.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
