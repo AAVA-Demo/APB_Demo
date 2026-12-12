@@ -1,0 +1,1 @@
+angular.module('creditCardApp.cards').service('userProfileService',['$http','$q',function($http,$q){const API_BASE='/api/user';this.getUserProfile=function(){return $http.get(API_BASE+'/profile').then(response=>{return response.data;}).catch(error=>{console.error('Error fetching user profile:',error);return $q.reject(error);});};}]);
