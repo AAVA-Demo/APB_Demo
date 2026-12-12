@@ -1,0 +1,48 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>My Credit Cards</h2>
+    <div ng-if="vm.loading" class="alert alert-info">
+      <i class="glyphicon glyphicon-refresh glyphicon-spin"></i> Loading credit cards...
+    </div>
+    <div ng-if="vm.error" class="alert alert-danger">
+      <strong>Error:</strong> {{vm.error}}
+    </div>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading && !vm.error && vm.comparison">
+  <div class="col-md-12">
+    <div class="panel panel-info">
+      <div class="panel-heading">
+        <h3 class="panel-title">Portfolio Comparison</h3>
+      </div>
+      <div class="panel-body">
+        <div class="row">
+          <div class="col-sm-3">
+            <p><strong>Total Cards:</strong> {{vm.cards.length}}</p>
+          </div>
+          <div class="col-sm-3">
+            <p><strong>Total Limit:</strong> {{vm.comparison.totalCreditLimit | currency}}</p>
+          </div>
+          <div class="col-sm-3">
+            <p><strong>Total Available:</strong> {{vm.comparison.totalAvailableCredit | currency}}</p>
+          </div>
+          <div class="col-sm-3">
+            <p><strong>Avg Utilization:</strong> {{vm.comparison.averageUtilization}}%</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading && !vm.error">
+  <div class="col-md-4 col-sm-6" ng-repeat="card in vm.cards track by card.cardId">
+    <card-tile card="card" on-select="vm.selectCard(cardId)"></card-tile>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading && !vm.error && vm.cards.length === 0">
+  <div class="col-md-12">
+    <div class="alert alert-warning">
+      No credit cards found. Please add a card to get started.
+    </div>
+  </div>
+</div>

@@ -1,0 +1,61 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f5f5f5;
+  padding-top: 20px;
+}
+
+.navbar {
+  margin-bottom: 30px;
+}
+
+.panel {
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
+
+.card-tile {
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card-tile:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+kpi-card .panel-body h2 {
+  margin: 0;
+  font-weight: bold;
+}
+
+.progress {
+  margin-bottom: 10px;
+}
+
+.glyphicon-spin {
+  animation: spin 1s infinite linear;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.table > thead > tr > th {
+  background-color: #f9f9f9;
+  font-weight: 600;
+}
+
+canvas {
+  max-width: 100%;
+  height: auto !important;
+}
+
+@media (max-width: 768px) {
+  .panel-body h2 {
+    font-size: 1.5em;
+  }
+  
+  .table {
+    font-size: 0.9em;
+  }
+}

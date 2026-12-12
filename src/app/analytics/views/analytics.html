@@ -1,0 +1,107 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>Transaction Analytics</h2>
+    <div ng-if="vm.loading" class="alert alert-info">
+      <i class="glyphicon glyphicon-refresh glyphicon-spin"></i> Loading analytics data...
+    </div>
+    <div ng-if="vm.error" class="alert alert-danger">
+      <strong>Error:</strong> {{vm.error}}
+    </div>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading && !vm.error && vm.analyticsData">
+  <div class="col-md-6">
+    <div class="panel panel-default">
+      <div class="panel-heading">
+        <h3 class="panel-title">Category-wise Spending</h3>
+      </div>
+      <div class="panel-body">
+        <canvas id="categoryChart" width="400" height="400"></canvas>
+        <p class="text-center text-muted"><small>Click on a category to view transactions</small></p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="panel panel-default">
+      <div class="panel-heading">
+        <h3 class="panel-title">Spending Summary</h3>
+      </div>
+      <div class="panel-body">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Amount</th>
+              <th>Transactions</th>
+              <th>Percentage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="cat in vm.analyticsData.categoryBreakdown track by cat.category">
+              <td>{{cat.category}}</td>
+              <td>{{cat.totalAmount | currency}}</td>
+              <td>{{cat.transactionCount}}</td>
+              <td>{{cat.percentage}}%</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <th>Total</th>
+              <th>{{vm.analyticsData.totalSpend | currency}}</th>
+              <th>{{vm.analyticsData.transactionCount}}</th>
+              <th>100%</th>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading && !vm.error && vm.analyticsData">
+  <div class="col-md-12">
+    <div class="panel panel-info">
+      <div class="panel-heading">
+        <h3 class="panel-title">
+          Transactions
+          <span ng-if="vm.selectedCategory"> - {{vm.selectedCategory}}</span>
+          <button ng-if="vm.selectedCategory" class="btn btn-xs btn-default pull-right" ng-click="vm.clearFilter()">
+            Clear Filter
+          </button>
+        </h3>
+      </div>
+      <div class="panel-body">
+        <table class="table table-hover">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Merchant</th>
+              <th>Category</th>
+              <th>Amount</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="txn in vm.filteredTransactions | limitTo:50 track by txn.transactionId">
+              <td>{{txn.transactionDate | date:'short'}}</td>
+              <td>{{txn.merchantName}}</td>
+              <td><span class="label label-primary">{{txn.category}}</span></td>
+              <td>{{txn.amount | currency}}</td>
+              <td>
+                <span class="label" ng-class="{
+                  'label-success': txn.status === 'Posted',
+                  'label-warning': txn.status === 'Pending'
+                }">{{txn.status}}</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <p ng-if="vm.filteredTransactions.length > 50" class="text-muted">
+          <small>Showing first 50 transactions. Total: {{vm.filteredTransactions.length}}</small>
+        </p>
+        <p ng-if="vm.filteredTransactions.length === 0" class="text-center text-muted">
+          No transactions found.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

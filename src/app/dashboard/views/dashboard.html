@@ -1,0 +1,38 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>Credit Card Dashboard</h2>
+    <div ng-if="vm.loading" class="alert alert-info">
+      <i class="glyphicon glyphicon-refresh glyphicon-spin"></i> Loading dashboard data...
+    </div>
+    <div ng-if="vm.error" class="alert alert-danger">
+      <strong>Error:</strong> {{vm.error}}
+    </div>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading && !vm.error">
+  <div class="col-md-3 col-sm-6">
+    <kpi-card title="Monthly Spend" value="vm.kpis.monthlySpend" icon="credit-card" color="primary"></kpi-card>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <kpi-card title="Total Credit Limit" value="vm.kpis.totalCreditLimit" icon="stats" color="success"></kpi-card>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <kpi-card title="Available Credit" value="vm.kpis.totalAvailableCredit" icon="ok-circle" color="info"></kpi-card>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <kpi-card title="Outstanding Amount" value="vm.kpis.totalOutstandingAmount" icon="alert" color="warning"></kpi-card>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading && !vm.error">
+  <div class="col-md-12">
+    <div class="panel panel-default">
+      <div class="panel-heading">
+        <h3 class="panel-title">Portfolio Summary</h3>
+      </div>
+      <div class="panel-body">
+        <p><strong>Total Cards:</strong> {{vm.kpis.cardCount}}</p>
+        <p><strong>Last Updated:</strong> {{vm.kpis.lastRefreshed | date:'medium'}}</p>
+      </div>
+    </div>
+  </div>
+</div>
