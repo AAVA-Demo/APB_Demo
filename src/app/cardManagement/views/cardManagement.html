@@ -1,0 +1,21 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>My Credit Cards</h2>
+    <p class="text-muted">Manage and analyze your credit card portfolio</p>
+  </div>
+</div>
+<div ng-if="vm.loading" class="loading">
+  <i class="glyphicon glyphicon-refresh spinning"></i> Loading cards...
+</div>
+<div ng-if="vm.error" class="error-message">
+  <strong>Error:</strong> {{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+  <div class="col-md-4">
+    <h4>Your Cards ({{vm.cardPortfolio.totalCards}})</h4>
+    <card-selector cards="vm.cardPortfolio.cards" selected-card-id="vm.cardPortfolio.selectedCardId" on-select="vm.selectCard(cardId)"></card-selector>
+  </div>
+  <div class="col-md-8">
+    <card-details card="vm.cardPortfolio.cards | filter:{cardId: vm.cardPortfolio.selectedCardId}:true | limitTo:1 | first" analysis="vm.selectedCardAnalysis"></card-details>
+  </div>
+</div>
