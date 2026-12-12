@@ -1,0 +1,53 @@
+<div class="analytics-container">
+<h2>Spending Analytics & Insights</h2>
+<div ng-if="vm.loading" class="loading-spinner">
+<div class="spinner"></div>
+<p>Loading analytics...</p>
+</div>
+<div ng-if="vm.error" class="error-message">
+<strong>Error:</strong> {{vm.error}}
+</div>
+<div ng-if="!vm.loading&&!vm.error">
+<div class="row">
+<div class="col-xs-12 col-md-6">
+<div class="chart-container">
+<h3>Category-Wise Spending</h3>
+<div class="chart-wrapper">
+<canvas spending-chart chart-type="pie" chart-data="vm.categoryData" chart-id="categoryChart"></canvas>
+</div>
+</div>
+</div>
+<div class="col-xs-12 col-md-6">
+<div class="chart-container">
+<h3>Monthly Spend Trends</h3>
+<div class="chart-wrapper">
+<canvas spending-chart chart-type="line" chart-data="vm.monthlyData" chart-id="monthlyChart"></canvas>
+</div>
+</div>
+</div>
+</div>
+<div class="row" style="margin-top:20px">
+<div class="col-xs-12">
+<div class="chart-container">
+<h3>Category Breakdown</h3>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Total Spend</th>
+<th>Transactions</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.categoryData">
+<td>{{cat.category}}</td>
+<td>₹{{cat.totalSpend|number:0}}</td>
+<td>{{cat.transactionCount}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
