@@ -1,0 +1,40 @@
+<div class="row">
+<div class="col-md-12">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="alert alert-info">Loading credit cards...</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading && !vm.error">
+<div class="col-md-12">
+<button class="btn btn-primary" ng-click="vm.triggerComparison()" ng-disabled="vm.cards.length===0">Compare Cards</button>
+<button class="btn btn-default" ng-click="vm.hideComparison()" ng-show="vm.showComparison">Hide Comparison</button>
+</div>
+</div>
+<div class="row" ng-if="vm.showComparison">
+<div class="col-md-12">
+<div class="card-comparison">
+<h3>Card Comparison</h3>
+<div class="row">
+<div class="col-md-3"><strong>Total Cards:</strong> {{vm.comparison.totalCards}}</div>
+<div class="col-md-3"><strong>Total Credit Limit:</strong> ${{vm.comparison.totalCreditLimit | number:2}}</div>
+<div class="col-md-3"><strong>Total Outstanding:</strong> ${{vm.comparison.totalOutstanding | number:2}}</div>
+<div class="col-md-3"><strong>Avg Utilization:</strong> {{vm.comparison.averageUtilization | number:2}}%</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading && !vm.error">
+<div class="col-md-4 col-sm-6" ng-repeat="card in vm.cards">
+<div class="card-item">
+<h4>{{card.bankName}} - {{card.cardType}}</h4>
+<p><strong>Card Number:</strong> {{card.cardNumber}}</p>
+<p><strong>Credit Limit:</strong> ${{card.creditLimit | number:2}}</p>
+<p><strong>Available Credit:</strong> ${{card.availableCredit | number:2}}</p>
+<p><strong>Outstanding Balance:</strong> ${{card.outstandingBalance | number:2}}</p>
+<p><strong>Utilization:</strong> {{card.utilizationPercent | number:2}}%</p>
+<p><strong>Status:</strong> <span class="label label-success">{{card.status}}</span></p>
+<p class="text-muted"><small>Last used: {{card.lastUsedDate | date:'short'}}</small></p>
+</div>
+</div>
+</div>
