@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('app.transactions').factory('SearchFilterFactory',['$timeout',function($timeout){let debounceTimer;return{applySearch:function(searchText,callback){if(debounceTimer){$timeout.cancel(debounceTimer);}debounceTimer=$timeout(function(){callback();},300);}};}]);})();

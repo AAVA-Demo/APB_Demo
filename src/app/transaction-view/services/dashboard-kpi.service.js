@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('app.transactionView').service('DashboardKPIService',[function(){const self=this;self.updateSpendingData=function(transactions){let totalSpend=0;transactions.forEach(function(transaction){totalSpend+=transaction.amount;});console.log('Updated spending data:',totalSpend);return totalSpend;};}]);})();
