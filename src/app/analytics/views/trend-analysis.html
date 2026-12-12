@@ -1,0 +1,72 @@
+<div>
+  <div class="row">
+    <div class="col-md-12">
+      <ul class="nav nav-tabs">
+        <li><a ui-sref="dashboard">Dashboard</a></li>
+        <li><a ui-sref="cards">My Cards</a></li>
+        <li><a ui-sref="analytics">Analytics</a></li>
+        <li class="active"><a ui-sref="trends">Trends</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-12">
+      <h2>Monthly Spend Trend Analysis</h2>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-12">
+      <div class="panel panel-default">
+        <div class="panel-heading"><strong>Select Time Period</strong></div>
+        <div class="panel-body">
+          <form class="form-inline" ng-submit="vm.updateMonths()">
+            <div class="form-group">
+              <label>Months:</label>
+              <select class="form-control" ng-model="vm.months">
+                <option value="3">Last 3 Months</option>
+                <option value="6">Last 6 Months</option>
+                <option value="12">Last 12 Months</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Update</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row" ng-if="!vm.loading">
+    <div class="col-md-12">
+      <div class="chart-container">
+        <h4>Spending Trend Over Time</h4>
+        <spending-chart chart-data="vm.chartData" chart-type="line"></spending-chart>
+      </div>
+    </div>
+  </div>
+  <div class="row" ng-if="!vm.loading">
+    <div class="col-md-12">
+      <div class="chart-container">
+        <h4>Monthly Data</h4>
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th>Total Spend</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="trend in vm.trendData">
+              <td>{{trend.month}}</td>
+              <td>{{trend.totalSpend | currency:"₹":0}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="row" ng-if="vm.loading">
+    <div class="col-md-12 text-center">
+      <i class="fa fa-spinner fa-spin fa-3x"></i>
+      <p>Loading trends...</p>
+    </div>
+  </div>
+</div>

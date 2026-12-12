@@ -1,0 +1,23 @@
+<div>
+  <div class="row">
+    <div class="col-md-12">
+      <ul class="nav nav-tabs">
+        <li class="active"><a ui-sref="dashboard">Dashboard</a></li>
+        <li><a ui-sref="cards">My Cards</a></li>
+        <li><a ui-sref="analytics">Analytics</a></li>
+        <li><a ui-sref="trends">Trends</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="row" ng-if="!vm.loading">
+    <div class="col-lg-3 col-md-6 col-sm-12" ng-repeat="card in vm.kpiCards">
+      <kpi-card title="{{card.title}}" value="card.value" icon="{{card.icon}}" color-class="{{card.colorClass}}"></kpi-card>
+    </div>
+  </div>
+  <div class="row" ng-if="vm.loading">
+    <div class="col-md-12 text-center">
+      <i class="fa fa-spinner fa-spin fa-3x"></i>
+      <p>Loading dashboard...</p>
+    </div>
+  </div>
+</div>

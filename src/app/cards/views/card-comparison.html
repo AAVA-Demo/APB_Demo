@@ -1,0 +1,79 @@
+<div>
+  <div class="row">
+    <div class="col-md-12">
+      <ul class="nav nav-tabs">
+        <li><a ui-sref="dashboard">Dashboard</a></li>
+        <li class="active"><a ui-sref="cards">My Cards</a></li>
+        <li><a ui-sref="analytics">Analytics</a></li>
+        <li><a ui-sref="trends">Trends</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-12">
+      <h2>Card Comparison <a ui-sref="cards" class="btn btn-default btn-sm"><i class="fa fa-arrow-left"></i> Back to Cards</a></h2>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-12">
+      <div class="panel panel-default">
+        <div class="panel-heading"><strong>Select Cards to Compare</strong></div>
+        <div class="panel-body">
+          <div class="row">
+            <div class="col-md-3" ng-repeat="card in vm.cards">
+              <div class="checkbox">
+                <label>
+                  <input type="checkbox" ng-checked="vm.isSelected(card)" ng-click="vm.toggleCardSelection(card)">
+                  {{card.cardNumber}} ({{card.cardType}})
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row" ng-if="vm.selectedCards.length > 0">
+    <div class="col-md-12">
+      <div class="comparison-table">
+        <h3>Comparison Summary</h3>
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th ng-repeat="card in vm.selectedCards">{{card.cardNumber}}</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Card Type</strong></td>
+              <td ng-repeat="card in vm.selectedCards">{{card.cardType}}</td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td><strong>Credit Limit</strong></td>
+              <td ng-repeat="card in vm.selectedCards">{{card.creditLimit | currency:"₹":0}}</td>
+              <td><strong>{{vm.comparisonMetrics.totalLimit | currency:"₹":0}}</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Current Balance</strong></td>
+              <td ng-repeat="card in vm.selectedCards">{{card.currentBalance | currency:"₹":0}}</td>
+              <td><strong>{{vm.comparisonMetrics.totalBalance | currency:"₹":0}}</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Monthly Spend</strong></td>
+              <td ng-repeat="card in vm.selectedCards">{{card.monthlySpend | currency:"₹":0}}</td>
+              <td><strong>{{vm.comparisonMetrics.totalSpend | currency:"₹":0}}</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Utilization Rate</strong></td>
+              <td ng-repeat="card in vm.selectedCards">{{((card.currentBalance / card.creditLimit) * 100).toFixed(2)}}%</td>
+              <td><strong>{{vm.comparisonMetrics.utilizationRate}}%</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

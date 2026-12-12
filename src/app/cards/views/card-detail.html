@@ -1,0 +1,63 @@
+<div>
+  <div class="row">
+    <div class="col-md-12">
+      <ul class="nav nav-tabs">
+        <li><a ui-sref="dashboard">Dashboard</a></li>
+        <li class="active"><a ui-sref="cards">My Cards</a></li>
+        <li><a ui-sref="analytics">Analytics</a></li>
+        <li><a ui-sref="trends">Trends</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-12">
+      <h2>Card Details <a ui-sref="cards" class="btn btn-default btn-sm"><i class="fa fa-arrow-left"></i> Back to Cards</a></h2>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-6">
+      <div class="panel panel-primary">
+        <div class="panel-heading"><strong>{{vm.card.cardType}} - {{vm.card.issuerBank}}</strong></div>
+        <div class="panel-body">
+          <h3 class="card-number">{{vm.card.cardNumber}}</h3>
+          <p><strong>Card Holder:</strong> {{vm.card.cardHolderName}}</p>
+          <p><strong>Status:</strong> <span class="label label-success">{{vm.card.status}}</span></p>
+          <p><strong>Due Date:</strong> {{vm.card.dueDate | date:"dd MMM yyyy"}}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="panel panel-info">
+        <div class="panel-heading"><strong>Financial Summary</strong></div>
+        <div class="panel-body">
+          <table class="table">
+            <tr>
+              <td>Credit Limit</td>
+              <td class="text-right"><strong>{{vm.card.creditLimit | currency:"₹":0}}</strong></td>
+            </tr>
+            <tr>
+              <td>Current Balance</td>
+              <td class="text-right"><strong class="text-danger">{{vm.card.currentBalance | currency:"₹":0}}</strong></td>
+            </tr>
+            <tr>
+              <td>Available Credit</td>
+              <td class="text-right"><strong class="text-success">{{vm.card.availableCredit | currency:"₹":0}}</strong></td>
+            </tr>
+            <tr>
+              <td>Outstanding Amount</td>
+              <td class="text-right"><strong class="text-danger">{{vm.card.outstandingAmount | currency:"₹":0}}</strong></td>
+            </tr>
+            <tr>
+              <td>Monthly Spend</td>
+              <td class="text-right"><strong>{{vm.card.monthlySpend | currency:"₹":0}}</strong></td>
+            </tr>
+            <tr>
+              <td>Utilization Rate</td>
+              <td class="text-right"><strong ng-class="vm.getUtilizationClass()">{{vm.utilizationRate}}%</strong></td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
