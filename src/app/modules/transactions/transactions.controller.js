@@ -1,0 +1,53 @@
+(function(){
+'use strict';
+angular.module('transactionManagement').controller('TransactionController',['$scope','$routeParams','$location','TransactionService',function($scope,$routeParams,$location,TransactionService){
+var vm=this;
+vm.transactions=[];
+vm.pagination={currentPage:1,pageSize:25,totalRecords:0,totalPages:0};
+vm.sortBy='date';
+vm.sortOrder='desc';
+vm.loading=false;
+vm.error=null;
+vm.selectedTransaction=null;
+vm.loadTransactions=function(){
+vm.loading=true;
+vm.error=null;
+TransactionService.getTransactions(vm.pagination.currentPage,vm.pagination.pageSize,vm.sortBy,vm.sortOrder).then(function(result){
+vm.transactions=result.transactions;
+vm.pagination=result.metadata;
+vm.loading=false;
+},function(error){
+vm.error='Failed to load transactions';
+vm.loading=false;
+});
+};
+vm.loadPage=function(page){
+vm.pagination.currentPage=page;
+vm.loadTransactions();
+};
+vm.sortTable=function(field){
+if(vm.sortBy===field){
+vm.sortOrder=vm.sortOrder==='asc'?'desc':'asc';
+}else{
+vm.sortBy=field;
+vm.sortOrder='asc';
+}
+vm.loadTransactions();
+};
+vm.viewTransactionDetail=function(transactionId){
+$location.path('/transactions/'+transactionId);
+};
+if($routeParams.id){
+vm.loading=true;
+TransactionService.getTransactionById($routeParams.id).then(function(transaction){
+vm.selectedTransaction=transaction;
+vm.loading=false;
+},function(error){
+vm.error='Failed to load transaction details';
+vm.loading=false;
+});
+}else{
+vm.loadTransactions();
+}
+}]);
+})();

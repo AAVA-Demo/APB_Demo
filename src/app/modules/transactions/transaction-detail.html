@@ -1,0 +1,30 @@
+<div class="transaction-detail-container">
+<h2>Transaction Details</h2>
+<div ng-if="vm.loading" class="alert alert-info">Loading transaction details...</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error&&vm.selectedTransaction" class="panel panel-default">
+<div class="panel-heading">Transaction ID: {{vm.selectedTransaction.transactionId}}</div>
+<div class="panel-body">
+<div class="row">
+<div class="col-sm-6">
+<p><strong>Date:</strong> {{vm.selectedTransaction.date|dateFormat}}</p>
+<p><strong>Merchant:</strong> {{vm.selectedTransaction.merchant}}</p>
+<p><strong>Category:</strong> {{vm.selectedTransaction.category}}</p>
+</div>
+<div class="col-sm-6">
+<p><strong>Amount:</strong> ${{vm.selectedTransaction.amount|number:2}}</p>
+<p><strong>Card:</strong> {{vm.selectedTransaction.cardName}}</p>
+<p><strong>Status:</strong> {{vm.selectedTransaction.status}}</p>
+</div>
+</div>
+<div class="row">
+<div class="col-xs-12">
+<p><strong>Description:</strong> {{vm.selectedTransaction.description}}</p>
+</div>
+</div>
+</div>
+<div class="panel-footer">
+<a href="#/transactions" class="btn btn-default">Back to Transactions</a>
+</div>
+</div>
+</div>

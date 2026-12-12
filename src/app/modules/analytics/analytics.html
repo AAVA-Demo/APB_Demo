@@ -1,0 +1,35 @@
+<div class="analytics-container">
+<h2>Spending Analytics</h2>
+<div ng-if="vm.loading" class="alert alert-info">Loading analytics...</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error">
+<div class="row">
+<div class="col-md-6 col-xs-12">
+<div class="panel panel-default">
+<div class="panel-heading">Category-Wise Spending</div>
+<div class="panel-body">
+<custom-chart chart-data="vm.categoryChartData" chart-type="pie"></custom-chart>
+</div>
+</div>
+</div>
+<div class="col-md-6 col-xs-12">
+<div class="panel panel-default">
+<div class="panel-heading">Monthly Spending Trends</div>
+<div class="panel-body">
+<custom-chart chart-data="vm.monthlyChartData" chart-type="line"></custom-chart>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-xs-12">
+<div class="panel panel-default">
+<div class="panel-heading">Card-Wise Spending</div>
+<div class="panel-body">
+<custom-chart chart-data="vm.cardChartData" chart-type="bar"></custom-chart>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
