@@ -1,0 +1,51 @@
+<div class="card-detail-container">
+  <div class="page-header">
+    <h1>Card Details</h1>
+    <a href="#!/cards" class="btn btn-default">Back to Cards</a>
+  </div>
+  <div ng-if="vm.loading" class="text-center">
+    <div class="spinner"><i class="glyphicon glyphicon-refresh spinning"></i> Loading card details...</div>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="vm.card && !vm.loading" class="card-detail-panel">
+    <div class="panel panel-primary">
+      <div class="panel-heading">
+        <h3>{{vm.card.bankName}} - {{vm.card.cardType}}</h3>
+      </div>
+      <div class="panel-body">
+        <div class="row">
+          <div class="col-md-6">
+            <h4>Card Information</h4>
+            <table class="table table-striped">
+              <tr><td><strong>Card Number:</strong></td><td>{{vm.card.cardNumber}}</td></tr>
+              <tr><td><strong>Card Type:</strong></td><td>{{vm.card.cardType}}</td></tr>
+              <tr><td><strong>Bank:</strong></td><td>{{vm.card.bankName}}</td></tr>
+              <tr><td><strong>Last Updated:</strong></td><td>{{vm.card.lastUpdated | date:'medium'}}</td></tr>
+            </table>
+          </div>
+          <div class="col-md-6">
+            <h4>Financial Summary</h4>
+            <table class="table table-striped">
+              <tr><td><strong>Credit Limit:</strong></td><td>₹{{vm.card.creditLimit | number:0}}</td></tr>
+              <tr><td><strong>Available Credit:</strong></td><td>₹{{vm.card.availableCredit | number:0}}</td></tr>
+              <tr><td><strong>Outstanding Amount:</strong></td><td>₹{{vm.card.outstandingAmount | number:0}}</td></tr>
+              <tr><td><strong>Monthly Spend:</strong></td><td>₹{{vm.card.monthlySpend | number:0}}</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-12">
+            <h4>Spend Analysis</h4>
+            <div class="progress">
+              <div class="progress-bar progress-bar-info" role="progressbar" 
+                   ng-style="{width: (vm.card.outstandingAmount / vm.card.creditLimit * 100) + '%'}">
+                {{(vm.card.outstandingAmount / vm.card.creditLimit * 100) | number:1}}% Used
+              </div>
+            </div>
+            <p class="text-muted">You have used ₹{{vm.card.outstandingAmount | number:0}} of your ₹{{vm.card.creditLimit | number:0}} credit limit.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
