@@ -1,0 +1,54 @@
+<div class="analytics-container">
+  <div class="page-header">
+    <h1>Spending Analytics</h1>
+  </div>
+  <div ng-if="vm.loading" class="text-center">
+    <div class="spinner"><span class="glyphicon glyphicon-refresh spinning"></span> Loading...</div>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading" class="row">
+    <div class="col-md-6">
+      <div class="panel panel-default">
+        <div class="panel-heading">Category-Wise Spending</div>
+        <div class="panel-body">
+          <canvas id="categoryChart" chart-directive chart-data="vm.spendingData" chart-type="pie"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="panel panel-default">
+        <div class="panel-heading">Monthly Trends</div>
+        <div class="panel-body">
+          <canvas id="trendChart" chart-directive chart-data="vm.trendData" chart-type="line"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div ng-if="!vm.loading" class="row">
+    <div class="col-md-12">
+      <div class="panel panel-default">
+        <div class="panel-heading">Spending Breakdown</div>
+        <div class="panel-body">
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Amount</th>
+                <th>Percentage</th>
+                <th>Transactions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="category in vm.spendingData">
+                <td><span class="color-box" ng-style="{'background-color': category.color}"></span> {{category.categoryName}}</td>
+                <td>${{category.amount | number:2}}</td>
+                <td>{{category.percentage}}%</td>
+                <td>{{category.transactionCount}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

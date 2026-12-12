@@ -1,0 +1,41 @@
+<div class="card-detail-container">
+  <div class="page-header">
+    <h1>Card Details <a href="#/cards" class="btn btn-sm btn-default pull-right"><span class="glyphicon glyphicon-arrow-left"></span> Back</a></h1>
+  </div>
+  <div ng-if="vm.loading" class="text-center">
+    <div class="spinner"><span class="glyphicon glyphicon-refresh spinning"></span> Loading...</div>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && vm.selectedCard" class="row">
+    <div class="col-md-6">
+      <div class="panel panel-primary">
+        <div class="panel-heading">Card Information</div>
+        <div class="panel-body">
+          <p><strong>Bank:</strong> {{vm.selectedCard.bankName}}</p>
+          <p><strong>Card Type:</strong> {{vm.selectedCard.cardType}}</p>
+          <p><strong>Card Number:</strong> {{vm.selectedCard.getMaskedNumber()}}</p>
+          <p><strong>Credit Limit:</strong> ${{vm.selectedCard.creditLimit | number:2}}</p>
+          <p><strong>Current Balance:</strong> ${{vm.selectedCard.currentBalance | number:2}}</p>
+          <p><strong>Available Credit:</strong> ${{vm.selectedCard.availableCredit | number:2}}</p>
+          <p><strong>Outstanding Amount:</strong> ${{vm.selectedCard.outstandingAmount | number:2}}</p>
+          <p><strong>Utilization:</strong> {{vm.selectedCard.getUtilization()}}%</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="panel panel-info">
+        <div class="panel-heading">Spending Analytics</div>
+        <div class="panel-body">
+          <div ng-if="vm.cardAnalytics[vm.selectedCard.cardId]">
+            <p><strong>Monthly Spend:</strong> ${{vm.cardAnalytics[vm.selectedCard.cardId].monthlySpend | number:2}}</p>
+            <p><strong>Transaction Count:</strong> {{vm.cardAnalytics[vm.selectedCard.cardId].transactionCount}}</p>
+            <p><strong>Top Category:</strong> {{vm.cardAnalytics[vm.selectedCard.cardId].topCategory}}</p>
+          </div>
+          <div ng-if="!vm.cardAnalytics[vm.selectedCard.cardId]">
+            <p class="text-muted">No analytics available</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
