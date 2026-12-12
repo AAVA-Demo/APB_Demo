@@ -1,0 +1,37 @@
+<div ng-controller="DashboardController as vm">
+  <h1>Credit Card Dashboard</h1>
+  <p class="text-muted" ng-if="vm.lastRefresh">Last updated: {{vm.lastRefresh | date:'medium'}}</p>
+  <div ng-if="vm.loading" class="loading">
+    <span class="glyphicon glyphicon-refresh glyphicon-spin" style="font-size: 48px;"></span>
+    <p>Loading dashboard...</p>
+  </div>
+  <div ng-if="vm.error" class="error-message">
+    <strong>Error:</strong> {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && vm.kpiData" class="row">
+    <div class="col-md-3 col-sm-6">
+      <kpi-card title="Monthly Spend" value="vm.kpiData.monthlySpend" format="currency"></kpi-card>
+    </div>
+    <div class="col-md-3 col-sm-6">
+      <kpi-card title="Total Credit Limit" value="vm.kpiData.totalCreditLimit" format="currency"></kpi-card>
+    </div>
+    <div class="col-md-3 col-sm-6">
+      <kpi-card title="Available Credit" value="vm.kpiData.availableCredit" format="currency"></kpi-card>
+    </div>
+    <div class="col-md-3 col-sm-6">
+      <kpi-card title="Outstanding Amount" value="vm.kpiData.outstandingAmount" format="currency"></kpi-card>
+    </div>
+  </div>
+  <div ng-if="!vm.loading && vm.kpiData" class="row" style="margin-top: 20px;">
+    <div class="col-md-12">
+      <div class="kpi-card">
+        <h3>Quick Summary</h3>
+        <p><strong>Total Cards:</strong> {{vm.kpiData.cardCount}}</p>
+        <p><strong>Credit Utilization:</strong> {{((vm.kpiData.outstandingAmount / vm.kpiData.totalCreditLimit) * 100).toFixed(1)}}%</p>
+        <div class="progress">
+          <div class="progress-bar" role="progressbar" ng-style="{width: ((vm.kpiData.outstandingAmount / vm.kpiData.totalCreditLimit) * 100) + '%'}"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,17 @@
+<div ng-controller="CardManagementController as vm">
+  <h1>My Credit Cards</h1>
+  <div ng-if="vm.loading" class="loading">
+    <span class="glyphicon glyphicon-refresh glyphicon-spin" style="font-size: 48px;"></span>
+    <p>Loading your cards...</p>
+  </div>
+  <div ng-if="vm.error" class="error-message">
+    <strong>Error:</strong> {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && vm.cards.length > 0">
+    <p class="text-muted">You have {{vm.cards.length}} credit card(s)</p>
+    <card-summary ng-repeat="card in vm.cards" card="card" on-select="vm.selectCard(cardId)"></card-summary>
+  </div>
+  <div ng-if="!vm.loading && vm.cards.length === 0" class="alert alert-info">
+    No credit cards found. Please add a card to get started.
+  </div>
+</div>
