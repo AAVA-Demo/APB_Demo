@@ -1,0 +1,80 @@
+<div class="row">
+<div class="col-12">
+<h2>Spending Analytics & Insights</h2>
+<p class="text-muted">Understand your spending patterns and make informed decisions</p>
+</div>
+</div>
+<div class="row mb-3">
+<div class="col-12">
+<div class="btn-group" role="group">
+<button type="button" class="btn" ng-class="{'btn-primary':vm.period==='6 months','btn-outline-primary':vm.period!=='6 months'}" ng-click="vm.changePeriod('6 months')">Last 6 Months</button>
+<button type="button" class="btn" ng-class="{'btn-primary':vm.period==='12 months','btn-outline-primary':vm.period!=='12 months'}" ng-click="vm.changePeriod('12 months')">Last 12 Months</button>
+</div>
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center mt-5">
+<div class="spinner-border text-primary" role="status"><span class="sr-only">Loading...</span></div>
+</div>
+<div ng-if="vm.error" class="alert alert-danger" role="alert">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error && vm.analyticsData" class="row">
+<div class="col-lg-8">
+<div class="card mb-4">
+<div class="card-header">
+<h5>Monthly Spend Trends</h5>
+</div>
+<div class="card-body">
+<spend-trend-chart chart-data="vm.trendChartData"></spend-trend-chart>
+</div>
+</div>
+</div>
+<div class="col-lg-4">
+<div class="card mb-4">
+<div class="card-header">
+<h5>Total Spend</h5>
+</div>
+<div class="card-body text-center">
+<h2 class="text-primary">{{vm.analyticsData.totalSpend | currency}}</h2>
+<p class="text-muted">{{vm.period}}</p>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="!vm.loading && !vm.error && vm.analyticsData" class="row">
+<div class="col-lg-6">
+<div class="card mb-4">
+<div class="card-header">
+<h5>Category-wise Spending Breakdown</h5>
+</div>
+<div class="card-body">
+<category-pie-chart chart-data="vm.categoryChartData"></category-pie-chart>
+</div>
+</div>
+</div>
+<div class="col-lg-6">
+<div class="card mb-4">
+<div class="card-header">
+<h5>Spending by Category</h5>
+</div>
+<div class="card-body">
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Amount</th>
+<th>Transactions</th>
+<th>%</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.analyticsData.categoryBreakdown | orderBy:'-amount'">
+<td>{{cat.category}}</td>
+<td>{{cat.amount | currency}}</td>
+<td>{{cat.transactionCount}}</td>
+<td>{{cat.percentage}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>

@@ -1,0 +1,35 @@
+<div class="row">
+<div class="col-12">
+<a href="#!/cards" class="btn btn-secondary mb-3">← Back to Cards</a>
+<h2>Card Details</h2>
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center mt-5">
+<div class="spinner-border text-primary" role="status"><span class="sr-only">Loading...</span></div>
+</div>
+<div ng-if="vm.error" class="alert alert-danger" role="alert">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error && vm.card" class="row">
+<div class="col-md-8">
+<div class="card">
+<div class="card-header bg-primary text-white">
+<h4>{{vm.card.cardType}} - {{vm.card.cardNumber}}</h4>
+</div>
+<div class="card-body">
+<div class="row">
+<div class="col-md-6">
+<p><strong>Card Holder Name:</strong> {{vm.card.cardHolderName}}</p>
+<p><strong>Card ID:</strong> {{vm.card.cardId}}</p>
+<p><strong>Status:</strong> <span class="badge" ng-class="{'badge-success':vm.card.status==='Active','badge-danger':vm.card.status==='Blocked','badge-warning':vm.card.status==='Expired'}">{{vm.card.status}}</span></p>
+<p><strong>Expiry Date:</strong> {{vm.card.expiryDate}}</p>
+</div>
+<div class="col-md-6">
+<p><strong>Total Credit Limit:</strong> {{vm.card.totalLimit | currency}}</p>
+<p><strong>Available Credit:</strong> {{vm.card.availableCredit | currency}}</p>
+<p><strong>Outstanding Amount:</strong> {{vm.card.outstandingAmount | currency}}</p>
+<p><strong>Monthly Spend:</strong> {{vm.card.monthlySpend | currency}}</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
