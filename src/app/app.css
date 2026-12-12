@@ -1,0 +1,59 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f5f5f5;
+}
+.container-fluid {
+  padding: 20px;
+}
+.navbar {
+  margin-bottom: 0;
+  border-radius: 0;
+}
+.kpi-card {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  transition: transform 0.2s;
+}
+.kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+.kpi-title {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+.kpi-value {
+  font-size: 28px;
+  font-weight: bold;
+  color: #333;
+}
+.card-item {
+  background: white;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 15px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.card-item:hover, .card-item.selected {
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  border-left: 4px solid #337ab7;
+}
+.error-message {
+  margin: 20px 0;
+}
+.loading {
+  text-align: center;
+  padding: 40px;
+}
+@media (max-width: 768px) {
+  .kpi-value {
+    font-size: 24px;
+  }
+}

@@ -1,0 +1,9 @@
+.card-management-container {
+  padding: 20px;
+}
+.card-management-container h2, .card-management-container h3 {
+  color: #333;
+}
+.card-detail-panel {
+  margin-top: 0;
+}

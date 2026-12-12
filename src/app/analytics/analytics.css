@@ -1,0 +1,10 @@
+.analytics-container {
+  padding: 20px;
+}
+.analytics-container h2 {
+  margin-bottom: 30px;
+  color: #333;
+}
+.chart {
+  max-height: 400px;
+}

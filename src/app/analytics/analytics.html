@@ -1,0 +1,58 @@
+<div class="analytics-container">
+  <h2>Spending Analytics & Insights</h2>
+  <div ng-if="vm.loading" class="loading">
+    <p>Loading analytics...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger error-message">
+    {{ vm.error }}
+  </div>
+  <div ng-if="!vm.loading && !vm.error" class="row">
+    <div class="col-md-6">
+      <div class="panel panel-default">
+        <div class="panel-heading">
+          <h4>Category-Wise Spending</h4>
+        </div>
+        <div class="panel-body">
+          <canvas id="categoryChart" class="chart chart-pie" chart-data="vm.categoryData" chart-labels="vm.categoryLabels" chart-colors="vm.categoryColors" chart-options="vm.chartOptions"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="panel panel-default">
+        <div class="panel-heading">
+          <h4>Monthly Spend Trend</h4>
+        </div>
+        <div class="panel-body">
+          <canvas id="monthlyChart" class="chart chart-line" chart-data="vm.monthlyData" chart-labels="vm.monthlyLabels" chart-options="vm.chartOptions" chart-series="['Monthly Spend']"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div ng-if="!vm.loading && !vm.error" class="row">
+    <div class="col-md-12">
+      <div class="panel panel-default">
+        <div class="panel-heading">
+          <h4>Category Breakdown</h4>
+        </div>
+        <div class="panel-body">
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th class="text-right">Amount</th>
+                <th class="text-right">Percentage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="label in vm.categoryLabels track by $index">
+                <td>{{ label }}</td>
+                <td class="text-right">${{ vm.categoryData[$index] | number:2 }}</td>
+                <td class="text-right">{{ (vm.categoryData[$index] / (vm.categoryData | sum) * 100) | number:1 }}%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
