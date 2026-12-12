@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').service('UserProfileService',['$http','$q','AuthService',function($http,$q,AuthService){var vm=this;vm.getUserCardAssociations=function(userId){var deferred=$q.defer();var mockCardIds=['card001','card002','card003','card004'];setTimeout(function(){deferred.resolve(mockCardIds);},100);return deferred.promise;};}]);})();

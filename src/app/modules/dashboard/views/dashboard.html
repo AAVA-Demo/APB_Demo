@@ -1,0 +1,47 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Credit Card Dashboard</h2>
+<p class="text-muted">Real-time overview of your credit card portfolio</p>
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading dashboard...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="vm.kpis" class="row">
+<div class="col-xs-12 col-sm-6 col-md-3">
+<div class="kpi-card">
+<h3>Monthly Spend</h3>
+<div class="value">{{vm.kpis.monthlySpend | currency:'₹'}}</div>
+<small class="text-muted">Current month</small>
+</div>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<div class="kpi-card">
+<h3>Total Credit Limit</h3>
+<div class="value">{{vm.kpis.totalCreditLimit | currency:'₹'}}</div>
+<small class="text-muted">Across all cards</small>
+</div>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<div class="kpi-card">
+<h3>Available Credit</h3>
+<div class="value">{{vm.kpis.availableCredit | currency:'₹'}}</div>
+<small class="text-muted">Ready to use</small>
+</div>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<div class="kpi-card">
+<h3>Outstanding Amount</h3>
+<div class="value">{{vm.kpis.outstandingAmount | currency:'₹'}}</div>
+<small class="text-muted">{{vm.kpis.creditUtilization}}% utilization</small>
+</div>
+</div>
+</div>
+<div ng-if="vm.kpis" class="row">
+<div class="col-md-12">
+<p class="text-right text-muted"><small>Last updated: {{vm.kpis.lastUpdated | date:'short'}}</small></p>
+</div>
+</div>

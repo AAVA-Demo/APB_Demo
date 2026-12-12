@@ -1,0 +1,76 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Spending Analytics</h2>
+<p class="text-muted">Visualize and analyze your spending patterns</p>
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading analytics...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="vm.analyticsData">
+<ul class="nav nav-tabs">
+<li ng-class="{active:vm.activeTab==='monthly'}">
+<a href="" ng-click="vm.setActiveTab('monthly')">Monthly Trends</a>
+</li>
+<li ng-class="{active:vm.activeTab==='cardwise'}">
+<a href="" ng-click="vm.setActiveTab('cardwise')">Card-wise Spend</a>
+</li>
+<li ng-class="{active:vm.activeTab==='category'}">
+<a href="" ng-click="vm.setActiveTab('category')">Category Breakdown</a>
+</li>
+</ul>
+<div class="tab-content" style="padding-top:20px">
+<div ng-show="vm.activeTab==='monthly'" class="row">
+<div class="col-md-12">
+<h3>Monthly Spend Trends</h3>
+<p class="text-muted">Track your spending patterns over the last 12 months</p>
+<div class="chart-container">
+<spending-chart chart-data="vm.analyticsData.monthlyTrends" chart-type="line" chart-title="Monthly Spending"></spending-chart>
+</div>
+</div>
+</div>
+<div ng-show="vm.activeTab==='cardwise'" class="row">
+<div class="col-md-12">
+<h3>Card-wise Spend Analysis</h3>
+<p class="text-muted">Compare spending across your credit cards</p>
+<div class="chart-container">
+<spending-chart chart-data="vm.analyticsData.cardWiseSpend" chart-type="bar" chart-title="Card-wise Spending"></spending-chart>
+</div>
+</div>
+</div>
+<div ng-show="vm.activeTab==='category'" class="row">
+<div class="col-md-12">
+<h3>Category-wise Spending Breakdown</h3>
+<p class="text-muted">Understand where your money goes across 9 spending categories</p>
+<div class="row">
+<div class="col-md-6">
+<div class="chart-container">
+<spending-chart chart-data="vm.analyticsData.categoryWiseSpend" chart-type="pie" chart-title="Category Distribution"></spending-chart>
+</div>
+</div>
+<div class="col-md-6">
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th class="text-right">Amount</th>
+<th class="text-right">Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.analyticsData.categoryWiseSpend | orderBy:'-totalSpend'">
+<td>{{cat.category}}</td>
+<td class="text-right">{{cat.totalSpend | currency:'₹'}}</td>
+<td class="text-right">{{cat.percentage}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

@@ -1,0 +1,45 @@
+<div class="row">
+<div class="col-md-12">
+<button class="btn btn-default" ng-click="vm.backToList()">
+<span class="glyphicon glyphicon-arrow-left"></span> Back to Cards
+</button>
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center" style="margin-top:20px">
+<p>Loading card details...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger" style="margin-top:20px">
+{{vm.error}}
+</div>
+<div ng-if="vm.selectedCard" class="row" style="margin-top:20px">
+<div class="col-md-8 col-md-offset-2">
+<div class="panel panel-primary">
+<div class="panel-heading">
+<h3 class="panel-title">{{vm.selectedCard.cardType}} - {{vm.selectedCard.issuer}}</h3>
+</div>
+<div class="panel-body">
+<div class="row">
+<div class="col-md-12">
+<div class="card-number" style="font-size:24px;text-align:center;margin:20px 0">
+{{vm.selectedCard.maskedCardNumber}}
+</div>
+</div>
+</div>
+<div class="row" style="margin-top:20px">
+<div class="col-sm-6">
+<p><strong>Card Holder:</strong> {{vm.selectedCard.cardHolderName}}</p>
+<p><strong>Expiry Date:</strong> {{vm.selectedCard.expiryDate}}</p>
+<p><strong>Card Type:</strong> {{vm.selectedCard.cardType}}</p>
+<p><strong>Status:</strong> <span class="label label-success">{{vm.selectedCard.status}}</span></p>
+</div>
+<div class="col-sm-6">
+<p><strong>Credit Limit:</strong> {{vm.selectedCard.creditLimit | currency:'₹'}}</p>
+<p><strong>Available Credit:</strong> <span class="text-success">{{vm.selectedCard.availableCredit | currency:'₹'}}</span></p>
+<p><strong>Outstanding Amount:</strong> <span class="text-danger">{{vm.selectedCard.outstandingAmount | currency:'₹'}}</span></p>
+<p><strong>Utilization:</strong> {{((vm.selectedCard.outstandingAmount/vm.selectedCard.creditLimit)*100).toFixed(1)}}%</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

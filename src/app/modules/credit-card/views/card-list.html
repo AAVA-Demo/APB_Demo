@@ -1,0 +1,43 @@
+<div class="row">
+<div class="col-md-12">
+<h2>My Credit Cards</h2>
+<p class="text-muted">Manage and view all your registered credit cards</p>
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading cards...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading && vm.cards.length>0" class="row">
+<div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.cards">
+<div class="card-item" ng-click="vm.selectCard(card)">
+<div class="row">
+<div class="col-xs-8">
+<h4 style="margin:0 0 5px">{{card.cardType}}</h4>
+<p class="text-muted" style="margin:0;font-size:12px">{{card.issuer}}</p>
+</div>
+<div class="col-xs-4 text-right">
+<span class="label label-success" ng-if="card.status==='Active'">{{card.status}}</span>
+</div>
+</div>
+<div class="card-number" style="margin:15px 0">{{card.maskedCardNumber}}</div>
+<div class="row" style="font-size:12px">
+<div class="col-xs-6">
+<strong>Limit:</strong> {{card.creditLimit | currency:'₹'}}
+</div>
+<div class="col-xs-6 text-right">
+<strong>Available:</strong> {{card.availableCredit | currency:'₹'}}
+</div>
+</div>
+<div style="margin-top:10px;font-size:12px">
+<strong>Outstanding:</strong> <span class="text-danger">{{card.outstandingAmount | currency:'₹'}}</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="!vm.loading && vm.cards.length===0" class="alert alert-info">
+No credit cards found. Please contact support to add cards.
+</div>
