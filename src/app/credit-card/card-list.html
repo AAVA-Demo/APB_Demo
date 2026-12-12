@@ -1,0 +1,36 @@
+<div class="card-list-container">
+  <h2>My Credit Cards</h2>
+  <div ng-show="vm.loading" class="text-center">
+    <div class="spinner"><i class="glyphicon glyphicon-refresh spinning"></i> Loading...</div>
+  </div>
+  <div ng-hide="vm.loading">
+    <div class="row">
+      <div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.cards track by card.cardId">
+        <card-display-card card="card" on-select="vm.selectCard(card)"></card-display-card>
+      </div>
+    </div>
+    <div class="row" ng-if="vm.selectedCard">
+      <div class="col-xs-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h4>Card Details: {{vm.selectedCard.cardType}} {{vm.selectedCard.cardNumber}}
+              <button class="btn btn-sm btn-default pull-right" ng-click="vm.clearSelection()">Close</button>
+            </h4>
+          </div>
+          <div class="panel-body">
+            <div class="row">
+              <div class="col-sm-6">
+                <p><strong>Credit Limit:</strong> ₹{{vm.selectedCard.creditLimit | number:0}}</p>
+                <p><strong>Available Balance:</strong> ₹{{vm.selectedCard.availableBalance | number:0}}</p>
+              </div>
+              <div class="col-sm-6">
+                <p><strong>Outstanding Amount:</strong> ₹{{vm.selectedCard.outstandingAmount | number:0}}</p>
+                <p><strong>Monthly Spend:</strong> ₹{{vm.selectedCard.monthlySpend | number:0}}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

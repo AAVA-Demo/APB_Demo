@@ -1,0 +1,51 @@
+<div class="analytics-container">
+  <h2>Spending Analytics</h2>
+  <div ng-show="vm.loading" class="text-center">
+    <div class="spinner"><i class="glyphicon glyphicon-refresh spinning"></i> Loading...</div>
+  </div>
+  <div ng-hide="vm.loading">
+    <div class="row">
+      <div class="col-xs-12 col-md-6">
+        <div class="panel panel-default">
+          <div class="panel-heading"><h4>Category-wise Spending</h4></div>
+          <div class="panel-body">
+            <spending-chart type="pie" data="vm.categorySpending"></spending-chart>
+          </div>
+        </div>
+      </div>
+      <div class="col-xs-12 col-md-6">
+        <div class="panel panel-default">
+          <div class="panel-heading"><h4>Monthly Spend Trend</h4></div>
+          <div class="panel-body">
+            <spending-chart type="line" data="vm.monthlyTrend"></spending-chart>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xs-12">
+        <div class="panel panel-default">
+          <div class="panel-heading"><h4>Category Breakdown</h4></div>
+          <div class="panel-body">
+            <table class="table table-striped">
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Total Spend</th>
+                  <th>Transactions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr ng-repeat="cat in vm.categorySpending">
+                  <td>{{cat.category}}</td>
+                  <td>₹{{cat.totalSpend | number:0}}</td>
+                  <td>{{cat.transactionCount}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
