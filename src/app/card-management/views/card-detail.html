@@ -1,0 +1,34 @@
+<div class="card-detail-container">
+<h2>Card Details</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading card details...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="vm.card" class="card-detail">
+<div class="card-header-detail" ng-style="{backgroundColor:vm.card.metadata.color}">
+<img ng-src="{{vm.card.metadata.icon}}" alt="{{vm.card.cardType}}" class="card-icon-large">
+<h3>{{vm.card.cardType}} - {{vm.card.issuer}}</h3>
+</div>
+<div class="card-info">
+<div class="row">
+<div class="col-sm-6"><strong>Card Number:</strong> {{vm.card.maskedCardNumber}}</div>
+<div class="col-sm-6"><strong>Card Holder:</strong> {{vm.card.cardHolderName}}</div>
+</div>
+<div class="row">
+<div class="col-sm-6"><strong>Expiry Date:</strong> {{vm.card.expiryDate}}</div>
+<div class="col-sm-6"><strong>Status:</strong> <span class="badge" ng-class="{active:vm.card.status==='Active',blocked:vm.card.status==='Blocked',expired:vm.card.status==='Expired'}">{{vm.card.status}}</span></div>
+</div>
+<hr>
+<div class="row">
+<div class="col-sm-4"><strong>Credit Limit:</strong><br>{{vm.card.creditLimit|currency}}</div>
+<div class="col-sm-4"><strong>Available Credit:</strong><br>{{vm.card.availableCredit|currency}}</div>
+<div class="col-sm-4"><strong>Outstanding Balance:</strong><br>{{vm.card.outstandingBalance|currency}}</div>
+</div>
+<div class="row">
+<div class="col-sm-6"><strong>Current Balance:</strong> {{vm.card.currentBalance|currency}}</div>
+<div class="col-sm-6"><strong>Last Transaction:</strong> {{vm.card.lastTransactionDate|date:'medium'}}</div>
+</div>
+</div>
+<div class="card-actions">
+<a href="#/cards" class="btn btn-default">Back to Cards</a>
+</div>
+</div>
+</div>

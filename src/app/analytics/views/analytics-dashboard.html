@@ -1,0 +1,67 @@
+<div class="analytics-container">
+<h2>Spending Analytics & Insights</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading analytics...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="vm.analytics">
+<div class="row">
+<div class="col-sm-12">
+<div class="form-group">
+<label>Filter by Card:</label>
+<select class="form-control" ng-model="vm.selectedCard" ng-change="vm.filterByCard(vm.selectedCard)">
+<option value="">All Cards</option>
+<option ng-repeat="card in vm.analytics.cardWiseSpend" value="{{card.cardId}}">{{card.cardName}}</option>
+</select>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-sm-6">
+<div class="panel panel-default">
+<div class="panel-heading"><h4>Category-wise Spending</h4></div>
+<div class="panel-body">
+<spending-chart data="vm.filteredAnalytics.categoryBreakdown" chart-type="pie" title="Spending by Category"></spending-chart>
+</div>
+</div>
+</div>
+<div class="col-sm-6">
+<div class="panel panel-default">
+<div class="panel-heading"><h4>Category Breakdown</h4></div>
+<div class="panel-body">
+<spending-chart data="vm.filteredAnalytics.categoryBreakdown" chart-type="bar" title="Category Spending"></spending-chart>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-sm-12">
+<div class="panel panel-default">
+<div class="panel-heading"><h4>Monthly Spend Trends</h4></div>
+<div class="panel-body">
+<spending-chart data="vm.analytics.monthlyTrends" chart-type="line" title="Monthly Spending"></spending-chart>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-sm-12">
+<h4>Card-wise Spend Analysis</h4>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Card Name</th>
+<th>Amount</th>
+<th>Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="card in vm.analytics.cardWiseSpend">
+<td>{{card.cardName}}</td>
+<td>{{card.amount|currency}}</td>
+<td>{{card.percentage|number:1}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>

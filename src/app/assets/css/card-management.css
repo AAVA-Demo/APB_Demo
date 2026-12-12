@@ -1,0 +1,23 @@
+.card-list-container{padding:20px;}
+.card-item{background:#fff;border:1px solid #ddd;border-radius:8px;margin-bottom:20px;cursor:pointer;transition:transform 0.3s,box-shadow 0.3s;overflow:hidden;}
+.card-item:hover{transform:translateY(-5px);box-shadow:0 6px 12px rgba(0,0,0,0.15);}
+.card-header{padding:15px;color:#fff;display:flex;justify-content:space-between;align-items:center;}
+.card-icon{width:40px;height:auto;}
+.card-type{font-weight:bold;font-size:16px;}
+.card-body{padding:15px;}
+.card-number{font-size:18px;font-weight:bold;color:#333;margin:10px 0;}
+.card-holder{color:#666;margin:5px 0;}
+.card-details{margin:15px 0;font-size:14px;}
+.card-details div{margin:5px 0;}
+.card-status{display:inline-block;padding:5px 10px;border-radius:4px;font-size:12px;font-weight:bold;}
+.card-status.active{background:#5cb85c;color:#fff;}
+.card-status.blocked{background:#d9534f;color:#fff;}
+.card-status.expired{background:#f0ad4e;color:#fff;}
+.card-summary{margin-top:20px;padding:15px;background:#f9f9f9;border-radius:5px;}
+.card-detail-container{padding:20px;}
+.card-detail{background:#fff;border:1px solid #ddd;border-radius:8px;padding:20px;}
+.card-header-detail{padding:20px;color:#fff;text-align:center;border-radius:8px 8px 0 0;}
+.card-icon-large{width:80px;height:auto;margin-bottom:10px;}
+.card-info{padding:20px;}
+.card-info .row{margin-bottom:15px;}
+.card-actions{margin-top:20px;text-align:center;}
