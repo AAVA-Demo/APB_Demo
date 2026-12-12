@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').constant('API_CONFIG',{baseUrl:'https://api.creditcard.demo',endpoints:{cards:'/api/cards',transactionsSummary:'/api/transactions/summary',categorySummary:'/api/transactions/category-summary',transactions:'/api/transactions'}}).constant('AUTH_CONFIG',{loginUrl:'/auth/login',tokenKey:'cc_auth_token'});})();
