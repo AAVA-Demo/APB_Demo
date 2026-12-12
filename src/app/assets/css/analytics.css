@@ -1,0 +1,6 @@
+.analytics-container { padding: 20px; }
+.panel-body canvas { max-width: 100%; height: auto; }
+.spinner { font-size: 1.5em; padding: 40px; }
+.spinning { animation: spin 1s linear infinite; }
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+@media (max-width: 768px) { .panel-body { padding: 10px; } }
