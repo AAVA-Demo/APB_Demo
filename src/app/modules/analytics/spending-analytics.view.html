@@ -1,0 +1,56 @@
+<div class="analytics-container">
+  <div class="page-header">
+    <h1>Spending Analytics <small>Category-wise Breakdown</small></h1>
+  </div>
+  <div class="alert alert-danger" ng-if="vm.error">
+    <strong>Error!</strong> {{vm.error}}
+  </div>
+  <div class="alert alert-info" ng-if="vm.loading && !vm.error">
+    <span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span> Loading analytics data...
+  </div>
+  <div class="row" ng-if="!vm.loading && !vm.error">
+    <div class="col-md-8">
+      <div class="panel panel-default">
+        <div class="panel-heading">
+          <h3 class="panel-title">Spending Distribution</h3>
+        </div>
+        <div class="panel-body">
+          <spending-chart chart-data="vm.chartData" on-select="vm.selectCategory(category)"></spending-chart>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="panel panel-default">
+        <div class="panel-heading">
+          <h3 class="panel-title">Category Summary</h3>
+        </div>
+        <div class="panel-body">
+          <div class="list-group">
+            <a href="javascript:void(0)" class="list-group-item" ng-repeat="cat in vm.categoryData" ng-click="vm.selectCategory(cat)" ng-class="{'active': vm.selectedCategory.category === cat.category}">
+              <h4 class="list-group-item-heading">{{cat.category}}</h4>
+              <p class="list-group-item-text">
+                <strong>${{cat.totalAmount | number:2}}</strong> ({{cat.percentage | number:1}}%)
+                <br><small>{{cat.transactionCount}} transactions</small>
+              </p>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="panel panel-info" ng-if="vm.selectedCategory">
+        <div class="panel-heading">
+          <h3 class="panel-title">Selected: {{vm.selectedCategory.category}}</h3>
+        </div>
+        <div class="panel-body">
+          <dl class="dl-horizontal">
+            <dt>Total Spent:</dt>
+            <dd>${{vm.selectedCategory.totalAmount | number:2}}</dd>
+            <dt>Percentage:</dt>
+            <dd>{{vm.selectedCategory.percentage | number:1}}%</dd>
+            <dt>Transactions:</dt>
+            <dd>{{vm.selectedCategory.transactionCount}}</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

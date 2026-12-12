@@ -1,0 +1,4 @@
+.analytics-container { padding: 20px; }
+.list-group-item.active { background-color: #337ab7; border-color: #337ab7; }
+.glyphicon-refresh-animate { animation: spin 1s linear infinite; }
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }

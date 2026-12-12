@@ -1,0 +1,6 @@
+.dashboard-container { padding: 20px; }
+.kpi-card { box-shadow: 0 2px 4px rgba(0,0,0,0.1); transition: transform 0.2s; }
+.kpi-card:hover { transform: translateY(-5px); box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+.kpi-value { font-size: 2.5em; font-weight: bold; margin: 10px 0; color: #333; }
+.glyphicon-refresh-animate { animation: spin 1s linear infinite; }
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }

@@ -1,0 +1,6 @@
+.card-management-container { padding: 20px; }
+.card-detail-container { padding: 20px; }
+.card-item { cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; }
+.card-item:hover { transform: translateY(-5px); box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+.glyphicon-refresh-animate { animation: spin 1s linear infinite; }
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }

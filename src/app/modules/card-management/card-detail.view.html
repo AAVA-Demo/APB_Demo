@@ -1,0 +1,80 @@
+<div class="card-detail-container">
+  <div class="page-header">
+    <button class="btn btn-default" ng-click="vm.backToList()">
+      <span class="glyphicon glyphicon-arrow-left"></span> Back to Cards
+    </button>
+    <h1>Card Details <small ng-if="vm.selectedCard">{{vm.selectedCard.cardType}}</small></h1>
+  </div>
+  <div class="alert alert-danger" ng-if="vm.error">
+    <strong>Error!</strong> {{vm.error}}
+  </div>
+  <div class="alert alert-info" ng-if="vm.loading && !vm.error">
+    <span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span> Loading card details...
+  </div>
+  <div ng-if="!vm.loading && !vm.error && vm.selectedCard">
+    <div class="row">
+      <div class="col-md-6">
+        <div class="panel panel-primary">
+          <div class="panel-heading">
+            <h3 class="panel-title">Card Information</h3>
+          </div>
+          <div class="panel-body">
+            <dl class="dl-horizontal">
+              <dt>Card Number:</dt>
+              <dd>{{vm.selectedCard.cardNumber}}</dd>
+              <dt>Holder Name:</dt>
+              <dd>{{vm.selectedCard.cardHolderName}}</dd>
+              <dt>Card Type:</dt>
+              <dd>{{vm.selectedCard.cardType}}</dd>
+              <dt>Bank:</dt>
+              <dd>{{vm.selectedCard.bankName}}</dd>
+              <dt>Expiry Date:</dt>
+              <dd>{{vm.selectedCard.expiryDate}}</dd>
+              <dt>Credit Limit:</dt>
+              <dd>${{vm.selectedCard.creditLimit | number:2}}</dd>
+              <dt>Current Balance:</dt>
+              <dd>${{vm.selectedCard.currentBalance | number:2}}</dd>
+              <dt>Available Credit:</dt>
+              <dd class="text-success">${{vm.selectedCard.availableCredit | number:2}}</dd>
+              <dt>Outstanding:</dt>
+              <dd class="text-danger">${{vm.selectedCard.outstandingAmount | number:2}}</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="panel panel-info">
+          <div class="panel-heading">
+            <h3 class="panel-title">Spending Summary</h3>
+          </div>
+          <div class="panel-body" ng-if="vm.spendAnalysis">
+            <dl class="dl-horizontal">
+              <dt>Current Month:</dt>
+              <dd>${{vm.spendAnalysis.currentMonthSpend | number:2}}</dd>
+              <dt>Transactions:</dt>
+              <dd>{{vm.spendAnalysis.transactionCount}}</dd>
+            </dl>
+            <h4>Top Categories</h4>
+            <ul class="list-group">
+              <li class="list-group-item" ng-repeat="cat in vm.spendAnalysis.topCategories">
+                <strong>{{cat.category}}:</strong> ${{cat.amount | number:2}}
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title">Monthly Spend Trends</h3>
+          </div>
+          <div class="panel-body">
+            <canvas id="trendChart" width="400" height="100"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
