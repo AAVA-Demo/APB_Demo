@@ -1,0 +1,44 @@
+<div ng-controller="AnalyticsController as vm">
+  <h2>Transaction Analytics</h2>
+  <div ng-if="vm.loading" class="alert alert-info">Loading analytics data...</div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row">
+      <div class="col-md-6">
+        <div class="chart-container">
+          <h3>Category-wise Spending</h3>
+          <spending-chart chart-data="vm.categoryData" chart-type="category"></spending-chart>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="chart-container">
+          <h3>Monthly Spend Trends</h3>
+          <spending-chart chart-data="vm.trendData" chart-type="trend"></spending-chart>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <h3>Category Breakdown</h3>
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Total Amount</th>
+              <th>Transaction Count</th>
+              <th>Percentage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="cat in vm.categoryData">
+              <td>{{cat.category}}</td>
+              <td>${{cat.totalAmount | number:2}}</td>
+              <td>{{cat.transactionCount}}</td>
+              <td>{{cat.percentage}}%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,10 @@
+<div ng-controller="DashboardController as vm">
+  <h2>Credit Card Dashboard</h2>
+  <div ng-if="vm.loading" class="alert alert-info">Loading dashboard data...</div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error" class="row">
+    <div class="col-md-3" ng-repeat="kpi in vm.kpis">
+      <kpi-card kpi="kpi"></kpi-card>
+    </div>
+  </div>
+</div>
