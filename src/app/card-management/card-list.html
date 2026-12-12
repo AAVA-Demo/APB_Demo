@@ -1,0 +1,53 @@
+<div class="card-management-container">
+  <div class="page-header">
+    <h1>My Credit Cards</h1>
+    <p class="text-muted">Manage and view all your credit cards</p>
+  </div>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading cards...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && vm.cards.length > 0">
+    <div class="row">
+      <div class="col-xs-12">
+        <p><strong>Total Cards: {{vm.totalCards}}</strong></p>
+        <button class="btn btn-primary" ng-click="vm.compareCards()">Compare Cards</button>
+      </div>
+    </div>
+    <div class="row" style="margin-top: 20px;">
+      <div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.cards track by card.cardId">
+        <card-item card="card" on-select="vm.selectCard(card)"></card-item>
+      </div>
+    </div>
+    <div ng-if="vm.showComparison" class="row" style="margin-top: 30px;">
+      <div class="col-xs-12">
+        <h3>Card Comparison</h3>
+        <table class="table table-bordered table-striped">
+          <thead>
+            <tr>
+              <th>Card Name</th>
+              <th>Card Number</th>
+              <th>Credit Limit</th>
+              <th>Available Credit</th>
+              <th>Outstanding</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="card in vm.cards track by card.cardId">
+              <td>{{card.cardName || card.cardType}}</td>
+              <td>{{card.cardNumber | cardMask}}</td>
+              <td>₹{{card.creditLimit | number:2}}</td>
+              <td>₹{{card.availableCredit | number:2}}</td>
+              <td>₹{{card.outstandingBalance | number:2}}</td>
+              <td><span class="label" ng-class="{'label-success': card.status === 'Active', 'label-danger': card.status !== 'Active'}">{{card.status}}</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div ng-if="!vm.loading && vm.cards.length === 0" class="alert alert-info">
+    <p>No credit cards found. Please add a card to get started.</p>
+  </div>
+</div>
