@@ -1,0 +1,47 @@
+<div ng-controller="CardManagementController as vm">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="loading-spinner">
+<i class="glyphicon glyphicon-refresh glyphicon-spin"></i> Loading cards...
+</div>
+<div ng-if="!vm.loading" class="row">
+<div class="col-md-4" ng-repeat="card in vm.cards track by card.cardId">
+<div class="card-item" ng-click="vm.selectCard(card)">
+<div class="card-number">{{card.maskedNumber}}</div>
+<p><strong>{{card.cardType}}</strong> - {{card.cardHolderName}}</p>
+<p>Credit Limit: ₹{{card.creditLimit|number:0}}</p>
+<p>Available: ₹{{card.availableCredit|number:0}}</p>
+<p>Outstanding: ₹{{card.outstandingAmount|number:0}}</p>
+<p>Utilization: {{card.utilizationRate}}%</p>
+<span class="label label-success">{{card.status}}</span>
+</div>
+</div>
+</div>
+<div ng-if="vm.selectedCard" class="row" style="margin-top:20px">
+<div class="col-md-12">
+<div class="card-details">
+<h4>Card Details: {{vm.selectedCard.maskedNumber}}</h4>
+<p><strong>Expiry:</strong> {{vm.selectedCard.expiryDate}}</p>
+<p><strong>Current Month Spend:</strong> ₹{{vm.selectedCard.currentMonthSpend|number:0}}</p>
+<div ng-if="vm.cardSpending">
+<h5>Monthly Spending Trend</h5>
+<table class="table table-bordered">
+<thead>
+<tr>
+<th>Month</th>
+<th>Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="m in vm.cardSpending.monthlySpend">
+<td>{{m.month}}</td>
+<td>₹{{m.amount|number:0}}</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Total Transactions:</strong> {{vm.cardSpending.totalTransactions}}</p>
+<p><strong>Average Transaction:</strong> ₹{{vm.cardSpending.averageTransactionAmount|number:0}}</p>
+</div>
+</div>
+</div>
+</div>
+</div>

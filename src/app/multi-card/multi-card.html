@@ -1,0 +1,58 @@
+<div ng-controller="MultiCardController as vm">
+<h2>Compare Multiple Cards</h2>
+<div ng-if="vm.loading" class="loading-spinner">
+<i class="glyphicon glyphicon-refresh glyphicon-spin"></i> Loading cards...
+</div>
+<div ng-if="!vm.loading" class="row">
+<div class="col-md-12">
+<p>Select cards to compare (minimum 2):</p>
+</div>
+<div class="col-md-3" ng-repeat="card in vm.cards track by card.cardId">
+<div class="card-item">
+<input type="checkbox" ng-click="vm.toggleCardSelection(card)"> 
+<strong>{{card.cardNumber}}</strong>
+<p>{{card.cardType}}</p>
+<p>Limit: ₹{{card.creditLimit|number:0}}</p>
+<p>Utilization: {{card.utilizationRate}}%</p>
+</div>
+</div>
+</div>
+<div ng-if="!vm.loading" class="row" style="margin-top:20px">
+<div class="col-md-12">
+<button class="btn btn-primary" ng-click="vm.compareCards()">Compare Selected Cards</button>
+</div>
+</div>
+<div ng-if="vm.comparison" class="row" style="margin-top:20px">
+<div class="col-md-12">
+<div class="chart-container">
+<h4>Comparison Results</h4>
+<table class="table table-bordered">
+<thead>
+<tr>
+<th>Card</th>
+<th>Credit Limit</th>
+<th>Outstanding</th>
+<th>Available</th>
+<th>Utilization</th>
+<th>Monthly Spend</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="card in vm.comparison.cards">
+<td>{{card.cardNumber}}</td>
+<td>₹{{card.creditLimit|number:0}}</td>
+<td>₹{{card.outstandingAmount|number:0}}</td>
+<td>₹{{card.availableCredit|number:0}}</td>
+<td>{{card.utilizationRate}}%</td>
+<td>₹{{card.monthlySpendTrend[0].spend|number:0}}</td>
+</tr>
+</tbody>
+</table>
+<div class="alert alert-info">
+<strong>Highest Spend:</strong> Card {{vm.comparison.comparisonMetrics.highestSpend.cardId}} (₹{{vm.comparison.comparisonMetrics.highestSpend.amount|number:0}})<br>
+<strong>Lowest Utilization:</strong> Card {{vm.comparison.comparisonMetrics.lowestUtilization.cardId}} ({{vm.comparison.comparisonMetrics.lowestUtilization.rate|number:2}}%)
+</div>
+</div>
+</div>
+</div>
+</div>

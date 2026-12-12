@@ -1,0 +1,46 @@
+<div ng-controller="CategoryAnalyticsController as vm">
+<h2>Category-Based Spending Analytics</h2>
+<div ng-if="vm.loading" class="loading-spinner">
+<i class="glyphicon glyphicon-refresh glyphicon-spin"></i> Loading analytics...
+</div>
+<div ng-if="!vm.loading" class="row">
+<div class="col-md-12">
+<div class="category-filter">
+<button class="btn btn-sm btn-default" ng-click="vm.filterByCategory(null)">All Categories</button>
+<button class="btn btn-sm btn-primary" ng-repeat="cat in vm.breakdown.categories" ng-click="vm.filterByCategory(cat.category)">{{cat.category}}</button>
+</div>
+</div>
+</div>
+<div ng-if="!vm.loading && vm.breakdown" class="row">
+<div class="col-md-8">
+<div class="chart-container">
+<h4>Category-Wise Spending (9 Categories)</h4>
+<category-chart data="vm.breakdown.categories"></category-chart>
+</div>
+</div>
+<div class="col-md-4">
+<div class="chart-container">
+<h4>Spending Details</h4>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Amount</th>
+<th>Transactions</th>
+<th>%</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.breakdown.categories">
+<td>{{cat.category}}</td>
+<td>₹{{cat.totalSpend|number:0}}</td>
+<td>{{cat.transactionCount}}</td>
+<td>{{cat.percentage}}%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Total Spend:</strong> ₹{{vm.breakdown.totalSpend|number:0}}</p>
+</div>
+</div>
+</div>
+</div>

@@ -1,0 +1,31 @@
+<div ng-controller="DashboardController as vm">
+<h2>Credit Card Dashboard</h2>
+<div ng-if="vm.loading" class="loading-spinner">
+<i class="glyphicon glyphicon-refresh glyphicon-spin"></i> Loading KPIs...
+</div>
+<div ng-if="vm.error" class="alert alert-danger error-alert">
+{{vm.error}}
+<button class="btn btn-sm btn-primary" ng-click="vm.loadKPIs()">Retry</button>
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+<div class="col-lg-3 col-md-4 col-sm-6 col-xs-12">
+<dashboard-kpi title="Monthly Spend" value="₹{{vm.kpis.totalMonthlySpend|number:0}}"></dashboard-kpi>
+</div>
+<div class="col-lg-3 col-md-4 col-sm-6 col-xs-12">
+<dashboard-kpi title="Total Credit Limit" value="₹{{vm.kpis.totalCreditLimit|number:0}}"></dashboard-kpi>
+</div>
+<div class="col-lg-3 col-md-4 col-sm-6 col-xs-12">
+<dashboard-kpi title="Available Credit" value="₹{{vm.kpis.totalAvailableCredit|number:0}}"></dashboard-kpi>
+</div>
+<div class="col-lg-3 col-md-4 col-sm-6 col-xs-12">
+<dashboard-kpi title="Outstanding Amount" value="₹{{vm.kpis.totalOutstanding|number:0}}"></dashboard-kpi>
+</div>
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row" style="margin-top:20px">
+<div class="col-md-12">
+<div class="alert alert-info">
+<strong>Total Cards:</strong> {{vm.kpis.cardCount}} | <strong>Last Updated:</strong> {{vm.kpis.lastUpdated|date:'short'}}
+</div>
+</div>
+</div>
+</div>
