@@ -1,0 +1,45 @@
+<div class="card-detail-view">
+  <h2>Card Details and Analysis</h2>
+  <div ng-if="vm.loading" class="text-center"><h4>Loading card details...</h4></div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row">
+      <div class="col-md-6">
+        <div class="panel panel-primary">
+          <div class="panel-heading"><h3 class="panel-title">Card Information</h3></div>
+          <div class="panel-body">
+            <table class="table table-condensed">
+              <tr><td><strong>Card Type:</strong></td><td>{{vm.card.cardType}}</td></tr>
+              <tr><td><strong>Issuer:</strong></td><td>{{vm.card.issuer}}</td></tr>
+              <tr><td><strong>Card Number:</strong></td><td>{{vm.card.cardNumber}}</td></tr>
+              <tr><td><strong>Card Holder:</strong></td><td>{{vm.card.cardHolderName}}</td></tr>
+              <tr><td><strong>Expiry Date:</strong></td><td>{{vm.card.expiryDate}}</td></tr>
+              <tr><td><strong>Status:</strong></td><td><span class="label" ng-class="{\"label-success\": vm.card.status === \"Active\", \"label-danger\": vm.card.status !== \"Active\"}">{{vm.card.status}}</span></td></tr>
+              <tr><td><strong>Credit Limit:</strong></td><td>${{vm.card.creditLimit | number:0}}</td></tr>
+              <tr><td><strong>Outstanding:</strong></td><td>${{vm.card.outstanding | number:0}}</td></tr>
+              <tr><td><strong>Available Credit:</strong></td><td>${{vm.card.availableCredit | number:0}}</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="panel panel-info">
+          <div class="panel-heading"><h3 class="panel-title">Spend Analysis</h3></div>
+          <div class="panel-body">
+            <p><strong>Utilization Rate:</strong> {{vm.analysis.utilizationRate}}%</p>
+            <p><strong>Average Monthly Spend:</strong> ${{vm.analysis.averageMonthlySpend | number:0}}</p>
+            <h5>Category Breakdown:</h5>
+            <ul>
+              <li ng-repeat="cat in vm.analysis.categoryBreakdown">{{cat.category}}: ${{cat.amount | number:0}}</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <a href="#!/cards" class="btn btn-default">Back to Card List</a>
+      </div>
+    </div>
+  </div>
+</div>

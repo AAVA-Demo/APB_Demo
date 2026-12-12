@@ -1,0 +1,54 @@
+<div class="analytics-view">
+  <h2>Spending Analytics and Transaction Insights</h2>
+  <div ng-if="vm.loading" class="text-center"><h4>Loading analytics...</h4></div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row" style="margin-bottom:20px;">
+      <div class="col-md-4">
+        <label>Filter by Category:</label>
+        <select class="form-control" ng-model="vm.filterCriteria.category" ng-change="vm.applyFilter()">
+          <option value="">All Categories</option>
+          <option value="Food & Dining">Food & Dining</option>
+          <option value="Fuel">Fuel</option>
+          <option value="Shopping">Shopping</option>
+          <option value="Travel">Travel</option>
+          <option value="Entertainment">Entertainment</option>
+          <option value="Utilities">Utilities</option>
+          <option value="Healthcare">Healthcare</option>
+          <option value="Education">Education</option>
+          <option value="Miscellaneous">Miscellaneous</option>
+        </select>
+      </div>
+      <div class="col-md-8">
+        <div class="alert alert-info">
+          <strong>Total Spend:</strong> ${{vm.analyticsSummary.totalSpend | number:0}} | 
+          <strong>Top Category:</strong> {{vm.analyticsSummary.topCategory}} | 
+          <strong>Trend:</strong> <span ng-class="{\"text-success\": vm.trendInsights.trend === \"down\", \"text-danger\": vm.trendInsights.trend === \"up\"}">{{vm.trendInsights.trend}} ({{vm.trendInsights.percentageChange}}%)</span>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-6">
+        <div class="panel panel-default">
+          <div class="panel-heading"><h3 class="panel-title">Category Distribution</h3></div>
+          <div class="panel-body">
+            <spending-chart data="vm.analyticsSummary.categorySpending" chart-type="pie"></spending-chart>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <category-breakdown categories="vm.analyticsSummary.categorySpending"></category-breakdown>
+      </div>
+    </div>
+    <div class="row" style="margin-top:20px;">
+      <div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading"><h3 class="panel-title">Monthly Spend Trends</h3></div>
+          <div class="panel-body">
+            <trend-chart data="vm.analyticsSummary.monthlyTrends"></trend-chart>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,37 @@
+<div class="dashboard-view">
+  <h2>Dashboard KPIs and Financial Overview</h2>
+  <div ng-if="vm.loading" class="text-center"><h4>Loading dashboard...</h4></div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row">
+      <div class="col-md-3" ng-repeat="kpi in vm.kpis">
+        <kpi-widget kpi="kpi"></kpi-widget>
+      </div>
+    </div>
+    <div class="row" style="margin-top:20px;">
+      <div class="col-md-6">
+        <credit-summary-card summary="vm.summary"></credit-summary-card>
+      </div>
+      <div class="col-md-6">
+        <div class="panel panel-default">
+          <div class="panel-heading"><h3 class="panel-title">Card Details</h3></div>
+          <div class="panel-body">
+            <table class="table table-striped">
+              <thead>
+                <tr><th>Card Type</th><th>Credit Limit</th><th>Outstanding</th><th>Available</th></tr>
+              </thead>
+              <tbody>
+                <tr ng-repeat="card in vm.summary.cards">
+                  <td>{{card.cardType}}</td>
+                  <td>${{card.creditLimit | number:0}}</td>
+                  <td>${{card.outstanding | number:0}}</td>
+                  <td>${{card.availableCredit | number:0}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
