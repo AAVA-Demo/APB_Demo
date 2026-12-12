@@ -1,0 +1,23 @@
+<div class="card-tile" ng-click="onSelect({card: card})">
+  <div class="card-header">
+    <span class="card-type">{{card.cardType}}</span>
+    <span class="card-status" ng-class="{'active': card.isActive, 'inactive': !card.isActive}">{{card.isActive ? 'Active' : 'Inactive'}}</span>
+  </div>
+  <div class="card-number">{{card.cardNumber}}</div>
+  <div class="card-holder">{{card.cardHolderName}}</div>
+  <div class="card-details">
+    <div class="detail-item">
+      <span class="label">Credit Limit:</span>
+      <span class="value">{{card.creditLimit | currency}}</span>
+    </div>
+    <div class="detail-item">
+      <span class="label">Balance:</span>
+      <span class="value">{{card.currentBalance | currency}}</span>
+    </div>
+    <div class="detail-item">
+      <span class="label">Available:</span>
+      <span class="value">{{card.availableCredit | currency}}</span>
+    </div>
+  </div>
+  <div class="card-expiry">Expires: {{card.expiryDate}}</div>
+</div>

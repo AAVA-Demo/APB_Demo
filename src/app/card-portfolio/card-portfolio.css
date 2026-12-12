@@ -1,0 +1,116 @@
+.card-portfolio-container {
+  padding: 20px;
+}
+.card-list {
+  margin-top: 20px;
+}
+.card-tile {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+.card-tile:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 12px rgba(0,0,0,0.2);
+}
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+.card-type {
+  font-weight: bold;
+  font-size: 16px;
+}
+.card-status {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+.card-status.active {
+  background-color: rgba(255,255,255,0.3);
+}
+.card-status.inactive {
+  background-color: rgba(255,0,0,0.3);
+}
+.card-number {
+  font-size: 18px;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+.card-holder {
+  font-size: 14px;
+  opacity: 0.9;
+  margin-bottom: 15px;
+}
+.card-details .detail-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+.card-details .label {
+  opacity: 0.8;
+}
+.card-details .value {
+  font-weight: bold;
+}
+.card-expiry {
+  margin-top: 15px;
+  font-size: 12px;
+  opacity: 0.8;
+}
+.no-cards {
+  text-align: center;
+  padding: 50px;
+  color: #999;
+}
+.card-details-view {
+  margin-top: 20px;
+}
+.card-detail-header {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  margin: 20px 0;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.card-detail-stats {
+  margin-bottom: 30px;
+}
+.stat-box {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  text-align: center;
+  margin-bottom: 15px;
+}
+.stat-box label {
+  display: block;
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+.stat-box h4 {
+  margin: 0;
+  color: #333;
+  font-size: 24px;
+  font-weight: bold;
+}
+.transactions-section {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.no-transactions {
+  text-align: center;
+  padding: 30px;
+  color: #999;
+}

@@ -1,0 +1,63 @@
+.analytics-container {
+  padding: 20px;
+}
+.filters-panel {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 30px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.filters-panel h4 {
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+.filters-panel label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+.filters-panel button {
+  margin-right: 10px;
+}
+.analytics-content {
+  margin-top: 20px;
+}
+.insights-summary {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 30px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  text-align: center;
+}
+.insights-summary h3 {
+  margin: 0 0 10px 0;
+  color: #333;
+}
+.insights-summary p {
+  margin: 0;
+  color: #666;
+}
+.chart-container {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 30px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.chart-container h4 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #333;
+}
+.category-breakdown {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.category-breakdown h4 {
+  margin-top: 0;
+  margin-bottom: 20px;
+}

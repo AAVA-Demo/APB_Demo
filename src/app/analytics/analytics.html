@@ -1,0 +1,85 @@
+<div class="analytics-container">
+  <h2>Analytics & Spending Insights</h2>
+  <div class="filters-panel">
+    <h4>Filters</h4>
+    <div class="row">
+      <div class="col-xs-12 col-sm-3">
+        <label>From Date</label>
+        <input type="date" class="form-control" ng-model="vm.filters.from">
+      </div>
+      <div class="col-xs-12 col-sm-3">
+        <label>To Date</label>
+        <input type="date" class="form-control" ng-model="vm.filters.to">
+      </div>
+      <div class="col-xs-12 col-sm-3">
+        <label>Card</label>
+        <select class="form-control" ng-model="vm.filters.cardId">
+          <option value="">All Cards</option>
+          <option ng-repeat="card in vm.cards" value="{{card.cardId}}">{{card.cardNumber}}</option>
+        </select>
+      </div>
+      <div class="col-xs-12 col-sm-3">
+        <label>&nbsp;</label>
+        <div>
+          <button class="btn btn-primary" ng-click="vm.applyFilters()">Apply</button>
+          <button class="btn btn-default" ng-click="vm.resetFilters()">Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div ng-if="vm.loading" class="loading">
+    <i class="glyphicon glyphicon-refresh spinning"></i> Loading analytics...
+  </div>
+  <div ng-if="vm.error" class="error-message">
+    {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && vm.insights" class="analytics-content">
+    <div class="insights-summary">
+      <h3>Total Spend: {{vm.insights.totalSpend | currency}}</h3>
+      <p>Period: {{vm.insights.period}}</p>
+    </div>
+    <div class="row">
+      <div class="col-xs-12 col-md-6">
+        <div class="chart-container">
+          <h4>Category-wise Spending</h4>
+          <chart-display chart-data="vm.categoryChartData" chart-type="pie"></chart-display>
+        </div>
+      </div>
+      <div class="col-xs-12 col-md-6">
+        <div class="chart-container">
+          <h4>Monthly Spend Trend</h4>
+          <chart-display chart-data="vm.monthlyChartData" chart-type="line"></chart-display>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xs-12">
+        <div class="chart-container">
+          <h4>Card-wise Spend Analysis</h4>
+          <chart-display chart-data="vm.cardChartData" chart-type="bar"></chart-display>
+        </div>
+      </div>
+    </div>
+    <div class="category-breakdown">
+      <h4>Category Breakdown</h4>
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Percentage</th>
+            <th>Transactions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="cat in vm.insights.categoryBreakdown">
+            <td>{{cat.category}}</td>
+            <td>{{cat.amount | currency}}</td>
+            <td>{{cat.percentage}}%</td>
+            <td>{{cat.transactionCount}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
