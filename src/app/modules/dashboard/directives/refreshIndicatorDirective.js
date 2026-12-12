@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('dashboardModule').directive('refreshIndicator',function(){return{restrict:'E',scope:{lastUpdated:'='},template:'<div class="refresh-indicator" ng-if="lastUpdated"><i class="glyphicon glyphicon-time"></i> Updated: {{lastUpdated|date:"short"}}</div>'};});})();
