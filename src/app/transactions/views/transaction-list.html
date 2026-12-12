@@ -1,0 +1,58 @@
+<div class="transaction-list-container">
+  <div class="row">
+    <div class="col-md-12">
+      <h2>Transaction History</h2>
+      <hr>
+    </div>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger alert-custom">{{vm.error}}</div>
+  <div ng-if="vm.loading" class="text-center">
+    <h4>Loading transactions...</h4>
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <transaction-filter criteria="vm.filterCriteria" on-apply="vm.applyFilter()" on-clear="vm.clearFilter()" categories="vm.categories"></transaction-filter>
+    <div class="row" style="margin-top: 20px;">
+      <div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <strong>Transactions ({{vm.filteredTransactions.length}} results)</strong>
+          </div>
+          <div class="panel-body" style="padding: 0;">
+            <table class="table table-striped table-hover" style="margin-bottom: 0;">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Merchant</th>
+                  <th>Category</th>
+                  <th>Card</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr ng-repeat="txn in vm.getPaginatedTransactions()" class="transaction-row" ng-click="vm.viewDetail(txn)">
+                  <td>{{txn.date | date:'MMM dd, yyyy'}}</td>
+                  <td>{{txn.merchant}}</td>
+                  <td>{{txn.category}}</td>
+                  <td>{{txn.cardName}}</td>
+                  <td>{{txn.currency}} {{txn.amount | number:2}}</td>
+                  <td><span class="label label-success">{{txn.status}}</span></td>
+                </tr>
+                <tr ng-if="vm.filteredTransactions.length === 0">
+                  <td colspan="6" class="text-center">No transactions found</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="panel-footer" ng-if="vm.getTotalPages() > 1">
+            <div class="text-center">
+              <button class="btn btn-sm btn-default" ng-click="vm.prevPage()" ng-disabled="vm.currentPage === 1">Previous</button>
+              <span style="margin: 0 15px;">Page {{vm.currentPage}} of {{vm.getTotalPages()}}</span>
+              <button class="btn btn-sm btn-default" ng-click="vm.nextPage()" ng-disabled="vm.currentPage === vm.getTotalPages()">Next</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
