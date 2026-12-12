@@ -1,1 +1,11 @@
-(function(){'use strict';angular.module('dashboardModule').controller('DashboardController',['$scope','$interval','CreditCardService','TransactionService','KPIAggregationService',function($scope,$interval,CreditCardService,TransactionService,KPIAggregationService){var vm=this;vm.kpi={monthlySpend:0,totalCreditLimit:0,availableCredit:0,outstandingAmount:0};vm.loading=true;vm.error=null;function loadKPIs(){var userId=$scope.$root.currentUser.userId;CreditCardService.getAllCards(userId).then(function(cards){return TransactionService.getMonthlySpend(userId).then(function(spendData){vm.kpi=KPIAggregationService.aggregateKPIs(cards,spendData);vm.loading=false;});}).catch(function(error){vm.error='Failed to load dashboard data';vm.loading=false;});}loadKPIs();var refreshInterval=$interval(function(){loadKPIs();},60000);$scope.$on('$destroy',function(){if(refreshInterval){$interval.cancel(refreshInterval);}});}]);})();
+(function(){
+'use strict';
+angular.module('creditCardApp').controller('DashboardController',['KPIAggregationService','$scope','$interval',function(KPIAggregationService,$scope,$interval){
+var vm=this;vm.kpis=null;vm.loading=true;vm.error=null;
+function loadKPIs(){vm.loading=true;KPIAggregationService.getKPIs().then(function(kpis){vm.kpis=kpis;vm.loading=false;vm.error=null;}).catch(function(err){vm.error='Failed to load dashboard KPIs';vm.loading=false;});}
+loadKPIs();
+var refreshInterval=$interval(function(){KPIAggregationService.refreshKPIs().then(function(kpis){vm.kpis=kpis;});},60000);
+$scope.$on('$destroy',function(){if(refreshInterval){$interval.cancel(refreshInterval);}});
+vm.retry=function(){loadKPIs();};
+}]);
+})();

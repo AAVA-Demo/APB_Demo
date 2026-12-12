@@ -1,1 +1,9 @@
-(function(){'use strict';angular.module('analyticsModule').controller('AnalyticsController',['$scope','TransactionService','AnalyticsService',function($scope,TransactionService,AnalyticsService){var vm=this;vm.categoryData=[];vm.monthlyTrends=[];vm.loading=true;vm.error=null;vm.chartReady=false;function loadAnalytics(){var userId=$scope.$root.currentUser.userId;TransactionService.getTransactionHistory(userId).then(function(transactions){vm.categoryData=AnalyticsService.aggregateByCategory(transactions);vm.monthlyTrends=AnalyticsService.calculateMonthlyTrends(transactions);vm.loading=false;vm.chartReady=true;}).catch(function(error){vm.error='Failed to load analytics data';vm.loading=false;});}loadAnalytics();}]);})();
+(function(){
+'use strict';
+angular.module('creditCardApp').controller('AnalyticsController',['AnalyticsEngineService','VisualizationService',function(AnalyticsEngineService,VisualizationService){
+var vm=this;vm.loading=true;vm.error=null;vm.chartData=null;vm.analyticsData=null;
+var endDate=new Date();var startDate=new Date();startDate.setMonth(startDate.getMonth()-12);
+var dateRange={startDate:startDate,endDate:endDate};
+AnalyticsEngineService.getSpendingAnalytics(dateRange).then(function(data){vm.analyticsData=data;vm.chartData=VisualizationService.prepareChartData(data);vm.loading=false;}).catch(function(err){vm.error='Failed to load analytics';vm.loading=false;});
+}]);
+})();
