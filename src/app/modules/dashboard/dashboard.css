@@ -1,0 +1,13 @@
+.dashboard-container{padding:20px;}
+.kpi-row{margin-bottom:30px;}
+.kpi-tile{background:#fff;border:1px solid #ddd;border-radius:8px;padding:20px;box-shadow:0 2px 4px rgba(0,0,0,0.1);display:flex;align-items:center;min-height:120px;}
+.kpi-icon{font-size:40px;color:#337ab7;margin-right:20px;}
+.kpi-content{flex:1;}
+.kpi-label{font-size:14px;color:#666;margin-bottom:5px;}
+.kpi-value{font-size:24px;font-weight:bold;color:#333;}
+.card-portfolio-section{margin-top:30px;}
+.portfolio-card{background:#f9f9f9;border:1px solid #ddd;border-radius:8px;padding:15px;margin-bottom:15px;box-shadow:0 2px 4px rgba(0,0,0,0.1);}
+.portfolio-card h4{margin-top:0;color:#337ab7;}
+.card-metrics{margin-top:10px;}
+.card-metrics div{margin-bottom:5px;}
+.card-metrics label{font-weight:bold;margin-right:5px;}

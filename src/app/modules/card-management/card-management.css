@@ -1,0 +1,12 @@
+.card-management-container{padding:20px;}
+.card-tile{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;border-radius:12px;padding:20px;margin-bottom:20px;cursor:pointer;box-shadow:0 4px 6px rgba(0,0,0,0.1);transition:transform 0.2s;}
+.card-tile:hover{transform:translateY(-5px);box-shadow:0 6px 12px rgba(0,0,0,0.15);}
+.card-header{display:flex;justify-content:space-between;margin-bottom:15px;}
+.card-type{font-size:18px;font-weight:bold;}
+.card-number{font-size:16px;}
+.card-body{}
+.card-detail{display:flex;justify-content:space-between;margin-bottom:8px;}
+.card-detail label{font-weight:600;}
+.modal{background:rgba(0,0,0,0.5);}
+.detail-row{padding:10px 0;border-bottom:1px solid #eee;}
+.detail-row:last-child{border-bottom:none;}

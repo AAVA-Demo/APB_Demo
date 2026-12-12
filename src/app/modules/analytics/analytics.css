@@ -1,0 +1,4 @@
+.analytics-container{padding:20px;}
+.chart-container{background:#fff;border:1px solid #ddd;border-radius:8px;padding:20px;margin-bottom:20px;box-shadow:0 2px 4px rgba(0,0,0,0.1);}
+.chart-container h3{margin-top:0;color:#337ab7;font-size:18px;margin-bottom:15px;}
+canvas{max-height:400px;}
