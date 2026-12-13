@@ -1,0 +1,30 @@
+<div>
+<h2>Card Details</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading card details...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="vm.selectedCard && !vm.loading" class="panel panel-primary">
+<div class="panel-heading"><h3 class="panel-title">{{vm.selectedCard.cardType}} {{vm.selectedCard.cardNumber}}</h3></div>
+<div class="panel-body">
+<div class="row">
+<div class="col-md-6">
+<h4>Card Information</h4>
+<p><strong>Card Holder:</strong> {{vm.selectedCard.cardHolderName}}</p>
+<p><strong>Card Type:</strong> {{vm.selectedCard.cardType}}</p>
+<p><strong>Expiry Date:</strong> {{vm.selectedCard.expiryDate}}</p>
+<p><strong>Status:</strong> <span class="label label-success">{{vm.selectedCard.status}}</span></p>
+</div>
+<div class="col-md-6">
+<h4>Financial Metrics</h4>
+<p><strong>Total Limit:</strong> ${{vm.selectedCard.totalLimit|number:0}}</p>
+<p><strong>Available Credit:</strong> ${{vm.selectedCard.availableCredit|number:0}}</p>
+<p><strong>Outstanding Amount:</strong> ${{vm.selectedCard.outstandingAmount|number:2}}</p>
+<p><strong>Monthly Spend:</strong> ${{vm.selectedCard.monthlySpend|number:2}}</p>
+<p><strong>Utilization Rate:</strong> {{vm.selectedCard.utilizationRate}}%</p>
+</div>
+</div>
+</div>
+</div>
+<div class="text-center" style="margin-top:20px">
+<a href="#!/cards" class="btn btn-primary">Back to All Cards</a>
+</div>
+</div>

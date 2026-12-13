@@ -1,0 +1,93 @@
+<div>
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading cards...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="filter-bar">
+<div class="row">
+<div class="col-md-3">
+<label>Card Type</label>
+<select class="form-control" ng-model="vm.filterCriteria.cardType" ng-change="vm.applyFilter()">
+<option value="">All Types</option>
+<option value="Visa">Visa</option>
+<option value="MasterCard">MasterCard</option>
+<option value="Amex">Amex</option>
+</select>
+</div>
+<div class="col-md-3">
+<label>Status</label>
+<select class="form-control" ng-model="vm.filterCriteria.status" ng-change="vm.applyFilter()">
+<option value="">All Status</option>
+<option value="Active">Active</option>
+<option value="Blocked">Blocked</option>
+<option value="Expired">Expired</option>
+</select>
+</div>
+<div class="col-md-3">
+<label>Sort By</label>
+<select class="form-control" ng-model="vm.filterCriteria.sortBy" ng-change="vm.applyFilter()">
+<option value="">None</option>
+<option value="monthlySpend">Monthly Spend</option>
+<option value="utilizationRate">Utilization Rate</option>
+</select>
+</div>
+<div class="col-md-3">
+<label>Order</label>
+<select class="form-control" ng-model="vm.filterCriteria.sortOrder" ng-change="vm.applyFilter()">
+<option value="desc">Descending</option>
+<option value="asc">Ascending</option>
+</select>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-4" ng-repeat="card in vm.filteredCards">
+<div class="card-item" ng-class="{selected:vm.selectedCard===card}" ng-click="vm.selectCard(card)">
+<div class="card-number">{{card.cardType}} {{card.cardNumber}}</div>
+<div><strong>{{card.cardHolderName}}</strong></div>
+<div>Expires: {{card.expiryDate}}</div>
+<div>Status: <span class="label label-success" ng-if="card.status==='Active'">{{card.status}}</span></div>
+<div class="card-metrics">
+<div class="metric">
+<div class="metric-label">Monthly Spend</div>
+<div class="metric-value">${{card.monthlySpend|number:0}}</div>
+</div>
+<div class="metric">
+<div class="metric-label">Available</div>
+<div class="metric-value">${{card.availableCredit|number:0}}</div>
+</div>
+<div class="metric">
+<div class="metric-label">Utilization</div>
+<div class="metric-value">{{card.utilizationRate}}%</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="vm.selectedCard" class="row" style="margin-top:20px">
+<div class="col-md-12">
+<div class="panel panel-primary">
+<div class="panel-heading"><h3 class="panel-title">Card Details: {{vm.selectedCard.cardNumber}}</h3></div>
+<div class="panel-body">
+<div class="row">
+<div class="col-md-6">
+<p><strong>Card Holder:</strong> {{vm.selectedCard.cardHolderName}}</p>
+<p><strong>Card Type:</strong> {{vm.selectedCard.cardType}}</p>
+<p><strong>Expiry Date:</strong> {{vm.selectedCard.expiryDate}}</p>
+<p><strong>Status:</strong> {{vm.selectedCard.status}}</p>
+</div>
+<div class="col-md-6">
+<p><strong>Total Limit:</strong> ${{vm.selectedCard.totalLimit|number:0}}</p>
+<p><strong>Available Credit:</strong> ${{vm.selectedCard.availableCredit|number:0}}</p>
+<p><strong>Outstanding Amount:</strong> ${{vm.selectedCard.outstandingAmount|number:2}}</p>
+<p><strong>Monthly Spend:</strong> ${{vm.selectedCard.monthlySpend|number:2}}</p>
+<p><strong>Utilization Rate:</strong> {{vm.selectedCard.utilizationRate}}%</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
