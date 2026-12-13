@@ -1,1 +1,1 @@
-(function(){'use strict';angular.module('transactionInsights',['ngRoute','chart.js','ui.bootstrap']);})();
+(function(){'use strict';angular.module('transactionInsights',['ngRoute','ui.bootstrap']);})();

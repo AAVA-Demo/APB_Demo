@@ -5,19 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Credit Card Dashboard</title>
 <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
-<link rel="stylesheet" href="src/app/assets/css/app.css">
+<link rel="stylesheet" href="src/app/assets/css/dashboard.css">
+<link rel="stylesheet" href="src/app/assets/css/cards.css">
 </head>
 <body>
 <nav class="navbar navbar-default">
 <div class="container-fluid">
 <div class="navbar-header">
-<a class="navbar-brand" href="#/">Credit Card Dashboard</a>
+<a class="navbar-brand" href="#!/">Credit Card Dashboard</a>
 </div>
 <ul class="nav navbar-nav">
-<li><a href="#/dashboard">Dashboard</a></li>
-<li><a href="#/cards">My Cards</a></li>
-<li><a href="#/analytics">Analytics</a></li>
-<li><a href="#/insights">Insights</a></li>
+<li><a href="#!/dashboard">Dashboard</a></li>
+<li><a href="#!/cards">Card Management</a></li>
+<li><a href="#!/analytics">Analytics</a></li>
+<li><a href="#!/insights">Insights</a></li>
 </ul>
 </div>
 </nav>
@@ -28,6 +29,7 @@
 <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular-route.min.js"></script>
 <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular-animate.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/angular-ui-bootstrap/2.5.0/ui-bootstrap-tpls.min.js"></script>
 <script src="src/app/app.module.js"></script>
 <script src="src/app/app.config.js"></script>
 <script src="src/app/services/authService.js"></script>

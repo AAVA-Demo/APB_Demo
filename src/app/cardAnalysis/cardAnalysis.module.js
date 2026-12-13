@@ -1,1 +1,1 @@
-(function(){'use strict';angular.module('cardAnalysis',['ngRoute','ui.bootstrap','chart.js']);})();
+(function(){'use strict';angular.module('cardAnalysis',['ngRoute','ui.bootstrap']);})();

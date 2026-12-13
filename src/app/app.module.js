@@ -1,1 +1,1 @@
-(function(){'use strict';angular.module('creditCardApp',['ngRoute','ngAnimate','creditCardDashboard','cardManagement','spendingAnalytics','transactionInsights','cardAnalysis']);})();
+(function(){'use strict';angular.module('creditCardApp',['ngRoute','ngAnimate','ui.bootstrap','creditCardDashboard','cardManagement','spendingAnalytics','transactionInsights','cardAnalysis']);})();
