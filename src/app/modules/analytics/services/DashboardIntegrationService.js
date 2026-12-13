@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('spendingAnalytics').service('DashboardIntegrationService',function(){var analyticsData=null;this.setAnalyticsData=function(data){analyticsData=data;};this.getAnalyticsData=function(){return analyticsData;};});})();

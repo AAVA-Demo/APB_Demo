@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('cardManagement').service('CardSelectionService',function(){var selectedCardId=null;this.setSelectedCard=function(cardId){selectedCardId=cardId;};this.getSelectedCard=function(){return selectedCardId;};this.clearSelection=function(){selectedCardId=null;};});})();
