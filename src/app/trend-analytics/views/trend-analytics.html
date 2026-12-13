@@ -1,0 +1,51 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Monthly Spend Trends & Card-wise Analysis</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading trend data...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="card-panel">
+<h3>Filters</h3>
+<div class="filter-panel">
+<div class="row">
+<div class="col-md-4">
+<label>Start Month</label>
+<input type="month" class="form-control" ng-model="vm.filters.startMonth" ng-change="vm.updateFilters()">
+</div>
+<div class="col-md-4">
+<label>End Month</label>
+<input type="month" class="form-control" ng-model="vm.filters.endMonth" ng-change="vm.updateFilters()">
+</div>
+<div class="col-md-4">
+<label>Select Cards</label>
+<div>
+<button class="btn btn-sm" ng-repeat="card in vm.cards" ng-class="vm.isCardSelected(card.cardId)?'btn-primary':'btn-default'" ng-click="vm.toggleCard(card.cardId)" style="margin:2px">
+{{card.cardName}}
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="card-panel">
+<h3>Monthly Spend Trend Visualization</h3>
+<div class="chart-container">
+<trend-chart chart-data="vm.chartData"></trend-chart>
+</div>
+</div>
+<div class="card-panel">
+<h3>Card-wise Spend Breakdown</h3>
+<div class="row">
+<div class="col-md-4" ng-repeat="card in vm.trendData">
+<div style="border:1px solid #ddd;border-radius:5px;padding:15px;margin-bottom:15px">
+<h4>{{card.cardName}}</h4>
+<p><strong>Card Type:</strong> {{card.cardType}}</p>
+<p><strong>Total Spend:</strong> ₹{{card.totalSpend|number:0}}</p>
+<p><strong>Transactions:</strong> {{card.monthlyTrends.length}} months</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

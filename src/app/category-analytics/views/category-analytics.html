@@ -1,0 +1,69 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Category-wise Spending Analytics</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading category data...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="card-panel">
+<h3>Filters</h3>
+<div class="filter-panel">
+<div class="row">
+<div class="col-md-3">
+<label>Start Date</label>
+<input type="date" class="form-control" ng-model="vm.filters.startDate" ng-change="vm.updateFilters()">
+</div>
+<div class="col-md-3">
+<label>End Date</label>
+<input type="date" class="form-control" ng-model="vm.filters.endDate" ng-change="vm.updateFilters()">
+</div>
+<div class="col-md-3">
+<label>Sort By</label>
+<select class="form-control" ng-model="vm.filters.sortBy" ng-change="vm.updateFilters()">
+<option value="amount">Amount</option>
+<option value="category">Category</option>
+</select>
+</div>
+<div class="col-md-3">
+<label>Categories</label>
+<div>
+<button class="btn btn-xs" ng-repeat="cat in vm.allCategories" ng-class="vm.isCategorySelected(cat)?'btn-primary':'btn-default'" ng-click="vm.toggleCategory(cat)" style="margin:2px;font-size:10px">
+{{cat}}
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="card-panel">
+<h3>Category-wise Spending Visualization</h3>
+<div class="chart-container">
+<category-chart chart-data="vm.chartData" on-drill-down="vm.drillDown(category)"></category-chart>
+</div>
+</div>
+<div class="card-panel">
+<h3>Spending Distribution</h3>
+<div class="row">
+<div class="col-md-4" ng-repeat="cat in vm.categoryData">
+<div class="category-item" ng-class="{selected:vm.selectedCategory===cat.category}" ng-click="vm.drillDown(cat.category)">
+<h4>{{cat.category}}</h4>
+<p><strong>Total:</strong> ₹{{cat.totalAmount|number:0}}</p>
+<p><strong>Transactions:</strong> {{cat.transactionCount}}</p>
+<p><strong>Percentage:</strong> {{cat.percentage}}%</p>
+</div>
+</div>
+</div>
+</div>
+<div class="card-panel" ng-if="vm.drillDownData">
+<h3>Drill-down: {{vm.drillDownData.category}}
+<button class="btn btn-sm btn-default pull-right" ng-click="vm.closeDrillDown()">Close</button>
+</h3>
+<div style="clear:both;padding-top:20px">
+<p><strong>Total Amount:</strong> ₹{{vm.drillDownData.totalAmount|number:0}}</p>
+<p><strong>Transaction Count:</strong> {{vm.drillDownData.transactionCount}}</p>
+<p><strong>Percentage of Total Spend:</strong> {{vm.drillDownData.percentage}}%</p>
+<p><em>Detailed transaction breakdown for {{vm.drillDownData.category}} category.</em></p>
+</div>
+</div>
+</div>
+</div>
+</div>
