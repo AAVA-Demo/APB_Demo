@@ -1,0 +1,49 @@
+<div>
+<h2>Credit Card Dashboard</h2>
+<div ng-if="vm.loading" class="loading-spinner">
+<i class="glyphicon glyphicon-refresh glyphicon-spin"></i> Loading dashboard...
+</div>
+<div ng-if="vm.error" class="alert alert-danger error-alert" role="alert">
+{{vm.error}}
+<button class="btn btn-sm btn-default" ng-click="vm.refresh()">Retry</button>
+</div>
+<div ng-if="!vm.loading && !vm.error && vm.kpis" class="row">
+<div class="col-md-3 col-sm-6 col-xs-12" responsive-layout>
+<div class="kpi-panel panel panel-primary">
+<div class="panel-body">
+<div class="kpi-value">{{vm.kpis.monthlySpend | currency}}</div>
+<div class="kpi-label">Monthly Spend</div>
+</div>
+</div>
+</div>
+<div class="col-md-3 col-sm-6 col-xs-12" responsive-layout>
+<div class="kpi-panel panel panel-success">
+<div class="panel-body">
+<div class="kpi-value">{{vm.kpis.totalCreditLimit | currency}}</div>
+<div class="kpi-label">Total Credit Limit</div>
+</div>
+</div>
+</div>
+<div class="col-md-3 col-sm-6 col-xs-12" responsive-layout>
+<div class="kpi-panel panel panel-info">
+<div class="panel-body">
+<div class="kpi-value">{{vm.kpis.availableCredit | currency}}</div>
+<div class="kpi-label">Available Credit</div>
+</div>
+</div>
+</div>
+<div class="col-md-3 col-sm-6 col-xs-12" responsive-layout>
+<div class="kpi-panel panel panel-warning">
+<div class="panel-body">
+<div class="kpi-value">{{vm.kpis.outstandingAmount | currency}}</div>
+<div class="kpi-label">Outstanding Amount</div>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="!vm.loading && !vm.error && vm.kpis" class="row">
+<div class="col-xs-12">
+<p class="text-muted text-right"><small>Last updated: {{vm.kpis.lastUpdated | date:'short'}}</small></p>
+</div>
+</div>
+</div>
