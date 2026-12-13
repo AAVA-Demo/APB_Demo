@@ -1,0 +1,50 @@
+<div ng-controller="TransactionListController as vm">
+<h1>Transaction Management</h1>
+<div ng-if="vm.loading" class="alert alert-info">Loading transactions...</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="panel panel-default">
+<div class="panel-heading"><h4>Search & Filter Transactions</h4></div>
+<div class="panel-body">
+<form class="form-inline">
+<div class="form-group">
+<label>Merchant:</label>
+<input type="text" class="form-control" ng-model="vm.filters.merchantName" placeholder="Merchant name">
+</div>
+<div class="form-group">
+<label>Category:</label>
+<select class="form-control" ng-model="vm.filters.category">
+<option value="">All</option>
+<option ng-repeat="cat in vm.categories" value="{{cat}}">{{cat}}</option>
+</select>
+</div>
+<div class="form-group">
+<label>Start Date:</label>
+<input type="date" class="form-control" ng-model="vm.filters.startDate">
+</div>
+<div class="form-group">
+<label>End Date:</label>
+<input type="date" class="form-control" ng-model="vm.filters.endDate">
+</div>
+<div class="form-group">
+<label>Min Amount:</label>
+<input type="number" class="form-control" ng-model="vm.filters.minAmount" placeholder="Min">
+</div>
+<div class="form-group">
+<label>Max Amount:</label>
+<input type="number" class="form-control" ng-model="vm.filters.maxAmount" placeholder="Max">
+</div>
+<button type="button" class="btn btn-primary" ng-click="vm.applySearch()">Search</button>
+<button type="button" class="btn btn-default" ng-click="vm.clearFilters()">Clear</button>
+</form>
+</div>
+</div>
+<h3>Transaction List (Page {{vm.pagination.currentPage}})</h3>
+<transaction-list transactions="vm.transactions"></transaction-list>
+<div class="text-center">
+<button class="btn btn-default" ng-click="vm.prevPage()" ng-disabled="vm.pagination.currentPage===1">Previous</button>
+<span style="margin:0 10px;">Page {{vm.pagination.currentPage}}</span>
+<button class="btn btn-default" ng-click="vm.nextPage()" ng-disabled="vm.pagination.currentPage*vm.pagination.pageSize>=vm.pagination.totalRecords">Next</button>
+</div>
+</div>
+</div>
