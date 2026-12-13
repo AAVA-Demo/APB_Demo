@@ -1,0 +1,18 @@
+<div class="row">
+<div class="col-xs-12">
+<h2>Spending Analytics</h2>
+</div>
+</div>
+<div class="row">
+<div class="col-xs-12 col-md-6">
+<h3>Monthly Spend Trends</h3>
+<trend-chart trend-data="vm.trendData"></trend-chart>
+</div>
+<div class="col-xs-12 col-md-6">
+<h3>Category Breakdown</h3>
+<category-breakdown category-data="vm.categoryData"></category-breakdown>
+</div>
+</div>
+<div class="row" ng-if="vm.isLoading">
+<div class="col-xs-12 text-center"><p>Loading analytics...</p></div>
+</div>

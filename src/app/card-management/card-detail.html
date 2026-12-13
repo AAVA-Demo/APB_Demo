@@ -1,0 +1,26 @@
+<div class="row" ng-if="!vm.isLoading">
+<div class="col-xs-12">
+<h2>Card Details</h2>
+<card-summary card="vm.card"></card-summary>
+</div>
+</div>
+<div class="row" ng-if="!vm.isLoading">
+<div class="col-xs-12">
+<h3>Spending Analysis</h3>
+<p>Total Spend: ${{vm.spendAnalysis.totalSpend | number:2}}</p>
+<table class="table table-striped">
+<thead>
+<tr><th>Month</th><th>Amount</th></tr>
+</thead>
+<tbody>
+<tr ng-repeat="item in vm.spendAnalysis.monthlyBreakdown">
+<td>{{item.month}}</td>
+<td>${{item.amount | number:2}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="row" ng-if="vm.isLoading">
+<div class="col-xs-12 text-center"><p>Loading...</p></div>
+</div>

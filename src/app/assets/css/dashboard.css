@@ -1,0 +1,10 @@
+body{font-family:Arial,sans-serif;background-color:#f5f5f5;}
+.navbar{margin-bottom:20px;}
+.kpi-widget{margin-bottom:15px;cursor:default;}
+.kpi-icon{font-size:36px;color:#337ab7;}
+.kpi-value{font-size:24px;font-weight:bold;color:#333;}
+.kpi-label{font-size:14px;color:#777;}
+.card-item{cursor:pointer;transition:all 0.3s;}
+.card-item:hover{box-shadow:0 4px 8px rgba(0,0,0,0.2);transform:translateY(-2px);}
+.panel{border-radius:5px;}
+canvas{max-width:100%;height:auto;}

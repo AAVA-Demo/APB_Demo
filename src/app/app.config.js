@@ -1,0 +1,7 @@
+(function(){
+'use strict';
+angular.module('creditCardApp').config(['$stateProvider','$urlRouterProvider',function($stateProvider,$urlRouterProvider){
+$urlRouterProvider.otherwise('/dashboard');
+$stateProvider.state('dashboard',{url:'/dashboard',templateUrl:'src/app/dashboard/dashboard.html',controller:'DashboardController',controllerAs:'vm',resolve:{kpiData:['KPIService',function(KPIService){return KPIService.getKPIs();}]}}).state('cards',{url:'/cards',templateUrl:'src/app/card-management/card-management.html',controller:'CardManagementController',controllerAs:'vm',resolve:{userCards:['UserProfileAPIService','CreditCardDataAPIService',function(UserProfileAPIService,CreditCardDataAPIService){return UserProfileAPIService.getUserCardAssociations().then(function(assoc){return CreditCardDataAPIService.getCardsByIds(assoc.cardIds,1,10);});}]}}).state('cardDetail',{url:'/cards/:cardId',templateUrl:'src/app/card-management/card-detail.html',controller:'CardDetailController',controllerAs:'vm'}).state('analytics',{url:'/analytics',templateUrl:'src/app/analytics/analytics.html',controller:'AnalyticsController',controllerAs:'vm'});
+}]).constant('API_CONFIG',{baseUrl:'https://api.creditcard.demo',timeout:10000}).constant('CATEGORIES_CONSTANT',['Food & Dining','Fuel','Shopping','Travel','Entertainment','Utilities','Healthcare','Education','Miscellaneous']);
+})();
