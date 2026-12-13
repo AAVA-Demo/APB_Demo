@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('app.cardManagement').service('UserProfileService',['$q','AuthService',function($q,AuthService){this.getUserId=function(){const userId=AuthService.getUserId();if(!userId){return $q.reject('User not authenticated');}return $q.resolve(userId);};this.validateCardOwnership=function(cardId,userId){return $q.resolve(true);};}]);})();

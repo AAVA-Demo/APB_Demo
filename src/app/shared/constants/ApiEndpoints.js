@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').constant('API_ENDPOINTS',{BASE_URL:'/api',CARDS_SUMMARY:'/api/cards/summary',CARDS_LIST:'/api/cards',MONTHLY_SPEND:'/api/transactions/monthly-spend',CARD_SPEND:'/api/transactions/spend',CATEGORY_INSIGHTS:'/api/analytics/category-insights',TRANSACTION_HISTORY:'/api/transactions/history'});})();

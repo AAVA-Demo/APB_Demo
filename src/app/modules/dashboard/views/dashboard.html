@@ -1,0 +1,12 @@
+<div class="dashboard-container">
+<div class="page-header">
+<h1>Credit Card Dashboard <small>Real-time KPIs</small></h1>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<i class="glyphicon glyphicon-refresh spinning"></i> Loading dashboard...
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+<strong>Error:</strong> {{vm.error}}
+</div>
+<kpi-summary kpi-data="vm.kpiData"></kpi-summary>
+</div>

@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').filter('currencyFormat',function(){return function(input){if(!input&&input!==0)return'$0.00';const num=parseFloat(input);return'$'+num.toFixed(2).replace(/\d(?=(\d{3})+\.)/g,'$&,');};});})();

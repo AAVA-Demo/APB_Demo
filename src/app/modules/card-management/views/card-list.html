@@ -1,0 +1,36 @@
+<div class="card-management-container">
+<div class="page-header">
+<h1>My Credit Cards <small>Manage up to 20 cards</small></h1>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<i class="glyphicon glyphicon-refresh spinning"></i> Loading cards...
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+<strong>Error:</strong> {{vm.error}}
+</div>
+<div class="row" ng-if="!vm.loading&&vm.cards.length>0">
+<div class="col-xs-12 col-md-6 col-lg-4" ng-repeat="card in vm.cards">
+<div class="panel panel-default card-panel">
+<div class="panel-heading">
+<h4>{{card.cardType}} <span class="pull-right">****{{card.cardNumber.slice(-4)}}</span></h4>
+</div>
+<div class="panel-body">
+<p><strong>Credit Limit:</strong> {{card.creditLimit | currencyFormat}}</p>
+<p><strong>Available Credit:</strong> {{card.availableCredit | currencyFormat}}</p>
+<p><strong>Outstanding:</strong> {{card.outstandingAmount | currencyFormat}}</p>
+<p><strong>Status:</strong> <span class="label" ng-class="{'label-success':card.status==='Active','label-danger':card.status==='Blocked','label-warning':card.status==='Expired'}">{{card.status}}</span></p>
+<div class="btn-group btn-group-justified">
+<a href="#/cards/{{card.cardId}}" class="btn btn-primary">View Details</a>
+<button class="btn btn-info" ng-click="vm.selectForComparison(card)" ng-class="{'active':vm.isSelectedForComparison(card)}">Compare</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row" ng-if="vm.comparisonCards.length>0">
+<div class="col-xs-12">
+<button class="btn btn-warning" ng-click="vm.clearComparison()">Clear Comparison</button>
+<card-comparison cards="vm.comparisonCards"></card-comparison>
+</div>
+</div>
+</div>
