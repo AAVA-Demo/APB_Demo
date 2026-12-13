@@ -1,0 +1,48 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>My Credit Cards</h2>
+    <p class="text-muted">Manage and view all your credit cards in one place</p>
+  </div>
+</div>
+<div class="row" ng-if="vm.loading">
+  <div class="col-md-12 text-center">
+    <p><i class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></i> Loading cards...</p>
+  </div>
+</div>
+<div class="row" ng-if="vm.error">
+  <div class="col-md-12">
+    <div class="alert alert-danger">{{vm.error}}</div>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading && vm.cards.length > 0">
+  <div class="col-md-4">
+    <h4>All Cards</h4>
+    <div ng-repeat="card in vm.cards track by card.cardId">
+      <card-details-widget card="card" on-select="vm.selectCard(cardId)" ng-class="{selected: vm.isSelected(card.cardId)}"></card-details-widget>
+    </div>
+  </div>
+  <div class="col-md-8" ng-if="vm.selectedCard">
+    <h4>Card Details</h4>
+    <div class="kpi-card">
+      <div class="row">
+        <div class="col-md-6">
+          <h3>{{vm.selectedCard.cardType}}</h3>
+          <p><strong>Bank:</strong> {{vm.selectedCard.bankName}}</p>
+          <p><strong>Card Number:</strong> {{vm.selectedCard.cardNumber}}</p>
+          <p><strong>Cardholder:</strong> {{vm.selectedCard.cardHolderName}}</p>
+          <p><strong>Expiry:</strong> {{vm.selectedCard.expiryDate}}</p>
+          <p><strong>Status:</strong> <span class="label label-success">{{vm.selectedCard.status}}</span></p>
+        </div>
+        <div class="col-md-6">
+          <h4>Financial Summary</h4>
+          <table class="table table-condensed">
+            <tr><td>Credit Limit:</td><td class="text-right"><strong>{{vm.selectedCard.creditLimit | currency}}</strong></td></tr>
+            <tr><td>Available Credit:</td><td class="text-right"><strong>{{vm.selectedCard.availableCredit | currency}}</strong></td></tr>
+            <tr><td>Outstanding Amount:</td><td class="text-right"><strong class="text-danger">{{vm.selectedCard.outstandingAmount | currency}}</strong></td></tr>
+            <tr><td>Current Month Spend:</td><td class="text-right"><strong>{{vm.selectedCard.currentMonthSpend | currency}}</strong></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
