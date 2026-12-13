@@ -1,0 +1,54 @@
+<div class="analytics-container">
+<h2>Spending Analytics</h2>
+<div ng-if="vm.loading" class="loading-spinner">
+<i class="glyphicon glyphicon-refresh spinning"></i> Loading analytics...
+</div>
+<div ng-if="vm.error" class="error-message">
+<strong>Error:</strong> {{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row">
+<div class="col-xs-12 col-md-6">
+<div class="chart-container">
+<h4>Category-Wise Spending</h4>
+<spending-chart data="vm.spendingSummary.categoryBreakdown" chart-type="'pie'"></spending-chart>
+</div>
+</div>
+<div class="col-xs-12 col-md-6">
+<div class="chart-container">
+<h4>Monthly Spend Trends</h4>
+<spending-chart data="vm.spendingSummary.monthlyTrends" chart-type="'line'"></spending-chart>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-xs-12">
+<h4>Category Breakdown</h4>
+<div class="table-responsive">
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Amount</th>
+<th>Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.spendingSummary.categoryBreakdown | orderBy:'-amount'">
+<td>{{cat.category}}</td>
+<td>{{cat.amount | currency}}</td>
+<td>{{cat.percentage}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-xs-12">
+<p class="text-muted">Period: {{vm.spendingSummary.periodStart | date:'shortDate'}} to {{vm.spendingSummary.periodEnd | date:'shortDate'}}</p>
+<p class="text-muted">Total Transactions: {{vm.spendingSummary.totalTransactions}}</p>
+</div>
+</div>
+</div>
+</div>
