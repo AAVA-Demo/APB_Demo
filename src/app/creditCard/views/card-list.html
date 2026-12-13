@@ -1,0 +1,29 @@
+<div class="card-list-container">
+  <h2>My Credit Cards</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading cards...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="form-group">
+      <input type="text" class="form-control" ng-model="vm.searchText" placeholder="Search cards by name, bank, or type...">
+    </div>
+    <div class="row">
+      <div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.filterCards()">
+        <div class="panel panel-default" ng-click="vm.selectCard(card.cardId)" style="cursor:pointer;">
+          <div class="panel-heading">
+            <h4>{{card.bankName}} - {{card.cardType}}</h4>
+          </div>
+          <div class="panel-body">
+            <p><strong>Card Number:</strong> {{card.cardNumber}}</p>
+            <p><strong>Holder:</strong> {{card.cardHolderName}}</p>
+            <p><strong>Credit Limit:</strong> ${{card.creditLimit | number:2}}</p>
+            <p><strong>Available:</strong> ${{card.availableCredit | number:2}}</p>
+            <p><strong>Outstanding:</strong> ${{card.outstandingAmount | number:2}}</p>
+            <p><strong>Monthly Spend:</strong> ${{card.currentMonthSpend | number:2}}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

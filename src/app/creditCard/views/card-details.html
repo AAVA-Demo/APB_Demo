@@ -1,0 +1,43 @@
+<div class="card-details-container">
+  <button class="btn btn-default" ng-click="vm.backToList()">Back to Card List</button>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading card details...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error && vm.selectedCard">
+    <h2>{{vm.selectedCard.bankName}} - {{vm.selectedCard.cardType}}</h2>
+    <div class="panel panel-info">
+      <div class="panel-heading">Card Information</div>
+      <div class="panel-body">
+        <p><strong>Card Number:</strong> {{vm.selectedCard.cardNumber}}</p>
+        <p><strong>Card Holder:</strong> {{vm.selectedCard.cardHolderName}}</p>
+        <p><strong>Credit Limit:</strong> ${{vm.selectedCard.creditLimit | number:2}}</p>
+        <p><strong>Available Credit:</strong> ${{vm.selectedCard.availableCredit | number:2}}</p>
+        <p><strong>Outstanding Amount:</strong> ${{vm.selectedCard.outstandingAmount | number:2}}</p>
+        <p><strong>Current Month Spend:</strong> ${{vm.selectedCard.currentMonthSpend | number:2}}</p>
+        <p><strong>Last Updated:</strong> {{vm.selectedCard.lastUpdated | date:'medium'}}</p>
+      </div>
+    </div>
+    <div class="panel panel-success">
+      <div class="panel-heading">Monthly Spend Trends</div>
+      <div class="panel-body">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th>Total Spend</th>
+              <th>Transactions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="trend in vm.selectedCard.monthlyTrends">
+              <td>{{trend.month}}</td>
+              <td>${{trend.totalSpend | number:2}}</td>
+              <td>{{trend.transactionCount}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
