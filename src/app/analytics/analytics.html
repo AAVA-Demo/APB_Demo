@@ -1,0 +1,43 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>Spending Analytics</h2>
+    <p class="text-muted">Analyze your spending patterns and transaction insights</p>
+  </div>
+</div>
+<div ng-if="vm.loading" class="row">
+  <div class="col-md-12 text-center">
+    <p>Loading analytics...</p>
+  </div>
+</div>
+<div ng-if="vm.error" class="row">
+  <div class="col-md-12">
+    <div class="alert alert-danger">{{ vm.error }}</div>
+  </div>
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+  <div class="col-md-6">
+    <div class="chart-container">
+      <h4>Category-Wise Spending</h4>
+      <canvas cc-chart chart-data="vm.categoryChartData" chart-type="pie"></canvas>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="chart-container">
+      <h4>Monthly Spending Trends</h4>
+      <canvas cc-chart chart-data="vm.trendChartData" chart-type="line"></canvas>
+    </div>
+  </div>
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+  <div class="col-md-12">
+    <div class="panel panel-info">
+      <div class="panel-heading">
+        <h3 class="panel-title">Summary</h3>
+      </div>
+      <div class="panel-body">
+        <p><strong>Total Spend:</strong> ${{ vm.analytics.totalSpend | number:2 }}</p>
+        <p><strong>Total Transactions:</strong> {{ vm.analytics.transactionCount }}</p>
+      </div>
+    </div>
+  </div>
+</div>
