@@ -1,0 +1,5 @@
+.analytics-container { padding: 20px; }
+.panel-body canvas { max-width: 100%; height: auto; }
+@media (max-width: 768px) {
+  .analytics-container .col-md-6 { margin-bottom: 20px; }
+}

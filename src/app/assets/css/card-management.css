@@ -1,0 +1,13 @@
+.card-management-container { padding: 20px; }
+.card-panel { transition: transform 0.2s, box-shadow 0.2s; cursor: pointer; }
+.card-panel:hover { transform: translateY(-3px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+.card-panel.selected { border: 2px solid #5bc0de; box-shadow: 0 0 10px rgba(91,192,222,0.5); }
+.card-grid { margin-top: 20px; }
+.filter-panel { margin-bottom: 20px; }
+.filter-panel .form-group { margin-right: 15px; }
+.card-detail-container { padding: 20px; }
+.comparison-grid { padding: 20px; }
+@media (max-width: 768px) {
+  .filter-panel .form-inline .form-group { display: block; margin-bottom: 10px; width: 100%; }
+  .filter-panel .form-control { width: 100%; }
+}

@@ -1,0 +1,13 @@
+.dashboard-container { padding: 20px; }
+.kpi-cards { margin-top: 20px; }
+.kpi-card { transition: transform 0.2s; }
+.kpi-card:hover { transform: translateY(-5px); box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+.kpi-card .panel-body h2 { margin: 10px 0; font-size: 2em; font-weight: bold; }
+.kpi-card .panel-body p { margin: 5px 0; }
+.spinner { font-size: 1.5em; padding: 50px; }
+.spinning { animation: spin 1s linear infinite; }
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+@media (max-width: 768px) {
+  .kpi-card .panel-body h2 { font-size: 1.5em; }
+  .page-header h1 small { display: block; margin-top: 10px; }
+}

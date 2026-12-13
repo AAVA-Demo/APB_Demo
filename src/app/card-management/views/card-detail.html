@@ -1,0 +1,88 @@
+<div class="card-detail-container">
+  <div class="page-header">
+    <button class="btn btn-default" ng-click="vm.goBack()">
+      <i class="glyphicon glyphicon-arrow-left"></i> Back to Cards
+    </button>
+    <h1>Card Details</h1>
+  </div>
+  
+  <div class="row" ng-if="vm.loading">
+    <div class="col-xs-12 text-center">
+      <div class="spinner"><i class="glyphicon glyphicon-refresh spinning"></i> Loading card details...</div>
+    </div>
+  </div>
+  
+  <div class="row" ng-if="!vm.loading && vm.card">
+    <div class="col-xs-12 col-md-6">
+      <div class="panel panel-primary">
+        <div class="panel-heading">
+          <h3 class="panel-title">Card Information</h3>
+        </div>
+        <div class="panel-body">
+          <table class="table">
+            <tr><th>Bank:</th><td>{{vm.card.bankName}}</td></tr>
+            <tr><th>Card Number:</th><td>{{vm.card.cardNumber}}</td></tr>
+            <tr><th>Card Type:</th><td>{{vm.card.cardType}}</td></tr>
+            <tr><th>Cardholder:</th><td>{{vm.card.cardholderName}}</td></tr>
+            <tr><th>Expiry Date:</th><td>{{vm.card.expiryDate}}</td></tr>
+            <tr><th>Status:</th><td><span class="label label-success">{{vm.card.status}}</span></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-xs-12 col-md-6">
+      <div class="panel panel-info">
+        <div class="panel-heading">
+          <h3 class="panel-title">Financial Summary</h3>
+        </div>
+        <div class="panel-body">
+          <table class="table">
+            <tr><th>Credit Limit:</th><td>₹{{vm.card.creditLimit | number:2}}</td></tr>
+            <tr><th>Current Balance:</th><td>₹{{vm.card.currentBalance | number:2}}</td></tr>
+            <tr><th>Available Credit:</th><td>₹{{vm.card.availableCredit | number:2}}</td></tr>
+            <tr><th>Outstanding Amount:</th><td>₹{{vm.card.outstandingAmount | number:2}}</td></tr>
+          </table>
+          <div ng-if="vm.spending">
+            <hr>
+            <h4>Spending Analysis</h4>
+            <p><strong>Monthly Spend:</strong> ₹{{vm.spending.monthlySpend | number:2}}</p>
+            <p><strong>Total Transactions:</strong> {{vm.spending.totalTransactions}}</p>
+            <p><strong>Top Category:</strong> {{vm.spending.topCategory}}</p>
+            <p><strong>Last Transaction:</strong> {{vm.spending.lastTransactionDate | date:'short'}}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="row" ng-if="!vm.loading && vm.transactions.length > 0">
+    <div class="col-xs-12">
+      <div class="panel panel-default">
+        <div class="panel-heading">
+          <h3 class="panel-title">Recent Transactions</h3>
+        </div>
+        <div class="panel-body">
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Merchant</th>
+                <th>Category</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="txn in vm.transactions | limitTo:10">
+                <td>{{txn.transactionDate | date:'short'}}</td>
+                <td>{{txn.merchant}}</td>
+                <td><span class="label label-default">{{txn.category}}</span></td>
+                <td>₹{{txn.amount | number:2}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
