@@ -1,0 +1,1 @@
+angular.module('creditCardManagementModule').directive('cardDetails',[function(){return{restrict:'E',scope:{card:'=',details:'='},templateUrl:'src/app/card-management/views/card-details.html'};}]);
