@@ -1,0 +1,64 @@
+<div class="row">
+<div class="col-md-12">
+<button class="btn btn-default" ng-click="goBack()"><i class="glyphicon glyphicon-arrow-left"></i> Back to Cards</button>
+<h2 style="margin-top:20px">Card Details</h2>
+</div>
+</div>
+<div class="row" ng-show="loading">
+<div class="col-md-12 text-center">
+<p><i class="glyphicon glyphicon-refresh glyphicon-spin"></i> Loading card details...</p>
+</div>
+</div>
+<div class="alert alert-danger" ng-show="error">{{error}}</div>
+<div class="row" ng-hide="loading" ng-show="card">
+<div class="col-md-8">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h3 class="panel-title">{{card.cardType}} - {{card.issuer}}</h3>
+</div>
+<div class="panel-body">
+<div class="row">
+<div class="col-sm-6">
+<p><strong>Card Number:</strong> {{card.cardNumber}}</p>
+<p><strong>Cardholder:</strong> {{card.cardholderName}}</p>
+<p><strong>Expiry Date:</strong> {{card.expiryDate}}</p>
+<p><strong>Status:</strong> <span class="status-badge" ng-class="getStatusClass(card.status)">{{card.status|uppercase}}</span></p>
+</div>
+<div class="col-sm-6">
+<p><strong>Credit Limit:</strong> {{card.creditLimit|currency}}</p>
+<p><strong>Available Credit:</strong> {{card.availableCredit|currency}}</p>
+<p><strong>Current Balance:</strong> {{card.currentBalance|currency}}</p>
+<p><strong>Last Updated:</strong> {{card.lastUpdated|date:'short'}}</p>
+</div>
+</div>
+</div>
+</div>
+<div class="panel panel-default" style="margin-top:20px">
+<div class="panel-heading">
+<h3 class="panel-title">Card-Wise Spend Analysis</h3>
+</div>
+<div class="panel-body">
+<div class="row">
+<div class="col-sm-4">
+<div class="kpi-card">
+<div class="kpi-label">Monthly Spend</div>
+<div class="kpi-value">{{(card.creditLimit-card.availableCredit-card.currentBalance)|currency}}</div>
+</div>
+</div>
+<div class="col-sm-4">
+<div class="kpi-card">
+<div class="kpi-label">Utilization Rate</div>
+<div class="kpi-value">{{((card.currentBalance/card.creditLimit)*100).toFixed(1)}}%</div>
+</div>
+</div>
+<div class="col-sm-4">
+<div class="kpi-card">
+<div class="kpi-label">Available %</div>
+<div class="kpi-value">{{((card.availableCredit/card.creditLimit)*100).toFixed(1)}}%</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

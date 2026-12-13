@@ -1,0 +1,21 @@
+(function(){
+'use strict';
+angular.module('creditCardApp.shared',[]);
+angular.module('creditCardApp',[
+'ngRoute',
+'creditCardApp.shared',
+'creditCardApp.dashboard',
+'creditCardApp.cardManagement',
+'creditCardApp.analytics'
+])
+.config(['$routeProvider','$httpProvider',function($routeProvider,$httpProvider){
+$routeProvider
+.when('/dashboard',{templateUrl:'src/app/modules/dashboard/views/dashboard.html',controller:'DashboardController'})
+.when('/cards',{templateUrl:'src/app/modules/card-management/views/card-list.html',controller:'CardListController'})
+.when('/cards/:cardId',{templateUrl:'src/app/modules/card-management/views/card-detail.html',controller:'CardDetailController'})
+.when('/analytics',{templateUrl:'src/app/modules/analytics/views/analytics-dashboard.html',controller:'AnalyticsController'})
+.otherwise({redirectTo:'/dashboard'});
+$httpProvider.interceptors.push('AuthInterceptor');
+}])
+.constant('API_CONFIG',{baseUrl:'/api',timeout:10000});
+})();

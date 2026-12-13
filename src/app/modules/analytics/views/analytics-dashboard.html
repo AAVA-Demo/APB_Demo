@@ -1,0 +1,85 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Spending Analytics</h2>
+<p class="text-muted">Understand your spending patterns and trends</p>
+</div>
+</div>
+<div class="row" ng-show="loading">
+<div class="col-md-12 text-center">
+<p><i class="glyphicon glyphicon-refresh glyphicon-spin"></i> Loading analytics...</p>
+</div>
+</div>
+<div class="alert alert-danger" ng-show="error">{{error}}</div>
+<div class="row" ng-hide="loading">
+<div class="col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h3 class="panel-title">Category-Wise Spending</h3>
+</div>
+<div class="panel-body">
+<cc-chart chart-data="categoryData" chart-type="pie"></cc-chart>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h3 class="panel-title">Monthly Spend Trends</h3>
+</div>
+<div class="panel-body">
+<cc-chart chart-data="monthlyTrends" chart-type="line"></cc-chart>
+</div>
+</div>
+</div>
+</div>
+<div class="row" ng-hide="loading">
+<div class="col-md-12">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h3 class="panel-title">Category Breakdown</h3>
+</div>
+<div class="panel-body">
+<div class="category-filter">
+<button class="btn btn-sm" ng-class="selectedCategory===cat.category?'btn-primary':'btn-default'" ng-repeat="cat in categoryData" ng-click="filterByCategory(cat.category)">{{cat.category}} ({{cat.totalAmount|currency:'$':0}})</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row" ng-hide="loading">
+<div class="col-md-12">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h3 class="panel-title">Transaction History <span class="badge">{{filteredTransactions.length}}</span></h3>
+</div>
+<div class="panel-body">
+<div class="transaction-list">
+<div class="transaction-item" ng-repeat="txn in filteredTransactions|limitTo:50">
+<div class="row">
+<div class="col-sm-6">
+<strong>{{txn.merchantName}}</strong><br>
+<small class="text-muted">{{txn.description}}</small>
+</div>
+<div class="col-sm-2">
+<span class="label" ng-class="txn.status==='posted'?'label-success':'label-warning'">{{txn.status|uppercase}}</span>
+</div>
+<div class="col-sm-2">
+<small class="text-muted">{{txn.category}}</small>
+</div>
+<div class="col-sm-2 text-right">
+<strong>{{txn.amount|currency}}</strong><br>
+<small class="text-muted">{{txn.transactionDate|date:'short'}}</small>
+</div>
+</div>
+</div>
+<div ng-show="filteredTransactions.length>50" class="text-center" style="margin-top:15px">
+<p class="text-muted">Showing first 50 of {{filteredTransactions.length}} transactions</p>
+</div>
+<div ng-show="filteredTransactions.length===0" class="text-center">
+<p class="text-muted">No transactions found for the selected filter.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

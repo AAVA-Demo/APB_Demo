@@ -1,0 +1,47 @@
+<div class="row">
+<div class="col-md-12">
+<h2>My Credit Cards</h2>
+<p class="text-muted">Manage all your credit cards in one place</p>
+</div>
+</div>
+<div class="row" ng-show="loading">
+<div class="col-md-12 text-center">
+<p><i class="glyphicon glyphicon-refresh glyphicon-spin"></i> Loading your cards...</p>
+</div>
+</div>
+<div class="alert alert-danger" ng-show="error">{{error}}</div>
+<div class="row" ng-hide="loading">
+<div class="col-md-12" ng-show="cards.length===0">
+<div class="alert alert-info">No credit cards found. Please add a card to get started.</div>
+</div>
+<div class="col-md-6" ng-repeat="card in cards">
+<div class="card-item" ng-click="selectCard(card.cardId)" ng-class="{selected:selectedCardId===card.cardId}" role="button" tabindex="0" aria-label="Select {{card.cardType}} card ending in {{card.cardNumber.slice(-4)}}">
+<div class="row">
+<div class="col-xs-8">
+<h4>{{card.cardType}} - {{card.issuer}}</h4>
+<p class="text-muted">{{card.cardNumber}}</p>
+<p><strong>{{card.cardholderName}}</strong></p>
+</div>
+<div class="col-xs-4 text-right">
+<span class="status-badge" ng-class="getStatusClass(card.status)">{{card.status|uppercase}}</span>
+<p class="text-muted" style="margin-top:10px"><small>Exp: {{card.expiryDate}}</small></p>
+</div>
+</div>
+<hr style="margin:10px 0">
+<div class="row">
+<div class="col-xs-4">
+<small class="text-muted">Credit Limit</small><br>
+<strong>{{card.creditLimit|currency:'$':0}}</strong>
+</div>
+<div class="col-xs-4">
+<small class="text-muted">Available</small><br>
+<strong>{{card.availableCredit|currency:'$':0}}</strong>
+</div>
+<div class="col-xs-4">
+<small class="text-muted">Balance</small><br>
+<strong>{{card.currentBalance|currency:'$':0}}</strong>
+</div>
+</div>
+</div>
+</div>
+</div>
