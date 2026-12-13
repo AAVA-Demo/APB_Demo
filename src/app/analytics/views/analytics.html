@@ -1,0 +1,83 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>Spending Analytics</h2>
+    <div ng-if="vm.loading" class="alert alert-info">Loading analytics...</div>
+    <div ng-if="vm.error" class="alert alert-danger">{{ vm.error }}</div>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading && !vm.error">
+  <div class="col-md-6">
+    <div class="panel panel-default">
+      <div class="panel-heading">
+        <h4>Category-Wise Spending</h4>
+      </div>
+      <div class="panel-body">
+        <spending-chart chart-data="vm.categoryData" chart-type="pie"></spending-chart>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="panel panel-default">
+      <div class="panel-heading">
+        <h4>Category Breakdown</h4>
+      </div>
+      <div class="panel-body">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Amount</th>
+              <th>Transactions</th>
+              <th>Percentage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="cat in vm.categoryData | orderBy:'-totalSpend'">
+              <td>{{ cat.categoryName }}</td>
+              <td>${{ cat.totalSpend | number:2 }}</td>
+              <td>{{ cat.transactionCount }}</td>
+              <td>{{ cat.percentage }}%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading && !vm.error">
+  <div class="col-md-12">
+    <div class="panel panel-default">
+      <div class="panel-heading">
+        <h4>Monthly Spend Trends</h4>
+      </div>
+      <div class="panel-body">
+        <spending-chart chart-data="vm.monthlyTrends" chart-type="line"></spending-chart>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading && !vm.error">
+  <div class="col-md-12">
+    <div class="panel panel-default">
+      <div class="panel-heading">
+        <h4>Monthly Trend Details</h4>
+      </div>
+      <div class="panel-body">
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th>Total Spend</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="trend in vm.monthlyTrends">
+              <td>{{ trend.month }}</td>
+              <td>${{ trend.totalSpend | number:2 }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
