@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('analyticsModule').service('dashboardIntegrationService',['$rootScope',function($rootScope){const self=this;self.broadcastAnalyticsUpdate=function(data){$rootScope.$broadcast('analyticsUpdated',data);};}]);})();

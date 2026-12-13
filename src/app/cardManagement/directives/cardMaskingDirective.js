@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('cardManagementModule').directive('cardMasking',[function(){return{restrict:'A',scope:{cardNumber:'=cardMasking'},link:function(scope,element){scope.$watch('cardNumber',function(newVal){if(newVal){const masked=newVal.replace(/.(?=.{4})/g,'*');element.text(masked);}});}};}]);})();

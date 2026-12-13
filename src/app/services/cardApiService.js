@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').factory('cardApiService',['$http','$q',function($http,$q){const API_BASE='https://api.example.com';return{getCardDetails:function(cardId){return $http.get(API_BASE+'/api/cards/'+cardId).then(function(response){return response.data;}).catch(function(error){return $q.reject(error);});}};}]);})();

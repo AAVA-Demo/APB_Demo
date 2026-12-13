@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('cardManagementModule').service('cardSwitchService',['$rootScope',function($rootScope){const self=this;self.selectedCardId=null;self.switchCard=function(cardId){self.selectedCardId=cardId;$rootScope.$broadcast('cardSwitched',{cardId:cardId});return cardId;};self.getSelectedCardId=function(){return self.selectedCardId;};}]);})();
