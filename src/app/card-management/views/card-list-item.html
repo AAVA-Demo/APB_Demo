@@ -1,0 +1,11 @@
+<div class="panel panel-default card-item" ng-click="handleClick()" style="cursor: pointer;">
+<div class="panel-body">
+<h4>{{card.cardType}}</h4>
+<p><strong>{{card.cardNumber}}</strong></p>
+<p><strong>Credit Limit:</strong> ${{card.creditLimit | number:2}}</p>
+<p><strong>Available:</strong> ${{card.availableCredit | number:2}}</p>
+<p><strong>Outstanding:</strong> ${{card.outstandingBalance | number:2}}</p>
+<p ng-if="spendAnalysis"><strong>Current Month Spend:</strong> ${{spendAnalysis.currentMonthSpend | number:2}}</p>
+<p><span class="label" ng-class="{'label-success': card.status === 'Active', 'label-danger': card.status === 'Blocked', 'label-warning': card.status === 'Inactive'}">{{card.status}}</span></p>
+</div>
+</div>

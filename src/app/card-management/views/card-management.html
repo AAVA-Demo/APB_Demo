@@ -1,0 +1,26 @@
+<div class="card-management-container">
+<div class="row">
+<div class="col-md-12">
+<h2>My Credit Cards</h2>
+<div class="form-group">
+<label>Filter by Status:</label>
+<select class="form-control" ng-model="vm.selectedStatus" style="width: 200px;">
+<option value="">All</option>
+<option value="Active">Active</option>
+<option value="Blocked">Blocked</option>
+<option value="Inactive">Inactive</option>
+</select>
+</div>
+</div>
+</div>
+<div class="row" ng-if="vm.loading">
+<div class="col-md-12 text-center">
+<p>Loading cards...</p>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-md-6 col-lg-4" ng-repeat="card in vm.getFilteredCards() track by card.cardId">
+<card-list-item card="card" spend-analysis="vm.spendData[card.cardId]" on-select="vm.selectCard(cardId)"></card-list-item>
+</div>
+</div>
+</div>

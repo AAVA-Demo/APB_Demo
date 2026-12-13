@@ -1,0 +1,76 @@
+<div class="analytics-container">
+<div class="row">
+<div class="col-md-12">
+<h2>Spending Analytics</h2>
+</div>
+</div>
+<div class="row" ng-if="vm.loading">
+<div class="col-md-12 text-center">
+<p>Loading analytics...</p>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading">Category-wise Spending</div>
+<div class="panel-body">
+<spending-chart config="vm.categoryChartConfig" on-click="vm.onCategoryClick(category)"></spending-chart>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading">Monthly Spend Trends</div>
+<div class="panel-body">
+<spending-chart config="vm.trendChartConfig"></spending-chart>
+</div>
+</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading && vm.categoryData.length > 0">
+<div class="col-md-12">
+<h3>Category Breakdown</h3>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Total Spend</th>
+<th>Transaction Count</th>
+<th>Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.categoryData | orderBy:'-totalSpend'">
+<td>{{cat.categoryName}}</td>
+<td>${{cat.totalSpend | number:2}}</td>
+<td>{{cat.transactionCount}}</td>
+<td>{{cat.percentage | number:1}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="row" ng-if="vm.selectedCategory">
+<div class="col-md-12">
+<h3>Transactions in {{vm.selectedCategory}} <button class="btn btn-sm btn-default" ng-click="vm.clearCategoryFilter()">Clear Filter</button></h3>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Date</th>
+<th>Merchant</th>
+<th>Amount</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="txn in vm.transactions | orderBy:'-date'">
+<td>{{txn.date | date:'short'}}</td>
+<td>{{txn.merchant}}</td>
+<td>${{txn.amount | number:2}}</td>
+<td>{{txn.description}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
