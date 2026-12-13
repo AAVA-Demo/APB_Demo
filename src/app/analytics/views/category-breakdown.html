@@ -1,0 +1,16 @@
+<div class="category-breakdown-container">
+<h3>Category Breakdown</h3>
+<ul class="category-list">
+<li class="category-item" ng-repeat="cat in categories">
+<div class="row">
+<div class="col-xs-8">
+<div class="category-name">{{cat.category}}</div>
+<div class="category-percentage">{{cat.percentage}}% of total spend</div>
+</div>
+<div class="col-xs-4 text-right">
+<div class="category-amount">₹{{cat.totalSpend|number:0}}</div>
+</div>
+</div>
+</li>
+</ul>
+</div>

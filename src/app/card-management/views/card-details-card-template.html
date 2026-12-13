@@ -1,0 +1,35 @@
+<div class="panel panel-primary">
+<div class="panel-heading">
+<h3 class="panel-title">{{card.cardName}}</h3>
+</div>
+<div class="panel-body">
+<div style="background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;padding:20px;border-radius:8px;margin-bottom:15px;">
+<div style="font-size:18px;margin-bottom:10px;">{{card.cardNumber}}</div>
+<div style="font-size:14px;">{{card.cardType}}</div>
+</div>
+<div class="row">
+<div class="col-xs-6">
+<div style="margin-bottom:10px;">
+<small class="text-muted">Credit Limit</small>
+<div style="font-size:18px;font-weight:bold;">₹{{card.creditLimit|number:0}}</div>
+</div>
+</div>
+<div class="col-xs-6">
+<div style="margin-bottom:10px;">
+<small class="text-muted">Available</small>
+<div style="font-size:18px;font-weight:bold;color:#5cb85c;">₹{{card.availableCredit|number:0}}</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-xs-12">
+<small class="text-muted">Credit Utilization</small>
+<div class="progress" style="margin-top:5px;">
+<div class="progress-bar" role="progressbar" ng-style="{width:getUtilizationPercentage()+'%'}" aria-valuenow="{{getUtilizationPercentage()}}" aria-valuemin="0" aria-valuemax="100">
+{{getUtilizationPercentage()}}%
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

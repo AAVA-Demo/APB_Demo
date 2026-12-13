@@ -1,0 +1,42 @@
+<div class="card-details-container">
+<div class="row">
+<div class="col-md-12">
+<button class="btn btn-default" ng-click="vm.backToList()">
+<i class="fa fa-arrow-left"></i> Back to Cards
+</button>
+<h2>Card Details</h2>
+</div>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="vm.loading" class="text-center">
+<i class="fa fa-spinner fa-spin fa-3x"></i>
+<p>Loading card details...</p>
+</div>
+<div ng-if="!vm.loading&&vm.selectedCard">
+<div class="row">
+<div class="col-md-6">
+<card-details-card card="vm.selectedCard"></card-details-card>
+</div>
+<div class="col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading"><strong>Card Information</strong></div>
+<div class="panel-body">
+<table class="table table-striped">
+<tr><td>Card Number</td><td>{{vm.selectedCard.cardNumber}}</td></tr>
+<tr><td>Card Type</td><td>{{vm.selectedCard.cardType}}</td></tr>
+<tr><td>Card Name</td><td>{{vm.selectedCard.cardName}}</td></tr>
+<tr><td>Credit Limit</td><td>₹{{vm.selectedCard.creditLimit|number:0}}</td></tr>
+<tr><td>Available Credit</td><td style="color:#5cb85c;">₹{{vm.selectedCard.availableCredit|number:0}}</td></tr>
+<tr><td>Outstanding Balance</td><td style="color:#d9534f;">₹{{vm.selectedCard.outstandingBalance|number:0}}</td></tr>
+<tr><td>Monthly Spend</td><td>₹{{vm.selectedCard.monthlySpend|number:0}}</td></tr>
+<tr><td>Last Updated</td><td>{{vm.selectedCard.lastUpdated|date:'medium'}}</td></tr>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="!vm.loading&&!vm.selectedCard" class="alert alert-warning">
+Card not found.
+</div>
+</div>
