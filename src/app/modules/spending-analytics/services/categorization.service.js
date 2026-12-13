@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('spendingAnalyticsModule').service('CategorizationService',CategorizationService);CategorizationService.$inject=[];function CategorizationService(){this.categorizeTransactions=function(transactions){return transactions.map(function(txn){if(!txn.category||txn.category===''){txn.category='Miscellaneous';}return txn;});};}})();
