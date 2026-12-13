@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html ng-app="creditCardApp">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Credit Card Dashboard</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <style>
+    body { padding-top: 20px; background-color: #f5f5f5; }
+    .kpi-card { background: white; padding: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    .kpi-card h3 { margin-top: 0; color: #333; font-size: 16px; }
+    .kpi-card .value { font-size: 32px; font-weight: bold; color: #007bff; }
+    .card-item { background: white; padding: 15px; margin-bottom: 15px; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); cursor: pointer; transition: transform 0.2s; }
+    .card-item:hover { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.15); }
+    .card-item h4 { margin: 0 0 10px 0; color: #333; }
+    .card-item .card-number { color: #666; font-size: 14px; }
+    .card-item .card-balance { font-size: 20px; font-weight: bold; color: #28a745; margin-top: 10px; }
+    .chart-container { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 20px; }
+    .navbar { margin-bottom: 30px; }
+    .filter-controls { margin-bottom: 20px; }
+    @media (max-width: 768px) {
+      .kpi-card .value { font-size: 24px; }
+      .card-item { padding: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-default">
+    <div class="container-fluid">
+      <div class="navbar-header">
+        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-collapse">
+          <span class="sr-only">Toggle navigation</span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+        </button>
+        <a class="navbar-brand" href="#!/dashboard">Credit Card Manager</a>
+      </div>
+      <div class="collapse navbar-collapse" id="navbar-collapse">
+        <ul class="nav navbar-nav">
+          <li><a href="#!/dashboard">Dashboard</a></li>
+          <li><a href="#!/cards">My Cards</a></li>
+          <li><a href="#!/analytics">Analytics</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <div class="container-fluid">
+    <div ng-view></div>
+  </div>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular-route.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular-resource.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@2.9.4/dist/Chart.min.js"></script>
+  <script src="src/app/app.module.js"></script>
+  <script src="src/app/app.config.js"></script>
+  <script src="src/app/services/notification.service.js"></script>
+  <script src="src/app/services/auth.service.js"></script>
+  <script src="src/app/services/user-profile.service.js"></script>
+  <script src="src/app/dashboard/dashboard.module.js"></script>
+  <script src="src/app/dashboard/dashboard.controller.js"></script>
+  <script src="src/app/dashboard/dashboard.service.js"></script>
+  <script src="src/app/dashboard/kpi-api.factory.js"></script>
+  <script src="src/app/dashboard/refresh.service.js"></script>
+  <script src="src/app/dashboard/kpi-card.directive.js"></script>
+  <script src="src/app/dashboard/responsive-layout.directive.js"></script>
+  <script src="src/app/card-management/card-management.module.js"></script>
+  <script src="src/app/card-management/card-list.controller.js"></script>
+  <script src="src/app/card-management/card-detail.controller.js"></script>
+  <script src="src/app/card-management/card.service.js"></script>
+  <script src="src/app/card-management/card-api.factory.js"></script>
+  <script src="src/app/card-management/card-filter.directive.js"></script>
+  <script src="src/app/card-management/card-item.directive.js"></script>
+  <script src="src/app/analytics/analytics.module.js"></script>
+  <script src="src/app/analytics/analytics-dashboard.controller.js"></script>
+  <script src="src/app/analytics/transaction-list.controller.js"></script>
+  <script src="src/app/analytics/analytics.service.js"></script>
+  <script src="src/app/analytics/transaction-api.factory.js"></script>
+  <script src="src/app/analytics/category-chart.directive.js"></script>
+  <script src="src/app/analytics/trend-chart.directive.js"></script>
+  <script src="src/app/analytics/category.filter.js"></script>
+</body>
+</html>

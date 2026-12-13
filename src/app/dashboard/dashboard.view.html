@@ -1,0 +1,28 @@
+<div responsive-layout>
+  <div class="row">
+    <div class="col-md-12">
+      <h2>Credit Card Dashboard</h2>
+      <p class="text-muted" ng-if="vm.lastUpdated">Last updated: {{vm.lastUpdated | date:'medium'}}</p>
+      <button class="btn btn-primary btn-sm" ng-click="vm.refreshKPIs()" ng-disabled="vm.loading">Refresh</button>
+    </div>
+  </div>
+  <div class="row" ng-if="!vm.loading">
+    <div class="col-md-3 col-sm-6">
+      <kpi-card label="Monthly Spend" value="vm.kpis.monthlySpend" format="currency"></kpi-card>
+    </div>
+    <div class="col-md-3 col-sm-6">
+      <kpi-card label="Total Credit Limit" value="vm.kpis.totalCreditLimit" format="currency"></kpi-card>
+    </div>
+    <div class="col-md-3 col-sm-6">
+      <kpi-card label="Available Credit" value="vm.kpis.availableCredit" format="currency"></kpi-card>
+    </div>
+    <div class="col-md-3 col-sm-6">
+      <kpi-card label="Outstanding Amount" value="vm.kpis.outstandingAmount" format="currency"></kpi-card>
+    </div>
+  </div>
+  <div class="row" ng-if="vm.loading">
+    <div class="col-md-12 text-center">
+      <p>Loading KPI data...</p>
+    </div>
+  </div>
+</div>

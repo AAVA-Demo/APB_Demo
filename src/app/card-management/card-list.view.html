@@ -1,0 +1,23 @@
+<div>
+  <div class="row">
+    <div class="col-md-12">
+      <h2>My Credit Cards</h2>
+      <card-filter filter-text="vm.filterText" on-filter="vm.applyFilter()"></card-filter>
+    </div>
+  </div>
+  <div class="row" ng-if="!vm.loading">
+    <div class="col-md-4 col-sm-6" ng-repeat="card in vm.filteredCards track by card.cardId">
+      <card-item card="card" on-select="vm.selectCard(cardId)"></card-item>
+    </div>
+  </div>
+  <div class="row" ng-if="vm.loading">
+    <div class="col-md-12 text-center">
+      <p>Loading cards...</p>
+    </div>
+  </div>
+  <div class="row" ng-if="!vm.loading && vm.filteredCards.length === 0">
+    <div class="col-md-12 text-center">
+      <p>No cards found.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,26 @@
+<div>
+  <div class="row">
+    <div class="col-md-12">
+      <h2>Spending Analytics</h2>
+    </div>
+  </div>
+  <div class="row" ng-if="!vm.loading">
+    <div class="col-md-6">
+      <div class="chart-container">
+        <h4>Category-Wise Spending</h4>
+        <category-chart data="vm.categoryData"></category-chart>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="chart-container">
+        <h4>Monthly Spend Trends</h4>
+        <trend-chart data="vm.trendData"></trend-chart>
+      </div>
+    </div>
+  </div>
+  <div class="row" ng-if="vm.loading">
+    <div class="col-md-12 text-center">
+      <p>Loading analytics...</p>
+    </div>
+  </div>
+</div>

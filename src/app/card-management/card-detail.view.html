@@ -1,0 +1,37 @@
+<div>
+  <div class="row">
+    <div class="col-md-12">
+      <button class="btn btn-default" ng-click="vm.goBack()">Back to Cards</button>
+      <h2>Card Details</h2>
+    </div>
+  </div>
+  <div class="row" ng-if="!vm.loading && vm.card">
+    <div class="col-md-6">
+      <div class="card-item">
+        <h4>{{vm.card.cardType}} - {{vm.card.bankName}}</h4>
+        <div class="card-number">****{{vm.card.cardNumber.slice(-4)}}</div>
+        <div class="card-balance">${{vm.card.availableCredit | number:2}} available</div>
+        <div class="text-muted">Credit Limit: ${{vm.card.creditLimit | number:2}}</div>
+        <div class="text-muted">Outstanding: ${{vm.card.outstandingBalance | number:2}}</div>
+        <div class="text-muted">Monthly Spend: ${{vm.card.monthlySpend | number:2}}</div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="chart-container">
+        <h4>Spending Analysis</h4>
+        <div ng-if="vm.spending">
+          <p>Total Spend: ${{vm.spending.totalSpend | number:2}}</p>
+          <p>Transaction Count: {{vm.spending.transactionCount}}</p>
+          <div ng-repeat="cat in vm.spending.categoryBreakdown">
+            <strong>{{cat.category}}:</strong> ${{cat.amount | number:2}}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row" ng-if="vm.loading">
+    <div class="col-md-12 text-center">
+      <p>Loading card details...</p>
+    </div>
+  </div>
+</div>
