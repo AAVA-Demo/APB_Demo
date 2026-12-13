@@ -1,0 +1,9 @@
+.analytics-container{padding:20px;}
+.chart{max-height:400px;}
+@media(max-width:767px){
+.chart{max-height:300px;}
+}
+.card-management-container{padding:20px;}
+.card-item{cursor:pointer;transition:all 0.3s;}
+.card-item:hover{box-shadow:0 4px 8px rgba(0,0,0,0.2);transform:translateY(-2px);}
+.card-detail-container{padding:20px;}

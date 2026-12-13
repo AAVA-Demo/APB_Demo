@@ -1,0 +1,40 @@
+<div class="card-detail-container">
+<h1>Card Details</h1>
+<div ng-if="!vm.loading&&vm.selectedCard">
+<div class="panel panel-info">
+<div class="panel-heading">
+<h3>{{vm.selectedCard.cardType}} - {{vm.selectedCard.cardNumber}}</h3>
+</div>
+<div class="panel-body">
+<div class="row">
+<div class="col-md-6">
+<p><strong>Cardholder:</strong> {{vm.selectedCard.cardHolderName}}</p>
+<p><strong>Expiry:</strong> {{vm.selectedCard.expiryDate}}</p>
+<p><strong>Issuer:</strong> {{vm.selectedCard.issuer}}</p>
+</div>
+<div class="col-md-6">
+<p><strong>Credit Limit:</strong> <span class="text-primary">{{vm.selectedCard.creditLimit|currency}}</span></p>
+<p><strong>Available Credit:</strong> <span class="text-success">{{vm.selectedCard.availableCredit|currency}}</span></p>
+<p><strong>Outstanding Balance:</strong> <span class="text-danger">{{vm.selectedCard.outstandingAmount|currency}}</span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="panel panel-default" ng-if="vm.spendAnalysis">
+<div class="panel-heading">
+<h3>Spend Analysis</h3>
+</div>
+<div class="panel-body">
+<p><strong>Monthly Spend:</strong> {{vm.spendAnalysis.monthlySpend|currency}}</p>
+<p><strong>Yearly Spend:</strong> {{vm.spendAnalysis.yearlySpend|currency}}</p>
+<p><strong>Transaction Count:</strong> {{vm.spendAnalysis.transactionCount}}</p>
+<p><strong>Average Transaction:</strong> {{vm.spendAnalysis.averageTransactionAmount|currency}}</p>
+<p><strong>Top Category:</strong> {{vm.spendAnalysis.topCategory}}</p>
+</div>
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading card details...</p>
+</div>
+<a href="#/cards" class="btn btn-default">Back to Cards</a>
+</div>
