@@ -3,17 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Credit Card Management Dashboard</title>
+<title>Credit Card Dashboard</title>
 <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
 <style>
-.kpi-card{margin-bottom:20px;padding:20px;border-radius:8px;box-shadow:0 2px 4px rgba(0,0,0,0.1);background:#fff}
-.kpi-value{font-size:28px;font-weight:bold;color:#333}
-.kpi-label{font-size:14px;color:#666;margin-top:5px}
-.card-item{border:1px solid #ddd;border-radius:8px;padding:15px;margin-bottom:15px;cursor:pointer;transition:all 0.3s}
+.kpi-card{padding:20px;margin:15px 0;border-radius:8px;box-shadow:0 2px 4px rgba(0,0,0,0.1);background:#fff}
+.kpi-value{font-size:28px;font-weight:bold;color:#333;margin:10px 0}
+.kpi-label{font-size:14px;color:#666;text-transform:uppercase}
+.card-item{border:1px solid #ddd;border-radius:8px;padding:15px;margin:10px 0;cursor:pointer;transition:all 0.3s}
 .card-item:hover{box-shadow:0 4px 8px rgba(0,0,0,0.15);transform:translateY(-2px)}
+.card-number{font-size:18px;font-weight:600;letter-spacing:2px}
 .transaction-row{border-bottom:1px solid #eee;padding:10px 0}
+.transaction-row:hover{background:#f9f9f9}
 .chart-container{position:relative;height:300px;margin:20px 0}
-.filter-panel{background:#f9f9f9;padding:15px;border-radius:5px;margin-bottom:20px}
+.filter-panel{background:#f5f5f5;padding:15px;border-radius:5px;margin-bottom:20px}
+.category-badge{display:inline-block;padding:5px 10px;border-radius:12px;font-size:12px;margin:2px}
+.loading-spinner{text-align:center;padding:40px}
 </style>
 </head>
 <body>
@@ -24,11 +28,11 @@
 </div>
 <ul class="nav navbar-nav">
 <li><a href="#/dashboard">Dashboard</a></li>
-<li><a href="#/kpi">KPI Overview</a></li>
-<li><a href="#/analytics">Spending Analytics</a></li>
-<li><a href="#/trends">Trends</a></li>
+<li><a href="#/kpi-overview">KPI Overview</a></li>
 <li><a href="#/cards">My Cards</a></li>
 <li><a href="#/transactions">Transactions</a></li>
+<li><a href="#/analytics">Analytics</a></li>
+<li><a href="#/spending-analytics">Spending Insights</a></li>
 </ul>
 </div>
 </nav>
@@ -43,29 +47,32 @@
 <script src="src/app/app.config.js"></script>
 <script src="src/app/services/auth.service.js"></script>
 <script src="src/app/services/auth.interceptor.js"></script>
-<script src="src/app/services/credit-card-data.factory.js"></script>
-<script src="src/app/services/transaction.service.js"></script>
-<script src="src/app/services/kpi.service.js"></script>
-<script src="src/app/services/analytics.service.js"></script>
-<script src="src/app/services/data-aggregation.service.js"></script>
-<script src="src/app/services/kpi-calculation.service.js"></script>
-<script src="src/app/services/dashboard.service.js"></script>
-<script src="src/app/services/analytics-engine.service.js"></script>
-<script src="src/app/services/card-management.service.js"></script>
-<script src="src/app/card-management/card-management.module.js"></script>
-<script src="src/app/card-management/card-management.controller.js"></script>
-<script src="src/app/analytics/analytics.module.js"></script>
-<script src="src/app/analytics/analytics.controller.js"></script>
-<script src="src/app/analytics/chart.directive.js"></script>
+<script src="src/app/services/api.config.js"></script>
 <script src="src/app/dashboard/dashboard.module.js"></script>
-<script src="src/app/dashboard/dashboard.controller.js"></script>
+<script src="src/app/dashboard/controllers/dashboard.controller.js"></script>
+<script src="src/app/dashboard/services/kpi.service.js"></script>
+<script src="src/app/dashboard/services/credit-card-data.factory.js"></script>
 <script src="src/app/kpi-dashboard/kpi-dashboard.module.js"></script>
-<script src="src/app/kpi-dashboard/kpi-dashboard.controller.js"></script>
+<script src="src/app/kpi-dashboard/controllers/kpi-dashboard.controller.js"></script>
+<script src="src/app/kpi-dashboard/services/dashboard.service.js"></script>
+<script src="src/app/kpi-dashboard/services/kpi-calculation.service.js"></script>
+<script src="src/app/card-management/card-management.module.js"></script>
+<script src="src/app/card-management/controllers/card-management.controller.js"></script>
+<script src="src/app/card-management/services/credit-card-data.factory.js"></script>
+<script src="src/app/analytics/analytics.module.js"></script>
+<script src="src/app/analytics/controllers/analytics.controller.js"></script>
+<script src="src/app/analytics/services/analytics.service.js"></script>
+<script src="src/app/analytics/services/transaction-data.factory.js"></script>
+<script src="src/app/analytics/directives/chart.directive.js"></script>
 <script src="src/app/spending-analytics/spending-analytics.module.js"></script>
-<script src="src/app/spending-analytics/spending-analytics.controller.js"></script>
-<script src="src/app/spending-analytics/visualization.directive.js"></script>
+<script src="src/app/spending-analytics/controllers/spending-analytics.controller.js"></script>
+<script src="src/app/spending-analytics/services/analytics-engine.service.js"></script>
+<script src="src/app/spending-analytics/services/data-aggregation.service.js"></script>
+<script src="src/app/spending-analytics/directives/visualization.directive.js"></script>
 <script src="src/app/transaction-management/transaction-management.module.js"></script>
-<script src="src/app/transaction-management/card-management.controller.js"></script>
-<script src="src/app/transaction-management/transaction-list.controller.js"></script>
+<script src="src/app/transaction-management/controllers/card-management.controller.js"></script>
+<script src="src/app/transaction-management/controllers/transaction-list.controller.js"></script>
+<script src="src/app/transaction-management/services/card-management.service.js"></script>
+<script src="src/app/transaction-management/services/transaction.service.js"></script>
 </body>
 </html>
