@@ -1,0 +1,52 @@
+<div class="analytics-container">
+  <h2>Spending Analytics and Insights</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading analytics...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row">
+      <div class="col-md-6">
+        <div class="chart-container">
+          <h3>Category-Wise Spending</h3>
+          <category-chart data="vm.spendingData.categories"></category-chart>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="chart-container">
+          <h3>Monthly Spend Trends</h3>
+          <trend-chart data="vm.spendingData.monthlyTrends"></trend-chart>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <div class="chart-container">
+          <h3>Spending Breakdown</h3>
+          <table class="table table-striped category-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Amount</th>
+                <th>Percentage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="cat in vm.spendingData.categories">
+                <td>{{cat.name}}</td>
+                <td>{{vm.formatCurrency(cat.amount)}}</td>
+                <td>{{cat.percentage}}%</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="text-right">
+            <strong>Total Spend: {{vm.formatCurrency(vm.spendingData.totalSpend)}}</strong><br>
+            <strong>Total Transactions: {{vm.spendingData.transactionCount}}</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

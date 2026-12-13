@@ -1,0 +1,96 @@
+<div class="card-management-container">
+  <h2>Multi-Card Management and Monitoring</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading card data...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row">
+      <div class="col-md-4" ng-repeat="card in vm.cards">
+        <div class="card-item" ng-click="vm.showCardDetails(card)">
+          <div class="card-number">{{card.cardNumber}}</div>
+          <div class="card-type">{{card.cardType}} - {{card.cardName}}</div>
+          <div style="margin-top: 10px;">
+            <strong>Credit Limit:</strong> {{vm.formatCurrency(card.creditLimit)}}<br>
+            <strong>Outstanding:</strong> {{vm.formatCurrency(card.outstandingBalance)}}<br>
+            <strong>Available:</strong> {{vm.formatCurrency(card.availableBalance)}}<br>
+            <strong>Monthly Spend:</strong> {{vm.formatCurrency(card.monthlySpend)}}
+          </div>
+          <div class="utilization-bar">
+            <div class="utilization-fill" ng-class="vm.getUtilizationClass(card.utilization)" ng-style="{width: card.utilization + '%'}"></div>
+          </div>
+          <div style="margin-top: 5px; font-size: 12px; color: #666;">
+            Utilization: {{card.utilization}}%
+          </div>
+          <div style="margin-top: 10px;">
+            <label>
+              <input type="checkbox" ng-checked="vm.isCardSelected(card)" ng-click="vm.toggleCardSelection(card); $event.stopPropagation();"> Compare
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div ng-if="vm.selectedCards.length > 1" class="row">
+      <div class="col-md-12">
+        <div class="chart-container">
+          <h3>Card Comparison</h3>
+          <table class="table table-bordered comparison-table">
+            <thead>
+              <tr>
+                <th>Card</th>
+                <th>Credit Limit</th>
+                <th>Outstanding</th>
+                <th>Available</th>
+                <th>Utilization</th>
+                <th>Monthly Spend</th>
+                <th>Top Category</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="card in vm.selectedCards">
+                <td>{{card.cardNumber}}</td>
+                <td>{{vm.formatCurrency(card.creditLimit)}}</td>
+                <td>{{vm.formatCurrency(card.outstandingBalance)}}</td>
+                <td>{{vm.formatCurrency(card.availableBalance)}}</td>
+                <td>{{card.utilization}}%</td>
+                <td>{{vm.formatCurrency(card.monthlySpend)}}</td>
+                <td>{{card.topCategory}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div ng-if="vm.showModal" class="modal" style="display: block; background: rgba(0,0,0,0.5);">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <button type="button" class="close" ng-click="vm.closeModal()">&times;</button>
+          <h4 class="modal-title">Card Details</h4>
+        </div>
+        <div class="modal-body">
+          <table>
+            <tr><th>Card Number:</th><td>{{vm.selectedCard.cardNumber}}</td></tr>
+            <tr><th>Card Type:</th><td>{{vm.selectedCard.cardType}}</td></tr>
+            <tr><th>Card Name:</th><td>{{vm.selectedCard.cardName}}</td></tr>
+            <tr><th>Credit Limit:</th><td>{{vm.formatCurrency(vm.selectedCard.creditLimit)}}</td></tr>
+            <tr><th>Outstanding Balance:</th><td>{{vm.formatCurrency(vm.selectedCard.outstandingBalance)}}</td></tr>
+            <tr><th>Available Balance:</th><td>{{vm.formatCurrency(vm.selectedCard.availableBalance)}}</td></tr>
+            <tr><th>Expiry Date:</th><td>{{vm.selectedCard.expiryDate}}</td></tr>
+            <tr><th>Status:</th><td>{{vm.selectedCard.status}}</td></tr>
+            <tr><th>Credit Utilization:</th><td>{{vm.selectedCard.utilization}}%</td></tr>
+            <tr><th>Monthly Spend:</th><td>{{vm.formatCurrency(vm.selectedCard.monthlySpend)}}</td></tr>
+            <tr><th>Transaction Count:</th><td>{{vm.selectedCard.transactionCount}}</td></tr>
+            <tr><th>Top Category:</th><td>{{vm.selectedCard.topCategory}}</td></tr>
+          </table>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-default" ng-click="vm.closeModal()">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
