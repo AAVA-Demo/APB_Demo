@@ -1,0 +1,36 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>My Credit Cards <a ui-sref="cardComparison" class="btn btn-sm btn-info pull-right" ng-if="vm.cards.length >= 2">Compare Cards</a></h2>
+  </div>
+</div>
+<div class="row" ng-if="vm.loading">
+  <div class="col-md-12 text-center">
+    <p><span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span> Loading cards...</p>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading">
+  <div class="col-md-4" ng-repeat="card in vm.cards track by card.cardId">
+    <div class="card-item" ng-class="{primary: card.isPrimary}">
+      <h4>{{card.nickname || card.maskedNumber}}</h4>
+      <p><strong>Card Number:</strong> {{card.maskedNumber}}</p>
+      <p><strong>Issuer:</strong> {{card.issuer}}</p>
+      <p><strong>Type:</strong> {{card.cardType}}</p>
+      <p><strong>Status:</strong> <span class="label" ng-class="{'label-success': card.status === 'Active', 'label-danger': card.status === 'Blocked', 'label-warning': card.status === 'Expired'}">{{card.status}}</span></p>
+      <hr>
+      <p><strong>Total Limit:</strong> {{card.totalLimit | currency:'₹':0}}</p>
+      <p><strong>Available Credit:</strong> {{card.availableCredit | currency:'₹':0}}</p>
+      <p><strong>Outstanding:</strong> {{card.outstandingAmount | currency:'₹':0}}</p>
+      <p><strong>Utilization:</strong> {{card.currentUtilization}}%</p>
+      <p><strong>Expiry:</strong> {{card.expiryDate}}</p>
+      <div class="btn-group btn-group-sm" role="group">
+        <a ui-sref="cardDetails({cardId: card.cardId})" class="btn btn-default">View Details</a>
+        <button class="btn btn-default" ng-click="vm.toggleCardSelection(card)">{{vm.isCardSelected(card.cardId) ? 'Deselect' : 'Select'}}</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading && vm.cards.length === 0">
+  <div class="col-md-12">
+    <div class="alert alert-info">No credit cards found. Please add a card to get started.</div>
+  </div>
+</div>

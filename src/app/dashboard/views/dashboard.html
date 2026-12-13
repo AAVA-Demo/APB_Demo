@@ -1,0 +1,48 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>Credit Card Dashboard <button class="btn btn-sm btn-primary pull-right" ng-click="vm.refreshData()" ng-disabled="vm.loading"><span class="glyphicon glyphicon-refresh" ng-class="{'glyphicon-refresh-animate': vm.loading}"></span> Refresh</button></h2>
+    <p class="text-muted">Last updated: {{vm.dashboardData.kpis.lastUpdated | date:'medium'}}</p>
+  </div>
+</div>
+<div class="row">
+  <div class="col-xs-12 col-sm-6 col-md-3">
+    <kpi-card label="Monthly Spending" value="vm.dashboardData.kpis.monthlySpend" icon="shopping-cart"></kpi-card>
+  </div>
+  <div class="col-xs-12 col-sm-6 col-md-3">
+    <kpi-card label="Total Credit Limit" value="vm.dashboardData.kpis.totalCreditLimit" icon="credit-card"></kpi-card>
+  </div>
+  <div class="col-xs-12 col-sm-6 col-md-3">
+    <kpi-card label="Available Credit" value="vm.dashboardData.kpis.availableCredit" icon="piggy-bank"></kpi-card>
+  </div>
+  <div class="col-xs-12 col-sm-6 col-md-3">
+    <kpi-card label="Outstanding Amount" value="vm.dashboardData.kpis.outstandingAmount" icon="exclamation-sign"></kpi-card>
+  </div>
+</div>
+<div class="row">
+  <div class="col-md-12">
+    <div class="kpi-card">
+      <h4>Credit Utilization: {{vm.dashboardData.kpis.utilizationPercentage}}%</h4>
+      <div class="progress">
+        <div class="progress-bar" ng-class="{'progress-bar-success': vm.dashboardData.kpis.utilizationPercentage < 30, 'progress-bar-warning': vm.dashboardData.kpis.utilizationPercentage >= 30 && vm.dashboardData.kpis.utilizationPercentage < 70, 'progress-bar-danger': vm.dashboardData.kpis.utilizationPercentage >= 70}" role="progressbar" style="width: {{vm.dashboardData.kpis.utilizationPercentage}}%"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-md-12">
+    <div class="kpi-card">
+      <h4>Your Cards ({{vm.dashboardData.cardCount}})</h4>
+      <div class="row">
+        <div class="col-md-4" ng-repeat="card in vm.dashboardData.cards">
+          <div class="card-item">
+            <h5>{{card.maskedNumber}}</h5>
+            <p><strong>Limit:</strong> {{card.limit | currency:'₹':0}}</p>
+            <p><strong>Available:</strong> {{card.available | currency:'₹':0}}</p>
+            <p><strong>Outstanding:</strong> {{card.outstanding | currency:'₹':0}}</p>
+            <p><strong>This Month:</strong> {{card.currentMonthSpend | currency:'₹':0}}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

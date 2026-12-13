@@ -1,0 +1,52 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>Spending Analytics</h2>
+    <p class="text-muted">Analyze your spending patterns and trends over time</p>
+  </div>
+</div>
+<div class="row" ng-if="vm.loading">
+  <div class="col-md-12 text-center">
+    <p><span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span> Loading analytics...</p>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading && vm.analyticsData">
+  <div class="col-md-12">
+    <ul class="nav nav-tabs">
+      <li class="active"><a data-toggle="tab" href="#trends">Monthly Trends</a></li>
+      <li><a data-toggle="tab" href="#categories">Category Breakdown</a></li>
+    </ul>
+    <div class="tab-content">
+      <div id="trends" class="tab-pane fade in active">
+        <div class="chart-container">
+          <h4>Monthly Spending Trends (Last 12 Months)</h4>
+          <spending-chart chart-data="vm.chartData.monthlyTrends" chart-type="line" on-drill-down="vm.drillDown(category)"></spending-chart>
+        </div>
+      </div>
+      <div id="categories" class="tab-pane fade">
+        <div class="chart-container">
+          <h4>Category-Wise Spending Breakdown</h4>
+          <spending-chart chart-data="vm.chartData.categorySpends" chart-type="bar" on-drill-down="vm.drillDown(category)"></spending-chart>
+        </div>
+        <div class="row">
+          <div class="col-md-12">
+            <h4>Category Details <button class="btn btn-xs btn-default" ng-if="vm.selectedCategory" ng-click="vm.clearFilter()">Clear Filter</button></h4>
+            <div class="category-item" ng-repeat="cat in vm.analyticsData.categorySpends" ng-if="!vm.selectedCategory || vm.selectedCategory === cat.category">
+              <div class="row">
+                <div class="col-md-3"><strong>{{cat.category}}</strong></div>
+                <div class="col-md-3">{{cat.amount | currency:'₹':0}}</div>
+                <div class="col-md-3">{{cat.percentage}}%</div>
+                <div class="col-md-3">{{cat.transactionCount}} transactions</div>
+              </div>
+              <div class="category-bar" style="width: {{cat.percentage}}%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading && !vm.analyticsData">
+  <div class="col-md-12">
+    <div class="alert alert-info">No analytics data available. Please ensure you have transactions recorded.</div>
+  </div>
+</div>
