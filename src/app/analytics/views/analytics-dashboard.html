@@ -1,0 +1,54 @@
+<div ng-if="vm.loading" class="text-center"><h3>Loading analytics...</h3></div>
+<div ng-if="vm.error" class="alert alert-danger">{{ vm.error }}</div>
+<div ng-if="!vm.loading && !vm.error">
+  <h2>Spending Analytics</h2>
+  <div class="row">
+    <div class="col-xs-12 col-sm-6">
+      <div class="kpi-widget">
+        <div class="kpi-value">₹{{ vm.analyticsSummary.totalSpend | number }}</div>
+        <div class="kpi-label">Total Spend</div>
+      </div>
+    </div>
+    <div class="col-xs-12 col-sm-6">
+      <div class="kpi-widget">
+        <div class="kpi-value">{{ vm.analyticsSummary.transactionCount }}</div>
+        <div class="kpi-label">Total Transactions</div>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-xs-12 col-md-6">
+      <div class="chart-container">
+        <category-chart data="vm.analyticsSummary.categoryBreakdown"></category-chart>
+      </div>
+    </div>
+    <div class="col-xs-12 col-md-6">
+      <div class="chart-container">
+        <trend-chart data="vm.analyticsSummary.monthlyTrend"></trend-chart>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-xs-12">
+      <div class="chart-container">
+        <h4>Category Breakdown</h4>
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Total Spend</th>
+              <th>Percentage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="cat in vm.analyticsSummary.categoryBreakdown | orderBy:'-totalSpend'">
+              <td>{{ cat.category }}</td>
+              <td>₹{{ cat.totalSpend | number }}</td>
+              <td>{{ cat.percentage }}%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

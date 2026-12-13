@@ -1,0 +1,26 @@
+<div ng-if="vm.loading" class="text-center"><h3>Loading cards...</h3></div>
+<div ng-if="vm.error" class="alert alert-danger">{{ vm.error }}</div>
+<div ng-if="!vm.loading && !vm.error">
+  <h2>My Credit Cards</h2>
+  <div class="row">
+    <div class="col-xs-12 col-sm-4">
+      <div class="kpi-widget">
+        <div class="kpi-value">{{ vm.portfolio.totalCards }}</div>
+        <div class="kpi-label">Total Cards</div>
+      </div>
+    </div>
+    <div class="col-xs-12 col-sm-4">
+      <div class="kpi-widget">
+        <div class="kpi-value">₹{{ vm.portfolio.totalLimit | number }}</div>
+        <div class="kpi-label">Total Limit</div>
+      </div>
+    </div>
+    <div class="col-xs-12 col-sm-4">
+      <div class="kpi-widget">
+        <div class="kpi-value">₹{{ vm.portfolio.totalOutstanding | number }}</div>
+        <div class="kpi-label">Total Outstanding</div>
+      </div>
+    </div>
+  </div>
+  <card-list cards="vm.portfolio.cards" on-select="vm.selectCard(cardId)"></card-list>
+</div>
