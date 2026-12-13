@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardDashboard').factory('CreditCardAPIFactory',['$http','$q','AuthService',function($http,$q,AuthService){var factory={};factory.getAllCards=function(){return $http.get('/api/v1/creditcards').then(function(response){return response.data;}).catch(function(error){return $q.reject(error);});};return factory;}]);})();
