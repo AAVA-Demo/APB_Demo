@@ -1,0 +1,43 @@
+<div class="card-detail-container">
+<div ng-if="vm.selectedCard">
+<h2>{{vm.selectedCard.cardType}} - {{vm.selectedCard.bankName}}</h2>
+<div class="row">
+<div class="col-xs-12 col-md-6">
+<div class="kpi-card">
+<h4>Card Details</h4>
+<p><strong>Card Number:</strong> {{vm.selectedCard.cardNumber}}</p>
+<p><strong>Credit Limit:</strong> ${{vm.selectedCard.creditLimit | number:2}}</p>
+<p><strong>Available Credit:</strong> ${{vm.selectedCard.availableCredit | number:2}}</p>
+<p><strong>Outstanding Balance:</strong> ${{vm.selectedCard.outstandingAmount | number:2}}</p>
+<p><strong>Utilization Rate:</strong> {{vm.getUtilization(vm.selectedCard)}}%</p>
+</div>
+</div>
+<div class="col-xs-12 col-md-6">
+<div class="kpi-card" ng-if="vm.cardTrends">
+<h4>Monthly Spend Trends</h4>
+<div ng-repeat="trend in vm.cardTrends.monthlyTrends">
+<p>{{trend.month}}: ${{trend.spend | number:2}}</p>
+</div>
+</div>
+</div>
+</div>
+<div class="row" ng-if="vm.cardSpending">
+<div class="col-xs-12">
+<div class="kpi-card">
+<h4>Spending Analysis</h4>
+<p><strong>Monthly Spend:</strong> ${{vm.cardSpending.monthlySpend | number:2}}</p>
+<p><strong>Total Transactions:</strong> {{vm.cardSpending.transactionCount}}</p>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-xs-12">
+<a href="#/cards" class="btn btn-default">Back to Cards</a>
+</div>
+</div>
+</div>
+<div ng-if="!vm.selectedCard" class="text-center">
+<p>No card selected</p>
+<a href="#/cards" class="btn btn-primary">View All Cards</a>
+</div>
+</div>

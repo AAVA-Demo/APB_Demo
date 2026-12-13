@@ -1,0 +1,80 @@
+<div class="analytics-container">
+<h2>Spending Analytics</h2>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading analytics...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="filter-panel">
+<div class="row">
+<div class="col-xs-12 col-sm-4">
+<label>Category:</label>
+<select class="form-control" ng-model="vm.selectedCategory" ng-change="vm.applyFilter()">
+<option ng-repeat="cat in vm.categories" value="{{cat}}">{{cat}}</option>
+</select>
+</div>
+<div class="col-xs-12 col-sm-3">
+<label>From Date:</label>
+<input type="date" class="form-control" ng-model="vm.dateRange.from">
+</div>
+<div class="col-xs-12 col-sm-3">
+<label>To Date:</label>
+<input type="date" class="form-control" ng-model="vm.dateRange.to">
+</div>
+<div class="col-xs-12 col-sm-2">
+<label>&nbsp;</label>
+<button class="btn btn-primary btn-block" ng-click="vm.applyDateFilter()">Apply</button>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-xs-12 col-md-6">
+<div class="chart-container">
+<h4>Category-wise Spending</h4>
+<category-chart chart-data="vm.filteredData" chart-type="pie"></category-chart>
+</div>
+</div>
+<div class="col-xs-12 col-md-6">
+<div class="chart-container">
+<h4>Monthly Trends</h4>
+<category-chart chart-data="vm.filteredData" chart-type="line"></category-chart>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-xs-12">
+<div class="chart-container">
+<h4>Spending Breakdown</h4>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Total Spend</th>
+<th>Transactions</th>
+<th>Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.filteredData.categories track by cat.category">
+<td>{{cat.category}}</td>
+<td>${{cat.totalSpend | number:2}}</td>
+<td>{{cat.transactionCount}}</td>
+<td>{{cat.percentage}}%</td>
+</tr>
+</tbody>
+<tfoot>
+<tr>
+<th>Total</th>
+<th>${{vm.filteredData.totalSpend | number:2}}</th>
+<th>{{vm.filteredData.totalTransactions}}</th>
+<th>100%</th>
+</tr>
+</tfoot>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>

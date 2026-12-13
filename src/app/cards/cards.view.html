@@ -1,0 +1,60 @@
+<div class="cards-container">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading cards...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row">
+<div class="col-xs-12">
+<button class="btn btn-primary" ng-click="vm.compareCards()" ng-disabled="vm.selectedCards.length<2">Compare Selected Cards ({{vm.selectedCards.length}})</button>
+</div>
+</div>
+<div class="row" style="margin-top:20px">
+<div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.cards track by card.cardId">
+<div class="card-item" ng-class="{selected:vm.isSelected(card)}" ng-click="vm.selectCard(card)">
+<h4>{{card.cardType}} - {{card.bankName}}</h4>
+<p><strong>Card Number:</strong> {{card.cardNumber}}</p>
+<p><strong>Credit Limit:</strong> ${{card.creditLimit | number:2}}</p>
+<p><strong>Available:</strong> ${{card.availableCredit | number:2}}</p>
+<p><strong>Outstanding:</strong> ${{card.outstandingAmount | number:2}}</p>
+<p><strong>Utilization:</strong> {{vm.getUtilization(card)}}%</p>
+<label><input type="checkbox" ng-checked="vm.isSelected(card)" ng-click="vm.toggleCompare(card);$event.stopPropagation()"> Compare</label>
+</div>
+</div>
+</div>
+<div ng-if="vm.compareMode && vm.selectedCards.length>=2" class="row" style="margin-top:30px">
+<div class="col-xs-12">
+<h3>Card Comparison</h3>
+<table class="table table-bordered">
+<thead>
+<tr>
+<th>Metric</th>
+<th ng-repeat="card in vm.selectedCards">{{card.cardType}}</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Credit Limit</td>
+<td ng-repeat="card in vm.selectedCards">${{card.creditLimit | number:2}}</td>
+</tr>
+<tr>
+<td>Available Credit</td>
+<td ng-repeat="card in vm.selectedCards">${{card.availableCredit | number:2}}</td>
+</tr>
+<tr>
+<td>Outstanding</td>
+<td ng-repeat="card in vm.selectedCards">${{card.outstandingAmount | number:2}}</td>
+</tr>
+<tr>
+<td>Utilization</td>
+<td ng-repeat="card in vm.selectedCards">{{vm.getUtilization(card)}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
