@@ -1,0 +1,36 @@
+<div>
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading cards...</p></div>
+<div ng-if="!vm.loading">
+<div class="row">
+<div class="col-md-6">
+<input type="text" class="form-control" placeholder="Search cards..." ng-model="vm.filterText" ng-change="vm.filterCards()">
+</div>
+<div class="col-md-6 text-right">
+<button class="btn btn-primary" ng-show="vm.selectedCards.length>0">Compare Selected ({{vm.selectedCards.length}})</button>
+</div>
+</div>
+<div class="row" style="margin-top:20px">
+<div class="col-md-12">
+<div ng-repeat="card in vm.filteredCards" class="card-item" ng-click="vm.selectCard(card.cardId)">
+<div class="row">
+<div class="col-md-8">
+<div class="card-number">{{card.cardName}}</div>
+<div class="card-type">{{card.cardNumber}} - {{card.cardType}}</div>
+<p style="margin-top:10px;font-size:12px;color:#666">Status: {{card.status}}</p>
+</div>
+<div class="col-md-4 text-right">
+<p><strong>Credit Limit:</strong> ₹{{card.creditLimit | number:0}}</p>
+<p><strong>Available:</strong> ₹{{card.availableCredit | number:0}}</p>
+<p><strong>Outstanding:</strong> ₹{{card.outstandingAmount | number:0}}</p>
+<p><strong>Monthly Spend:</strong> ₹{{card.monthlySpend | number:0}}</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="vm.selectedCards.length>1" style="margin-top:30px">
+<card-comparison cards="vm.cards | filter:{cardId:vm.selectedCards}"></card-comparison>
+</div>
+</div>
+</div>

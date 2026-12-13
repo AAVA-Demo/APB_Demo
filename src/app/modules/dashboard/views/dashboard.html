@@ -1,0 +1,28 @@
+<div>
+<h2>Credit Card Dashboard</h2>
+<p ng-if="vm.lastUpdated">Last updated: {{vm.lastUpdated | date:'short'}}</p>
+<div ng-if="vm.loading" class="text-center"><p>Loading dashboard...</p></div>
+<div ng-if="!vm.loading" class="row">
+<div class="col-md-3">
+<kpi-widget title="Monthly Spend" value="₹{{vm.kpiData.totalMonthlySpend | number:0}}"></kpi-widget>
+</div>
+<div class="col-md-3">
+<kpi-widget title="Total Credit Limit" value="₹{{vm.kpiData.totalCreditLimit | number:0}}"></kpi-widget>
+</div>
+<div class="col-md-3">
+<kpi-widget title="Available Credit" value="₹{{vm.kpiData.totalAvailableCredit | number:0}}"></kpi-widget>
+</div>
+<div class="col-md-3">
+<kpi-widget title="Outstanding Amount" value="₹{{vm.kpiData.totalOutstanding | number:0}}"></kpi-widget>
+</div>
+</div>
+<div ng-if="!vm.loading" class="row" style="margin-top:20px">
+<div class="col-md-12">
+<div class="kpi-card">
+<h4>Quick Stats</h4>
+<p>Total Cards: {{vm.kpiData.cardCount}}</p>
+<p>Credit Utilization: {{(vm.kpiData.totalOutstanding/vm.kpiData.totalCreditLimit*100).toFixed(1)}}%</p>
+</div>
+</div>
+</div>
+</div>

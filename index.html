@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html ng-app="creditCardApp">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Credit Card Analysis Dashboard</title>
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+<style>
+body{font-family:Arial,sans-serif;background:#f4f4f4;padding:20px}
+.kpi-card{background:#fff;border-radius:8px;padding:20px;margin:10px 0;box-shadow:0 2px 4px rgba(0,0,0,0.1)}
+.kpi-title{font-size:14px;color:#666;margin-bottom:5px}
+.kpi-value{font-size:28px;font-weight:bold;color:#333}
+.card-item{background:#fff;border:1px solid #ddd;border-radius:8px;padding:15px;margin:10px 0;cursor:pointer;transition:all 0.3s}
+.card-item:hover{box-shadow:0 4px 8px rgba(0,0,0,0.15)}
+.card-number{font-size:16px;font-weight:bold;color:#333}
+.card-type{font-size:12px;color:#999}
+.chart-container{background:#fff;border-radius:8px;padding:20px;margin:20px 0;box-shadow:0 2px 4px rgba(0,0,0,0.1)}
+.category-filter{margin:20px 0}
+.filter-btn{margin:5px}
+.navbar{margin-bottom:30px;border-radius:8px}
+</style>
+</head>
+<body>
+<nav class="navbar navbar-inverse">
+<div class="container-fluid">
+<div class="navbar-header">
+<a class="navbar-brand" href="#/">Credit Card Dashboard</a>
+</div>
+<ul class="nav navbar-nav">
+<li><a href="#!/dashboard">Dashboard</a></li>
+<li><a href="#!/cards">My Cards</a></li>
+<li><a href="#!/analytics">Analytics</a></li>
+</ul>
+</div>
+</nav>
+<div class="container-fluid">
+<div ng-view></div>
+</div>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular-route.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@2.9.4/dist/Chart.min.js"></script>
+<script src="src/app/app.module.js"></script>
+<script src="src/app/app.config.js"></script>
+<script src="src/app/services/credit-card-data.service.js"></script>
+<script src="src/app/services/kpi-aggregation.service.js"></script>
+<script src="src/app/services/dashboard-refresh.service.js"></script>
+<script src="src/app/services/transaction-data.service.js"></script>
+<script src="src/app/services/analytics-engine.factory.js"></script>
+<script src="src/app/services/card-data.service.js"></script>
+<script src="src/app/services/auth.service.js"></script>
+<script src="src/app/modules/dashboard/controllers/dashboard.controller.js"></script>
+<script src="src/app/modules/dashboard/directives/kpi-widget.directive.js"></script>
+<script src="src/app/modules/card-management/controllers/card-management.controller.js"></script>
+<script src="src/app/modules/card-management/controllers/card-detail.controller.js"></script>
+<script src="src/app/modules/card-management/directives/card-selector.directive.js"></script>
+<script src="src/app/modules/card-management/directives/card-comparison.directive.js"></script>
+<script src="src/app/modules/analytics/controllers/spending-analytics.controller.js"></script>
+<script src="src/app/modules/analytics/directives/category-filter.directive.js"></script>
+<script src="src/app/modules/analytics/directives/spending-chart.directive.js"></script>
+</body>
+</html>

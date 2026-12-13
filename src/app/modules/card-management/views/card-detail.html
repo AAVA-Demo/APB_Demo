@@ -1,0 +1,49 @@
+<div>
+<h2>Card Details</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading card details...</p></div>
+<div ng-if="!vm.loading && vm.card">
+<div class="kpi-card">
+<h3>{{vm.card.cardName}}</h3>
+<p><strong>Card Number:</strong> {{vm.card.cardNumber}}</p>
+<p><strong>Card Type:</strong> {{vm.card.cardType}}</p>
+<p><strong>Status:</strong> {{vm.card.status}}</p>
+<hr>
+<div class="row">
+<div class="col-md-3">
+<div class="kpi-title">Credit Limit</div>
+<div class="kpi-value">₹{{vm.card.creditLimit | number:0}}</div>
+</div>
+<div class="col-md-3">
+<div class="kpi-title">Available Credit</div>
+<div class="kpi-value">₹{{vm.card.availableCredit | number:0}}</div>
+</div>
+<div class="col-md-3">
+<div class="kpi-title">Outstanding</div>
+<div class="kpi-value">₹{{vm.card.outstandingAmount | number:0}}</div>
+</div>
+<div class="col-md-3">
+<div class="kpi-title">Monthly Spend</div>
+<div class="kpi-value">₹{{vm.card.monthlySpend | number:0}}</div>
+</div>
+</div>
+</div>
+<div class="kpi-card" ng-if="vm.analysis" style="margin-top:20px">
+<h4>Spend Analysis</h4>
+<p><strong>Total Transactions:</strong> {{vm.analysis.transactionCount}}</p>
+<p><strong>Average Transaction Value:</strong> ₹{{vm.analysis.averageTransactionValue | number:2}}</p>
+<h5 style="margin-top:20px">Category Breakdown</h5>
+<table class="table table-bordered">
+<thead><tr><th>Category</th><th>Amount</th></tr></thead>
+<tbody>
+<tr ng-repeat="cat in vm.analysis.categoryBreakdown">
+<td>{{cat.category}}</td>
+<td>₹{{cat.amount | number:0}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div style="margin-top:20px">
+<a href="#!/cards" class="btn btn-default">Back to Card List</a>
+</div>
+</div>
+</div>
