@@ -1,0 +1,99 @@
+<div ng-if="vm.loading" class="loading">
+  <div class="spinner-border" role="status">
+    <span class="sr-only">Loading...</span>
+  </div>
+  <p>Loading transactions...</p>
+</div>
+
+<div ng-if="vm.error" class="alert alert-danger error-alert" role="alert">
+  {{vm.error}}
+</div>
+
+<div ng-if="!vm.loading && !vm.error">
+  <h2>Transaction History</h2>
+  <p class="text-muted">Viewing all transactions across your credit cards</p>
+  
+  <div class="transaction-item" ng-repeat="txn in vm.transactions" ng-click="vm.showTransactionDetail(txn)">
+    <div class="row">
+      <div class="col-md-4">
+        <strong>{{txn.merchantName}}</strong><br>
+        <small class="text-muted">{{txn.date | date:'medium'}}</small>
+      </div>
+      <div class="col-md-3">
+        <small class="text-muted">Card</small><br>
+        {{txn.cardType}} {{txn.cardNumber}}
+      </div>
+      <div class="col-md-2">
+        <small class="text-muted">Category</small><br>
+        {{txn.category}}
+      </div>
+      <div class="col-md-2">
+        <small class="text-muted">Amount</small><br>
+        <strong>₹{{txn.amount | number:2}}</strong>
+      </div>
+      <div class="col-md-1">
+        <span class="label label-success" ng-if="txn.status === 'posted'">Posted</span>
+        <span class="label label-warning" ng-if="txn.status === 'pending'">Pending</span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="text-center" style="margin-top: 20px;">
+    <button class="btn btn-default" ng-click="vm.prevPage()" ng-disabled="vm.currentPage === 1">Previous</button>
+    <span style="margin: 0 15px;">Page {{vm.currentPage}} of {{vm.totalPages}}</span>
+    <button class="btn btn-default" ng-click="vm.nextPage()" ng-disabled="vm.currentPage === vm.totalPages">Next</button>
+  </div>
+</div>
+
+<div class="modal" ng-show="vm.selectedTransaction" style="display: block; background: rgba(0,0,0,0.5);">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" ng-click="vm.closeDetail()">&times;</button>
+        <h4 class="modal-title">Transaction Details</h4>
+      </div>
+      <div class="modal-body">
+        <table class="table">
+          <tr>
+            <th>Transaction ID</th>
+            <td>{{vm.selectedTransaction.transactionId}}</td>
+          </tr>
+          <tr>
+            <th>Merchant Name</th>
+            <td>{{vm.selectedTransaction.merchantName}}</td>
+          </tr>
+          <tr>
+            <th>Amount</th>
+            <td>₹{{vm.selectedTransaction.amount | number:2}}</td>
+          </tr>
+          <tr>
+            <th>Date</th>
+            <td>{{vm.selectedTransaction.date | date:'full'}}</td>
+          </tr>
+          <tr>
+            <th>Category</th>
+            <td>{{vm.selectedTransaction.category}}</td>
+          </tr>
+          <tr>
+            <th>Description</th>
+            <td>{{vm.selectedTransaction.description}}</td>
+          </tr>
+          <tr>
+            <th>Card</th>
+            <td>{{vm.selectedTransaction.cardType}} {{vm.selectedTransaction.cardNumber}}</td>
+          </tr>
+          <tr>
+            <th>Status</th>
+            <td>
+              <span class="label label-success" ng-if="vm.selectedTransaction.status === 'posted'">Posted</span>
+              <span class="label label-warning" ng-if="vm.selectedTransaction.status === 'pending'">Pending</span>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default" ng-click="vm.closeDetail()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>

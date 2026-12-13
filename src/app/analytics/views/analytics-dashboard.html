@@ -1,0 +1,90 @@
+<div ng-if="vm.loading" class="loading">
+  <div class="spinner-border" role="status">
+    <span class="sr-only">Loading...</span>
+  </div>
+  <p>Loading analytics...</p>
+</div>
+
+<div ng-if="vm.error" class="alert alert-danger error-alert" role="alert">
+  {{vm.error}}
+</div>
+
+<div ng-if="!vm.loading && !vm.error">
+  <h2>Spending Analytics & Insights</h2>
+  
+  <div class="form-group">
+    <label>Time Range:</label>
+    <select class="form-control" style="width: 200px; display: inline-block; margin-left: 10px;" ng-model="vm.timeRange.months" ng-change="vm.updateAnalytics(vm.timeRange.months)">
+      <option value="3">Last 3 Months</option>
+      <option value="6">Last 6 Months</option>
+      <option value="12">Last 12 Months</option>
+      <option value="24">Last 24 Months</option>
+    </select>
+  </div>
+  
+  <div class="row">
+    <div class="col-md-6">
+      <div class="chart-container">
+        <category-chart></category-chart>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="chart-container">
+        <h4>Category Breakdown</h4>
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Amount</th>
+              <th>Transactions</th>
+              <th>%</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="cat in vm.analytics.categorySpending">
+              <td>{{cat.category}}</td>
+              <td>₹{{cat.amount | number:2}}</td>
+              <td>{{cat.transactionCount}}</td>
+              <td>{{cat.percentage}}%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  
+  <div class="row">
+    <div class="col-md-12">
+      <div class="chart-container">
+        <monthly-chart></monthly-chart>
+      </div>
+    </div>
+  </div>
+  
+  <div class="row">
+    <div class="col-md-6">
+      <div class="chart-container">
+        <card-chart></card-chart>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="chart-container">
+        <h4>Card-Wise Summary</h4>
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Card</th>
+              <th>Total Spend</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="card in vm.analytics.cardWiseSpending">
+              <td>{{card.cardType}} {{card.cardNumber}}</td>
+              <td>₹{{card.totalSpend | number:2}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
