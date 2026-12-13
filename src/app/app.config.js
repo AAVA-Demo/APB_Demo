@@ -1,8 +1,1 @@
-(function() {
-'use strict';
-angular.module('creditCardApp').config(['$stateProvider', '$urlRouterProvider', '$locationProvider', config]).constant('API_CONFIG', {baseUrl: '/api'}).constant('CATEGORY_CONFIG', {categories: ['Food & Dining', 'Fuel', 'Shopping', 'Travel', 'Entertainment', 'Utilities', 'Healthcare', 'Education', 'Miscellaneous']});
-function config($stateProvider, $urlRouterProvider, $locationProvider) {
-$urlRouterProvider.otherwise('/dashboard');
-$stateProvider.state('dashboard', {url: '/dashboard', templateUrl: 'src/app/dashboard/views/dashboard.html', controller: 'DashboardController', controllerAs: 'vm'}).state('cards', {url: '/cards', templateUrl: 'src/app/card-management/views/card-management.html', controller: 'CardManagementController', controllerAs: 'vm'}).state('analytics', {url: '/analytics', templateUrl: 'src/app/analytics/views/analytics.html', controller: 'AnalyticsController', controllerAs: 'vm'});
-}
-})();
+(function(){'use strict';angular.module('creditCardApp').config(['$routeProvider',function($routeProvider){$routeProvider.when('/dashboard',{templateUrl:'src/app/dashboard/dashboard.view.html',controller:'DashboardKpiController',controllerAs:'vm'}).when('/cards',{templateUrl:'src/app/multicard/multicard.view.html',controller:'MultiCardController',controllerAs:'vm'}).when('/card-management',{templateUrl:'src/app/cards/cardManagement.view.html',controller:'CardManagementController',controllerAs:'vm'}).when('/analytics',{templateUrl:'src/app/spendingAnalytics/spendingAnalytics.view.html',controller:'SpendingAnalyticsController',controllerAs:'vm'}).when('/category-analytics',{templateUrl:'src/app/analytics/analytics.view.html',controller:'AnalyticsController',controllerAs:'vm'}).otherwise({redirectTo:'/dashboard'});}]).constant('API_CONFIG',{baseUrl:'/api',endpoints:{cards:'/cards',transactions:'/transactions',categorized:'/transactions/categorized'}});})();

@@ -1,4 +1,1 @@
-(function() {
-'use strict';
-angular.module('creditCardApp.analytics', []);
-})();
+(function(){'use strict';angular.module('app.analytics',[]);})();
