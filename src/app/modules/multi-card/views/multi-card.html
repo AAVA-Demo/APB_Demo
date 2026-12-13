@@ -1,0 +1,12 @@
+<div ng-if="vm.loading" class="text-center"><h3>Loading cards...</h3></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error" class="row">
+<div class="col-md-4">
+<h3>My Credit Cards</h3>
+<card-selector cards="vm.cards" selected-card-id="vm.selectedCard.cardId" on-select="vm.selectCard(cardId)"></card-selector>
+</div>
+<div class="col-md-8">
+<h3>Card Details</h3>
+<card-details-view card="vm.selectedCard" analysis="vm.spendAnalysis"></card-details-view>
+</div>
+</div>

@@ -1,0 +1,27 @@
+<div ng-if="vm.loading" class="text-center"><h3>Loading analytics...</h3></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error">
+<div class="chart-container">
+<h3>Category-Wise Spending</h3>
+<spending-chart data="vm.insights.categorySpending" chart-type="bar"></spending-chart>
+<div style="margin-top:20px">
+<table class="table table-striped">
+<thead>
+<tr><th>Category</th><th>Amount</th><th>Transactions</th><th>Percentage</th></tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.insights.categorySpending">
+<td>{{cat.category}}</td>
+<td>${{cat.totalAmount|number:2}}</td>
+<td>{{cat.transactionCount}}</td>
+<td>{{cat.percentage}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="chart-container">
+<h3>Monthly Spend Trends</h3>
+<spending-chart data="vm.insights.monthlyTrends" chart-type="line"></spending-chart>
+</div>
+</div>
