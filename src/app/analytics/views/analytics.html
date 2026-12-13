@@ -1,0 +1,42 @@
+<div ng-controller="AnalyticsController as vm">
+<h2>Transaction Analytics</h2>
+<div ng-if="vm.loading" class="loading"><p>Loading analytics...</p></div>
+<div ng-if="vm.error" class="error-message">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error">
+<div class="row">
+<div class="col-md-6">
+<h3>Category-wise Spending</h3>
+<category-chart data="vm.categoryData"></category-chart>
+<div style="margin-top:20px;">
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Amount</th>
+<th>Percentage</th>
+<th>Transactions</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.categoryData track by cat.category" ng-click="vm.filterByCategory(cat.category)" style="cursor:pointer;" ng-class="{'info':vm.selectedCategory===cat.category}">
+<td>{{cat.category}}</td>
+<td>{{vm.formatCurrency(cat.totalSpend)}}</td>
+<td>{{cat.percentage}}%</td>
+<td>{{cat.transactionCount}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="col-md-6">
+<h3>Monthly Spend Trends</h3>
+<trend-chart data="vm.trendData"></trend-chart>
+</div>
+</div>
+<div class="row" style="margin-top:30px;">
+<div class="col-md-12">
+<transaction-list transactions="vm.getFilteredTransactions()" format-currency="vm.formatCurrency(amount)" format-date="vm.formatDate(date)"></transaction-list>
+</div>
+</div>
+</div>
+</div>

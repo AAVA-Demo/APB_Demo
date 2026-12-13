@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html ng-app="creditCardApp">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Credit Card Analysis Dashboard</title>
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+<link rel="stylesheet" href="src/app/assets/styles.css">
+</head>
+<body>
+<nav class="navbar navbar-default">
+<div class="container-fluid">
+<div class="navbar-header">
+<a class="navbar-brand" href="#!/dashboard">Credit Card Dashboard</a>
+</div>
+<ul class="nav navbar-nav">
+<li><a href="#!/dashboard">Dashboard</a></li>
+<li><a href="#!/cards">My Cards</a></li>
+<li><a href="#!/analytics">Analytics</a></li>
+</ul>
+</div>
+</nav>
+<div class="container-fluid">
+<div ng-view></div>
+</div>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular-route.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.min.js"></script>
+<script src="src/app/app.module.js"></script>
+<script src="src/app/app.config.js"></script>
+<script src="src/app/services/DataRepositoryFactory.js"></script>
+<script src="src/app/services/DashboardKPIService.js"></script>
+<script src="src/app/services/CreditCardDataService.js"></script>
+<script src="src/app/services/KPIAggregationService.js"></script>
+<script src="src/app/services/CardDataFactory.js"></script>
+<script src="src/app/services/CardAnalysisService.js"></script>
+<script src="src/app/services/TransactionDataService.js"></script>
+<script src="src/app/services/CategoryClassificationService.js"></script>
+<script src="src/app/services/TransactionProcessingService.js"></script>
+<script src="src/app/dashboard/dashboard.module.js"></script>
+<script src="src/app/dashboard/controllers/DashboardController.js"></script>
+<script src="src/app/dashboard/directives/kpiCard.directive.js"></script>
+<script src="src/app/dashboard/directives/cardSummary.directive.js"></script>
+<script src="src/app/cardManagement/cardManagement.module.js"></script>
+<script src="src/app/cardManagement/controllers/CardManagementController.js"></script>
+<script src="src/app/cardManagement/directives/cardList.directive.js"></script>
+<script src="src/app/cardManagement/directives/cardDetail.directive.js"></script>
+<script src="src/app/analytics/analytics.module.js"></script>
+<script src="src/app/analytics/controllers/AnalyticsController.js"></script>
+<script src="src/app/analytics/directives/categoryChart.directive.js"></script>
+<script src="src/app/analytics/directives/trendChart.directive.js"></script>
+<script src="src/app/analytics/directives/transactionList.directive.js"></script>
+</body>
+</html>

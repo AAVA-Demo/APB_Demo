@@ -1,0 +1,8 @@
+<div ng-controller="CardManagementController as vm">
+<div ng-if="vm.loading" class="loading"><p>Loading card details...</p></div>
+<div ng-if="vm.error" class="error-message">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error">
+<a href="#!/cards" class="btn btn-default">← Back to Cards</a>
+<card-detail card="vm.selectedCard" analysis="vm.cardAnalysis"></card-detail>
+</div>
+</div>

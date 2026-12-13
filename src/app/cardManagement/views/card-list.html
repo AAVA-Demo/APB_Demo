@@ -1,0 +1,29 @@
+<div ng-controller="CardManagementController as vm">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="loading"><p>Loading cards...</p></div>
+<div ng-if="vm.error" class="error-message">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error">
+<card-list cards="vm.cards" on-select="vm.selectCard(cardId)"></card-list>
+<div ng-if="vm.comparisonData.length>0">
+<h3>Card-wise Spend Comparison</h3>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Card Name</th>
+<th>Monthly Spend</th>
+<th>Utilization Rate</th>
+<th>Available Credit</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="comp in vm.comparisonData track by comp.cardId">
+<td>{{comp.cardName}}</td>
+<td>{{vm.formatCurrency(comp.monthlySpend)}}</td>
+<td>{{comp.utilizationRate}}%</td>
+<td>{{vm.formatCurrency(comp.availableCredit)}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
