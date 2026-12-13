@@ -1,0 +1,72 @@
+(function(){
+'use strict';
+angular.module('transactionManagement').controller('TransactionController',['TransactionManagementService','SearchFilterService','$scope','$routeParams','$timeout',function(TransactionManagementService,SearchFilterService,$scope,$routeParams,$timeout){
+var vm=this;
+vm.transactions=[];
+vm.pagination={currentPage:1,pageSize:50,totalRecords:0,totalPages:0,sortBy:'transactionDate',sortOrder:'desc'};
+vm.filters={searchTerm:'',cardId:'',category:'',dateFrom:null,dateTo:null,minAmount:null,maxAmount:null};
+vm.loading=true;
+vm.error=null;
+vm.selectedTransaction=null;
+vm.categories=['Food & Dining','Fuel','Shopping','Travel','Entertainment','Utilities','Healthcare','Education','Miscellaneous'];
+vm.cards=[];
+vm.init=function(){
+if($routeParams.transactionId){
+vm.loadTransactionDetail($routeParams.transactionId);
+}else{
+vm.loadTransactions();
+}
+};
+vm.loadTransactions=function(){
+vm.loading=true;
+vm.error=null;
+var searchCriteria=SearchFilterService.buildSearchCriteria(vm.filters);
+TransactionManagementService.getTransactions(vm.pagination,searchCriteria).then(function(data){
+vm.transactions=data.transactions;
+vm.pagination.totalRecords=data.totalCount;
+vm.pagination.totalPages=Math.ceil(data.totalCount/vm.pagination.pageSize);
+vm.cards=data.cards||[];
+vm.loading=false;
+}).catch(function(err){
+vm.error='Failed to load transactions. Please try again.';
+vm.loading=false;
+});
+};
+vm.loadTransactionDetail=function(transactionId){
+vm.loading=true;
+TransactionManagementService.getTransactionById(transactionId).then(function(txn){
+vm.selectedTransaction=txn;
+vm.loading=false;
+}).catch(function(err){
+vm.error='Transaction not found.';
+vm.loading=false;
+});
+};
+vm.applySearch=function(){
+SearchFilterService.applySearch(vm.filters.searchTerm).then(function(){
+vm.pagination.currentPage=1;
+vm.loadTransactions();
+});
+};
+vm.applyFilter=function(){
+vm.pagination.currentPage=1;
+vm.loadTransactions();
+};
+vm.clearFilters=function(){
+vm.filters={searchTerm:'',cardId:'',category:'',dateFrom:null,dateTo:null,minAmount:null,maxAmount:null};
+vm.pagination.currentPage=1;
+vm.loadTransactions();
+};
+vm.changePage=function(page){
+if(page>=1&&page<=vm.pagination.totalPages){
+vm.pagination.currentPage=page;
+vm.loadTransactions();
+}
+};
+vm.changePageSize=function(){
+vm.pagination.currentPage=1;
+vm.loadTransactions();
+};
+vm.init();
+}]);
+})();
