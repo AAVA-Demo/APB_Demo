@@ -1,0 +1,32 @@
+<div>
+<h2>Card Details</h2>
+<div ng-if="vm.loading" class="loading">
+<span class="glyphicon glyphicon-refresh glyphicon-spin"></span> Loading...
+</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="vm.selectedCard && !vm.loading" class="card-item">
+<div class="card-number">{{vm.selectedCard.cardType}} {{vm.selectedCard.cardNumber}}</div>
+<div class="row">
+<div class="col-md-6">
+<p><strong>Card ID:</strong> {{vm.selectedCard.cardId}}</p>
+<p><strong>Card Type:</strong> {{vm.selectedCard.cardType}}</p>
+<p><strong>Status:</strong> {{vm.selectedCard.status}}</p>
+<p><strong>Expiry Date:</strong> {{vm.selectedCard.expiryDate | date:'MM/yyyy'}}</p>
+</div>
+<div class="col-md-6">
+<p><strong>Credit Limit:</strong> ₹{{vm.selectedCard.creditLimit | number:0}}</p>
+<p><strong>Outstanding Amount:</strong> ₹{{vm.selectedCard.outstandingAmount | number:0}}</p>
+<p><strong>Available Credit:</strong> ₹{{vm.selectedCard.availableCredit | number:0}}</p>
+<p><strong>Monthly Spend:</strong> ₹{{vm.selectedCard.monthlySpend | number:0}}</p>
+</div>
+</div>
+<div>
+<strong>Utilization: {{vm.selectedCard.utilization}}%</strong>
+<div class="utilization-bar">
+<div class="utilization-fill" ng-class="'bg-'+vm.getUtilizationClass(vm.selectedCard.utilization)" ng-style="{width: vm.selectedCard.utilization + '%'}"></div>
+</div>
+</div>
+<p class="text-muted"><small>Last Updated: {{vm.selectedCard.lastUpdated | date:'medium'}}</small></p>
+<a href="#/cards" class="btn btn-default">Back to Cards</a>
+</div>
+</div>

@@ -1,0 +1,35 @@
+<div>
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="loading">
+<span class="glyphicon glyphicon-refresh glyphicon-spin"></span> Loading...
+</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="filter-section">
+<label>Filter by Card Type:</label>
+<button class="btn btn-sm btn-default" ng-click="vm.applyFilter('')">All</button>
+<button class="btn btn-sm btn-default" ng-click="vm.applyFilter('Visa')">Visa</button>
+<button class="btn btn-sm btn-default" ng-click="vm.applyFilter('MasterCard')">MasterCard</button>
+<button class="btn btn-sm btn-default" ng-click="vm.applyFilter('Amex')">Amex</button>
+</div>
+<div class="row">
+<div class="col-md-4 col-sm-6" ng-repeat="card in vm.filteredCards track by card.cardId">
+<div class="card-item">
+<div class="card-number">{{card.cardType}} {{card.cardNumber}}</div>
+<p><strong>Credit Limit:</strong> ₹{{card.creditLimit | number:0}}</p>
+<p><strong>Outstanding:</strong> ₹{{card.outstandingAmount | number:0}}</p>
+<p><strong>Available:</strong> ₹{{card.availableCredit | number:0}}</p>
+<p><strong>Monthly Spend:</strong> ₹{{card.monthlySpend | number:0}}</p>
+<div>
+<strong>Utilization: {{card.utilization}}%</strong>
+<div class="utilization-bar">
+<div class="utilization-fill" ng-class="'bg-'+vm.getUtilizationClass(card.utilization)" ng-style="{width: card.utilization + '%'}"></div>
+</div>
+</div>
+<p class="text-muted"><small>Status: {{card.status}}</small></p>
+<a href="#/cards/{{card.cardId}}" class="btn btn-primary btn-sm">View Details</a>
+</div>
+</div>
+</div>
+</div>
+</div>

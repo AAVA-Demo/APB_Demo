@@ -1,0 +1,61 @@
+(function(){
+'use strict';
+angular.module('app.analytics')
+.controller('AnalyticsController',['$scope','$filter','$timeout','TransactionDataFactory','AnalyticsEngineService','AuthService',function($scope,$filter,$timeout,TransactionDataFactory,AnalyticsEngineService,AuthService){
+var vm=this;
+vm.transactions=[];
+vm.filteredTransactions=[];
+vm.categorySpending=[];
+vm.monthlyTrends=[];
+vm.loading=true;
+vm.error=null;
+vm.searchText='';
+vm.selectedCategory='';
+vm.startDate=null;
+vm.endDate=null;
+var searchTimeout;
+vm.init=function(){
+AuthService.getUserId().then(function(userId){
+vm.userId=userId;
+vm.loadTransactions();
+}).catch(function(err){
+vm.error='Authentication failed';
+vm.loading=false;
+});
+};
+vm.loadTransactions=function(){
+vm.loading=true;
+TransactionDataFactory.getTransactions(vm.userId,vm.startDate,vm.endDate,vm.selectedCategory).then(function(transactions){
+vm.transactions=transactions;
+vm.filteredTransactions=transactions;
+vm.categorySpending=AnalyticsEngineService.aggregateByCategory(transactions);
+vm.monthlyTrends=AnalyticsEngineService.getMonthlyTrends(transactions);
+vm.loading=false;
+vm.updateChart();
+}).catch(function(err){
+vm.error='Failed to load transactions';
+vm.loading=false;
+});
+};
+vm.filterByCategory=function(category){
+vm.selectedCategory=category;
+vm.loadTransactions();
+};
+vm.applySearch=function(){
+if(searchTimeout){
+$timeout.cancel(searchTimeout);
+}
+searchTimeout=$timeout(function(){
+if(!vm.searchText){
+vm.filteredTransactions=vm.transactions;
+}else{
+vm.filteredTransactions=$filter('filter')(vm.transactions,vm.searchText);
+}
+},300);
+};
+vm.updateChart=function(){
+$scope.$broadcast('updateChart',vm.categorySpending);
+};
+vm.init();
+}]);
+})();

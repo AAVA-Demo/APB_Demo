@@ -1,0 +1,67 @@
+<div>
+<h2>Transaction Analytics</h2>
+<div ng-if="vm.loading" class="loading">
+<span class="glyphicon glyphicon-refresh glyphicon-spin"></span> Loading...
+</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row">
+<div class="col-md-6">
+<div class="chart-container">
+<h3>Category-wise Spending</h3>
+<spending-chart data="vm.categorySpending"></spending-chart>
+</div>
+</div>
+<div class="col-md-6">
+<div class="chart-container">
+<h3>Spending Breakdown</h3>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Amount</th>
+<th>Transactions</th>
+<th>%</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.categorySpending | orderBy:'-totalAmount'">
+<td><a href="javascript:void(0)" ng-click="vm.filterByCategory(cat.category)">{{cat.category}}</a></td>
+<td>₹{{cat.totalAmount | number:0}}</td>
+<td>{{cat.transactionCount}}</td>
+<td>{{cat.percentage}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="transaction-table">
+<h3>Transaction History</h3>
+<div class="filter-section">
+<input type="text" class="form-control" placeholder="Search transactions..." ng-model="vm.searchText" ng-change="vm.applySearch()">
+<button class="btn btn-sm btn-default" ng-click="vm.filterByCategory('')">All Categories</button>
+</div>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Date</th>
+<th>Merchant</th>
+<th>Category</th>
+<th>Amount</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="txn in vm.filteredTransactions | orderBy:'-transactionDate' | limitTo:50">
+<td>{{txn.transactionDate | date:'dd/MM/yyyy'}}</td>
+<td>{{txn.merchant}}</td>
+<td>{{txn.category}}</td>
+<td>₹{{txn.amount | number:0}}</td>
+<td><span class="label label-success">{{txn.status}}</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
