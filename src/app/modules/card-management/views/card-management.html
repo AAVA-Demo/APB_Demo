@@ -1,0 +1,32 @@
+<div ng-if="loading" class="text-center"><h3>Loading cards...</h3></div>
+<div ng-if="error" class="alert alert-danger">{{error}}</div>
+<div ng-if="!loading && !error">
+<h2>My Credit Cards ({{cards.length}})</h2>
+<div class="row">
+<div class="col-md-4" ng-repeat="card in cards">
+<card-selector card="card" on-select="onCardSelect(cardId)"></card-selector>
+</div>
+</div>
+<div ng-if="selectedCard" class="row" style="margin-top:30px">
+<div class="col-md-12">
+<div class="card-tile">
+<h3>Card Details</h3>
+<div class="row">
+<div class="col-md-6">
+<p><strong>Card Type:</strong> {{selectedCard.cardType}}</p>
+<p><strong>Card Number:</strong> ****{{selectedCard.cardNumber.slice(-4)}}</p>
+<p><strong>Card Holder:</strong> {{selectedCard.cardHolderName}}</p>
+<p><strong>Expiry Date:</strong> {{selectedCard.expiryDate}}</p>
+<p><strong>Status:</strong> <span class="label label-success">{{selectedCard.status}}</span></p>
+</div>
+<div class="col-md-6">
+<p><strong>Credit Limit:</strong> ${{selectedCard.creditLimit|number:2}}</p>
+<p><strong>Available Credit:</strong> ${{selectedCard.availableCredit|number:2}}</p>
+<p><strong>Outstanding Balance:</strong> ${{selectedCard.outstandingBalance|number:2}}</p>
+<p><strong>Utilization:</strong> {{((selectedCard.outstandingBalance/selectedCard.creditLimit)*100).toFixed(2)}}%</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

@@ -1,0 +1,51 @@
+<div ng-if="loading" class="text-center"><h3>Loading analytics...</h3></div>
+<div ng-if="error" class="alert alert-danger">{{error}}</div>
+<div ng-if="!loading && !error">
+<h2>Spending Analytics</h2>
+<div class="row">
+<div class="col-md-12">
+<div class="kpi-card">
+<h3>Total Spend: ${{analyticsData.totalSpend|number:2}}</h3>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-6">
+<div class="chart-container">
+<h3>Category-Wise Spending</h3>
+<canvas id="categoryChart" class="chart chart-pie" chart-data="categoryChartData" chart-labels="categoryChartLabels" chart-options="chartOptions"></canvas>
+</div>
+</div>
+<div class="col-md-6">
+<div class="chart-container">
+<h3>Monthly Spend Trends</h3>
+<canvas id="monthlyChart" class="chart chart-line" chart-data="monthlyChartData" chart-labels="monthlyChartLabels" chart-options="chartOptions"></canvas>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<div class="chart-container">
+<h3>Category Breakdown</h3>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Total Amount</th>
+<th>Transaction Count</th>
+<th>Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in analyticsData.categorySpending">
+<td>{{cat.category}}</td>
+<td>${{cat.totalAmount|number:2}}</td>
+<td>{{cat.transactionCount}}</td>
+<td>{{cat.percentage}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>

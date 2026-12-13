@@ -1,0 +1,46 @@
+<div ng-if="loading" class="text-center"><h3>Loading dashboard...</h3></div>
+<div ng-if="error" class="alert alert-danger">{{error}}</div>
+<div ng-if="!loading && !error">
+<h2>Credit Card KPI Overview</h2>
+<div class="row">
+<div class="col-md-3">
+<kpi-widget label="Monthly Spend" value="dashboardData.kpis.monthlySpend"></kpi-widget>
+</div>
+<div class="col-md-3">
+<kpi-widget label="Total Credit Limit" value="dashboardData.kpis.totalCreditLimit"></kpi-widget>
+</div>
+<div class="col-md-3">
+<kpi-widget label="Available Credit" value="dashboardData.kpis.availableCredit"></kpi-widget>
+</div>
+<div class="col-md-3">
+<kpi-widget label="Outstanding Amount" value="dashboardData.kpis.outstandingAmount"></kpi-widget>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<div class="kpi-card">
+<h4>Credit Utilization: {{dashboardData.kpis.creditUtilization}}%</h4>
+<div class="progress">
+<div class="progress-bar" ng-class="{'progress-bar-success':dashboardData.kpis.creditUtilization<30,'progress-bar-warning':dashboardData.kpis.creditUtilization>=30&&dashboardData.kpis.creditUtilization<70,'progress-bar-danger':dashboardData.kpis.creditUtilization>=70}" style="width:{{dashboardData.kpis.creditUtilization}}%"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<h3>Card Summary ({{dashboardData.totalCards}} cards)</h3>
+<div class="row">
+<div class="col-md-4" ng-repeat="card in dashboardData.cards">
+<div class="card-tile">
+<h4>{{card.cardType}}</h4>
+<p><strong>Card Number:</strong> ****{{card.cardNumber.slice(-4)}}</p>
+<p><strong>Credit Limit:</strong> ${{card.creditLimit|number:2}}</p>
+<p><strong>Available:</strong> ${{card.availableCredit|number:2}}</p>
+<p><strong>Outstanding:</strong> ${{card.outstandingBalance|number:2}}</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p class="text-muted"><small>Last updated: {{dashboardData.kpis.lastUpdated|date:'medium'}}</small></p>
+</div>
