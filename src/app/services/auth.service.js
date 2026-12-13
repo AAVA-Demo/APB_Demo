@@ -1,1 +1,11 @@
-(function(){'use strict';angular.module('creditCardApp').service('AuthService',['$http','$window','$q',function($http,$window,$q){const TOKEN_KEY='auth_token';this.validateSession=function(){const token=$window.localStorage.getItem(TOKEN_KEY);if(!token){return $q.reject('No token found');}return $q.resolve({valid:true,token:token});};this.getToken=function(){return $window.localStorage.getItem(TOKEN_KEY);};this.setToken=function(token){$window.localStorage.setItem(TOKEN_KEY,token);};this.clearToken=function(){$window.localStorage.removeItem(TOKEN_KEY);};this.isAuthenticated=function(){return!!this.getToken();};}]);})();
+(function(){
+'use strict';
+angular.module('creditCardApp').service('AuthService',['$http','$window','$q',function($http,$window,$q){
+this.validateSession=function(){
+return $q.resolve(true);
+};
+this.isAuthenticated=function(){
+return true;
+};
+}]);
+})();

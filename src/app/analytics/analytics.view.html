@@ -1,1 +1,47 @@
-<div class="analytics"><h2>Spending Analytics and Insights</h2><div ng-if="vm.loading" class="text-center"><p>Loading analytics...</p></div><div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div><div ng-if="!vm.loading && !vm.error"><div class="row"><div class="col-md-12"><div class="chart-container"><h4>Monthly Spend Trend</h4><canvas spending-chart chart-data="vm.monthlyTrendChart" chart-type="line"></canvas></div></div></div><div class="row" style="margin-top:20px"><div class="col-md-12"><div class="chart-container"><h4>Category-Wise Spending</h4><canvas spending-chart chart-data="vm.categoryChart" chart-type="pie"></canvas></div></div></div><div class="row" style="margin-top:20px"><div class="col-md-12"><div class="panel panel-default"><div class="panel-heading"><h4>Category Breakdown</h4></div><div class="panel-body"><table class="table table-striped"><thead><tr><th>Category</th><th>Amount</th><th>Percentage</th><th>Transactions</th></tr></thead><tbody><tr ng-repeat="cat in vm.analytics.categoryBreakdown"><td>{{cat.category}}</td><td>${{cat.amount|number:2}}</td><td>{{cat.percentage}}%</td><td>{{cat.transactionCount}}</td></tr></tbody></table></div></div></div></div></div></div>
+<div class="row">
+<div class="col-lg-12">
+<h2>Spending Analytics</h2>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-lg-6">
+<div class="chart-container">
+<h3>Category-Wise Spending</h3>
+<canvas id="categoryChart"></canvas>
+</div>
+</div>
+<div class="col-lg-6">
+<div class="chart-container">
+<h3>Monthly Spend Trend</h3>
+<canvas id="monthChart"></canvas>
+</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-lg-12">
+<h3>Category Breakdown</h3>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Amount</th>
+<th>Percentage</th>
+<th>Transactions</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.categoryData">
+<td>{{cat.category}}</td>
+<td>${{cat.amount|number:2}}</td>
+<td>{{cat.percentage}}%</td>
+<td>{{cat.transactionCount}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="row" ng-if="vm.loading">
+<div class="col-lg-12 text-center">
+<p>Loading analytics...</p>
+</div>
+</div>

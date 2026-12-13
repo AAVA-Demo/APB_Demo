@@ -1,0 +1,45 @@
+<div class="row">
+<div class="col-lg-12">
+<h2>Multiple Credit Cards</h2>
+<p>Select cards to compare</p>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-lg-4 col-md-6 col-sm-12" ng-repeat="card in vm.cards">
+<div class="card-item" ng-click="vm.toggleCardSelection(card)" ng-class="{'panel-primary':vm.isSelected(card)}">
+<div class="card-number">{{card.cardNumber}}</div>
+<div>{{card.cardType}}</div>
+<div>Credit Limit: ${{card.creditLimit|number:2}}</div>
+<div>Available: ${{card.availableCredit|number:2}}</div>
+<div ng-if="vm.isSelected(card)"><span class="label label-primary">Selected</span></div>
+</div>
+</div>
+</div>
+<div class="row" ng-if="vm.selectedCards.length>0">
+<div class="col-lg-12">
+<h3>Comparison</h3>
+<table class="table table-bordered">
+<thead>
+<tr>
+<th>Card</th>
+<th>Credit Limit</th>
+<th>Available Credit</th>
+<th>Outstanding</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="card in vm.selectedCards">
+<td>{{card.cardNumber}}</td>
+<td>${{card.creditLimit|number:2}}</td>
+<td>${{card.availableCredit|number:2}}</td>
+<td>${{card.outstandingAmount|number:2}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="row" ng-if="vm.loading">
+<div class="col-lg-12 text-center">
+<p>Loading cards...</p>
+</div>
+</div>

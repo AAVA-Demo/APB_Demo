@@ -1,1 +1,22 @@
-<div class="card-management"><h2>My Credit Cards</h2><div ng-if="vm.loading" class="text-center"><p>Loading cards...</p></div><div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div><div ng-if="!vm.loading && !vm.error"><div class="row"><div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.cards"><div class="card-tile" ng-class="{selected:vm.selectedCard&&vm.selectedCard.cardId===card.cardId}" ng-click="vm.selectCard(card)" card-item card="card"></div></div></div><div ng-if="vm.selectedCard" class="panel panel-info" style="margin-top:20px"><div class="panel-heading"><h4>Card Details - {{vm.selectedCard.cardName}}</h4></div><div class="panel-body"><div class="row"><div class="col-md-6"><p><strong>Card Number:</strong> {{vm.selectedCard.cardNumber}}</p><p><strong>Card Type:</strong> {{vm.selectedCard.cardType}}</p><p><strong>Credit Limit:</strong> ${{vm.selectedCard.creditLimit|number:2}}</p><p><strong>Available Credit:</strong> ${{vm.selectedCard.availableCredit|number:2}}</p></div><div class="col-md-6"><p><strong>Current Balance:</strong> ${{vm.selectedCard.currentBalance|number:2}}</p><p><strong>Utilization:</strong> {{vm.selectedCard.utilizationPercentage}}%</p><p><strong>Status:</strong> {{vm.selectedCard.status}}</p><div ng-if="vm.selectedCard.spendAnalysis"><p><strong>Monthly Spend:</strong> ${{vm.selectedCard.spendAnalysis.monthlySpend|number:2}}</p><p><strong>Total Transactions:</strong> {{vm.selectedCard.spendAnalysis.totalTransactions}}</p></div></div></div></div></div></div></div>
+<div class="row">
+<div class="col-lg-12">
+<h2>My Credit Cards</h2>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-lg-4 col-md-6 col-sm-12" ng-repeat="card in vm.cards">
+<div class="card-item" ng-click="vm.viewCardDetails(card.cardId)">
+<div class="card-number">{{card.cardNumber}}</div>
+<div>{{card.cardType}}</div>
+<div>Credit Limit: ${{card.creditLimit|number:2}}</div>
+<div>Available: ${{card.availableCredit|number:2}}</div>
+<div>Outstanding: ${{card.outstandingAmount|number:2}}</div>
+<div><span class="label label-success" ng-if="card.isActive">Active</span></div>
+</div>
+</div>
+</div>
+<div class="row" ng-if="vm.loading">
+<div class="col-lg-12 text-center">
+<p>Loading cards...</p>
+</div>
+</div>

@@ -1,0 +1,39 @@
+<div class="row">
+<div class="col-lg-12">
+<h2>Spending Insights</h2>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-lg-12">
+<div class="chart-container">
+<h3>12-Month Spending Trend</h3>
+<canvas id="insightTrendChart"></canvas>
+</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-lg-6">
+<div class="panel panel-default">
+<div class="panel-heading">Summary</div>
+<div class="panel-body">
+<p><strong>Total Spend:</strong> ${{vm.insights.totalSpend|number:2}}</p>
+<p><strong>Transaction Count:</strong> {{vm.insights.transactionCount}}</p>
+</div>
+</div>
+</div>
+<div class="col-lg-6">
+<div class="panel panel-default">
+<div class="panel-heading">Top Categories</div>
+<div class="panel-body">
+<ul>
+<li ng-repeat="cat in vm.insights.categoryBreakdown|limitTo:5">{{cat.category}}: ${{cat.amount|number:2}} ({{cat.percentage}}%)</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="row" ng-if="vm.loading">
+<div class="col-lg-12 text-center">
+<p>Loading insights...</p>
+</div>
+</div>

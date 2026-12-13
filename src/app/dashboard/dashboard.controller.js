@@ -1,1 +1,18 @@
-(function(){'use strict';angular.module('dashboard').controller('DashboardController',['KPIService','$scope','$interval',function(KPIService,$scope,$interval){const vm=this;vm.kpis={monthlySpend:0,totalCreditLimit:0,availableCredit:0,outstandingAmount:0};vm.loading=true;vm.error=null;vm.init=function(){vm.loadKPIs();const refreshInterval=$interval(vm.loadKPIs,30000);$scope.$on('$destroy',function(){$interval.cancel(refreshInterval);});};vm.loadKPIs=function(){vm.loading=true;KPIService.getKPIs().then(data=>{vm.kpis=data;vm.loading=false;vm.error=null;}).catch(err=>{vm.error='Failed to load dashboard data';vm.loading=false;console.error(err);});};vm.init();}]);})();
+(function(){
+'use strict';
+angular.module('creditCardApp').controller('DashboardController',['CreditCardDataService','TransactionService','KpiCalculatorService',function(CreditCardDataService,TransactionService,KpiCalculatorService){
+const vm=this;
+vm.kpis={};
+vm.loading=true;
+vm.init=function(){
+const userId='user123';
+Promise.all([CreditCardDataService.fetchCards(),TransactionService.fetchMonthlyTransactions(userId)]).then(results=>{
+const cards=results[0];
+const transactions=results[1];
+vm.kpis=KpiCalculatorService.calculateKPIs(cards,transactions);
+vm.loading=false;
+}).catch(err=>{console.error('Error loading dashboard:',err);vm.loading=false;});
+};
+vm.init();
+}]);
+})();

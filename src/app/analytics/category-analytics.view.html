@@ -1,0 +1,39 @@
+<div class="row">
+<div class="col-lg-12">
+<h2>Category Analytics</h2>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-lg-12">
+<div class="chart-container">
+<canvas id="categoryInsightChart"></canvas>
+</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-lg-12">
+<table class="table table-bordered">
+<thead>
+<tr>
+<th>Category</th>
+<th>Total Spend</th>
+<th>Percentage</th>
+<th>Transaction Count</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="insight in vm.categoryInsights">
+<td>{{insight.category}}</td>
+<td>${{insight.amount|number:2}}</td>
+<td>{{insight.percentage}}%</td>
+<td>{{insight.transactionCount}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="row" ng-if="vm.loading">
+<div class="col-lg-12 text-center">
+<p>Loading...</p>
+</div>
+</div>

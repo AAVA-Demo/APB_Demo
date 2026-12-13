@@ -1,1 +1,32 @@
-(function(){'use strict';angular.module('cardManagement').controller('CardManagementController',['CardManagementService','$scope',function(CardManagementService,$scope){const vm=this;vm.cards=[];vm.selectedCard=null;vm.loading=true;vm.error=null;vm.init=function(){vm.loadCards();};vm.loadCards=function(){vm.loading=true;CardManagementService.getUserCards().then(cards=>{vm.cards=cards;vm.loading=false;vm.error=null;}).catch(err=>{vm.error='Failed to load cards';vm.loading=false;console.error(err);});};vm.selectCard=function(card){if(vm.selectedCard&&vm.selectedCard.cardId===card.cardId){vm.selectedCard=null;}else{vm.selectedCard=card;vm.loadCardSpendAnalysis(card.cardId);}};vm.loadCardSpendAnalysis=function(cardId){CardManagementService.getCardSpendAnalysis(cardId).then(analysis=>{if(vm.selectedCard&&vm.selectedCard.cardId===cardId){vm.selectedCard.spendAnalysis=analysis;}}).catch(err=>{console.error('Error loading spend analysis:',err);});};vm.getUtilizationClass=function(percentage){if(percentage>=80)return'danger';if(percentage>=50)return'warning';return'';};vm.init();}]);})();
+(function(){
+'use strict';
+angular.module('creditCardApp').controller('CardManagementController',['CreditCardDataService','AuthService','TransactionService','$routeParams','$location',function(CreditCardDataService,AuthService,TransactionService,$routeParams,$location){
+const vm=this;
+vm.cards=[];
+vm.selectedCard=null;
+vm.cardSpending=null;
+vm.loading=true;
+vm.init=function(){
+AuthService.validateSession().then(()=>{
+const userId='user123';
+CreditCardDataService.getUserCards(userId).then(cards=>{
+vm.cards=cards;
+if($routeParams.cardId){
+vm.selectCard($routeParams.cardId);
+}
+vm.loading=false;
+}).catch(err=>{console.error('Error:',err);vm.loading=false;});
+});
+};
+vm.selectCard=function(cardId){
+vm.selectedCard=vm.cards.find(c=>c.cardId===cardId);
+TransactionService.getCardSpending(cardId).then(spending=>{
+vm.cardSpending=spending;
+});
+};
+vm.viewCardDetails=function(cardId){
+$location.path('/cards/'+cardId);
+};
+vm.init();
+}]);
+})();
