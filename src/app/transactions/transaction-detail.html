@@ -1,0 +1,32 @@
+<div class="transaction-detail-container">
+<h2>Transaction Details</h2>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading transaction details...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading&&!vm.error&&vm.transaction" class="card-item">
+<div class="row">
+<div class="col-xs-12 col-md-6">
+<h4>Transaction Information</h4>
+<p><strong>Transaction ID:</strong> {{vm.transaction.transactionId}}</p>
+<p><strong>Merchant:</strong> {{vm.transaction.merchantName}}</p>
+<p><strong>Amount:</strong> ${{vm.transaction.amount|number:2}}</p>
+<p><strong>Date:</strong> {{vm.transaction.transactionDate|date:'medium'}}</p>
+</div>
+<div class="col-xs-12 col-md-6">
+<h4>Additional Details</h4>
+<p><strong>Category:</strong> {{vm.transaction.category}}</p>
+<p><strong>Status:</strong> <span class="label" ng-class="{'label-success':vm.transaction.status==='posted','label-warning':vm.transaction.status==='pending'}">{{vm.transaction.status}}</span></p>
+<p><strong>Card ID:</strong> {{vm.transaction.cardId}}</p>
+<p><strong>Description:</strong> {{vm.transaction.description||'N/A'}}</p>
+</div>
+</div>
+<div class="row" style="margin-top:20px">
+<div class="col-xs-12">
+<button class="btn btn-default" ng-click="vm.goBack()">Back to Transactions</button>
+</div>
+</div>
+</div>
+</div>
