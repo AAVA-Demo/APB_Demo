@@ -1,0 +1,84 @@
+<div class="card-management-container">
+<div class="page-header">
+<h1>Multi-Card Management <small>Manage and monitor all your credit cards</small></h1>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<div class="spinner"><i class="glyphicon glyphicon-refresh spinning"></i> Loading...</div>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+<strong>Error:</strong> {{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row filter-section">
+<div class="col-xs-12">
+<card-selector cards="vm.cards" on-select="vm.selectCard(card)" selected-card="vm.selectedCard"></card-selector>
+</div>
+</div>
+<div class="row" ng-if="vm.selectedCard">
+<div class="col-xs-12">
+<div class="panel panel-primary">
+<div class="panel-heading">
+<h3 class="panel-title">Card Details: {{vm.selectedCard.cardType}} {{vm.selectedCard.cardNetwork}}</h3>
+</div>
+<div class="panel-body">
+<div class="row">
+<div class="col-xs-12 col-md-6">
+<h4>Card Information</h4>
+<table class="table table-bordered">
+<tr><td><strong>Card Number</strong></td><td>{{vm.selectedCard.cardNumber}}</td></tr>
+<tr><td><strong>Card Type</strong></td><td>{{vm.selectedCard.cardType}}</td></tr>
+<tr><td><strong>Network</strong></td><td>{{vm.selectedCard.cardNetwork}}</td></tr>
+<tr><td><strong>Credit Limit</strong></td><td>{{vm.selectedCard.creditLimit | currency}}</td></tr>
+<tr><td><strong>Available Credit</strong></td><td>{{vm.selectedCard.availableCredit | currency}}</td></tr>
+<tr><td><strong>Outstanding</strong></td><td>{{vm.selectedCard.outstandingAmount | currency}}</td></tr>
+<tr><td><strong>Status</strong></td><td><span class="label label-success">{{vm.selectedCard.status}}</span></td></tr>
+<tr><td><strong>Expiry Date</strong></td><td>{{vm.selectedCard.expiryDate | date:'MM/yyyy'}}</td></tr>
+</table>
+</div>
+<div class="col-xs-12 col-md-6" ng-if="vm.selectedCardAnalysis">
+<h4>Spending Analysis</h4>
+<table class="table table-bordered">
+<tr><td><strong>Monthly Spend</strong></td><td>{{vm.selectedCardAnalysis.monthlySpend | currency}}</td></tr>
+<tr><td><strong>Yearly Spend</strong></td><td>{{vm.selectedCardAnalysis.yearlySpend | currency}}</td></tr>
+<tr><td><strong>Total Transactions</strong></td><td>{{vm.selectedCardAnalysis.transactionCount}}</td></tr>
+<tr><td><strong>Average Transaction</strong></td><td>{{vm.selectedCardAnalysis.averageTransactionAmount | currency}}</td></tr>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row comparison-section">
+<div class="col-xs-12">
+<div class="panel panel-info">
+<div class="panel-heading">
+<h3 class="panel-title">Card-Wise Spending Comparison</h3>
+</div>
+<div class="panel-body">
+<table class="table table-striped table-hover">
+<thead>
+<tr>
+<th>Card Number</th>
+<th>Monthly Spend</th>
+<th>Yearly Spend</th>
+<th>Transactions</th>
+<th>Avg Transaction</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="comp in vm.cardComparison">
+<td>{{comp.cardNumber}}</td>
+<td>{{comp.monthlySpend | currency}}</td>
+<td>{{comp.yearlySpend | currency}}</td>
+<td>{{comp.transactionCount}}</td>
+<td>{{comp.averageTransactionAmount | currency}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
