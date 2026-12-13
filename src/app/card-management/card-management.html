@@ -1,0 +1,13 @@
+<div class="card-management-container">
+  <h2>My Credit Cards</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading cards...</p>
+  </div>
+  <div ng-if="!vm.loading">
+    <card-list cards="vm.cards" on-select="vm.selectCard(card)"></card-list>
+    <div ng-if="vm.selectedCard" class="selected-card-details">
+      <h3>Card Details: {{vm.selectedCard.cardNumber}}</h3>
+      <card-spend-trend trend-data="vm.trendData"></card-spend-trend>
+    </div>
+  </div>
+</div>
