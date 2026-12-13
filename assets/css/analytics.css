@@ -1,0 +1,5 @@
+.chart-container { position: relative; height: 300px; }
+canvas { max-width: 100%; height: auto !important; }
+.form-group { margin-bottom: 15px; }
+.table { margin-top: 10px; }
+.panel-body { min-height: 250px; }
