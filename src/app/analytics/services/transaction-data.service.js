@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('analytics').service('TransactionDataService',['$http','$q',function($http,$q){this.getTransactions=function(startDate,endDate){return $http.get('/api/transactions',{params:{start:startDate,end:endDate}}).then(function(response){return response.data;}).catch(function(err){return $q.reject(err);});};}]);})();
