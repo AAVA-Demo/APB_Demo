@@ -1,0 +1,54 @@
+<div class="row">
+  <div class="col-xs-12">
+    <h2>Spending Analytics & Insights</h2>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading && vm.analytics">
+  <div class="col-xs-12 col-md-6">
+    <div class="chart-container">
+      <spending-chart chart-data="vm.analytics.categorySpending" chart-type="category"></spending-chart>
+    </div>
+  </div>
+  <div class="col-xs-12 col-md-6">
+    <div class="chart-container">
+      <h4>Category Breakdown</h4>
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Percentage</th>
+            <th>Transactions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="cat in vm.analytics.categorySpending">
+            <td>{{cat.category}}</td>
+            <td>{{cat.amount | currency:'₹':0}}</td>
+            <td>{{cat.percentage}}%</td>
+            <td>{{cat.transactionCount}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading && vm.analytics">
+  <div class="col-xs-12">
+    <div class="chart-container">
+      <spending-chart chart-data="vm.analytics.monthlyTrend" chart-type="trend"></spending-chart>
+    </div>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading && vm.analytics">
+  <div class="col-xs-12">
+    <div class="chart-container">
+      <spending-chart chart-data="vm.analytics.cardWiseSpend" chart-type="cardwise"></spending-chart>
+    </div>
+  </div>
+</div>
+<div class="row" ng-if="vm.loading">
+  <div class="col-xs-12 text-center">
+    <p>Loading analytics...</p>
+  </div>
+</div>

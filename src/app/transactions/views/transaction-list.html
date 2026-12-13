@@ -1,0 +1,41 @@
+<div class="row">
+  <div class="col-xs-12">
+    <h2>Transaction Management</h2>
+  </div>
+</div>
+<div class="row">
+  <div class="col-xs-12">
+    <transaction-filter filter="vm.filter" cards="vm.cards" on-apply="vm.applyFilter()" on-clear="vm.clearFilter()"></transaction-filter>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading">
+  <div class="col-xs-12">
+    <h3>Transactions ({{vm.pagination.totalCount}} total)</h3>
+    <div class="transaction-item" ng-repeat="txn in vm.transactions">
+      <div class="row">
+        <div class="col-xs-12 col-sm-6">
+          <strong>{{txn.merchantName}}</strong><br>
+          <small>{{txn.cardType}} {{txn.cardNumber}}</small>
+        </div>
+        <div class="col-xs-12 col-sm-3">
+          <small>{{txn.transactionDate | date:'medium'}}</small><br>
+          <span class="label label-info">{{txn.category}}</span>
+        </div>
+        <div class="col-xs-12 col-sm-3 text-right">
+          <strong style="font-size:18px;">{{txn.amount | currency:'₹':0}}</strong><br>
+          <span class="label" ng-class="txn.status === 'Posted' ? 'label-success' : 'label-warning'">{{txn.status}}</span>
+        </div>
+      </div>
+    </div>
+    <div class="text-center" style="margin-top:20px;">
+      <button class="btn btn-default" ng-click="vm.prevPage()" ng-disabled="vm.pagination.currentPage === 1">Previous</button>
+      <span style="margin:0 15px;">Page {{vm.pagination.currentPage}}</span>
+      <button class="btn btn-default" ng-click="vm.nextPage()" ng-disabled="!vm.pagination.hasMore">Next</button>
+    </div>
+  </div>
+</div>
+<div class="row" ng-if="vm.loading">
+  <div class="col-xs-12 text-center">
+    <p>Loading transactions...</p>
+  </div>
+</div>
