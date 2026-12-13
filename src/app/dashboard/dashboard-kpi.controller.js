@@ -1,1 +1,25 @@
-(function(){'use strict';angular.module('dashboard.kpi',[]).controller('DashboardKPIController',['KPIAggregationService','CreditCardDataService','TransactionService','$scope','$interval',function(KPIAggregationService,CreditCardDataService,TransactionService,$scope,$interval){var vm=this;vm.kpis={};vm.loading=true;function loadKPIs(){KPIAggregationService.calculateKPIs().then(function(data){vm.kpis=data;vm.loading=false;}).catch(function(error){console.error('Error loading KPIs:',error);vm.loading=false;});}loadKPIs();var refreshInterval=$interval(loadKPIs,30000);$scope.$on('$destroy',function(){if(refreshInterval){$interval.cancel(refreshInterval);}});}]);})();
+(function(){
+'use strict';
+angular.module('dashboard.kpi',[]).controller('DashboardKPIController',['KPICalculationService','CreditCardDataService','TransactionProcessingService','$scope','$interval',function(KPICalculationService,CreditCardDataService,TransactionProcessingService,$scope,$interval){
+var vm=this;
+vm.kpis={};
+vm.loading=true;
+vm.error=null;
+function loadKPIs(){
+vm.loading=true;
+KPICalculationService.calculateKPIs()
+.then(function(kpis){
+vm.kpis=kpis;
+vm.loading=false;
+},function(error){
+vm.error='Failed to load KPIs';
+vm.loading=false;
+});
+}
+loadKPIs();
+var refreshInterval=$interval(loadKPIs,30000);
+$scope.$on('$destroy',function(){
+$interval.cancel(refreshInterval);
+});
+}]);
+})();

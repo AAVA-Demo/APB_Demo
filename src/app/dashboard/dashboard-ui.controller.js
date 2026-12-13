@@ -1,1 +1,38 @@
-(function(){'use strict';angular.module('creditCardApp').controller('DashboardUIController',['KPIAggregationService','CreditCardDataService','UserAuthenticationService','$scope','$interval',function(KPIAggregationService,CreditCardDataService,UserAuthenticationService,$scope,$interval){var vm=this;vm.kpis={};vm.loading=true;vm.authenticated=false;UserAuthenticationService.authenticate().then(function(user){vm.authenticated=true;loadKPIs();}).catch(function(error){console.error('Authentication failed:',error);});function loadKPIs(){KPIAggregationService.aggregateKPIs().then(function(data){vm.kpis=data;vm.loading=false;}).catch(function(error){console.error('Error loading KPIs:',error);vm.loading=false;});}var refreshInterval=$interval(function(){if(vm.authenticated){loadKPIs();}},30000);$scope.$on('$destroy',function(){if(refreshInterval){$interval.cancel(refreshInterval);}});}]);})();
+(function(){
+'use strict';
+angular.module('dashboard.kpiMgmt',[]).controller('DashboardUIController',['DashboardService','CreditCardDataService','UserAuthenticationService','$scope','$interval',function(DashboardService,CreditCardDataService,UserAuthenticationService,$scope,$interval){
+var vm=this;
+vm.kpis={};
+vm.loading=true;
+vm.error=null;
+vm.authenticated=false;
+function init(){
+UserAuthenticationService.authenticate()
+.then(function(){
+vm.authenticated=true;
+loadKPIs();
+},function(error){
+vm.error='Authentication failed';
+vm.loading=false;
+});
+}
+function loadKPIs(){
+vm.loading=true;
+DashboardService.getKPIs()
+.then(function(kpis){
+vm.kpis=kpis;
+vm.loading=false;
+},function(error){
+vm.error='Failed to load KPIs';
+vm.loading=false;
+});
+}
+init();
+var refreshInterval=$interval(function(){
+if(vm.authenticated){loadKPIs();}
+},30000);
+$scope.$on('$destroy',function(){
+$interval.cancel(refreshInterval);
+});
+}]);
+})();

@@ -1,1 +1,49 @@
-(function(){'use strict';angular.module('creditCardApp').service('CreditCardDataService',['$http','$q','DataRepositoryService',function($http,$q,DataRepositoryService){var self=this;self.getAllCards=function(){var cached=DataRepositoryService.get('cards');if(cached){return $q.resolve(cached);}return $http.get('/api/cards').then(function(response){DataRepositoryService.put('cards',response.data);return response.data;}).catch(function(){return [{cardId:'1',cardNumber:'****1234',cardHolderName:'John Doe',cardType:'Visa',creditLimit:50000,currentBalance:15000,availableCredit:35000,utilization:30,status:'active',expiryDate:'12/25',monthlySpend:5000},{cardId:'2',cardNumber:'****5678',cardHolderName:'John Doe',cardType:'Mastercard',creditLimit:30000,currentBalance:8000,availableCredit:22000,utilization:26.67,status:'active',expiryDate:'06/26',monthlySpend:3000}];});};self.getCardDetails=function(cardIds){return self.getAllCards().then(function(cards){return cards.filter(function(c){return cardIds.indexOf(c.cardId)!==-1;});});};self.getCardSpendAnalysis=function(cardId){return $http.get('/api/cards/'+cardId+'/spend').then(function(response){return response.data;}).catch(function(){return {cardId:cardId,monthlySpend:5000,categoryBreakdown:[{category:'Food & Dining',amount:1500},{category:'Fuel',amount:1000},{category:'Shopping',amount:2000},{category:'Entertainment',amount:500}]};});};self.getCards=function(cardIds){return self.getCardDetails(cardIds);};}]);})();
+(function(){
+'use strict';
+angular.module('creditCardApp').service('CreditCardDataService',['$http','$q','DataRepositoryService',function($http,$q,DataRepositoryService){
+var vm=this;
+vm.getAllCards=function(){
+var cached=DataRepositoryService.get('allCards');
+if(cached){return $q.resolve(cached);}
+var deferred=$q.defer();
+$http.get('/api/cards')
+.then(function(response){
+DataRepositoryService.put('allCards',response.data);
+deferred.resolve(response.data);
+},function(error){
+deferred.reject(error);
+});
+return deferred.promise;
+};
+vm.getCardDetails=function(cardIds){
+var deferred=$q.defer();
+$http.get('/api/cards',{params:{ids:cardIds.join(',')}})
+.then(function(response){
+deferred.resolve(response.data);
+},function(error){
+deferred.reject(error);
+});
+return deferred.promise;
+};
+vm.getCardSpendAnalysis=function(cardId){
+var deferred=$q.defer();
+$http.get('/api/cards/'+cardId+'/spend')
+.then(function(response){
+deferred.resolve(response.data);
+},function(error){
+deferred.reject(error);
+});
+return deferred.promise;
+};
+vm.getTransactions=function(){
+var deferred=$q.defer();
+$http.get('/api/transactions')
+.then(function(response){
+deferred.resolve(response.data);
+},function(error){
+deferred.reject(error);
+});
+return deferred.promise;
+};
+}]);
+})();

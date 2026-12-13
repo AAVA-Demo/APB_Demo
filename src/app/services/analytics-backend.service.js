@@ -1,1 +1,24 @@
-(function(){'use strict';angular.module('creditCardApp').service('AnalyticsBackendService',['TransactionService','CategorizationService','$q',function(TransactionService,CategorizationService,$q){var self=this;self.getSpendingAnalytics=function(){return TransactionService.getTransactions(12).then(function(transactions){var categoryData=CategorizationService.groupByCategory(transactions);var monthlyTrends=calculateMonthlyTrends(transactions);return {categoryData:categoryData,monthlyTrends:monthlyTrends};});};self.getAnalytics=function(){return self.getSpendingAnalytics();};self.getSpendingInsights=function(){return self.getSpendingAnalytics();};function calculateMonthlyTrends(transactions){var monthMap={};transactions.forEach(function(txn){var monthKey=txn.date.getFullYear()+'-'+String(txn.date.getMonth()+1).padStart(2,'0');if(!monthMap[monthKey]){monthMap[monthKey]={month:monthKey,totalSpend:0,categoryBreakdown:{}};}monthMap[monthKey].totalSpend+=txn.amount;if(!monthMap[monthKey].categoryBreakdown[txn.category]){monthMap[monthKey].categoryBreakdown[txn.category]={category:txn.category,totalAmount:0,transactionCount:0};}monthMap[monthKey].categoryBreakdown[txn.category].totalAmount+=txn.amount;monthMap[monthKey].categoryBreakdown[txn.category].transactionCount++;});return Object.keys(monthMap).sort().map(function(key){var trend=monthMap[key];trend.categoryBreakdown=Object.values(trend.categoryBreakdown);return trend;});}}]);})();
+(function(){
+'use strict';
+angular.module('creditCardApp').service('AnalyticsBackendService',['TransactionDataService','CategorizationService','$q',function(TransactionDataService,CategorizationService,$q){
+var vm=this;
+vm.getSpendingAnalytics=function(){
+var deferred=$q.defer();
+TransactionDataService.getTransactions('12months')
+.then(function(transactions){
+var categoryData=CategorizationService.groupByCategory(transactions);
+var monthlyMap={};
+transactions.forEach(function(txn){
+var month=new Date(txn.date).toISOString().substring(0,7);
+if(!monthlyMap[month]){monthlyMap[month]={month:month,totalSpend:0,categoryBreakdown:[]};}
+monthlyMap[month].totalSpend+=txn.amount;
+});
+var trendData=Object.values(monthlyMap);
+deferred.resolve({categoryData:categoryData,trendData:trendData});
+},function(error){
+deferred.reject(error);
+});
+return deferred.promise;
+};
+}]);
+})();

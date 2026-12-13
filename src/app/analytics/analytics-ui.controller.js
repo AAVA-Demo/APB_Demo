@@ -1,1 +1,33 @@
-(function(){'use strict';angular.module('creditCardApp').controller('AnalyticsUIController',['TransactionService','CategorizationService','AnalyticsBackendService','$scope','$filter',function(TransactionService,CategorizationService,AnalyticsBackendService,$scope,$filter){var vm=this;vm.categoryInsights=[];vm.monthlyTrends=[];vm.loading=true;vm.selectedCategory=null;vm.categories=['Food & Dining','Fuel','Shopping','Travel','Entertainment','Utilities','Healthcare','Education','Miscellaneous'];vm.applyFilter=function(category){vm.selectedCategory=category;};AnalyticsBackendService.getSpendingInsights().then(function(data){vm.categoryInsights=data.categoryData;vm.monthlyTrends=data.monthlyTrends;vm.loading=false;initCharts();}).catch(function(error){console.error('Error loading insights:',error);vm.loading=false;});function initCharts(){if(vm.categoryInsights.length>0){var ctx=document.getElementById('categoryChart');if(ctx){var categoryChart=new Chart(ctx.getContext('2d'),{type:'pie',data:{labels:vm.categoryInsights.map(function(c){return c.category;}),datasets:[{data:vm.categoryInsights.map(function(c){return c.totalSpend;}),backgroundColor:['#FF6384','#36A2EB','#FFCE56','#4BC0C0','#9966FF','#FF9F40','#FF6384','#C9CBCF','#4BC0C0']}]},options:{responsive:true,maintainAspectRatio:false}});}}if(vm.monthlyTrends.length>0){var ctx2=document.getElementById('trendChart');if(ctx2){var trendChart=new Chart(ctx2.getContext('2d'),{type:'line',data:{labels:vm.monthlyTrends.map(function(t){return t.month;}),datasets:[{label:'Monthly Spend',data:vm.monthlyTrends.map(function(t){return t.totalSpend;}),borderColor:'#36A2EB',fill:false}]},options:{responsive:true,maintainAspectRatio:false}});}}}$scope.$watch('vm.selectedCategory',function(newVal,oldVal){if(newVal!==oldVal){if(newVal){vm.filteredInsights=vm.categoryInsights.filter(function(item){return item.category===newVal;});}else{vm.filteredInsights=vm.categoryInsights;}}});}]);})();
+(function(){
+'use strict';
+angular.module('creditCardApp').controller('AnalyticsUIController',['TransactionDataService','CategoryClassificationService','DashboardService','$scope','$filter',function(TransactionDataService,CategoryClassificationService,DashboardService,$scope,$filter){
+var vm=this;
+vm.categoryInsights=[];
+vm.monthlyTrends=[];
+vm.selectedCategory=null;
+vm.loading=true;
+vm.error=null;
+function loadInsights(){
+vm.loading=true;
+DashboardService.getSpendingInsights()
+.then(function(data){
+vm.categoryInsights=data.categoryInsights;
+vm.monthlyTrends=data.monthlyTrends;
+vm.loading=false;
+renderCharts();
+},function(error){
+vm.error='Failed to load insights';
+vm.loading=false;
+});
+}
+vm.filterCategory=function(category){
+vm.selectedCategory=category;
+renderCharts();
+};
+function renderCharts(){
+var filteredInsights=vm.selectedCategory?vm.categoryInsights.filter(function(c){return c.category===vm.selectedCategory;}):vm.categoryInsights;
+$scope.$broadcast('updateInsights',{categoryInsights:filteredInsights,monthlyTrends:vm.monthlyTrends});
+}
+loadInsights();
+}]);
+})();

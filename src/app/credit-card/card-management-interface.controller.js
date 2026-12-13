@@ -1,1 +1,45 @@
-(function(){'use strict';angular.module('creditCard.multiManagement',[]).controller('CardManagementInterfaceController',['CreditCardDataService','UserAuthenticationService','CardComparisonFactory','$scope',function(CreditCardDataService,UserAuthenticationService,CardComparisonFactory,$scope){var vm=this;vm.cards=[];vm.selectedCards=[];vm.comparison=null;vm.loading=true;vm.authenticated=false;UserAuthenticationService.validateUser().then(function(user){vm.authenticated=true;loadCards();}).catch(function(error){console.error('Validation failed:',error);});function loadCards(){CreditCardDataService.getAllCards().then(function(data){vm.cards=data;vm.loading=false;}).catch(function(error){console.error('Error loading cards:',error);vm.loading=false;});}vm.selectCard=function(card){var index=vm.selectedCards.indexOf(card);if(index===-1){vm.selectedCards.push(card);}else{vm.selectedCards.splice(index,1);}};vm.compareCards=function(selectedCards){if(selectedCards.length<2){alert('Please select at least 2 cards');return;}vm.comparison=CardComparisonFactory.compareCards(selectedCards);};}]);})();
+(function(){
+'use strict';
+angular.module('creditCard.multiManagement',[]).controller('CardManagementInterfaceController',['CardDataRepositoryService','AuthenticationService','$scope',function(CardDataRepositoryService,AuthenticationService,$scope){
+var vm=this;
+vm.cards=[];
+vm.selectedCards=[];
+vm.comparison=null;
+vm.loading=true;
+vm.error=null;
+vm.authenticated=false;
+function init(){
+AuthenticationService.validateUser()
+.then(function(){
+vm.authenticated=true;
+loadCards();
+},function(error){
+vm.error='Authentication failed';
+vm.loading=false;
+});
+}
+function loadCards(){
+vm.loading=true;
+CardDataRepositoryService.getAllCards()
+.then(function(cards){
+vm.cards=cards;
+vm.loading=false;
+},function(error){
+vm.error='Failed to load cards';
+vm.loading=false;
+});
+}
+vm.toggleCardSelection=function(card){
+var idx=vm.selectedCards.indexOf(card);
+if(idx>-1){vm.selectedCards.splice(idx,1);}else{vm.selectedCards.push(card);}
+};
+vm.compareCards=function(){
+if(vm.selectedCards.length<2){alert('Select at least 2 cards');return;}
+var totalLimit=vm.selectedCards.reduce(function(sum,c){return sum+(c.creditLimit||0);},0);
+var totalAvailable=vm.selectedCards.reduce(function(sum,c){return sum+(c.availableCredit||0);},0);
+var totalSpend=vm.selectedCards.reduce(function(sum,c){return sum+(c.monthlySpend||0);},0);
+vm.comparison={cards:vm.selectedCards,comparisonMetrics:{totalCreditLimit:totalLimit,totalAvailableCredit:totalAvailable,totalMonthlySpend:totalSpend}};
+};
+init();
+}]);
+})();

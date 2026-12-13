@@ -1,1 +1,16 @@
-(function(){'use strict';angular.module('creditCardApp').service('UserAuthenticationService',['$http','$q',function($http,$q){var self=this;var currentUser={userId:'user123',token:'mock-token-xyz'};self.authenticate=function(){return $q.resolve(currentUser);};self.validateUser=function(){return $http.post('/api/auth/validate',{token:currentUser.token}).then(function(response){return response.data;}).catch(function(){return currentUser;});};self.getUserCards=function(){return $http.get('/api/user/cards').then(function(response){return response.data;}).catch(function(){return ['1','2'];});};}]);})();
+(function(){
+'use strict';
+angular.module('creditCardApp').service('UserAuthenticationService',['$http','$q',function($http,$q){
+var vm=this;
+vm.authenticate=function(){
+var deferred=$q.defer();
+$http.post('/api/auth/validate',{},{headers:{'Authorization':'Bearer '+sessionStorage.getItem('authToken')}})
+.then(function(response){
+deferred.resolve(response.data);
+},function(error){
+deferred.reject(error);
+});
+return deferred.promise;
+};
+}]);
+})();

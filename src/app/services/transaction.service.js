@@ -1,1 +1,17 @@
-(function(){'use strict';angular.module('creditCardApp').service('TransactionService',['$http','$q','DataRepositoryService',function($http,$q,DataRepositoryService){var self=this;self.getMonthlyTransactions=function(){var cached=DataRepositoryService.get('monthlyTransactions');if(cached){return $q.resolve(cached);}return $http.get('/api/transactions/current-month').then(function(response){DataRepositoryService.put('monthlyTransactions',response.data);return response.data;}).catch(function(){return generateMockTransactions(30);});};self.getTransactions=function(months){var cached=DataRepositoryService.get('transactions_'+months);if(cached){return $q.resolve(cached);}return $http.get('/api/transactions?period='+months+'months').then(function(response){DataRepositoryService.put('transactions_'+months,response.data);return response.data;}).catch(function(){return generateMockTransactions(months*30);});};function generateMockTransactions(count){var categories=['Food & Dining','Fuel','Shopping','Travel','Entertainment','Utilities','Healthcare','Education','Miscellaneous'];var transactions=[];var now=new Date();for(var i=0;i<count;i++){transactions.push({transactionId:'TXN'+i,amount:Math.floor(Math.random()*5000)+100,category:categories[Math.floor(Math.random()*categories.length)],date:new Date(now.getTime()-i*24*60*60*1000),merchant:'Merchant '+i,cardId:Math.random()>0.5?'1':'2'});}return transactions;}}]);})();
+(function(){
+'use strict';
+angular.module('creditCardApp').service('TransactionService',['$http','$q',function($http,$q){
+var vm=this;
+vm.getTransactions=function(period){
+var deferred=$q.defer();
+var params=period?{period:period}:{};
+$http.get('/api/transactions',{params:params})
+.then(function(response){
+deferred.resolve(response.data);
+},function(error){
+deferred.reject(error);
+});
+return deferred.promise;
+};
+}]);
+})();
