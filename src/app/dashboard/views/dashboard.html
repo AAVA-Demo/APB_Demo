@@ -1,1 +1,10 @@
-<div><h2>Dashboard Overview</h2><div ng-if="vm.isLoading" class="text-center"><p>Loading KPIs...</p></div><div ng-if="!vm.isLoading" class="row"><div class="col-xs-12 col-sm-6 col-md-3" ng-repeat="metric in vm.kpiMetrics"><kpi-card metric="metric"></kpi-card></div></div><div class="row"><div class="col-md-12"><div class="well"><h4>Quick Links</h4><a href="#!/cards" class="btn btn-primary">Manage Cards</a> <a href="#!/analytics" class="btn btn-info">View Analytics</a></div></div></div></div>
+<div ng-show="vm.isLoading" class="text-center"><h3>Loading dashboard...</h3></div>
+<div ng-show="vm.errorMessage" class="alert alert-danger">{{vm.errorMessage}}</div>
+<div ng-hide="vm.isLoading||vm.errorMessage">
+<h2>Credit Card Dashboard</h2>
+<div responsive-grid>
+<div class="col-xs-12 col-sm-6 col-md-6 col-lg-3" ng-repeat="metric in vm.kpiMetrics">
+<kpi-card metric="metric"></kpi-card>
+</div>
+</div>
+</div>

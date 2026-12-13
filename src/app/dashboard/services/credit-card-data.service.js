@@ -1,1 +1,18 @@
-angular.module('dashboardModule').service('CreditCardDataService',['$http','$q',function($http,$q){this.getCreditSummary=function(){return $http.get('/api/cards/summary').then(function(response){return{totalLimit:response.data.totalCreditLimit||0,availableCredit:response.data.availableCredit||0,cardCount:response.data.cardCount||0};}).catch(function(){return{totalLimit:50000,availableCredit:35000,cardCount:3};});};}]);
+(function(){
+'use strict';
+angular.module('ccDashboardModule').service('CreditCardDataService',['$http','$q','DataCacheFactory',function($http,$q,DataCacheFactory){
+var self=this;
+self.getCreditSummary=function(){
+var cacheKey='creditSummary';
+var cached=DataCacheFactory.get(cacheKey);
+if(cached){return $q.resolve(cached);}
+return $http.get('/api/cards/summary').then(function(response){
+var data=response.data||{};
+DataCacheFactory.put(cacheKey,data,60);
+return data;
+},function(error){
+return $q.reject(error);
+});
+};
+}]);
+})();

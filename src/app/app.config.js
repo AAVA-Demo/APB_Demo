@@ -1,0 +1,10 @@
+(function(){
+'use strict';
+angular.module('creditCardApp').config(['$routeProvider','$locationProvider',function($routeProvider,$locationProvider){
+$routeProvider
+.when('/dashboard',{templateUrl:'src/app/dashboard/views/dashboard.html',controller:'CCDashboardController',controllerAs:'vm'})
+.when('/cards',{templateUrl:'src/app/cards/views/multi-card.html',controller:'MultiCardController',controllerAs:'vm'})
+.when('/analytics',{templateUrl:'src/app/analytics/views/analytics.html',controller:'AnalyticsController',controllerAs:'vm'})
+.otherwise({redirectTo:'/dashboard'});
+}]);
+})();

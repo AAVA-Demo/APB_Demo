@@ -1,0 +1,14 @@
+<div ng-show="vm.multiCardState.isLoading" class="text-center"><h3>Loading cards...</h3></div>
+<div ng-show="vm.multiCardState.errorMessage" class="alert alert-danger">{{vm.multiCardState.errorMessage}}</div>
+<div ng-hide="vm.multiCardState.isLoading||vm.multiCardState.errorMessage">
+<h2>My Credit Cards</h2>
+<div class="row">
+<div class="col-md-4">
+<h4>Card List</h4>
+<card-list cards="vm.multiCardState.allCards" selected-card="vm.multiCardState.selectedCard" on-select="vm.selectCard(cardId)"></card-list>
+</div>
+<div class="col-md-8">
+<card-detail card="vm.multiCardState.selectedCard"></card-detail>
+</div>
+</div>
+</div>

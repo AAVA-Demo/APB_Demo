@@ -1,1 +1,4 @@
-angular.module('creditCardApp',['ngRoute','ngResource','ngAnimate','dashboardModule','cardManagementModule','analyticsModule']);
+(function(){
+'use strict';
+angular.module('creditCardApp',['ngRoute','ngResource','ngAnimate','ccDashboardModule','multiCardModule','analyticsModule']);
+})();

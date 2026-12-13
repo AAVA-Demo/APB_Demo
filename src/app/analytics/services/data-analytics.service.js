@@ -1,1 +1,13 @@
-angular.module('analyticsModule').service('DataAnalyticsService',['$http','$q',function($http,$q){this.fetchPrecomputedAnalytics=function(period){period=period||12;return $http.get('/api/analytics/precomputed?period='+period).then(function(response){return response.data;}).catch(function(){var mockCategories=['Food & Dining','Fuel','Shopping','Travel','Entertainment','Utilities','Healthcare','Education','Miscellaneous'];var categoryData=mockCategories.map(function(cat,idx){return{categoryName:cat,spendAmount:Math.floor(Math.random()*3000)+500,percentageOfTotal:0,transactionCount:Math.floor(Math.random()*50)+10};});var total=categoryData.reduce(function(sum,cat){return sum+cat.spendAmount;},0);categoryData.forEach(function(cat){cat.percentageOfTotal=Math.round((cat.spendAmount/total)*100);});var monthlyTrends=[];for(var i=period-1;i>=0;i--){var date=new Date();date.setMonth(date.getMonth()-i);var monthYear=date.toLocaleString('default',{month:'short',year:'numeric'});monthlyTrends.push({monthYear:monthYear,totalAmount:Math.floor(Math.random()*15000)+5000,categories:[]});}return{categorySpending:categoryData,monthlyTrends:monthlyTrends,totalSpending:total,analysisStartDate:new Date(new Date().setMonth(new Date().getMonth()-period)),analysisEndDate:new Date()};});};}]);
+(function(){
+'use strict';
+angular.module('analyticsModule').service('DataAnalyticsService',['$http','$q',function($http,$q){
+var self=this;
+self.fetchPrecomputedAnalytics=function(period){
+return $http.get('/api/analytics/precomputed',{params:{period:period}}).then(function(response){
+return response.data||{categorySpending:[],monthlyTrends:[],totalSpending:0};
+},function(error){
+return $q.reject(error);
+});
+};
+}]);
+})();

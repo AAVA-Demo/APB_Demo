@@ -1,1 +1,26 @@
-angular.module('analyticsModule').directive('categoryChart',['CategoryEngineService',function(CategoryEngineService){return{restrict:'E',scope:{data:'=',onCategorySelect:'&'},template:'<div class="chart-container"><canvas id="categoryChart"></canvas></div>',link:function(scope,element){var canvas=element.find('canvas')[0];var ctx=canvas.getContext('2d');var chart=null;function renderChart(){if(!scope.data||!scope.data.categorySpending)return;var labels=scope.data.categorySpending.map(function(c){return c.categoryName;});var values=scope.data.categorySpending.map(function(c){return c.spendAmount;});var colors=scope.data.categorySpending.map(function(c){return CategoryEngineService.getCategoryColor(c.categoryName);});if(chart){chart.destroy();}chart=new Chart(ctx,{type:'pie',data:{labels:labels,datasets:[{data:values,backgroundColor:colors}]},options:{responsive:true,maintainAspectRatio:true,onClick:function(evt,item){if(item.length>0){var index=item[0]._index;var category=labels[index];scope.$apply(function(){scope.onCategorySelect({category:category});});}}}});}scope.$watch('data',function(newVal){if(newVal){renderChart();}},true);scope.$on('$destroy',function(){if(chart){chart.destroy();}});}};}}]);
+(function(){
+'use strict';
+angular.module('analyticsModule').directive('categoryChart',['CategoryEngineService',function(CategoryEngineService){
+return{
+restrict:'E',
+scope:{chartData:'=',onSelect:'&'},
+template:'<canvas id="categoryChart" width="400" height="300"></canvas>',
+link:function(scope,element,attrs){
+var ctx=element.find('canvas')[0].getContext('2d');
+var chart=null;
+scope.$watch('chartData',function(newData){
+if(!newData)return;
+if(chart){chart.destroy();}
+chart=new Chart(ctx,{type:'pie',data:{labels:newData.labels,datasets:[{data:newData.data,backgroundColor:newData.colors}]},options:{responsive:true,onClick:function(evt,items){
+if(items.length>0){
+var index=items[0]._index;
+var category=newData.labels[index];
+scope.$apply(function(){scope.onSelect({category:category});});
+}
+}}});
+});
+scope.$on('$destroy',function(){if(chart){chart.destroy();}});
+}
+};
+}]);
+})();

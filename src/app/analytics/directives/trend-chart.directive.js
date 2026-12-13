@@ -1,1 +1,20 @@
-angular.module('analyticsModule').directive('trendChart',function(){return{restrict:'E',scope:{data:'='},template:'<div class="chart-container"><canvas id="trendChart"></canvas></div>',link:function(scope,element){var canvas=element.find('canvas')[0];var ctx=canvas.getContext('2d');var chart=null;function renderChart(){if(!scope.data||!scope.data.monthlyTrends)return;var labels=scope.data.monthlyTrends.map(function(t){return t.monthYear;});var values=scope.data.monthlyTrends.map(function(t){return t.totalAmount;});if(chart){chart.destroy();}chart=new Chart(ctx,{type:'line',data:{labels:labels,datasets:[{label:'Monthly Spend',data:values,borderColor:'#007bff',backgroundColor:'rgba(0,123,255,0.1)',fill:true}]},options:{responsive:true,maintainAspectRatio:true,scales:{yAxes:[{ticks:{beginAtZero:true,callback:function(value){return'$'+value.toLocaleString();}}}]}}});}scope.$watch('data',function(newVal){if(newVal){renderChart();}},true);scope.$on('$destroy',function(){if(chart){chart.destroy();}});}};});
+(function(){
+'use strict';
+angular.module('analyticsModule').directive('trendChart',function(){
+return{
+restrict:'E',
+scope:{chartData:'='},
+template:'<canvas id="trendChart" width="400" height="200"></canvas>',
+link:function(scope,element,attrs){
+var ctx=element.find('canvas')[0].getContext('2d');
+var chart=null;
+scope.$watch('chartData',function(newData){
+if(!newData)return;
+if(chart){chart.destroy();}
+chart=new Chart(ctx,{type:'line',data:{labels:newData.labels,datasets:[{label:'Monthly Spend',data:newData.data,borderColor:'#3498db',backgroundColor:'rgba(52,152,219,0.2)',fill:true}]},options:{responsive:true,scales:{yAxes:[{ticks:{beginAtZero:true}}]}}});
+});
+scope.$on('$destroy',function(){if(chart){chart.destroy();}});
+}
+};
+});
+})();
