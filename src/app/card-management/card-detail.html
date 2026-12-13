@@ -1,0 +1,64 @@
+<div class="card-detail-view">
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading card details...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{ vm.error }}
+  </div>
+  <div ng-if="!vm.loading && vm.selectedCard">
+    <button class="btn btn-default" ng-click="vm.backToList()">&larr; Back to Cards</button>
+    <h2>{{ vm.selectedCard.cardNumber }}</h2>
+    <div class="row" style="margin-top: 20px;">
+      <div class="col-md-6">
+        <div class="kpi-card">
+          <h3>Card Details</h3>
+          <p><strong>Card Type:</strong> {{ vm.selectedCard.cardType }}</p>
+          <p><strong>Card Holder:</strong> {{ vm.selectedCard.cardHolderName }}</p>
+          <p><strong>Credit Limit:</strong> ₹{{ vm.selectedCard.creditLimit | number:2 }}</p>
+          <p><strong>Available Credit:</strong> ₹{{ vm.selectedCard.availableCredit | number:2 }}</p>
+          <p><strong>Outstanding:</strong> ₹{{ vm.selectedCard.outstandingAmount | number:2 }}</p>
+          <p><strong>Current Month Spend:</strong> ₹{{ vm.selectedCard.currentMonthSpend | number:2 }}</p>
+          <p><strong>Status:</strong> <span class="label" ng-class="{
+            'label-success': vm.selectedCard.status === 'Active',
+            'label-danger': vm.selectedCard.status === 'Blocked',
+            'label-warning': vm.selectedCard.status === 'Expired'
+          }">{{ vm.selectedCard.status }}</span></p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="kpi-card" ng-if="vm.spendAnalysis">
+          <h3>Spend Analysis</h3>
+          <h4>Monthly Spend Trend</h4>
+          <div ng-repeat="month in vm.spendAnalysis.monthlySpend" style="margin-bottom: 8px;">
+            <span>{{ month.month }}:</span> <strong>₹{{ month.amount | number:2 }}</strong>
+          </div>
+          <h4 style="margin-top: 20px;">Category Breakdown</h4>
+          <div ng-repeat="cat in vm.spendAnalysis.categoryBreakdown" class="category-item">
+            <div>{{ cat.category }} ({{ cat.percentage | number:1 }}%)</div>
+            <div class="category-bar" ng-style="{width: cat.percentage + '%'}"></div>
+            <small>₹{{ cat.amount | number:2 }}</small>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row" style="margin-top: 20px;">
+      <div class="col-md-12">
+        <div class="kpi-card">
+          <h3>Transaction History</h3>
+          <div class="transaction-list">
+            <div ng-if="vm.transactions.length === 0" class="text-muted">No transactions found.</div>
+            <div ng-repeat="txn in vm.transactions track by txn.transactionId" class="transaction-item">
+              <div>
+                <div><strong>{{ txn.merchantName || txn.description }}</strong></div>
+                <div class="text-muted"><small>{{ txn.date | date:'medium' }} - {{ txn.category }}</small></div>
+              </div>
+              <div>
+                <strong>₹{{ txn.amount | number:2 }}</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,64 @@
+<div class="analytics-view">
+  <h2>Spending Analytics & Insights</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading analytics...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{ vm.error }}
+  </div>
+  <div ng-if="!vm.loading && vm.analyticsData">
+    <div class="row" style="margin-bottom: 20px;">
+      <div class="col-md-12">
+        <div class="kpi-card">
+          <h4>Date Range Filter</h4>
+          <form class="form-inline">
+            <div class="form-group">
+              <label>Start Date:</label>
+              <input type="date" class="form-control" ng-model="vm.dateRange.startDate" style="margin-left: 10px;">
+            </div>
+            <div class="form-group" style="margin-left: 20px;">
+              <label>End Date:</label>
+              <input type="date" class="form-control" ng-model="vm.dateRange.endDate" style="margin-left: 10px;">
+            </div>
+            <button type="button" class="btn btn-primary" ng-click="vm.updateDateRange()" style="margin-left: 20px;">Update</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <div class="chart-container">
+          <h3>Monthly Spend Trends</h3>
+          <spending-chart data="vm.analyticsData.monthlyTrends" type="monthly"></spending-chart>
+        </div>
+      </div>
+    </div>
+    <div class="row" style="margin-top: 20px;">
+      <div class="col-md-12">
+        <div class="chart-container">
+          <h3>Category-Wise Spending Analysis</h3>
+          <spending-chart data="vm.analyticsData.categoryBreakdown" type="category"></spending-chart>
+        </div>
+      </div>
+    </div>
+    <div class="row" style="margin-top: 20px;">
+      <div class="col-md-12">
+        <div class="kpi-card">
+          <h3>Category Breakdown Details</h3>
+          <div ng-repeat="cat in vm.analyticsData.categoryBreakdown" class="category-item">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <strong>{{ cat.category }}</strong>
+                <div class="category-bar" ng-style="{width: (cat.percentage * 3) + 'px', display: 'inline-block', marginLeft: '10px'}"></div>
+              </div>
+              <div>
+                <span style="margin-right: 15px;">{{ cat.percentage | number:1 }}%</span>
+                <strong>₹{{ cat.amount | number:2 }}</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
