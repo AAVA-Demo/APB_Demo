@@ -1,0 +1,44 @@
+<div class="analytics-container">
+  <h2>Spending Analytics and Insights</h2>
+  <div ng-if="vm.loading" class="alert alert-info">Loading analytics data...</div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error" class="row">
+    <div class="col-md-6">
+      <div class="panel panel-default">
+        <div class="panel-heading">Monthly Spend Trends (Last 12 Months)</div>
+        <div class="panel-body">
+          <canvas id="monthlyTrendsChart" chart-directive chart-data="vm.monthlyTrends" chart-type="line"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="panel panel-default">
+        <div class="panel-heading">Category-Wise Spending Breakdown</div>
+        <div class="panel-body">
+          <canvas id="categoryChart" chart-directive chart-data="vm.categoryBreakdown" chart-type="pie"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div ng-if="!vm.loading && !vm.error" class="row" style="margin-top: 20px;">
+    <div class="col-md-12">
+      <h3>Category Details</h3>
+      <table class="table table-bordered table-striped">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Percentage</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="cat in vm.categoryBreakdown">
+            <td>{{cat.category}}</td>
+            <td>₹{{cat.amount | number:0}}</td>
+            <td>{{cat.percentage}}%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
