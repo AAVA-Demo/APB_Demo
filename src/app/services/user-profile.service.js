@@ -1,0 +1,1 @@
+angular.module('creditCardApp').service('UserProfileService',['$http','$q',function($http,$q){var self=this;var mockProfile={userId:'USER001',ownedCardIds:['CC001','CC002','CC003']};self.getUserProfile=function(){return $q.resolve(mockProfile)};self.getUserCards=function(){return $q.resolve(mockProfile.ownedCardIds)}}]);
