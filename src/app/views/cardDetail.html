@@ -1,0 +1,47 @@
+<div ng-if="vm.loading" class="text-center">
+  <h3>Loading card details...</h3>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+  <strong>Error:</strong> {{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error && selectedCard">
+  <a href="#/cards" class="btn btn-default">&larr; Back to Cards</a>
+  <h2>Card Details</h2>
+  <div class="row">
+    <div class="col-md-6">
+      <div class="credit-card">
+        <div class="card-type">{{selectedCard.cardType}}</div>
+        <div class="card-number">•••• •••• •••• {{selectedCard.lastFourDigits}}</div>
+        <div class="card-info">
+          <div><strong>{{selectedCard.cardHolderName}}</strong></div>
+          <div>Expires: {{selectedCard.expiryDate | date:'MM/yyyy'}}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="kpi-card">
+        <h3>Card Summary</h3>
+        <p><strong>Credit Limit:</strong> ${{selectedCard.creditLimit | number:2}}</p>
+        <p><strong>Outstanding Balance:</strong> ${{selectedCard.outstandingBalance | number:2}}</p>
+        <p><strong>Available Credit:</strong> ${{selectedCard.availableCredit | number:2}}</p>
+        <p><strong>Status:</strong> <span class="label label-success">{{selectedCard.status}}</span></p>
+      </div>
+    </div>
+  </div>
+  <div class="row" ng-if="cardSpending">
+    <div class="col-md-12">
+      <div class="chart-container">
+        <h3>Monthly Spend Trends</h3>
+        <p><strong>This Month:</strong> ${{cardSpending.monthlySpend | number:2}}</p>
+        <div ng-if="cardSpending.categoryBreakdown.length > 0">
+          <h4>Category Breakdown</h4>
+          <ul class="list-unstyled">
+            <li ng-repeat="cat in cardSpending.categoryBreakdown">
+              {{cat.category}}: ${{cat.amount | number:2}}
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
