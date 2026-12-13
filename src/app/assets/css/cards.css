@@ -1,0 +1,24 @@
+.card-management-container { padding: 20px; }
+.card-tile { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 20px; margin-bottom: 20px; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; }
+.card-tile:hover { transform: translateY(-5px); box-shadow: 0 4px 8px rgba(0,0,0,0.15); }
+.card-header { display: flex; justify-content: space-between; margin-bottom: 15px; }
+.card-type { font-size: 18px; font-weight: bold; color: #333; }
+.card-status { padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: bold; }
+.status-active { background-color: #5cb85c; color: #fff; }
+.status-blocked { background-color: #d9534f; color: #fff; }
+.status-expired { background-color: #999; color: #fff; }
+.card-number { font-size: 16px; color: #666; margin-bottom: 15px; letter-spacing: 2px; }
+.card-details .detail-row { display: flex; justify-content: space-between; margin-bottom: 8px; }
+.detail-label { color: #666; font-size: 14px; }
+.detail-value { color: #333; font-size: 14px; font-weight: bold; }
+.card-detail-container { padding: 20px; }
+.card-detail { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 30px; margin-top: 20px; }
+.detail-section { margin-top: 20px; }
+.detail-item { margin-bottom: 15px; }
+.detail-item label { display: inline-block; width: 150px; font-weight: bold; color: #666; }
+.detail-item span { color: #333; }
+.comparison-selector { margin-bottom: 20px; }
+.comparison-selector .btn { margin-right: 10px; margin-bottom: 10px; }
+.card-comparison { margin-top: 20px; }
+.card-comparison table { background: #fff; }
+@media (max-width: 768px) { .card-tile { margin-bottom: 15px; } .detail-item label { width: 100%; display: block; margin-bottom: 5px; } }

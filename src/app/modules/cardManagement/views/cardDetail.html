@@ -1,0 +1,49 @@
+<div class="card-detail-container">
+  <button class="btn btn-default" ng-click="vm.goBack()">Back to Cards</button>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading card details...</p>
+  </div>
+  <div ng-if="!vm.loading && vm.card" class="card-detail">
+    <h2>Card Details</h2>
+    <div class="detail-section">
+      <div class="row">
+        <div class="col-sm-6">
+          <div class="detail-item">
+            <label>Card Number:</label>
+            <span>{{vm.card.cardNumber}}</span>
+          </div>
+          <div class="detail-item">
+            <label>Card Type:</label>
+            <span>{{vm.card.cardType}}</span>
+          </div>
+          <div class="detail-item">
+            <label>Card Holder:</label>
+            <span>{{vm.card.cardHolderName}}</span>
+          </div>
+          <div class="detail-item">
+            <label>Status:</label>
+            <span class="badge" ng-class="{'badge-success': vm.card.status === 'Active', 'badge-danger': vm.card.status === 'Blocked', 'badge-default': vm.card.status === 'Expired'}">{{vm.card.status}}</span>
+          </div>
+        </div>
+        <div class="col-sm-6">
+          <div class="detail-item">
+            <label>Credit Limit:</label>
+            <span>{{vm.card.creditLimit | customCurrency}}</span>
+          </div>
+          <div class="detail-item">
+            <label>Current Balance:</label>
+            <span>{{vm.card.currentBalance | customCurrency}}</span>
+          </div>
+          <div class="detail-item">
+            <label>Available Credit:</label>
+            <span>{{vm.card.availableCredit | customCurrency}}</span>
+          </div>
+          <div class="detail-item">
+            <label>Expiry Date:</label>
+            <span>{{vm.card.expiryDate | date:'MM/yyyy'}}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
