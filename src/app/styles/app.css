@@ -1,0 +1,27 @@
+body { padding-top: 70px; background-color: #f5f5f5; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+.main-content { margin-top: 20px; }
+.kpi-card { background: white; border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); transition: transform 0.2s; }
+.kpi-card:hover { transform: translateY(-5px); box-shadow: 0 4px 8px rgba(0,0,0,0.15); }
+.kpi-card .kpi-icon { font-size: 36px; color: #337ab7; margin-bottom: 10px; }
+.kpi-card .kpi-label { font-size: 14px; color: #777; text-transform: uppercase; margin-bottom: 5px; }
+.kpi-card .kpi-value { font-size: 28px; font-weight: bold; color: #333; }
+.card-item { background: white; border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); cursor: pointer; transition: all 0.3s; }
+.card-item:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+.card-item.selected { border: 2px solid #337ab7; background-color: #f0f8ff; }
+.card-number { font-size: 18px; font-weight: bold; letter-spacing: 2px; margin-bottom: 10px; }
+.card-type { display: inline-block; padding: 4px 12px; background: #337ab7; color: white; border-radius: 4px; font-size: 12px; }
+.card-details { margin-top: 15px; }
+.card-details .detail-row { display: flex; justify-content: space-between; margin-bottom: 8px; }
+.card-details .detail-label { color: #777; font-size: 13px; }
+.card-details .detail-value { font-weight: bold; color: #333; }
+.spend-summary { background: white; border-radius: 8px; padding: 20px; margin-top: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+.spend-summary h4 { margin-top: 0; color: #337ab7; }
+.chart-container { background: white; border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+.chart-container canvas { max-height: 400px; }
+.search-box { margin-bottom: 20px; }
+.page-header { background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+.page-header h2 { margin: 0; color: #337ab7; }
+.status-badge { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; }
+.status-active { background: #5cb85c; color: white; }
+.status-inactive { background: #d9534f; color: white; }
+@media (max-width: 768px) { .kpi-card { margin-bottom: 15px; } .kpi-card .kpi-value { font-size: 24px; } .card-item { padding: 15px; } }

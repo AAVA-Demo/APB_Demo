@@ -1,0 +1,55 @@
+<div class="page-header">
+  <h2>My Credit Cards</h2>
+  <p>View and manage all your credit cards</p>
+</div>
+<div class="search-box">
+  <input type="text" class="form-control" placeholder="Search cards by name, type, or number..." ng-model="vm.searchText">
+</div>
+<div ng-if="vm.loading" class="text-center">
+  <h4>Loading cards...</h4>
+</div>
+<div ng-if="!vm.loading" class="row">
+  <div class="col-md-6" ng-repeat="card in vm.cards | cardFilter:vm.searchText">
+    <div class="card-item" ng-class="{selected: vm.isSelected(card)}" ng-click="vm.selectCard(card)">
+      <div class="card-number">{{card.cardNumber}}</div>
+      <span class="card-type">{{card.cardType}}</span>
+      <span class="status-badge" ng-class="{'status-active': card.status === 'Active', 'status-inactive': card.status !== 'Active'}">{{card.status}}</span>
+      <div class="card-details">
+        <div class="detail-row">
+          <span class="detail-label">Card Name:</span>
+          <span class="detail-value">{{card.cardName}}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Credit Limit:</span>
+          <span class="detail-value">₹{{card.creditLimit | number:0}}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Available Credit:</span>
+          <span class="detail-value">₹{{card.availableCredit | number:0}}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Outstanding:</span>
+          <span class="detail-value">₹{{card.outstandingAmount | number:0}}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Expiry:</span>
+          <span class="detail-value">{{card.expiryDate}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div ng-if="vm.spendSummary" class="spend-summary">
+  <h4>Card-Wise Spend Analysis</h4>
+  <div class="row">
+    <div class="col-md-4">
+      <strong>Total Spend:</strong> ₹{{vm.spendSummary.totalSpend | number:0}}
+    </div>
+    <div class="col-md-4">
+      <strong>Monthly Spend:</strong> ₹{{vm.spendSummary.monthlySpend | number:0}}
+    </div>
+    <div class="col-md-4">
+      <strong>Transaction Count:</strong> {{vm.spendSummary.transactionCount}}
+    </div>
+  </div>
+</div>
