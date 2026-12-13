@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardModule').service('TransactionService',['$http','API_ENDPOINTS',function($http,API_ENDPOINTS){this.getTransactionsByCard=function(cardId){return $http.get(API_ENDPOINTS.BASE_URL+API_ENDPOINTS.TRANSACTIONS_BY_CARD.replace(':cardId',cardId)).then(function(response){return response.data;});};}]);})();

@@ -1,0 +1,79 @@
+<div class="row">
+<div class="col-md-12">
+<a href="#/cards" class="btn btn-default btn-sm"><i class="glyphicon glyphicon-arrow-left"></i> Back to Cards</a>
+<h2>Card Details</h2>
+<hr>
+</div>
+</div>
+<div ng-if="vm.loading" class="row">
+<div class="col-md-12 text-center">
+<p><i class="glyphicon glyphicon-refresh glyphicon-spin"></i> Loading card details...</p>
+</div>
+</div>
+<div ng-if="vm.error" class="row">
+<div class="col-md-12">
+<div class="alert alert-danger">{{vm.error}}</div>
+</div>
+</div>
+<div ng-if="!vm.loading && !vm.error && vm.card" class="row">
+<div class="col-md-6">
+<div class="panel panel-primary">
+<div class="panel-heading"><h4>Card Information</h4></div>
+<div class="panel-body">
+<table class="table table-bordered">
+<tr><th>Card Number</th><td>{{vm.card.cardNumber}}</td></tr>
+<tr><th>Card Holder</th><td>{{vm.card.cardHolderName}}</td></tr>
+<tr><th>Card Type</th><td>{{vm.card.cardType}}</td></tr>
+<tr><th>Issuer</th><td>{{vm.card.issuer}}</td></tr>
+<tr><th>Status</th><td><span class="card-status" ng-class="vm.card.status">{{vm.card.status | uppercase}}</span></td></tr>
+<tr><th>Expiry Date</th><td>{{vm.card.expiryDate}}</td></tr>
+<tr><th>Credit Limit</th><td>{{vm.card.creditLimit | currency}}</td></tr>
+<tr><th>Available Credit</th><td>{{vm.card.availableCredit | currency}}</td></tr>
+<tr><th>Outstanding Amount</th><td>{{vm.card.outstandingAmount | currency}}</td></tr>
+</table>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="panel panel-info">
+<div class="panel-heading"><h4>Spend Analysis</h4></div>
+<div class="panel-body">
+<div ng-if="vm.analysis">
+<p><strong>Total Spend:</strong> {{vm.analysis.totalSpend | currency}}</p>
+<p><strong>Transaction Count:</strong> {{vm.analysis.transactionCount}}</p>
+<p><strong>Avg Transaction:</strong> {{vm.analysis.avgTransaction | currency}}</p>
+<hr>
+<h5>Category Breakdown</h5>
+<div ng-repeat="(category, amount) in vm.analysis.categoryBreakdown">
+<div>{{category}}: <strong>{{amount | currency}}</strong></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="!vm.loading && !vm.error && vm.transactions.length > 0" class="row">
+<div class="col-md-12">
+<h3>Recent Transactions</h3>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Date</th>
+<th>Merchant</th>
+<th>Category</th>
+<th>Amount</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="txn in vm.transactions | limitTo:10">
+<td>{{txn.transactionDate | date:'short'}}</td>
+<td>{{txn.merchant}}</td>
+<td>{{txn.category}}</td>
+<td>{{txn.amount | currency}}</td>
+<td>{{txn.description}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>

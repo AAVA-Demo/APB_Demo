@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardModule').service('UserProfileService',['$http','API_ENDPOINTS',function($http,API_ENDPOINTS){this.getUserProfile=function(){return $http.get(API_ENDPOINTS.BASE_URL+API_ENDPOINTS.USER_PROFILE).then(function(response){return response.data;});};}]);})();

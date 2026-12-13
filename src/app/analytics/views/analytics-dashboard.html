@@ -1,0 +1,60 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Spending Analytics</h2>
+<hr>
+</div>
+</div>
+<div ng-if="vm.loading" class="row">
+<div class="col-md-12 text-center">
+<p><i class="glyphicon glyphicon-refresh glyphicon-spin"></i> Loading analytics...</p>
+</div>
+</div>
+<div ng-if="vm.error" class="row">
+<div class="col-md-12">
+<div class="alert alert-danger">{{vm.error}}</div>
+</div>
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+<div class="col-md-12">
+<div class="filter-panel">
+<h4>Filter by Category</h4>
+<button class="btn btn-sm btn-default" ng-click="vm.filterByCategory(null)" ng-class="{active:!vm.selectedCategory}">All</button>
+<button class="btn btn-sm btn-default" ng-repeat="cat in vm.categories" ng-click="vm.filterByCategory(cat)" ng-class="{active:vm.selectedCategory===cat}">{{cat}}</button>
+</div>
+</div>
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+<div class="col-md-6">
+<div class="chart-container">
+<category-breakdown-chart data="vm.categoryData"></category-breakdown-chart>
+</div>
+</div>
+<div class="col-md-6">
+<div class="chart-container">
+<monthly-trend-chart data="vm.trendData"></monthly-trend-chart>
+</div>
+</div>
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+<div class="col-md-12">
+<h3>Category Summary</h3>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Total Amount</th>
+<th>Transaction Count</th>
+<th>Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="item in vm.categoryData | orderBy:'-totalAmount'">
+<td>{{item.category}}</td>
+<td>{{item.totalAmount | currency}}</td>
+<td>{{item.transactionCount}}</td>
+<td>{{item.percentage | number:1}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
