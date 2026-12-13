@@ -1,0 +1,47 @@
+<div ng-controller="cardManagementController">
+<h2>My Credit Cards</h2>
+<div ng-if="loading" class="text-center">
+<p>Loading cards...</p>
+</div>
+<div ng-if="error" class="alert alert-danger">{{error}}</div>
+<div ng-if="!loading && cards.length>0" class="row">
+<div class="col-md-4">
+<h4>Card List</h4>
+<div ng-repeat="card in cards track by card.cardId" class="card-item" ng-class="{selected:selectedCard.cardId===card.cardId}" ng-click="selectCard(card)">
+<div><strong>{{card.cardType}}</strong></div>
+<div>{{card.cardNumber}}</div>
+<div class="text-muted"><small>{{card.status}}</small></div>
+</div>
+</div>
+<div class="col-md-8">
+<div ng-if="selectedCard" class="card-details">
+<h4>Card Details</h4>
+<table class="table table-bordered">
+<tr><th>Card Holder</th><td>{{selectedCard.cardHolderName}}</td></tr>
+<tr><th>Card Number</th><td>{{selectedCard.cardNumber}}</td></tr>
+<tr><th>Card Type</th><td>{{selectedCard.cardType}}</td></tr>
+<tr><th>Status</th><td><span class="label" ng-class="{'label-success':selectedCard.status==='Active','label-danger':selectedCard.status!=='Active'}">{{selectedCard.status}}</span></td></tr>
+<tr><th>Credit Limit</th><td>₹{{selectedCard.creditLimit|number:2}}</td></tr>
+<tr><th>Available Credit</th><td>₹{{selectedCard.availableCredit|number:2}}</td></tr>
+<tr><th>Outstanding Amount</th><td>₹{{selectedCard.outstandingAmount|number:2}}</td></tr>
+<tr><th>Expiry Date</th><td>{{selectedCard.expiryDate|date:'MM/yyyy'}}</td></tr>
+</table>
+<div ng-if="cardSpendData">
+<h5>Spending Analysis</h5>
+<table class="table table-striped">
+<tr><th>Current Month Spend</th><td>₹{{cardSpendData.currentMonthSpend|number:2}}</td></tr>
+<tr><th>Last Month Spend</th><td>₹{{cardSpendData.lastMonthSpend|number:2}}</td></tr>
+<tr><th>Year to Date Spend</th><td>₹{{cardSpendData.yearToDateSpend|number:2}}</td></tr>
+</table>
+<div ng-if="cardSpendData.topCategories.length>0">
+<h6>Top Spending Categories</h6>
+<ul class="list-group">
+<li ng-repeat="cat in cardSpendData.topCategories" class="list-group-item">{{cat.category}}: ₹{{cat.amount|number:2}}</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="!loading && cards.length===0" class="alert alert-info">No credit cards found.</div>
+</div>

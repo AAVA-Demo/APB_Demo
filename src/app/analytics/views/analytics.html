@@ -1,0 +1,38 @@
+<div ng-controller="analyticsController">
+<h2>Spending Analytics</h2>
+<div ng-if="loading" class="text-center">
+<p>Loading analytics...</p>
+</div>
+<div ng-if="error" class="alert alert-danger">{{error}}</div>
+<div ng-if="analyticsSummary && !loading">
+<div class="row">
+<div class="col-md-12">
+<h4>Monthly Spend Trends</h4>
+<div class="chart-container">
+<spending-chart data="analyticsSummary.monthlyTrends" type="line"></spending-chart>
+</div>
+</div>
+</div>
+<div class="row" style="margin-top:30px;">
+<div class="col-md-12">
+<h4>Category-wise Spending</h4>
+<div class="chart-container">
+<spending-chart data="analyticsSummary.categoryBreakdown" type="bar"></spending-chart>
+</div>
+</div>
+</div>
+<div class="row" style="margin-top:30px;">
+<div class="col-md-12">
+<h4>Category Breakdown</h4>
+<div ng-repeat="cat in analyticsSummary.categoryBreakdown" class="category-item">
+<strong>{{cat.category}}</strong>: ₹{{cat.amount|number:2}} ({{cat.percentage}}%)
+</div>
+</div>
+</div>
+<div class="row" style="margin-top:20px;">
+<div class="col-md-12">
+<p><strong>Total Spend:</strong> ₹{{analyticsSummary.totalSpend|number:2}}</p>
+</div>
+</div>
+</div>
+</div>
