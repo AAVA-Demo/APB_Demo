@@ -1,0 +1,60 @@
+<div class="row">
+<div class="col-xs-12">
+<h2>Card Management</h2>
+</div>
+</div>
+<div class="row" ng-if="vm.loading">
+<div class="col-xs-12 text-center">
+<p>Loading cards...</p>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-xs-12 col-md-4">
+<h3>Your Cards</h3>
+<div class="list-group">
+<a href="javascript:void(0)" class="list-group-item" ng-repeat="card in vm.cards" ng-click="vm.selectCard(card.cardId)" ng-class="{'active':vm.selectedCard&&vm.selectedCard.cardId===card.cardId}">
+<h4 class="list-group-item-heading">{{card.cardType}} - {{card.cardNumber | cardMask}}</h4>
+<p class="list-group-item-text">Limit: {{card.creditLimit | currency}}</p>
+</a>
+</div>
+</div>
+<div class="col-xs-12 col-md-8" ng-if="vm.selectedCard">
+<h3>Card Details</h3>
+<div class="panel panel-default">
+<div class="panel-heading">
+<h4>{{vm.selectedCard.cardType}} - {{vm.selectedCard.cardNumber | cardMask}}</h4>
+</div>
+<div class="panel-body">
+<dl class="dl-horizontal">
+<dt>Card ID:</dt><dd>{{vm.selectedCard.cardId}}</dd>
+<dt>Credit Limit:</dt><dd>{{vm.selectedCard.creditLimit | currency}}</dd>
+<dt>Current Balance:</dt><dd>{{vm.selectedCard.currentBalance | currency}}</dd>
+<dt>Available Credit:</dt><dd>{{vm.selectedCard.availableCredit | currency}}</dd>
+<dt>Outstanding:</dt><dd>{{vm.selectedCard.outstandingAmount | currency}}</dd>
+</dl>
+</div>
+</div>
+<h3>Recent Transactions</h3>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Date</th>
+<th>Description</th>
+<th>Amount</th>
+<th>Category</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="txn in vm.transactions">
+<td>{{txn.date | date:'short'}}</td>
+<td>{{txn.description}}</td>
+<td>{{txn.amount | currency}}</td>
+<td>{{txn.category}}</td>
+</tr>
+<tr ng-if="vm.transactions.length===0">
+<td colspan="4" class="text-center">No transactions found</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>

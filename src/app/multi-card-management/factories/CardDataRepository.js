@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('ccMultiCardManagement').factory('CardDataRepository',['$resource','API_CONFIG',function($resource,API_CONFIG){return $resource(API_CONFIG.baseUrl+'/cards/:cardId',{cardId:'@cardId'},{query:{method:'GET',isArray:true},get:{method:'GET'},save:{method:'POST'},update:{method:'PUT'},delete:{method:'DELETE'}});}]);})();

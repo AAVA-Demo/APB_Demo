@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('ccCardManagement').filter('cardMask',function(){return function(cardNumber){if(!cardNumber)return'';var str=String(cardNumber);if(str.length<4)return str;return'**** **** **** '+str.slice(-4);};});})();
