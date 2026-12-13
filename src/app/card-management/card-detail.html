@@ -1,0 +1,40 @@
+<div class="card-detail-container">
+  <h2>Card Details</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading card details...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && !vm.error && vm.card">
+    <div class="panel panel-primary">
+      <div class="panel-heading">
+        <h3 class="panel-title">{{vm.card.bankName}} - {{vm.card.cardType}}</h3>
+      </div>
+      <div class="panel-body">
+        <p><strong>Card Number:</strong> {{vm.card.cardNumber}}</p>
+        <p><strong>Card Holder:</strong> {{vm.card.cardHolderName}}</p>
+        <p><strong>Credit Limit:</strong> {{vm.card.creditLimit|currency}}</p>
+        <p><strong>Current Balance:</strong> {{vm.card.currentBalance|currency}}</p>
+        <p><strong>Available Credit:</strong> {{vm.card.availableCredit|currency}}</p>
+        <p><strong>Outstanding Amount:</strong> {{vm.card.outstandingAmount|currency}}</p>
+        <p><strong>Due Date:</strong> {{vm.card.dueDate|date:'mediumDate'}}</p>
+      </div>
+    </div>
+    <div ng-if="vm.analytics" class="panel panel-default">
+      <div class="panel-heading">
+        <h3 class="panel-title">Spend Analysis</h3>
+      </div>
+      <div class="panel-body">
+        <p><strong>Monthly Spend:</strong> {{vm.analytics.monthlySpend|currency}}</p>
+        <p><strong>Utilization Rate:</strong> {{vm.analytics.utilizationRate|number:2}}%</p>
+        <p><strong>Comparison to Previous Month:</strong> {{vm.analytics.comparisonToPreviousMonth|number:2}}%</p>
+        <h4>Category Breakdown</h4>
+        <ul>
+          <li ng-repeat="cat in vm.analytics.categoryBreakdown">{{cat.category}}: {{cat.amount|currency}}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <a href="#!/cards" class="btn btn-default">Back to Cards</a>
+</div>
