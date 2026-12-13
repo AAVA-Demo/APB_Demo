@@ -1,4 +1,1 @@
-(function() {
-  'use strict';
-  angular.module('dashboardModule', ['ngRoute']);
-})();
+angular.module('dashboardModule',[])

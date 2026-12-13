@@ -1,11 +1,1 @@
-<div class="container-fluid">
-  <h2>Category Breakdown</h2>
-  <div class="chart-container">
-    <visualization-directive data="vm.categoryChartData" labels="vm.categoryChartLabels" type="pie" on-click="vm.onCategorySelect(category)"></visualization-directive>
-  </div>
-  <div class="kpi-card" ng-if="vm.categoryDetail">
-    <h4>{{vm.categoryDetail.category}}</h4>
-    <p><strong>Total:</strong> ₹{{vm.categoryDetail.totalAmount | number:0}}</p>
-    <p><strong>Transactions:</strong> {{vm.categoryDetail.transactionCount}}</p>
-  </div>
-</div>
+<div class="row" ng-if="vm.loading"><div class="col-md-12"><p>Loading category details...</p></div></div><div class="row" ng-if="vm.error"><div class="col-md-12"><div class="alert alert-danger">{{vm.error}}</div></div></div><div ng-if="!vm.loading&&!vm.error&&vm.categoryDetail"><div class="row"><div class="col-md-12"><h2>{{vm.categoryDetail.category}} - Detailed Breakdown</h2><a href="#!/insights" class="btn btn-default">Back to Insights</a></div></div><div class="row" style="margin-top:20px"><div class="col-md-6"><div class="panel panel-default"><div class="panel-heading"><h3 class="panel-title">Category Summary</h3></div><div class="panel-body"><p><strong>Total Amount:</strong> ₹{{vm.categoryDetail.totalAmount|number:2}}</p><p><strong>Transaction Count:</strong> {{vm.categoryDetail.transactionCount}}</p></div></div></div><div class="col-md-6"><div class="panel panel-default"><div class="panel-heading"><h3 class="panel-title">Top Merchants</h3></div><div class="panel-body"><ul><li ng-repeat="merchant in vm.categoryDetail.topMerchants">{{merchant.merchant}} - ₹{{merchant.amount|number:2}}</li></ul></div></div></div></div></div>

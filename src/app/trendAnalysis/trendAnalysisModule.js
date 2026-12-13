@@ -1,4 +1,1 @@
-(function() {
-  'use strict';
-  angular.module('trendAnalysisModule', ['ngRoute', 'chart.js']);
-})();
+angular.module('trendAnalysisModule',[])

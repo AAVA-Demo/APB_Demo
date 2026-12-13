@@ -1,4 +1,1 @@
-(function() {
-  'use strict';
-  angular.module('transactionModule', ['ngRoute']);
-})();
+angular.module('transactionModule',[])
