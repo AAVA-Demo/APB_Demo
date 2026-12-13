@@ -1,0 +1,31 @@
+<div class="analytics-container">
+<h2>Transaction Analytics & Spending Insights</h2>
+<div ng-if="vm.loading" class="loading-spinner">
+<i class="glyphicon glyphicon-refresh spinning"></i> Loading analytics...
+</div>
+<div ng-if="vm.error" class="error-message">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error && vm.insights">
+<category-filter categories="vm.categories" selected-category="vm.selectedCategory" on-filter-change="vm.applyFilter(category)"></category-filter>
+<div class="trend-chart-container">
+<h4>Monthly Spend Trends</h4>
+<spend-chart chart-data="vm.insights"></spend-chart>
+</div>
+<div class="category-breakdown">
+<h4>Category-Wise Spending Analysis</h4>
+<div class="category-item" ng-repeat="cat in vm.insights.categoryBreakdown">
+<span class="category-name">{{cat.category}}</span>
+<span>
+<span class="category-amount">{{cat.totalAmount | currency:"$":0}}</span>
+<span class="category-percentage">({{cat.percentage | number:1}}%)</span>
+</span>
+</div>
+</div>
+<div class="row" style="margin-top:30px">
+<div class="col-xs-12">
+<h5>Total Spend: {{vm.insights.totalSpend | currency:"$":0}}</h5>
+</div>
+</div>
+</div>
+</div>

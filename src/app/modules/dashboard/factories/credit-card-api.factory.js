@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('dashboard.module').factory('CreditCardApiFactory',['$http','$q',function($http,$q){const API_BASE='/api/cards';return{fetchAllCards:function(){const deferred=$q.defer();$http.get(API_BASE+'/portfolio').then(function(response){deferred.resolve(response.data);},function(error){deferred.reject(error);});return deferred.promise;}};}]);})();
