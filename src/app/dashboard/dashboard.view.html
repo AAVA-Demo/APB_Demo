@@ -1,0 +1,35 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Credit Card Dashboard</h2>
+<div class="refresh-btn">
+<button class="btn btn-primary" ng-click="vm.refreshKPIs()" ng-disabled="vm.isLoading">
+<span class="glyphicon glyphicon-refresh" ng-class="{'glyphicon-refresh-animate':vm.isLoading}"></span> Refresh
+</button>
+<label style="margin-left:20px">
+<input type="checkbox" ng-model="vm.autoRefreshEnabled" ng-change="vm.toggleAutoRefresh()"> Auto-refresh (30s)
+</label>
+</div>
+<div class="loading-spinner" ng-if="vm.isLoading && !vm.kpiData">
+<span class="glyphicon glyphicon-refresh glyphicon-refresh-animate" style="font-size:48px"></span>
+<p>Loading dashboard...</p>
+</div>
+<div class="error-message" ng-if="vm.error">{{vm.error}}</div>
+<div class="row" ng-if="vm.kpiData">
+<div class="col-md-3 col-sm-6 col-xs-12">
+<kpi-metric label="Monthly Spend" value="vm.kpiData.monthlySpend" type="currency"></kpi-metric>
+</div>
+<div class="col-md-3 col-sm-6 col-xs-12">
+<kpi-metric label="Total Credit Limit" value="vm.kpiData.totalCreditLimit" type="currency"></kpi-metric>
+</div>
+<div class="col-md-3 col-sm-6 col-xs-12">
+<kpi-metric label="Available Credit" value="vm.kpiData.availableCredit" type="currency"></kpi-metric>
+</div>
+<div class="col-md-3 col-sm-6 col-xs-12">
+<kpi-metric label="Outstanding Amount" value="vm.kpiData.outstandingAmount" type="currency"></kpi-metric>
+</div>
+</div>
+<div ng-if="vm.kpiData" style="margin-top:20px;color:#999;font-size:12px">
+Last updated: {{vm.kpiData.lastRefreshed | date:'medium'}}
+</div>
+</div>
+</div>
