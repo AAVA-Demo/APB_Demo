@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html ng-app="creditCardApp">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Credit Card Management</title>
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/angular-toastr/2.1.1/angular-toastr.min.css">
+<style>
+body{padding-top:20px;background:#f5f5f5}
+.kpi-card{background:#fff;border-radius:8px;padding:20px;margin-bottom:20px;box-shadow:0 2px 4px rgba(0,0,0,0.1)}
+.kpi-card h3{margin-top:0;color:#333;font-size:16px}
+.kpi-card .value{font-size:28px;font-weight:bold;color:#007bff}
+.card-item{background:#fff;border-left:4px solid #007bff;padding:15px;margin-bottom:15px;border-radius:4px}
+.transaction-row{cursor:pointer}
+.transaction-row:hover{background:#f9f9f9}
+.chart-container{background:#fff;padding:20px;border-radius:8px;margin-bottom:20px;box-shadow:0 2px 4px rgba(0,0,0,0.1)}
+.filter-panel{background:#fff;padding:15px;border-radius:4px;margin-bottom:20px}
+</style>
+</head>
+<body>
+<nav class="navbar navbar-default">
+<div class="container-fluid">
+<div class="navbar-header">
+<a class="navbar-brand" href="#/">Credit Card Manager</a>
+</div>
+<ul class="nav navbar-nav">
+<li><a href="#/dashboard">Dashboard</a></li>
+<li><a href="#/analytics">Analytics</a></li>
+<li><a href="#/transactions">Transactions</a></li>
+</ul>
+</div>
+</nav>
+<div class="container">
+<div ng-view></div>
+</div>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular-route.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/angular-toastr/2.1.1/angular-toastr.tpls.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@2.9.4/dist/Chart.min.js"></script>
+<script src="src/app/app.module.js"></script>
+<script src="src/app/app.config.js"></script>
+<script src="src/app/services/creditCardService.js"></script>
+<script src="src/app/services/transactionProcessingService.js"></script>
+<script src="src/app/services/transactionDataService.js"></script>
+<script src="src/app/services/dataAggregationService.js"></script>
+<script src="src/app/factories/kpiCalculatorFactory.js"></script>
+<script src="src/app/factories/categoryMapperFactory.js"></script>
+<script src="src/app/models/creditCardModel.js"></script>
+<script src="src/app/models/kpiModel.js"></script>
+<script src="src/app/models/transactionModel.js"></script>
+<script src="src/app/models/spendingModel.js"></script>
+<script src="src/app/dashboard/dashboardController.js"></script>
+<script src="src/app/analytics/analyticsController.js"></script>
+<script src="src/app/transactions/transactionController.js"></script>
+<script src="src/app/directives/chartDirective.js"></script>
+<script src="src/app/filters/transactionFilter.js"></script>
+</body>
+</html>
