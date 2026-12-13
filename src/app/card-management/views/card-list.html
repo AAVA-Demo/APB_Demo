@@ -1,0 +1,19 @@
+<div class="card-list-container">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading cards...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+<div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.cards">
+<div class="card-item" ng-click="vm.selectCard(card.cardId)">
+<div class="card-type">{{card.cardType}}</div>
+<div class="card-number">{{card.issuer}} ****{{card.lastFourDigits}}</div>
+<div class="text-muted">Expires: {{card.expiryDate}}</div>
+<hr>
+<div><strong>Credit Limit:</strong> {{card.creditLimit | currency:"₹":0}}</div>
+<div><strong>Available:</strong> {{card.availableCredit | currency:"₹":0}}</div>
+<div class="card-balance">Outstanding: {{card.outstandingBalance | currency:"₹":0}}</div>
+<div class="text-muted">Status: {{card.status}}</div>
+</div>
+</div>
+</div>
+</div>
