@@ -1,0 +1,88 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Transaction Analytics</h2>
+<p class="text-muted">Category-wise spending insights and transaction history</p>
+<hr>
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<i class="fa fa-spinner fa-spin fa-3x"></i>
+<p>Loading analytics...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+<i class="fa fa-exclamation-triangle"></i> {{vm.error}}
+</div>
+<div ng-if="!vm.loading&&!vm.error" class="row">
+<div class="col-md-6">
+<div class="panel panel-primary">
+<div class="panel-heading">
+<h3 class="panel-title"><i class="fa fa-pie-chart"></i> Category-wise Spending</h3>
+</div>
+<div class="panel-body">
+<spending-chart data="vm.categoryData"></spending-chart>
+<hr>
+<p><strong>Total Spend:</strong> {{vm.categoryData.totalSpend|currency}}</p>
+<p class="text-muted"><small>Month: {{vm.categoryData.month}}</small></p>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="panel panel-info">
+<div class="panel-heading">
+<h3 class="panel-title"><i class="fa fa-list"></i> Category Breakdown</h3>
+</div>
+<div class="panel-body" style="max-height:400px;overflow-y:auto">
+<table class="table table-condensed table-hover">
+<thead><tr><th>Category</th><th>Amount</th><th>%</th><th>Count</th></tr></thead>
+<tbody>
+<tr ng-repeat="cat in vm.categoryData.categories" ng-click="vm.filterByCategory(cat.categoryName)" style="cursor:pointer">
+<td>{{cat.categoryName}}</td>
+<td>{{cat.amount|currency}}</td>
+<td>{{cat.percentage|number:1}}%</td>
+<td>{{cat.transactionCount}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="!vm.loading&&!vm.error" class="row">
+<div class="col-md-12">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h3 class="panel-title"><i class="fa fa-history"></i> Transaction History
+<span ng-if="vm.selectedCategory" class="label label-primary">{{vm.selectedCategory}}</span>
+<button ng-if="vm.selectedCategory" class="btn btn-xs btn-default pull-right" ng-click="vm.filterByCategory('')">Clear Filter</button>
+</h3>
+</div>
+<div class="panel-body">
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+<thead>
+<tr>
+<th>Date</th>
+<th>Merchant</th>
+<th>Category</th>
+<th>Amount</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="txn in vm.filteredTransactions">
+<td>{{txn.transactionDate|date:'short'}}</td>
+<td>{{txn.merchantName}}</td>
+<td><span class="label label-default">{{txn.category}}</span></td>
+<td>{{txn.amount|currency}}</td>
+<td>{{txn.description}}</td>
+</tr>
+<tr ng-if="vm.filteredTransactions.length===0">
+<td colspan="5" class="text-center text-muted">No transactions found</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>

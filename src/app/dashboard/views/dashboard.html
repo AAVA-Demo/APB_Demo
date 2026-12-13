@@ -1,0 +1,24 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Credit Card Dashboard</h2>
+<p class="text-muted">Real-time overview of your credit card portfolio</p>
+<hr>
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<i class="fa fa-spinner fa-spin fa-3x"></i>
+<p>Loading dashboard...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+<i class="fa fa-exclamation-triangle"></i> {{vm.error}}
+</div>
+<div ng-if="!vm.loading&&!vm.error" class="row">
+<div class="col-xs-12 col-sm-6 col-md-3" ng-repeat="metric in vm.kpiMetrics">
+<kpi-card label="{{metric.label}}" value="metric.value" icon="{{metric.icon}}" color="{{metric.color}}"></kpi-card>
+</div>
+</div>
+<div ng-if="vm.kpiData&&!vm.loading" class="row">
+<div class="col-md-12">
+<p class="text-muted text-right"><small>Last updated: {{vm.kpiData.lastUpdated|date:'medium'}}</small></p>
+</div>
+</div>
