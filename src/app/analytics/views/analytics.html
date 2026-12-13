@@ -1,0 +1,53 @@
+<div class="analytics-container">
+  <div ng-if="vm.loading" class="loading">
+    <div class="spinner-border" role="status"></div>
+    <p>Loading analytics...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">{{ vm.error }}</div>
+  <div ng-if="!vm.loading && !vm.error && vm.analyticsData">
+    <div class="card-panel">
+      <h3>Spending Analytics</h3>
+      <div class="btn-group" role="group" style="margin-bottom: 20px;">
+        <button type="button" class="btn" ng-class="vm.selectedView === 'category' ? 'btn-primary' : 'btn-default'" ng-click="vm.changeView('category')">By Category</button>
+        <button type="button" class="btn" ng-class="vm.selectedView === 'monthly' ? 'btn-primary' : 'btn-default'" ng-click="vm.changeView('monthly')">Monthly Trends</button>
+        <button type="button" class="btn" ng-class="vm.selectedView === 'card' ? 'btn-primary' : 'btn-default'" ng-click="vm.changeView('card')">By Card</button>
+      </div>
+      <div class="chart-container" ng-if="vm.selectedView === 'category'">
+        <h4>Category-wise Spending</h4>
+        <spending-chart data="vm.analyticsData.categorySpending" type="category"></spending-chart>
+        <div style="margin-top: 20px;">
+          <div class="category-item" ng-repeat="cat in vm.analyticsData.categorySpending">
+            <div>
+              <strong>{{ cat.category }}</strong>
+              <span style="margin-left: 10px; color: #777;">{{ cat.transactionCount }} transactions</span>
+            </div>
+            <div>
+              <span style="font-weight: 600;">{{ vm.formatCurrency(cat.amount) }}</span>
+              <span style="margin-left: 10px; color: #777;">({{ cat.percentage }}%)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="chart-container" ng-if="vm.selectedView === 'monthly'">
+        <h4>Monthly Spending Trends</h4>
+        <spending-chart data="vm.analyticsData.monthlyTrends" type="monthly"></spending-chart>
+        <div style="margin-top: 20px;">
+          <div class="category-item" ng-repeat="month in vm.analyticsData.monthlyTrends">
+            <div><strong>{{ month.month }}</strong></div>
+            <div><span style="font-weight: 600;">{{ vm.formatCurrency(month.totalSpend) }}</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="chart-container" ng-if="vm.selectedView === 'card'">
+        <h4>Card-wise Spending</h4>
+        <spending-chart data="vm.analyticsData.cardWiseSpending" type="card"></spending-chart>
+        <div style="margin-top: 20px;">
+          <div class="category-item" ng-repeat="card in vm.analyticsData.cardWiseSpending">
+            <div><strong>{{ card.cardName }}</strong></div>
+            <div><span style="font-weight: 600;">{{ vm.formatCurrency(card.totalSpend) }}</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
