@@ -1,0 +1,56 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Transaction Analytics</h2>
+<p class="text-muted">Gain insights into your spending patterns and transaction history</p>
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center"><p>Loading analytics...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row">
+<div class="col-md-12">
+<div class="panel panel-default">
+<div class="panel-heading"><h4>Monthly Spend Trends</h4></div>
+<div class="panel-body">
+<div class="chart-container">
+<chart-directive chart-type="monthlyTrend"></chart-directive>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<div class="panel panel-default">
+<div class="panel-heading"><h4>Category-Wise Spending</h4></div>
+<div class="panel-body">
+<div class="chart-container">
+<chart-directive chart-type="categorySpend"></chart-directive>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<div class="panel panel-default">
+<div class="panel-heading"><h4>Spending Breakdown by Category</h4></div>
+<div class="panel-body">
+<table class="table table-striped">
+<thead>
+<tr><th>Category</th><th>Total Amount</th><th>Transactions</th><th>Percentage</th></tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.categorySpends track by cat.category">
+<td>{{cat.category}}</td>
+<td>₹{{cat.totalAmount | number:0}}</td>
+<td>{{cat.transactionCount}}</td>
+<td>{{cat.percentage | number:2}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
