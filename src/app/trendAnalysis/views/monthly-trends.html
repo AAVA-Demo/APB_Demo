@@ -1,0 +1,30 @@
+<div class="container-fluid">
+  <div ng-if="vm.loading" class="text-center"><h3>Loading...</h3></div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error">
+    <h2>Monthly Spend Trends</h2>
+    <div class="chart-container">
+      <h4>12-Month Spending Trend</h4>
+      <canvas id="trendChart" class="chart chart-line" chart-data="vm.chartData" chart-labels="vm.chartLabels" chart-series="vm.chartSeries"></canvas>
+    </div>
+    <div class="row" style="margin-top: 20px;">
+      <div class="col-md-12">
+        <div class="kpi-card">
+          <h4>Monthly Breakdown</h4>
+          <table class="table table-striped">
+            <thead>
+              <tr><th>Month</th><th>Total Spend</th><th>Transactions</th></tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="trend in vm.monthlyTrends | orderBy:'-month'">
+                <td>{{trend.month}}</td>
+                <td>₹{{trend.totalSpend | number:0}}</td>
+                <td>{{trend.transactionCount}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

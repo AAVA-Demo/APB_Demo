@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html ng-app="creditCardApp">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Credit Card Management Dashboard</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <style>
+    body { padding-top: 20px; background-color: #f5f5f5; }
+    .kpi-card { background: white; padding: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    .kpi-value { font-size: 2em; font-weight: bold; color: #2c3e50; }
+    .kpi-label { color: #7f8c8d; margin-top: 5px; }
+    .card-item { background: white; padding: 15px; margin-bottom: 15px; border-radius: 6px; border-left: 4px solid #3498db; cursor: pointer; transition: all 0.3s; }
+    .card-item:hover { box-shadow: 0 4px 8px rgba(0,0,0,0.15); transform: translateY(-2px); }
+    .transaction-row { padding: 10px; border-bottom: 1px solid #ecf0f1; }
+    .chart-container { background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+    .filter-panel { background: white; padding: 15px; border-radius: 6px; margin-bottom: 20px; }
+    .navbar-custom { background-color: #34495e; border: none; border-radius: 0; }
+    .navbar-custom .navbar-brand, .navbar-custom .navbar-nav>li>a { color: white; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-custom navbar-fixed-top">
+    <div class="container-fluid">
+      <div class="navbar-header">
+        <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#myNavbar">
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+        </button>
+        <a class="navbar-brand" href="#/">Credit Card Dashboard</a>
+      </div>
+      <div class="collapse navbar-collapse" id="myNavbar">
+        <ul class="nav navbar-nav">
+          <li><a href="#/dashboard">Dashboard</a></li>
+          <li><a href="#/analytics">Analytics</a></li>
+          <li><a href="#/insights">Insights</a></li>
+          <li><a href="#/transactions">Transactions</a></li>
+          <li><a href="#/trends">Trends</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <div style="margin-top: 70px;">
+    <div ng-view></div>
+  </div>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular-route.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/angular-chart.js@1.1.1/dist/angular-chart.min.js"></script>
+  <script src="src/app/app.module.js"></script>
+  <script src="src/app/services/authService.js"></script>
+  <script src="src/app/services/creditCardDataService.js"></script>
+  <script src="src/app/services/dashboardService.js"></script>
+  <script src="src/app/services/kpiService.js"></script>
+  <script src="src/app/services/transactionService.js"></script>
+  <script src="src/app/services/analyticsService.js"></script>
+  <script src="src/app/services/insightsService.js"></script>
+  <script src="src/app/services/categorizationService.js"></script>
+  <script src="src/app/services/trendAnalysisService.js"></script>
+  <script src="src/app/services/comparativeAnalyticsService.js"></script>
+  <script src="src/app/services/searchFilterService.js"></script>
+  <script src="src/app/creditCard/creditCardModule.js"></script>
+  <script src="src/app/creditCard/creditCardController.js"></script>
+  <script src="src/app/dashboard/dashboardModule.js"></script>
+  <script src="src/app/dashboard/dashboardController.js"></script>
+  <script src="src/app/analytics/analyticsModule.js"></script>
+  <script src="src/app/analytics/analyticsController.js"></script>
+  <script src="src/app/analytics/aggregationFactory.js"></script>
+  <script src="src/app/analytics/chartDirective.js"></script>
+  <script src="src/app/insights/insightsModule.js"></script>
+  <script src="src/app/insights/insightsController.js"></script>
+  <script src="src/app/insights/visualizationDirective.js"></script>
+  <script src="src/app/transactions/transactionModule.js"></script>
+  <script src="src/app/transactions/transactionController.js"></script>
+  <script src="src/app/trendAnalysis/trendAnalysisModule.js"></script>
+  <script src="src/app/trendAnalysis/trendAnalysisController.js"></script>
+  <script src="src/app/trendAnalysis/timeSeriesFactory.js"></script>
+</body>
+</html>

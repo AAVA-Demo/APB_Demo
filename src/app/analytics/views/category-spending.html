@@ -1,0 +1,43 @@
+<div class="container-fluid">
+  <div ng-if="vm.loading" class="text-center"><h3>Loading...</h3></div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error">
+    <h2>Spending Analytics</h2>
+    <div class="row">
+      <div class="col-md-6">
+        <div class="chart-container">
+          <h4>Category-wise Spending</h4>
+          <canvas id="categoryChart" class="chart chart-pie" chart-data="vm.chartData" chart-labels="vm.chartLabels" chart-options="vm.chartOptions" chart-click="vm.onChartClick"></canvas>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="chart-container">
+          <h4>Spending Breakdown</h4>
+          <table class="table table-striped">
+            <thead>
+              <tr><th>Category</th><th>Amount</th><th>%</th><th>Transactions</th></tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="cat in vm.analytics.categoryBreakdown | orderBy:'-totalAmount'">
+                <td>{{cat.category}}</td>
+                <td>₹{{cat.totalAmount | number:0}}</td>
+                <td>{{cat.percentage}}%</td>
+                <td>{{cat.transactionCount}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <div class="kpi-card">
+          <h4>Summary</h4>
+          <p><strong>Total Spend:</strong> ₹{{vm.analytics.totalSpend | number:0}}</p>
+          <p><strong>Top Category:</strong> {{vm.analytics.topCategory}}</p>
+          <p><strong>Total Transactions:</strong> {{vm.analytics.transactionCount}}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

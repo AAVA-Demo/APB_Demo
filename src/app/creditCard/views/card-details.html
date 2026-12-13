@@ -1,0 +1,38 @@
+<div class="container-fluid">
+  <div ng-if="vm.loading" class="text-center"><h3>Loading...</h3></div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error && vm.selectedCard">
+    <h2>{{vm.selectedCard.cardName}} <span class="label label-info">{{vm.selectedCard.cardType}}</span></h2>
+    <div class="card-item">
+      <p><strong>Card Number:</strong> {{vm.selectedCard.maskedCardNumber}}</p>
+      <div class="row">
+        <div class="col-md-3 col-sm-6">
+          <div class="kpi-card">
+            <div class="kpi-value">₹{{vm.selectedCard.creditLimit | number:0}}</div>
+            <div class="kpi-label">Credit Limit</div>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="kpi-card">
+            <div class="kpi-value">₹{{vm.selectedCard.availableCredit | number:0}}</div>
+            <div class="kpi-label">Available Credit</div>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="kpi-card">
+            <div class="kpi-value">₹{{vm.selectedCard.outstandingAmount | number:0}}</div>
+            <div class="kpi-label">Outstanding</div>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="kpi-card">
+            <div class="kpi-value">₹{{vm.selectedCard.currentMonthSpend | number:0}}</div>
+            <div class="kpi-label">This Month</div>
+          </div>
+        </div>
+      </div>
+      <p style="margin-top: 20px;"><strong>Due Date:</strong> {{vm.selectedCard.dueDate | date:'mediumDate'}}</p>
+    </div>
+    <a href="#/overview" class="btn btn-primary">Back to Overview</a>
+  </div>
+</div>

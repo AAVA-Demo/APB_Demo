@@ -1,0 +1,11 @@
+<div class="container-fluid">
+  <h2>Category Breakdown</h2>
+  <div class="chart-container">
+    <visualization-directive data="vm.categoryChartData" labels="vm.categoryChartLabels" type="pie" on-click="vm.onCategorySelect(category)"></visualization-directive>
+  </div>
+  <div class="kpi-card" ng-if="vm.categoryDetail">
+    <h4>{{vm.categoryDetail.category}}</h4>
+    <p><strong>Total:</strong> ₹{{vm.categoryDetail.totalAmount | number:0}}</p>
+    <p><strong>Transactions:</strong> {{vm.categoryDetail.transactionCount}}</p>
+  </div>
+</div>

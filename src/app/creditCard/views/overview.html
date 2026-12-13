@@ -1,0 +1,50 @@
+<div class="container-fluid">
+  <div ng-if="vm.loading" class="text-center"><h3>Loading...</h3></div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error">
+    <h2>Credit Card Overview</h2>
+    <div class="row">
+      <div class="col-md-3 col-sm-6">
+        <div class="kpi-card">
+          <div class="kpi-value">₹{{vm.overview.totalMonthlySpend | number:0}}</div>
+          <div class="kpi-label">Total Monthly Spend</div>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6">
+        <div class="kpi-card">
+          <div class="kpi-value">₹{{vm.overview.totalCreditLimit | number:0}}</div>
+          <div class="kpi-label">Total Credit Limit</div>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6">
+        <div class="kpi-card">
+          <div class="kpi-value">₹{{vm.overview.totalAvailableCredit | number:0}}</div>
+          <div class="kpi-label">Available Credit</div>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6">
+        <div class="kpi-card">
+          <div class="kpi-value">₹{{vm.overview.totalOutstanding | number:0}}</div>
+          <div class="kpi-label">Outstanding Amount</div>
+        </div>
+      </div>
+    </div>
+    <h3 style="margin-top: 30px;">Your Credit Cards</h3>
+    <div class="row">
+      <div class="col-md-4" ng-repeat="card in vm.overview.cards">
+        <div class="card-item" ng-click="vm.viewCardDetails(card.cardId)">
+          <h4>{{card.cardName}} <span class="label label-info">{{card.cardType}}</span></h4>
+          <p><strong>{{card.maskedCardNumber}}</strong></p>
+          <div class="row">
+            <div class="col-xs-6"><small>Credit Limit</small><br><strong>₹{{card.creditLimit | number:0}}</strong></div>
+            <div class="col-xs-6"><small>Available</small><br><strong>₹{{card.availableCredit | number:0}}</strong></div>
+          </div>
+          <div class="row" style="margin-top: 10px;">
+            <div class="col-xs-6"><small>Outstanding</small><br><strong>₹{{card.outstandingAmount | number:0}}</strong></div>
+            <div class="col-xs-6"><small>This Month</small><br><strong>₹{{card.currentMonthSpend | number:0}}</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

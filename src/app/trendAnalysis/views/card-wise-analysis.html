@@ -1,0 +1,37 @@
+<div class="container-fluid">
+  <div ng-if="vm.loading" class="text-center"><h3>Loading...</h3></div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error">
+    <h2>Card-wise Spend Analysis</h2>
+    <div class="row">
+      <div class="col-md-4" ng-repeat="card in vm.cardComparisons">
+        <div class="card-item" ng-click="vm.onCardSelect(card.cardId)">
+          <h4>{{card.cardName}}</h4>
+          <p><strong>Current Month:</strong> ₹{{card.currentMonthSpend | number:0}}</p>
+          <p><strong>Previous Month:</strong> ₹{{card.previousMonthSpend | number:0}}</p>
+          <p><strong>Average:</strong> ₹{{card.averageMonthlySpend | number:0}}</p>
+          <p><strong>Trend:</strong> <span class="label" ng-class="{'label-success': card.trendDirection === 'down', 'label-danger': card.trendDirection === 'up', 'label-default': card.trendDirection === 'stable'}">{{card.trendDirection}}</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="row" ng-if="vm.selectedCardSummary" style="margin-top: 20px;">
+      <div class="col-md-12">
+        <div class="kpi-card">
+          <h4>{{vm.selectedCardSummary.cardName}} - Detailed Analysis</h4>
+          <table class="table table-striped">
+            <thead>
+              <tr><th>Month</th><th>Spend</th><th>Transactions</th></tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="m in vm.selectedCardSummary.last12Months | orderBy:'-month'">
+                <td>{{m.month}}</td>
+                <td>₹{{m.totalSpend | number:0}}</td>
+                <td>{{m.transactionCount}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

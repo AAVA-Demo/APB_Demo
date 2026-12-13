@@ -1,0 +1,24 @@
+<div class="container-fluid">
+  <div ng-if="vm.loading" class="text-center"><h3>Loading...</h3></div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error && vm.selectedTransaction">
+    <h2>Transaction Details</h2>
+    <div class="kpi-card">
+      <div class="row">
+        <div class="col-md-6">
+          <p><strong>Transaction ID:</strong> {{vm.selectedTransaction.transactionId}}</p>
+          <p><strong>Date:</strong> {{vm.selectedTransaction.date | date:'medium'}}</p>
+          <p><strong>Merchant:</strong> {{vm.selectedTransaction.merchant}}</p>
+          <p><strong>Description:</strong> {{vm.selectedTransaction.description}}</p>
+        </div>
+        <div class="col-md-6">
+          <p><strong>Amount:</strong> ₹{{vm.selectedTransaction.amount | number:2}}</p>
+          <p><strong>Category:</strong> <span class="label label-default">{{vm.selectedTransaction.category}}</span></p>
+          <p><strong>Card:</strong> {{vm.selectedTransaction.cardName}}</p>
+          <p><strong>Status:</strong> <span class="label" ng-class="{'label-success': vm.selectedTransaction.status === 'posted', 'label-warning': vm.selectedTransaction.status === 'pending'}">{{vm.selectedTransaction.status}}</span></p>
+        </div>
+      </div>
+    </div>
+    <a href="#/transactions" class="btn btn-primary">Back to Transactions</a>
+  </div>
+</div>
