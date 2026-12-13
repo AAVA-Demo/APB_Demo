@@ -1,0 +1,103 @@
+<div class="card-detail-container">
+<div class="row mb-4">
+<div class="col-12">
+<a href="#!/cards" class="btn btn-sm btn-outline-secondary mb-3">&larr; Back to Cards</a>
+<h2>Card Details</h2>
+</div>
+</div>
+<div ng-if="vm.isLoading" class="text-center py-5">
+<div class="spinner-border text-primary" role="status">
+<span class="sr-only">Loading...</span>
+</div>
+</div>
+<div ng-if="vm.error" class="alert alert-danger" role="alert">
+{{vm.error}}
+</div>
+<div ng-if="!vm.isLoading && !vm.error && vm.card">
+<div class="row">
+<div class="col-12 col-lg-6 mb-4">
+<div class="card">
+<div class="card-header bg-primary text-white">
+<h5 class="mb-0">Card Information</h5>
+</div>
+<div class="card-body">
+<div class="mb-3">
+<label class="text-muted small">Card Number</label>
+<p class="h5">{{vm.card.cardNumber}}</p>
+</div>
+<div class="mb-3">
+<label class="text-muted small">Card Holder</label>
+<p class="mb-0">{{vm.card.cardHolderName}}</p>
+</div>
+<div class="row mb-3">
+<div class="col-6">
+<label class="text-muted small">Card Type</label>
+<p class="mb-0">{{vm.card.cardType}}</p>
+</div>
+<div class="col-6">
+<label class="text-muted small">Bank</label>
+<p class="mb-0">{{vm.card.bankName}}</p>
+</div>
+</div>
+<div class="row mb-3">
+<div class="col-6">
+<label class="text-muted small">Expiry Date</label>
+<p class="mb-0">{{vm.card.expiryDate}}</p>
+</div>
+<div class="col-6">
+<label class="text-muted small">Status</label>
+<p class="mb-0"><span class="badge" ng-class="{'badge-success':vm.card.status==='Active','badge-warning':vm.card.status==='Blocked','badge-secondary':vm.card.status==='Expired'}">{{vm.card.status}}</span></p>
+</div>
+</div>
+<div class="mb-0">
+<label class="text-muted small">Issued Date</label>
+<p class="mb-0">{{vm.card.issuedDate | date:'mediumDate'}}</p>
+</div>
+</div>
+</div>
+</div>
+<div class="col-12 col-lg-6 mb-4">
+<div class="card">
+<div class="card-header bg-success text-white">
+<h5 class="mb-0">Financial Summary</h5>
+</div>
+<div class="card-body">
+<div class="mb-4">
+<label class="text-muted small">Credit Limit</label>
+<p class="h4 text-success mb-0">{{vm.card.creditLimit | currency:'$':0}}</p>
+</div>
+<div class="mb-4">
+<label class="text-muted small">Available Credit</label>
+<p class="h4 text-primary mb-0">{{vm.card.availableCredit | currency:'$':0}}</p>
+</div>
+<div class="mb-4">
+<label class="text-muted small">Outstanding Amount</label>
+<p class="h4 text-danger mb-0">{{vm.card.outstandingAmount | currency:'$':0}}</p>
+</div>
+<div class="mb-0">
+<label class="text-muted small">Monthly Spend</label>
+<p class="h4 text-info mb-0">{{vm.card.monthlySpend | currency:'$':0}}</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-12">
+<div class="card">
+<div class="card-header">
+<h5 class="mb-0">Spending Pattern</h5>
+</div>
+<div class="card-body">
+<div class="progress mb-2" style="height:30px;">
+<div class="progress-bar bg-warning" role="progressbar" ng-style="{width:(vm.card.outstandingAmount/vm.card.creditLimit*100)+'%'}" aria-valuenow="{{vm.card.outstandingAmount}}" aria-valuemin="0" aria-valuemax="{{vm.card.creditLimit}}">
+{{(vm.card.outstandingAmount/vm.card.creditLimit*100).toFixed(1)}}% Utilized
+</div>
+</div>
+<p class="text-muted small mb-0">Credit utilization ratio</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

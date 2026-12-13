@@ -1,0 +1,53 @@
+<div class="card-list-container">
+<div class="row mb-4">
+<div class="col-12">
+<h2>My Credit Cards</h2>
+<p class="text-muted">Manage all your credit cards in one place</p>
+</div>
+</div>
+<div ng-if="vm.isLoading" class="text-center py-5">
+<div class="spinner-border text-primary" role="status">
+<span class="sr-only">Loading...</span>
+</div>
+</div>
+<div ng-if="vm.error" class="alert alert-danger" role="alert">
+{{vm.error}}
+</div>
+<div ng-if="!vm.isLoading && !vm.error">
+<div class="row">
+<div class="col-12 col-md-6 col-lg-4 mb-4" ng-repeat="card in vm.cards">
+<div class="card card-item h-100" ng-click="vm.selectCard(card.cardId)" style="cursor:pointer;">
+<div class="card-body">
+<div class="d-flex justify-content-between align-items-start mb-3">
+<div>
+<h5 class="card-title mb-1">{{card.cardType}}</h5>
+<p class="text-muted small mb-0">{{card.bankName}}</p>
+</div>
+<span class="badge" ng-class="{'badge-success':card.status==='Active','badge-warning':card.status==='Blocked','badge-secondary':card.status==='Expired'}">{{card.status}}</span>
+</div>
+<div class="mb-3">
+<p class="h4 mb-0">{{card.cardNumber}}</p>
+<p class="text-muted small mb-0">{{card.cardHolderName}}</p>
+</div>
+<div class="row text-center">
+<div class="col-6 border-right">
+<p class="text-muted small mb-0">Credit Limit</p>
+<p class="font-weight-bold mb-0">{{card.creditLimit | currency:'$':0}}</p>
+</div>
+<div class="col-6">
+<p class="text-muted small mb-0">Outstanding</p>
+<p class="font-weight-bold mb-0">{{card.outstandingAmount | currency:'$':0}}</p>
+</div>
+</div>
+</div>
+<div class="card-footer bg-light">
+<small class="text-muted">Monthly Spend: {{card.monthlySpend | currency:'$':0}}</small>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="vm.cards.length===0" class="alert alert-info" role="alert">
+No credit cards found. Please add a card to get started.
+</div>
+</div>
+</div>

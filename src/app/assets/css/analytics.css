@@ -1,0 +1,7 @@
+.analytics-container{padding:20px;}
+canvas{max-width:100%;height:auto!important;}
+.table-sm{font-size:0.9rem;}
+@media(max-width:768px){
+.analytics-container{padding:10px;}
+canvas{height:300px!important;}
+}
