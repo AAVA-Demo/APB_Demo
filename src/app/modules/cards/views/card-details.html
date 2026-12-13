@@ -1,0 +1,35 @@
+<div class="card-details-container">
+  <div class="page-header">
+    <button class="btn btn-default" ng-click="vm.backToList()"><i class="glyphicon glyphicon-arrow-left"></i> Back to Cards</button>
+    <h2>Card Details</h2>
+  </div>
+  <div ng-if="vm.activeCard" class="row">
+    <div class="col-md-6">
+      <div class="panel panel-primary">
+        <div class="panel-heading"><h4>{{vm.activeCard.cardType}} - {{vm.activeCard.cardNumber}}</h4></div>
+        <div class="panel-body">
+          <p><strong>Card Holder:</strong> {{vm.activeCard.cardHolderName}}</p>
+          <p><strong>Credit Limit:</strong> {{vm.activeCard.creditLimit | currency:'₹'}}</p>
+          <p><strong>Available Credit:</strong> {{vm.activeCard.availableCredit | currency:'₹'}}</p>
+          <p><strong>Outstanding Amount:</strong> {{vm.activeCard.outstandingAmount | currency:'₹'}}</p>
+          <p><strong>Expiry Date:</strong> {{vm.activeCard.expiryDate}}</p>
+          <p><strong>Status:</strong> <span class="label" ng-class="vm.activeCard.isActive ? 'label-success' : 'label-danger'">{{vm.activeCard.isActive ? 'Active' : 'Inactive'}}</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6" ng-if="vm.activeCardMetrics">
+      <div class="panel panel-info">
+        <div class="panel-heading"><h4>Card Metrics</h4></div>
+        <div class="panel-body">
+          <p><strong>Monthly Spend:</strong> {{vm.activeCardMetrics.monthlySpend | currency:'₹'}}</p>
+          <p><strong>Utilization:</strong> {{vm.activeCardMetrics.utilizationPercentage}}%</p>
+          <p><strong>Transaction Count:</strong> {{vm.activeCardMetrics.transactionCount}}</p>
+          <p><strong>Last Transaction:</strong> {{vm.activeCardMetrics.lastTransactionDate | date:'dd MMM yyyy'}}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div ng-if="!vm.activeCard" class="alert alert-warning">
+    No card selected. Please go back and select a card.
+  </div>
+</div>

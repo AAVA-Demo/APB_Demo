@@ -1,0 +1,29 @@
+<div class="cards-container">
+  <div class="page-header">
+    <h2>My Credit Cards</h2>
+    <p class="text-muted">Manage and view all your credit cards</p>
+  </div>
+  <div ng-if="vm.loading" class="text-center">
+    <div class="spinner"><i class="glyphicon glyphicon-refresh spinning"></i> Loading cards...</div>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    <strong>Error:</strong> {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && !vm.error" class="row">
+    <div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.cards">
+      <div class="card-item panel panel-default" ng-click="vm.selectCard(card.cardId)" style="cursor:pointer;">
+        <div class="panel-heading">
+          <h4>{{card.cardType}} - {{card.cardNumber}}</h4>
+        </div>
+        <div class="panel-body">
+          <p><strong>Card Holder:</strong> {{card.cardHolderName}}</p>
+          <p><strong>Credit Limit:</strong> {{card.creditLimit | currency:'₹'}}</p>
+          <p><strong>Available Credit:</strong> {{card.availableCredit | currency:'₹'}}</p>
+          <p><strong>Outstanding:</strong> {{card.outstandingAmount | currency:'₹'}}</p>
+          <p><strong>Expiry:</strong> {{card.expiryDate}}</p>
+          <span class="label" ng-class="card.isActive ? 'label-success' : 'label-danger'">{{card.isActive ? 'Active' : 'Inactive'}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,1 @@
+.analytics-container{padding:20px}.chart-container{position:relative;height:300px;margin:20px 0}.chart-container canvas{max-height:300px}.category-badge{display:inline-block;width:20px;height:20px;margin-right:8px;border-radius:3px}table.table{margin-top:10px}@media(max-width:768px){.chart-container{height:250px}.chart-container canvas{max-height:250px}}
