@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html ng-app="creditCardApp">
+<html ng-app="creditCardApp" lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
@@ -15,59 +15,57 @@
 <nav class="navbar navbar-default">
 <div class="container-fluid">
 <div class="navbar-header">
-<a class="navbar-brand" href="#/dashboard">Credit Card Portal</a>
+<a class="navbar-brand" href="#!/dashboard">Credit Card Dashboard</a>
 </div>
 <ul class="nav navbar-nav">
-<li><a href="#/dashboard">Dashboard</a></li>
-<li><a href="#/cards">My Cards</a></li>
-<li><a href="#/analytics">Analytics</a></li>
-<li><a href="#/monitoring">Monitoring</a></li>
+<li><a href="#!/dashboard">Dashboard</a></li>
+<li><a href="#!/cards">My Cards</a></li>
+<li><a href="#!/analytics">Analytics</a></li>
+<li><a href="#!/monitoring">Monitoring</a></li>
 </ul>
 </div>
 </nav>
-<div class="container-fluid">
-<div ng-view></div>
-</div>
+<div class="container-fluid" ng-view></div>
 <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular.min.js"></script>
 <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular-route.min.js"></script>
 <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular-animate.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@2.9.4/dist/Chart.min.js"></script>
 <script src="src/app/app.module.js"></script>
-<script src="src/app/app.routes.js"></script>
+<script src="src/app/app.config.js"></script>
 <script src="src/app/services/auth.service.js"></script>
-<script src="src/app/services/aggregation.service.js"></script>
-<script src="src/app/services/kpi-calculation.service.js"></script>
-<script src="src/app/services/kpi-aggregation.service.js"></script>
-<script src="src/app/services/data-refresh.service.js"></script>
 <script src="src/app/services/user-profile.service.js"></script>
 <script src="src/app/services/card-selection.service.js"></script>
 <script src="src/app/services/kpi.service.js"></script>
-<script src="src/app/services/category.service.js"></script>
-<script src="src/app/services/transaction.service.js"></script>
-<script src="src/app/services/analytics-engine.service.js"></script>
-<script src="src/app/services/categorization.service.js"></script>
-<script src="src/app/services/card-management.service.js"></script>
-<script src="src/app/services/card-analytics.service.js"></script>
+<script src="src/app/services/kpi-aggregation.service.js"></script>
+<script src="src/app/services/kpi-calculation.service.js"></script>
+<script src="src/app/services/aggregation.service.js"></script>
 <script src="src/app/services/credit-card.service.js"></script>
 <script src="src/app/services/transaction-data.service.js"></script>
-<script src="src/app/factories/card-data.factory.js"></script>
-<script src="src/app/factories/credit-card-data.factory.js"></script>
-<script src="src/app/factories/card-repository.factory.js"></script>
-<script src="src/app/dashboard/dashboard.controller.js"></script>
-<script src="src/app/dashboard/dashboard-kpi.controller.js"></script>
-<script src="src/app/cards/card-list.controller.js"></script>
-<script src="src/app/cards/card-selection.controller.js"></script>
-<script src="src/app/analytics/analytics.controller.js"></script>
-<script src="src/app/analytics/spending-analytics.controller.js"></script>
-<script src="src/app/card-monitoring/card-monitoring.controller.js"></script>
-<script src="src/app/directives/kpi-tile.directive.js"></script>
-<script src="src/app/directives/kpi-card.directive.js"></script>
-<script src="src/app/directives/card-tile.directive.js"></script>
-<script src="src/app/directives/chart.directive.js"></script>
-<script src="src/app/directives/chart-visualization.directive.js"></script>
-<script src="src/app/directives/card-summary.directive.js"></script>
-<script src="src/app/directives/spend-trend-chart.directive.js"></script>
-<script src="src/app/filters/category.filter.js"></script>
-<script src="src/app/filters/currency-format.filter.js"></script>
+<script src="src/app/services/transaction.service.js"></script>
+<script src="src/app/services/data-refresh.service.js"></script>
+<script src="src/app/services/category.service.js"></script>
+<script src="src/app/services/categorization.service.js"></script>
+<script src="src/app/services/analytics-engine.service.js"></script>
+<script src="src/app/services/card-management.service.js"></script>
+<script src="src/app/services/card-analytics.service.js"></script>
+<script src="src/app/cards/factories/credit-card-data.factory.js"></script>
+<script src="src/app/dashboard/factories/card-data.factory.js"></script>
+<script src="src/app/card-monitoring/factories/card-repository.factory.js"></script>
+<script src="src/app/cards/controllers/card-list.controller.js"></script>
+<script src="src/app/cards/controllers/card-selection.controller.js"></script>
+<script src="src/app/dashboard/controllers/dashboard.controller.js"></script>
+<script src="src/app/dashboard/controllers/dashboard-kpi.controller.js"></script>
+<script src="src/app/analytics/controllers/analytics.controller.js"></script>
+<script src="src/app/analytics/controllers/spending-analytics.controller.js"></script>
+<script src="src/app/card-monitoring/controllers/card-monitoring.controller.js"></script>
+<script src="src/app/shared/directives/card-tile.directive.js"></script>
+<script src="src/app/shared/directives/kpi-tile.directive.js"></script>
+<script src="src/app/shared/directives/kpi-card.directive.js"></script>
+<script src="src/app/analytics/directives/chart.directive.js"></script>
+<script src="src/app/analytics/directives/chart-visualization.directive.js"></script>
+<script src="src/app/shared/directives/card-summary.directive.js"></script>
+<script src="src/app/shared/directives/spend-trend-chart.directive.js"></script>
+<script src="src/app/shared/filters/category.filter.js"></script>
+<script src="src/app/shared/filters/currency-format.filter.js"></script>
 </body>
 </html>

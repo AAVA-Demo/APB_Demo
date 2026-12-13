@@ -1,1 +1,1 @@
-.analytics-container,.spending-analytics-container{padding:20px;}canvas{max-height:400px;}.table{margin-top:20px;}
+.analytics-dashboard-container,.spending-analytics-container{padding:20px;background:#fff;border-radius:8px;}.category-list{max-height:400px;overflow-y:auto;}.category-item{padding:10px;border-bottom:1px solid #eee;display:flex;align-items:center;}.category-name{flex:1;margin-left:10px;}.category-amount{font-weight:bold;margin-right:10px;}.category-percentage{color:#888;font-size:12px;}canvas{max-width:100%;height:auto!important;}
