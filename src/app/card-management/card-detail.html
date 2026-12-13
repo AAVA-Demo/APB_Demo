@@ -1,0 +1,42 @@
+<div class="card-detail-container">
+<h2>Card Details</h2>
+<div class="row" ng-if="vm.card">
+<div class="col-md-6">
+<div class="panel panel-primary">
+<div class="panel-heading">
+<h4>{{vm.card.cardType}}</h4>
+</div>
+<div class="panel-body">
+<p><strong>Card Number:</strong> {{vm.card.cardNumber}}</p>
+<p><strong>Issuer:</strong> {{vm.card.issuer}}</p>
+<p><strong>Status:</strong> <span class="label label-success">{{vm.card.status}}</span></p>
+<p><strong>Expiry Date:</strong> {{vm.card.expiryDate}}</p>
+<hr>
+<p><strong>Credit Limit:</strong> {{vm.card.creditLimit | currency}}</p>
+<p><strong>Current Balance:</strong> {{vm.card.currentBalance | currency}}</p>
+<p><strong>Available Credit:</strong> {{vm.card.availableCredit | currency}}</p>
+<p><strong>Outstanding Amount:</strong> {{vm.card.outstandingAmount | currency}}</p>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="panel panel-info">
+<div class="panel-heading">
+<h4>Card-Wise Spend Analysis</h4>
+</div>
+<div class="panel-body">
+<p><strong>Monthly Spend:</strong> {{vm.spendAnalysis.monthlySpend | currency}}</p>
+<p><strong>Transaction Count:</strong> {{vm.spendAnalysis.transactionCount}}</p>
+<div class="chart-container">
+<canvas id="cardSpendChart"></canvas>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<a href="#/cards" class="btn btn-default">Back to Cards</a>
+</div>
+</div>
+</div>

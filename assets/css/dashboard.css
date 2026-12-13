@@ -1,0 +1,12 @@
+.kpi-widget{background:#fff;border:1px solid #ddd;border-radius:4px;padding:20px;margin-bottom:20px;text-align:center;box-shadow:0 2px 4px rgba(0,0,0,0.1)}
+.kpi-widget h3{margin:0 0 10px;font-size:16px;color:#666}
+.kpi-widget .kpi-value{font-size:32px;font-weight:bold;color:#333}
+.kpi-widget .kpi-icon{font-size:48px;color:#5bc0de;margin-bottom:10px}
+.card-item{background:#fff;border:1px solid #ddd;border-radius:4px;padding:15px;margin-bottom:15px;cursor:pointer;transition:all 0.3s}
+.card-item:hover{box-shadow:0 4px 8px rgba(0,0,0,0.2);transform:translateY(-2px)}
+.card-item .card-number{font-size:18px;font-weight:bold;margin-bottom:5px}
+.card-item .card-type{color:#666;font-size:14px}
+.card-item .card-balance{font-size:16px;color:#5cb85c;margin-top:10px}
+.chart-container{position:relative;height:300px;margin:20px 0}
+@media (max-width:768px){.kpi-widget{margin-bottom:15px}
+.chart-container{height:250px}}

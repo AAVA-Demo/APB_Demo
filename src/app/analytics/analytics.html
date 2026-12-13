@@ -1,0 +1,52 @@
+<div class="analytics-container">
+<h2>Spending Analytics</h2>
+<div class="row">
+<div class="col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h4>Category-Wise Spending</h4>
+</div>
+<div class="panel-body">
+<div class="chart-container">
+<spending-chart chart-data="vm.categoryData"></spending-chart>
+</div>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h4>Monthly Spend Trends</h4>
+</div>
+<div class="panel-body">
+<div class="chart-container">
+<trend-line chart-data="vm.trendData"></trend-line>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<div class="panel panel-info">
+<div class="panel-heading">
+<h4>Spending Patterns</h4>
+</div>
+<div class="panel-body">
+<div ng-if="vm.patterns.topCategories.length>0">
+<h5>Top Spending Categories:</h5>
+<ul>
+<li ng-repeat="cat in vm.patterns.topCategories">{{cat.category}}: {{cat.totalAmount | currency}} ({{cat.percentage | number:1}}%)</li>
+</ul>
+</div>
+<div ng-if="vm.patterns.highSpendMonths.length>0">
+<h5>High Spending Months:</h5>
+<ul>
+<li ng-repeat="month in vm.patterns.highSpendMonths">{{month.month}}: {{month.totalSpend | currency}}</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
