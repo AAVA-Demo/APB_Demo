@@ -1,0 +1,54 @@
+<div class="analytics-container">
+<h2>Spending Analytics</h2>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading analytics...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading&&!vm.error">
+<div class="row">
+<div class="col-md-12">
+<h3>Monthly Spend Trends (Last 12 Months)</h3>
+<chart-directive chart-data="vm.monthlyTrendsData" chart-type="line"></chart-directive>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<h3>Category-Wise Spending</h3>
+<chart-directive chart-data="vm.categoryData" chart-type="pie"></chart-directive>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<h4>Drill Down by Category</h4>
+<div class="btn-group" role="group">
+<button ng-repeat="cat in vm.categoryData.labels" class="btn btn-default" ng-click="vm.drillDownCategory(cat)">{{cat}}</button>
+</div>
+</div>
+</div>
+<div ng-if="vm.selectedCategory" class="row">
+<div class="col-md-12">
+<h4>Transactions for {{vm.selectedCategory}}</h4>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Date</th>
+<th>Merchant</th>
+<th>Amount</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="txn in vm.transactions">
+<td>{{txn.transactionDate|date:'short'}}</td>
+<td>{{txn.merchantName}}</td>
+<td>${{txn.amount|number:2}}</td>
+<td>{{txn.description}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
