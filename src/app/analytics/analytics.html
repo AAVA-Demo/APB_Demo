@@ -1,0 +1,22 @@
+<div class="analytics-container">
+<h2>Spending Analytics</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading analytics...</p></div>
+<div ng-if="!vm.loading && vm.analyticsData" class="row">
+<div class="col-xs-12 col-md-8">
+<category-chart data="vm.analyticsData" on-select="vm.selectCategory(category)"></category-chart>
+</div>
+<div class="col-xs-12 col-md-4">
+<h3>Category Breakdown</h3>
+<ul class="list-group">
+<li class="list-group-item" ng-repeat="cat in vm.analyticsData.categoryBreakdown">
+<strong>{{cat.category}}</strong>: {{cat.totalSpent | currency}} ({{cat.percentageOfTotal}}%)
+</li>
+</ul>
+<div ng-if="vm.selectedCategory">
+<h4>Selected: {{vm.selectedCategory.category}}</h4>
+<p>Total: {{vm.selectedCategory.totalSpent | currency}}</p>
+<p>Transactions: {{vm.selectedCategory.transactionCount}}</p>
+</div>
+</div>
+</div>
+</div>

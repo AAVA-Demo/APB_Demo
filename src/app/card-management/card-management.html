@@ -1,0 +1,12 @@
+<div class="card-management-container">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading cards...</p></div>
+<div ng-if="!vm.loading" class="row">
+<div class="col-xs-12 col-md-4">
+<card-list cards="vm.cards" on-select="vm.selectCard(card)"></card-list>
+</div>
+<div class="col-xs-12 col-md-8">
+<card-detail card="vm.selectedCard" analysis="vm.selectedCardAnalysis"></card-detail>
+</div>
+</div>
+</div>
