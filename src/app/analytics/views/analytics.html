@@ -1,0 +1,101 @@
+<div class="analytics-container">
+  <div class="row mb-4">
+    <div class="col-12">
+      <h2>Transaction Analytics</h2>
+      <p class="text-muted">Analyze your spending patterns and category-wise insights</p>
+    </div>
+  </div>
+  <div ng-if="vm.loading" class="text-center">
+    <div class="spinner-border text-primary" role="status">
+      <span class="sr-only">Loading...</span>
+    </div>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger" role="alert">
+    {{ vm.error }}
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row mb-4">
+      <div class="col-md-8">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title">Category-wise Spending</h5>
+            <chart-directive chart-data="vm.categoryData"></chart-directive>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title">Filters</h5>
+            <form>
+              <div class="form-group">
+                <label>Start Date</label>
+                <input type="date" class="form-control" ng-model="vm.filterCriteria.startDate">
+              </div>
+              <div class="form-group">
+                <label>End Date</label>
+                <input type="date" class="form-control" ng-model="vm.filterCriteria.endDate">
+              </div>
+              <div class="form-group">
+                <label>Min Amount</label>
+                <input type="number" class="form-control" ng-model="vm.filterCriteria.minAmount" placeholder="0">
+              </div>
+              <div class="form-group">
+                <label>Max Amount</label>
+                <input type="number" class="form-control" ng-model="vm.filterCriteria.maxAmount" placeholder="1000">
+              </div>
+              <div class="form-group">
+                <label>Sort By</label>
+                <select class="form-control" ng-model="vm.filterCriteria.sortBy">
+                  <option value="date">Date</option>
+                  <option value="amount">Amount</option>
+                  <option value="category">Category</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Sort Order</label>
+                <select class="form-control" ng-model="vm.filterCriteria.sortOrder">
+                  <option value="asc">Ascending</option>
+                  <option value="desc">Descending</option>
+                </select>
+              </div>
+              <button type="button" class="btn btn-primary btn-block" ng-click="vm.applyFilters()">Apply Filters</button>
+              <button type="button" class="btn btn-secondary btn-block" ng-click="vm.resetFilters()">Reset</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-12">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title">Transaction List</h5>
+            <div class="table-responsive">
+              <table class="table table-striped">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Merchant</th>
+                    <th>Category</th>
+                    <th>Amount</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr ng-repeat="txn in vm.transactions">
+                    <td>{{ txn.date | date:'MMM dd, yyyy' }}</td>
+                    <td>{{ txn.merchant }}</td>
+                    <td><span class="badge badge-info">{{ txn.category }}</span></td>
+                    <td><strong>${{ txn.amount | number:2 }}</strong></td>
+                    <td>{{ txn.description }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,124 @@
+<div class="card-detail-container">
+  <div class="row mb-4">
+    <div class="col-12">
+      <button class="btn btn-secondary mb-3" ng-click="vm.goBack()">&larr; Back to Cards</button>
+      <h2>Card Details</h2>
+    </div>
+  </div>
+  <div ng-if="vm.loading" class="text-center">
+    <div class="spinner-border text-primary" role="status">
+      <span class="sr-only">Loading...</span>
+    </div>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger" role="alert">
+    {{ vm.error }}
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row mb-4">
+      <div class="col-md-6">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title">{{ vm.card.bankName }} - {{ vm.card.cardType }}</h5>
+            <p class="card-text"><strong>{{ vm.card.cardNumber }}</strong></p>
+            <p class="card-text">{{ vm.card.cardHolderName }}</p>
+            <hr>
+            <div class="row">
+              <div class="col-6">
+                <small class="text-muted">Credit Limit</small>
+                <p><strong>${{ vm.card.creditLimit | number:2 }}</strong></p>
+              </div>
+              <div class="col-6">
+                <small class="text-muted">Available Credit</small>
+                <p><strong>${{ vm.card.availableCredit | number:2 }}</strong></p>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-6">
+                <small class="text-muted">Current Balance</small>
+                <p><strong>${{ vm.card.currentBalance | number:2 }}</strong></p>
+              </div>
+              <div class="col-6">
+                <small class="text-muted">Outstanding</small>
+                <p class="text-danger"><strong>${{ vm.card.outstandingAmount | number:2 }}</strong></p>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-6">
+                <small class="text-muted">Due Date</small>
+                <p><strong>{{ vm.card.dueDate | date:'MMM dd, yyyy' }}</strong></p>
+              </div>
+              <div class="col-6">
+                <small class="text-muted">Minimum Due</small>
+                <p><strong>${{ vm.card.minimumDue | number:2 }}</strong></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title">Spending Summary</h5>
+            <div class="row">
+              <div class="col-6">
+                <small class="text-muted">Current Month</small>
+                <p><strong>${{ vm.summary.currentMonthSpend | number:2 }}</strong></p>
+              </div>
+              <div class="col-6">
+                <small class="text-muted">Last Month</small>
+                <p><strong>${{ vm.summary.lastMonthSpend | number:2 }}</strong></p>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-6">
+                <small class="text-muted">Trend</small>
+                <p><span ng-class="{'text-success': vm.summary.spendTrend === 'down', 'text-danger': vm.summary.spendTrend === 'up', 'text-muted': vm.summary.spendTrend === 'stable'}"><strong>{{ vm.summary.spendTrend | uppercase }}</strong> ({{ vm.summary.trendPercentage | number:1 }}%)</span></p>
+              </div>
+              <div class="col-6">
+                <small class="text-muted">Top Category</small>
+                <p><strong>{{ vm.summary.topCategory }}</strong></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-12">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title">Monthly Spend Trends</h5>
+            <canvas id="trendChart" width="400" height="150"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  angular.element(document).ready(function() {
+    setTimeout(function() {
+      var scope = angular.element(document.querySelector('[ng-controller="CardDetailController"]')).scope();
+      if (scope && scope.vm && scope.vm.chartData) {
+        var ctx = document.getElementById('trendChart');
+        if (ctx) {
+          new Chart(ctx, {
+            type: 'line',
+            data: scope.vm.chartData,
+            options: {
+              responsive: true,
+              maintainAspectRatio: true,
+              scales: {
+                yAxes: [{
+                  ticks: {
+                    beginAtZero: true
+                  }
+                }]
+              }
+            }
+          });
+        }
+      }
+    }, 500);
+  });
+</script>
