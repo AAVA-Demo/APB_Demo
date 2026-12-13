@@ -1,0 +1,74 @@
+<div class="card-management-container">
+<div class="page-header">
+<h2>My Credit Cards</h2>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<div class="spinner"><i class="glyphicon glyphicon-refresh spinning"></i> Loading cards...</div>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+<strong>Error:</strong> {{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+<div class="col-md-4">
+<h4>Card List</h4>
+<div class="card-list">
+<div class="card-item" ng-repeat="card in vm.cards track by card.cardId" ng-click="vm.selectCard(card)" ng-class="{'active': vm.selectedCard && vm.selectedCard.cardId === card.cardId}">
+<div class="card-header">
+<strong>{{card.cardType}}</strong>
+<span class="pull-right">{{card.cardNumber}}</span>
+</div>
+<div class="card-details">
+<p><strong>Holder:</strong> {{card.cardHolderName}}</p>
+<p><strong>Limit:</strong> ${{card.creditLimit | number:2}}</p>
+<p><strong>Available:</strong> ${{card.availableCredit | number:2}}</p>
+<p><strong>Outstanding:</strong> ${{card.outstandingBalance | number:2}}</p>
+<p><strong>Expires:</strong> {{card.expiryDate}}</p>
+<span class="badge" ng-class="{'badge-success': card.isActive, 'badge-default': !card.isActive}">{{card.isActive ? 'Active' : 'Inactive'}}</span>
+</div>
+</div>
+</div>
+</div>
+<div class="col-md-8">
+<div ng-if="!vm.selectedCard" class="text-center text-muted" style="margin-top:50px;">
+<h4>Select a card to view details</h4>
+</div>
+<div ng-if="vm.selectedCard">
+<h4>Card Details</h4>
+<div class="card card-detail">
+<div class="card-body">
+<h5>{{vm.selectedCard.cardType}} - {{vm.selectedCard.cardNumber}}</h5>
+<p><strong>Cardholder:</strong> {{vm.selectedCard.cardHolderName}}</p>
+<p><strong>Credit Limit:</strong> ${{vm.selectedCard.creditLimit | number:2}}</p>
+<p><strong>Available Credit:</strong> ${{vm.selectedCard.availableCredit | number:2}}</p>
+<p><strong>Outstanding Balance:</strong> ${{vm.selectedCard.outstandingBalance | number:2}}</p>
+<p><strong>Expiry Date:</strong> {{vm.selectedCard.expiryDate}}</p>
+<p><strong>Status:</strong> <span class="badge" ng-class="{'badge-success': vm.selectedCard.isActive, 'badge-default': !vm.selectedCard.isActive}">{{vm.selectedCard.isActive ? 'Active' : 'Inactive'}}</span></p>
+</div>
+</div>
+<div ng-if="vm.cardSpendAnalysis">
+<h4>Spend Analysis</h4>
+<div class="card">
+<div class="card-body">
+<p><strong>Monthly Spend:</strong> ${{vm.cardSpendAnalysis.monthlySpend | number:2}}</p>
+<h5>Category Breakdown</h5>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.cardSpendAnalysis.categoryBreakdown">
+<td>{{cat.category}}</td>
+<td>${{cat.amount | number:2}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
