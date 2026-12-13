@@ -1,0 +1,41 @@
+<div ng-controller="cardListController">
+<div ng-if="loading" class="text-center"><p>Loading credit cards...</p></div>
+<div ng-if="error" class="alert alert-danger">{{error}}</div>
+<div ng-if="!loading && !error">
+<div class="filter-bar">
+<div class="row">
+<div class="col-sm-4">
+<label>Filter by Status:</label>
+<select ng-model="filterCriteria.status" ng-change="applyFilter()" class="form-control">
+<option value="">All</option>
+<option value="Active">Active</option>
+<option value="Blocked">Blocked</option>
+<option value="Expired">Expired</option>
+</select>
+</div>
+<div class="col-sm-4">
+<label>Search:</label>
+<input type="text" ng-model="filterCriteria.searchTerm" ng-change="applyFilter()" placeholder="Card type or number" class="form-control">
+</div>
+<div class="col-sm-4">
+<label>&nbsp;</label><br>
+<button ng-click="clearFilter()" class="btn btn-default">Clear Filter</button>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in filteredCards track by card.cardId">
+<div class="card-item">
+<h4>{{card.cardType}} {{card.cardNumber}}</h4>
+<div class="card-detail"><strong>Cardholder:</strong> {{card.cardholderName}}</div>
+<div class="card-detail"><strong>Credit Limit:</strong> ${{card.creditLimit | number:2}}</div>
+<div class="card-detail"><strong>Current Balance:</strong> ${{card.currentBalance | number:2}}</div>
+<div class="card-detail"><strong>Available Credit:</strong> ${{card.availableCredit | number:2}}</div>
+<div class="card-detail"><strong>Expiry:</strong> {{card.expiryDate}}</div>
+<div class="card-detail"><strong>Status:</strong> <span ng-class="{'status-active':card.status==='Active','status-blocked':card.status==='Blocked','status-expired':card.status==='Expired'}">{{card.status}}</span></div>
+</div>
+</div>
+</div>
+<div ng-if="filteredCards.length===0" class="alert alert-info">No cards match the current filter criteria.</div>
+</div>
+</div>

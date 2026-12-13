@@ -1,0 +1,32 @@
+<div ng-controller="dashboardController">
+<div ng-if="loading" class="text-center"><p>Loading dashboard...</p></div>
+<div ng-if="error" class="alert alert-danger">{{error}}</div>
+<div ng-if="!loading && !error">
+<div class="row">
+<div class="col-xs-12 col-sm-6 col-md-3">
+<div class="kpi-widget">
+<h3>Monthly Spend</h3>
+<div class="value">${{kpis.monthlySpend | number:2}}</div>
+</div>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<div class="kpi-widget">
+<h3>Total Credit Limit</h3>
+<div class="value">${{kpis.totalCreditLimit | number:2}}</div>
+</div>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<div class="kpi-widget">
+<h3>Available Credit</h3>
+<div class="value">${{kpis.availableCredit | number:2}}</div>
+</div>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<div class="kpi-widget">
+<h3>Outstanding Amount</h3>
+<div class="value">${{kpis.outstandingAmount | number:2}}</div>
+</div>
+</div>
+</div>
+</div>
+</div>

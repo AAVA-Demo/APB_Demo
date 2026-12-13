@@ -1,0 +1,9 @@
+<div class="card-item">
+<h4>{{card.cardType}} {{card.cardNumber}}</h4>
+<div class="card-detail"><strong>Cardholder:</strong> {{card.cardholderName}}</div>
+<div class="card-detail"><strong>Credit Limit:</strong> ${{card.creditLimit | number:2}}</div>
+<div class="card-detail"><strong>Current Balance:</strong> ${{card.currentBalance | number:2}}</div>
+<div class="card-detail"><strong>Available Credit:</strong> ${{card.availableCredit | number:2}}</div>
+<div class="card-detail"><strong>Expiry:</strong> {{card.expiryDate}}</div>
+<div class="card-detail"><strong>Status:</strong> <span ng-class="{'status-active':card.status==='Active','status-blocked':card.status==='Blocked','status-expired':card.status==='Expired'}">{{card.status}}</span></div>
+</div>
