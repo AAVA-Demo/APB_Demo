@@ -1,0 +1,33 @@
+<div class="analytics-container">
+  <h2>Spending Analytics & Insights</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading analytics...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{ vm.error }}
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row" style="margin-bottom: 20px;">
+      <div class="col-md-12">
+        <label>Filter by Card:</label>
+        <select class="form-control" ng-model="vm.cardId" ng-change="vm.filterByCard()">
+          <option value="">All Cards</option>
+          <option ng-repeat="card in vm.cards" value="{{ card.cardId }}">{{ card.cardType }} {{ card.cardNumber }}</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-6">
+        <category-pie-chart category-data="vm.categoryData"></category-pie-chart>
+      </div>
+      <div class="col-md-6">
+        <spending-chart category-data="vm.categoryData"></spending-chart>
+      </div>
+    </div>
+    <div class="row" style="margin-top: 30px;">
+      <div class="col-md-12">
+        <trend-line-chart trend-data="vm.trendData"></trend-line-chart>
+      </div>
+    </div>
+  </div>
+</div>

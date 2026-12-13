@@ -1,0 +1,26 @@
+<div class="transactions-container">
+  <h2>Transaction History</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading transactions...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{ vm.error }}
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row" style="margin-bottom: 20px;">
+      <div class="col-md-12">
+        <label>Filter by Card:</label>
+        <select class="form-control" ng-model="vm.cardId" ng-change="vm.filterByCard(vm.cardId)">
+          <option value="">All Cards</option>
+          <option ng-repeat="card in vm.cards" value="{{ card.cardId }}">{{ card.cardType }} {{ card.cardNumber }}</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <transaction-list transactions="vm.transactions" on-select="vm.showTransactionDetail(transaction)"></transaction-list>
+      </div>
+    </div>
+  </div>
+  <transaction-detail ng-if="vm.selectedTransaction" transaction="vm.selectedTransaction" on-close="vm.closeDetail()"></transaction-detail>
+</div>
