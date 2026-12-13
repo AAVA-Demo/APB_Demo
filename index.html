@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html ng-app="creditCardApp">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Credit Card Analysis Dashboard</title>
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+<style>
+.kpi-widget{background:#fff;border:1px solid #ddd;border-radius:4px;padding:20px;margin-bottom:20px;text-align:center;box-shadow:0 2px 4px rgba(0,0,0,0.1)}
+.kpi-widget h3{margin:0 0 10px;font-size:16px;color:#666}
+.kpi-widget .value{font-size:28px;font-weight:bold;color:#333}
+.card-item{background:#fff;border:1px solid #ddd;border-radius:4px;padding:15px;margin-bottom:15px;box-shadow:0 2px 4px rgba(0,0,0,0.1)}
+.card-item h4{margin:0 0 10px;font-size:18px}
+.card-detail{display:flex;justify-content:space-between;margin:5px 0;font-size:14px}
+.chart-container{background:#fff;border:1px solid #ddd;border-radius:4px;padding:20px;margin-bottom:20px;box-shadow:0 2px 4px rgba(0,0,0,0.1)}
+canvas{max-width:100%;height:auto!important}
+</style>
+</head>
+<body>
+<nav class="navbar navbar-default">
+<div class="container-fluid">
+<div class="navbar-header">
+<button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+<span class="icon-bar"></span>
+<span class="icon-bar"></span>
+<span class="icon-bar"></span>
+</button>
+<a class="navbar-brand" href="#/">Credit Card Dashboard</a>
+</div>
+<div class="collapse navbar-collapse" id="navbar">
+<ul class="nav navbar-nav">
+<li><a href="#/dashboard">Dashboard</a></li>
+<li><a href="#/cards">My Cards</a></li>
+<li><a href="#/analytics">Analytics</a></li>
+</ul>
+</div>
+</div>
+</nav>
+<div class="container-fluid">
+<div ng-view></div>
+</div>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular-route.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@2.9.4/dist/Chart.min.js"></script>
+<script src="src/app/app.module.js"></script>
+<script src="src/app/app.config.js"></script>
+<script src="src/app/services/auth.service.js"></script>
+<script src="src/app/services/credit-card-data.factory.js"></script>
+<script src="src/app/services/transaction-data.factory.js"></script>
+<script src="src/app/services/card-repository.factory.js"></script>
+<script src="src/app/services/transaction.service.js"></script>
+<script src="src/app/dashboard/dashboard.service.js"></script>
+<script src="src/app/dashboard/dashboard.controller.js"></script>
+<script src="src/app/dashboard/kpi-widget.directive.js"></script>
+<script src="src/app/cards/card-management.service.js"></script>
+<script src="src/app/cards/card-management.controller.js"></script>
+<script src="src/app/cards/card-list.directive.js"></script>
+<script src="src/app/analytics/data-aggregation.service.js"></script>
+<script src="src/app/analytics/analytics.service.js"></script>
+<script src="src/app/analytics/analytics.controller.js"></script>
+<script src="src/app/analytics/spending-chart.directive.js"></script>
+</body>
+</html>
