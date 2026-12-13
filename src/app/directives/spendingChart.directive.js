@@ -1,0 +1,1 @@
+angular.module('creditCardApp').directive('spendingChart',[function(){return{restrict:'E',scope:{data:'=',labels:'=',type:'@'},template:'<canvas class="chart" chart-data="data" chart-labels="labels" chart-type="type||pie" chart-options="{responsive:true,maintainAspectRatio:false}"></canvas>'};}]);

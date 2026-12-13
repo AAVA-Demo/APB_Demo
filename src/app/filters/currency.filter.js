@@ -1,0 +1,1 @@
+angular.module('creditCardApp').filter('currency',['$filter',function($filter){return function(amount){return $filter('currency')(amount,'$');};}]);

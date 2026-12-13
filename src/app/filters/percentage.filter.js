@@ -1,0 +1,1 @@
+angular.module('creditCardApp').filter('percentage',[function(){return function(value){return(value||0).toFixed(2)+'%'};}]); 
