@@ -1,0 +1,34 @@
+<div class="row" ng-if="vm.loading">
+<div class="col-xs-12 text-center">
+<p>Loading cards...</p>
+</div>
+</div>
+<div class="row" ng-if="vm.error">
+<div class="col-xs-12">
+<div class="alert alert-danger error-alert">{{vm.error}}</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading && !vm.error">
+<div class="col-xs-12">
+<h2>My Credit Cards</h2>
+<button class="btn btn-primary" ng-click="vm.compareCards()" ng-disabled="vm.selectedCards.length<2">Compare Selected Cards</button>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.cards">
+<div class="card-item">
+<input type="checkbox" ng-change="vm.toggleCardSelection(card)" ng-model="card.selected">
+<div class="card-number" ng-click="vm.viewCardDetail(card.cardId)" style="cursor:pointer">**** **** **** {{card.cardNumber.slice(-4)}}</div>
+<p><strong>{{card.cardType}}</strong> - {{card.issuer}}</p>
+<p>Limit: ${{card.creditLimit|number:2}}</p>
+<p>Balance: ${{card.currentBalance|number:2}}</p>
+<p>Available: ${{card.availableCredit|number:2}}</p>
+<p>Monthly Spend: ${{card.monthlySpend|number:2}}</p>
+<div class="utilization-bar">
+<div class="progress">
+<div class="progress-bar" role="progressbar" style="width:{{card.utilizationRate||0}}%">{{card.utilizationRate|number:0}}%</div>
+</div>
+</div>
+</div>
+</div>
+</div>

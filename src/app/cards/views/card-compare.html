@@ -1,0 +1,49 @@
+<div class="row" ng-if="vm.loading">
+<div class="col-xs-12 text-center">
+<p>Loading comparison...</p>
+</div>
+</div>
+<div class="row" ng-if="vm.error">
+<div class="col-xs-12">
+<div class="alert alert-danger error-alert">{{vm.error}}</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading && !vm.error">
+<div class="col-xs-12">
+<h2>Card Comparison</h2>
+<table class="table table-bordered">
+<thead>
+<tr>
+<th>Attribute</th>
+<th ng-repeat="card in vm.cards">{{card.cardType}}</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Card Number</td>
+<td ng-repeat="card in vm.cards">**** {{card.cardNumber.slice(-4)}}</td>
+</tr>
+<tr>
+<td>Credit Limit</td>
+<td ng-repeat="card in vm.cards">${{card.creditLimit|number:2}}</td>
+</tr>
+<tr>
+<td>Current Balance</td>
+<td ng-repeat="card in vm.cards">${{card.currentBalance|number:2}}</td>
+</tr>
+<tr>
+<td>Available Credit</td>
+<td ng-repeat="card in vm.cards">${{card.availableCredit|number:2}}</td>
+</tr>
+<tr>
+<td>Monthly Spend</td>
+<td ng-repeat="card in vm.cards">${{card.monthlySpend|number:2}}</td>
+</tr>
+<tr>
+<td>Utilization Rate</td>
+<td ng-repeat="card in vm.cards">{{card.utilizationRate|number:0}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>

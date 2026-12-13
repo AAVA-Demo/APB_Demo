@@ -1,0 +1,39 @@
+<div class="row" ng-if="vm.loading">
+<div class="col-xs-12 text-center">
+<p>Loading card details...</p>
+</div>
+</div>
+<div class="row" ng-if="vm.error">
+<div class="col-xs-12">
+<div class="alert alert-danger error-alert">{{vm.error}}</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading && !vm.error">
+<div class="col-xs-12">
+<h2>Card Details</h2>
+<div class="card-item">
+<div class="card-number">**** **** **** {{vm.card.cardNumber.slice(-4)}}</div>
+<p><strong>{{vm.card.cardType}}</strong> - {{vm.card.cardHolderName}}</p>
+<p>Credit Limit: ${{vm.card.creditLimit|number:2}}</p>
+<p>Current Balance: ${{vm.card.currentBalance|number:2}}</p>
+<p>Available Credit: ${{vm.card.availableCredit|number:2}}</p>
+<p>Monthly Spend: ${{vm.card.monthlySpend|number:2}}</p>
+<p>Last Transaction: {{vm.card.lastTransactionDate|date:'short'}}</p>
+</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading && vm.transactions.length>0">
+<div class="col-xs-12">
+<h3>Recent Transactions</h3>
+<div class="transaction-row" ng-repeat="txn in vm.transactions">
+<div class="row">
+<div class="col-xs-6"><strong>{{txn.merchant}}</strong></div>
+<div class="col-xs-3"><span class="category-badge">{{txn.category}}</span></div>
+<div class="col-xs-3 text-right">${{txn.amount|number:2}}</div>
+</div>
+<div class="row">
+<div class="col-xs-12 text-muted">{{txn.date|date:'short'}}</div>
+</div>
+</div>
+</div>
+</div>

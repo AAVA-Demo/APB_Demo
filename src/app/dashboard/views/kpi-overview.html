@@ -1,0 +1,41 @@
+<div class="row" ng-if="vm.loading">
+<div class="col-xs-12 text-center">
+<p>Loading KPI overview...</p>
+</div>
+</div>
+<div class="row" ng-if="vm.error">
+<div class="col-xs-12">
+<div class="alert alert-danger error-alert">{{vm.error}}</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading && !vm.error">
+<div class="col-xs-12 col-md-3">
+<div class="kpi-card">
+<h3>Monthly Spend</h3>
+<div class="kpi-value">${{vm.kpis.monthlySpend|number:2}}</div>
+</div>
+</div>
+<div class="col-xs-12 col-md-3">
+<div class="kpi-card">
+<h3>Total Credit Limit</h3>
+<div class="kpi-value">${{vm.kpis.totalCreditLimit|number:2}}</div>
+</div>
+</div>
+<div class="col-xs-12 col-md-3">
+<div class="kpi-card">
+<h3>Available Credit</h3>
+<div class="kpi-value">${{vm.kpis.availableCredit|number:2}}</div>
+</div>
+</div>
+<div class="col-xs-12 col-md-3">
+<div class="kpi-card">
+<h3>Outstanding Amount</h3>
+<div class="kpi-value">${{vm.kpis.outstandingAmount|number:2}}</div>
+</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-xs-12">
+<p class="text-muted">Last updated: {{vm.kpis.lastUpdated|date:'short'}}</p>
+</div>
+</div>
