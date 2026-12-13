@@ -1,0 +1,21 @@
+<div class="card-management-container">
+<h2>Credit Card Portfolio Overview</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading cards...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row">
+<div class="col-md-6">
+<h3>All Credit Cards ({{vm.cards.length}})</h3>
+<card-list cards="vm.cards" on-select="vm.selectCard(card)"></card-list>
+</div>
+<div class="col-md-6">
+<card-detail-view card="vm.selectedCard"></card-detail-view>
+</div>
+</div>
+<div class="row" style="margin-top:20px;">
+<div class="col-md-12">
+<div class="panel panel-info"><div class="panel-heading">Portfolio Summary</div><div class="panel-body"><p>Total Cards: {{vm.portfolio.totalCards}}</p><p>Total Spend: {{vm.portfolio.totalSpend|currency:"₹":0}}</p><p>Total Limit: {{vm.portfolio.totalLimit|currency:"₹":0}}</p></div></div>
+</div>
+</div>
+</div>
+</div>

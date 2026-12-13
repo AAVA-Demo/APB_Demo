@@ -1,0 +1,15 @@
+body{font-family:Arial,sans-serif;background-color:#f4f4f4;}
+.navbar{margin-bottom:20px;}
+.kpi-card,.kpi-widget{background:#fff;border:1px solid #ddd;border-radius:8px;padding:20px;margin-bottom:15px;box-shadow:0 2px 4px rgba(0,0,0,0.1);}
+.kpi-card .kpi-icon,.kpi-widget .kpi-icon{font-size:36px;color:#337ab7;margin-bottom:10px;}
+.kpi-card .kpi-label,.kpi-widget .kpi-label{font-size:14px;color:#666;text-transform:uppercase;}
+.kpi-card .kpi-value,.kpi-widget .kpi-value{font-size:28px;font-weight:bold;color:#333;}
+.card-list .card-item,.card-grid-item{background:#fff;border:1px solid #ddd;border-radius:6px;padding:15px;margin-bottom:10px;cursor:pointer;transition:all 0.3s;}
+.card-list .card-item:hover,.card-grid-item:hover{background:#f0f8ff;border-color:#337ab7;}
+.card-detail-view,.card-details{background:#fff;border:1px solid #ddd;border-radius:6px;padding:20px;}
+.dashboard-container,.card-management-container,.card-tracking-container,.analytics-container,.spending-analytics-container{padding:20px;}
+canvas{max-width:100%;height:auto;}
+@media(max-width:768px){
+.mobile-layout .col-md-3{width:100%;}
+.xs-layout .kpi-card,.xs-layout .kpi-widget{margin-bottom:10px;}
+}

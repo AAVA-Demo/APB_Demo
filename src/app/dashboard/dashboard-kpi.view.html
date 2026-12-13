@@ -1,0 +1,24 @@
+<div class="dashboard-kpi-container" responsive-layout>
+<h2>Consolidated Credit Card KPI Dashboard</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading dashboard...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+<div class="col-xs-12 col-sm-6 col-md-3">
+<kpi-widget label="Monthly Spend" value="vm.kpis.monthlySpend" icon="glyphicon-shopping-cart"></kpi-widget>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<kpi-widget label="Total Credit Limit" value="vm.kpis.totalCreditLimit" icon="glyphicon-briefcase"></kpi-widget>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<kpi-widget label="Available Credit" value="vm.kpis.availableCredit" icon="glyphicon-thumbs-up"></kpi-widget>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<kpi-widget label="Outstanding Amount" value="vm.kpis.outstandingAmount" icon="glyphicon-exclamation-sign"></kpi-widget>
+</div>
+</div>
+<div class="row" style="margin-top:20px;">
+<div class="col-md-12">
+<div class="alert alert-info">This dashboard displays aggregated KPIs across all your credit cards. Data refreshes in real-time.</div>
+</div>
+</div>
+</div>
