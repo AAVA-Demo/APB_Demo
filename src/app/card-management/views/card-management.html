@@ -1,0 +1,19 @@
+<div class="card-management-view">
+  <h2>My Credit Cards</h2>
+  <div ng-if="vm.loading" class="alert alert-info">Loading your credit cards...</div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && vm.cards.length > 0">
+    <div class="row">
+      <div class="col-md-12">
+        <button class="btn btn-primary" ng-click="vm.compareCards()" ng-disabled="vm.selectedCards.length < 2">Compare Selected Cards ({{vm.selectedCards.length}})</button>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <card-list cards="vm.cards" on-select="vm.toggleCardSelection(card)"></card-list>
+      </div>
+    </div>
+  </div>
+  <div ng-if="!vm.loading && vm.cards.length === 0" class="alert alert-warning">No credit cards found.</div>
+  <card-compare ng-if="vm.showComparison" cards="vm.selectedCards" on-close="vm.closeComparison()"></card-compare>
+</div>
