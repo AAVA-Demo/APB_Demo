@@ -1,0 +1,1 @@
+angular.module('analyticsModule').service('TransactionDataService',['$http','$q',function($http,$q){this.getTransactionsByCategory=function(category,period){return $http.get('/api/transactions?category='+category+'&period='+period).then(function(response){return response.data;}).catch(function(){return[];});};}]);

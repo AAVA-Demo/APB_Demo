@@ -1,0 +1,1 @@
+angular.module('cardManagementModule',['ngRoute','ngResource']);

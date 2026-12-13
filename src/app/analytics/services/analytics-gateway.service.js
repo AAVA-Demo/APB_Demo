@@ -1,0 +1,1 @@
+angular.module('analyticsModule').service('AnalyticsGatewayService',['$q','DataAnalyticsService','TransactionDataService',function($q,DataAnalyticsService,TransactionDataService){this.getAnalytics=function(period){return DataAnalyticsService.fetchPrecomputedAnalytics(period);};}]);

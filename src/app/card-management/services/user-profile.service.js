@@ -1,0 +1,1 @@
+angular.module('cardManagementModule').service('UserProfileService',['$q',function($q){this.getUserId=function(){return $q.resolve('user123');};}]);
