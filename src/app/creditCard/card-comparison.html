@@ -1,0 +1,49 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>Card Comparison
+      <a href="#!/cards" class="btn btn-sm btn-default pull-right">Back to Cards</a>
+    </h2>
+    <div ng-if="vm.error" class="alert alert-danger">{{ vm.error }}</div>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading && vm.comparison">
+  <div class="col-md-12">
+    <div class="panel panel-primary">
+      <div class="panel-heading"><h4>Overall Comparison Metrics</h4></div>
+      <div class="panel-body">
+        <div class="row">
+          <div class="col-md-4"><strong>Total Spend:</strong> ${{ vm.comparison.comparisonMetrics.totalSpend | number:2 }}</div>
+          <div class="col-md-4"><strong>Total Limit:</strong> ${{ vm.comparison.comparisonMetrics.totalLimit | number:2 }}</div>
+          <div class="col-md-4"><strong>Avg Utilization:</strong> {{ vm.comparison.comparisonMetrics.avgUtilization | number:2 }}%</div>
+        </div>
+      </div>
+    </div>
+    <table class="table table-bordered comparison-table">
+      <thead>
+        <tr>
+          <th>Card</th>
+          <th>Issuer</th>
+          <th>Credit Limit</th>
+          <th>Available Credit</th>
+          <th>Current Balance</th>
+          <th>Monthly Spend</th>
+          <th>Utilization %</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="card in vm.comparison.selectedCards">
+          <td>{{ card.cardType }}<br><small>{{ card.cardNumber }}</small></td>
+          <td>{{ card.issuer }}</td>
+          <td>${{ card.creditLimit | number:2 }}</td>
+          <td>${{ card.availableCredit | number:2 }}</td>
+          <td>${{ card.currentBalance | number:2 }}</td>
+          <td>${{ card.monthlySpend | number:2 }}</td>
+          <td>{{ vm.getUtilization(card) }}%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+  <p>Loading comparison...</p>
+</div>

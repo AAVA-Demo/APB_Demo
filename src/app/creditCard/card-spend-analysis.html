@@ -1,0 +1,40 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>Card-Wise Spend Analysis
+      <a href="#!/cards" class="btn btn-sm btn-default pull-right">Back to Cards</a>
+    </h2>
+    <div ng-if="vm.error" class="alert alert-danger">{{ vm.error }}</div>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading && vm.card">
+  <div class="col-md-12">
+    <div class="panel panel-info">
+      <div class="panel-heading"><h4>{{ vm.card.cardType }} - {{ vm.card.issuer }}</h4></div>
+      <div class="panel-body">
+        <p><strong>Card Number:</strong> {{ vm.card.cardNumber }}</p>
+        <p><strong>Total Transactions:</strong> {{ vm.transactions.length }}</p>
+        <p><strong>Monthly Spend:</strong> ${{ vm.card.monthlySpend | number:2 }}</p>
+      </div>
+    </div>
+    <h3>Category-Wise Spending</h3>
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>Total Amount</th>
+          <th>Transaction Count</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="category in vm.getCategoryKeys()">
+          <td>{{ category }}</td>
+          <td>${{ vm.categorySpending[category].total | number:2 }}</td>
+          <td>{{ vm.categorySpending[category].count }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+  <p>Loading analysis...</p>
+</div>
