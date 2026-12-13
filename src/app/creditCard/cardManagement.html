@@ -1,0 +1,48 @@
+<div class="row">
+<div class="col-xs-12">
+<h2>My Credit Cards</h2>
+<card-filter on-filter="vm.applyFilter(criteria)"></card-filter>
+<div class="btn-group" role="group">
+<button type="button" class="btn btn-default" ng-click="vm.sortCards('cardType')">Sort by Type</button>
+<button type="button" class="btn btn-default" ng-click="vm.sortCards('creditLimit')">Sort by Limit</button>
+<button type="button" class="btn btn-default" ng-click="vm.sortCards('outstandingBalance')">Sort by Balance</button>
+</div>
+</div>
+</div>
+<div class="row" ng-if="vm.loading">
+<div class="col-xs-12 text-center"><h3>Loading...</h3></div>
+</div>
+<div class="row" ng-if="!vm.loading && !vm.error">
+<div class="col-md-4 col-sm-6 col-xs-12" ng-repeat="card in vm.filteredCards track by card.cardId">
+<div class="panel panel-default" ng-click="vm.selectCard(card)" style="cursor:pointer;">
+<div class="panel-heading">
+<h4>{{card.cardType}} - {{card.cardNumber}}</h4>
+</div>
+<div class="panel-body">
+<p><strong>Holder:</strong> {{card.cardHolderName}}</p>
+<p><strong>Credit Limit:</strong> {{card.creditLimit | currency}}</p>
+<p><strong>Available Credit:</strong> {{card.availableCredit | currency}}</p>
+<p><strong>Outstanding:</strong> {{card.outstandingBalance | currency}}</p>
+<p><strong>Status:</strong> <span class="label" ng-class="{'label-success':card.status==='Active','label-danger':card.status==='Blocked','label-warning':card.status==='Expired'}">{{card.status}}</span></p>
+<p><strong>Expiry:</strong> {{card.expiryDate}}</p>
+</div>
+</div>
+</div>
+</div>
+<div class="row" ng-if="vm.error">
+<div class="col-xs-12">
+<div class="alert alert-danger">{{vm.error}}</div>
+</div>
+</div>
+<div class="row" ng-if="vm.selectedCard">
+<div class="col-xs-12">
+<div class="panel panel-info">
+<div class="panel-heading">Selected Card Details</div>
+<div class="panel-body">
+<h4>{{vm.selectedCard.cardType}} - {{vm.selectedCard.cardNumber}}</h4>
+<p><strong>Issuer:</strong> {{vm.selectedCard.issuer}}</p>
+<p><strong>Utilization:</strong> {{((vm.selectedCard.outstandingBalance/vm.selectedCard.creditLimit)*100).toFixed(2)}}%</p>
+</div>
+</div>
+</div>
+</div>

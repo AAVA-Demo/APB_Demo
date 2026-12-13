@@ -1,0 +1,34 @@
+<div class="row" ng-if="vm.loading">
+<div class="col-xs-12 text-center"><h3>Loading...</h3></div>
+</div>
+<div class="row" ng-if="!vm.loading && !vm.error && vm.selectedTransaction">
+<div class="col-xs-12">
+<h2>Transaction Details</h2>
+<div class="panel panel-default">
+<div class="panel-heading">
+<h4>Transaction ID: {{vm.selectedTransaction.transactionId}}</h4>
+</div>
+<div class="panel-body">
+<div class="row">
+<div class="col-md-6">
+<p><strong>Date:</strong> {{vm.selectedTransaction.date | date:'full'}}</p>
+<p><strong>Card:</strong> {{vm.selectedTransaction.cardName}}</p>
+<p><strong>Merchant:</strong> {{vm.selectedTransaction.merchant}}</p>
+<p><strong>Category:</strong> {{vm.selectedTransaction.category}}</p>
+</div>
+<div class="col-md-6">
+<p><strong>Amount:</strong> {{vm.selectedTransaction.amount | currency}}</p>
+<p><strong>Status:</strong> <span class="label" ng-class="{'label-success':vm.selectedTransaction.status==='Completed','label-warning':vm.selectedTransaction.status==='Pending','label-danger':vm.selectedTransaction.status==='Failed'}">{{vm.selectedTransaction.status}}</span></p>
+<p><strong>Description:</strong> {{vm.selectedTransaction.description}}</p>
+</div>
+</div>
+</div>
+</div>
+<a href="#/transactions" class="btn btn-default">Back to Transactions</a>
+</div>
+</div>
+<div class="row" ng-if="vm.error">
+<div class="col-xs-12">
+<div class="alert alert-danger">{{vm.error}}</div>
+</div>
+</div>

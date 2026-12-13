@@ -1,0 +1,73 @@
+<div class="row">
+<div class="col-xs-12">
+<h2>Spending Analytics & Category Insights</h2>
+</div>
+</div>
+<div class="row" ng-if="vm.loading">
+<div class="col-xs-12 text-center"><h3>Loading...</h3></div>
+</div>
+<div class="row" ng-if="!vm.loading && !vm.error">
+<div class="col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading">Category-Wise Spending</div>
+<div class="panel-body">
+<canvas id="categoryPieChart" width="400" height="400"></canvas>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading">Monthly Spend Trends</div>
+<div class="panel-body">
+<canvas id="monthlyTrendChart" width="400" height="400"></canvas>
+</div>
+</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading && !vm.error">
+<div class="col-xs-12">
+<div class="panel panel-default">
+<div class="panel-heading">Category Breakdown</div>
+<div class="panel-body">
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Total Spend</th>
+<th>Percentage</th>
+<th>Transaction Count</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="insight in vm.categoryInsights">
+<td>{{insight.category}}</td>
+<td>{{insight.totalSpend | currency}}</td>
+<td>{{insight.percentage}}%</td>
+<td>{{insight.transactionCount}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading && !vm.error && vm.cardWiseSpend.length>0">
+<div class="col-xs-12">
+<div class="panel panel-default">
+<div class="panel-heading">Card-Wise Spend Analysis</div>
+<div class="panel-body">
+<div ng-repeat="card in vm.cardWiseSpend">
+<h4>{{card.cardName}}</h4>
+<ul>
+<li ng-repeat="cat in card.categoryBreakdown">{{cat.category}}: {{cat.totalAmount | currency}}</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row" ng-if="vm.error">
+<div class="col-xs-12">
+<div class="alert alert-danger">{{vm.error}}</div>
+</div>
+</div>

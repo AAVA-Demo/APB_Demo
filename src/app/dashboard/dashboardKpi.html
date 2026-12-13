@@ -1,0 +1,57 @@
+<div class="row" ng-if="vm.loading">
+<div class="col-xs-12 text-center"><h3>Loading...</h3></div>
+</div>
+<div class="row" ng-if="!vm.loading && !vm.error">
+<div class="col-lg-3 col-md-6 col-sm-12">
+<div class="panel panel-primary">
+<div class="panel-heading">Monthly Spend</div>
+<div class="panel-body">
+<h2>{{vm.kpiData.monthlySpend | currency}}</h2>
+</div>
+</div>
+</div>
+<div class="col-lg-3 col-md-6 col-sm-12">
+<div class="panel panel-success">
+<div class="panel-heading">Total Credit Limit</div>
+<div class="panel-body">
+<h2>{{vm.kpiData.totalCreditLimit | currency}}</h2>
+</div>
+</div>
+</div>
+<div class="col-lg-3 col-md-6 col-sm-12">
+<div class="panel panel-info">
+<div class="panel-heading">Available Credit</div>
+<div class="panel-body">
+<h2>{{vm.kpiData.availableCredit | currency}}</h2>
+</div>
+</div>
+</div>
+<div class="col-lg-3 col-md-6 col-sm-12">
+<div class="panel panel-warning">
+<div class="panel-heading">Outstanding Amount</div>
+<div class="panel-body">
+<h2>{{vm.kpiData.outstandingAmount | currency}}</h2>
+</div>
+</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading && !vm.error">
+<div class="col-xs-12">
+<div class="panel panel-default">
+<div class="panel-heading">Credit Utilization</div>
+<div class="panel-body">
+<div class="progress">
+<div class="progress-bar" role="progressbar" ng-style="{width: vm.kpiData.creditUtilization + '%'}" aria-valuenow="{{vm.kpiData.creditUtilization}}" aria-valuemin="0" aria-valuemax="100">
+{{vm.kpiData.creditUtilization}}%
+</div>
+</div>
+<p class="text-muted">Last updated: {{vm.kpiData.lastUpdated | date:'medium'}}</p>
+</div>
+</div>
+</div>
+</div>
+<div class="row" ng-if="vm.error">
+<div class="col-xs-12">
+<div class="alert alert-danger">{{vm.error}}</div>
+</div>
+</div>
