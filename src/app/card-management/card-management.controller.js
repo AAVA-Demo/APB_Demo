@@ -1,0 +1,29 @@
+(function(){
+'use strict';
+angular.module('cardManagement').controller('CardManagementController',['$scope','CardService','DashboardKPIService',function($scope,CardService,DashboardKPIService){
+var vm=this;
+vm.cards=[];
+vm.kpis={};
+vm.loading=true;
+vm.error=null;
+vm.init=function(){
+CardService.getAllCards().then(function(cards){
+vm.cards=cards;
+vm.kpis=DashboardKPIService.aggregateKPIs(cards);
+vm.loading=false;
+$scope.$apply();
+}).catch(function(error){
+vm.error=error;
+vm.loading=false;
+$scope.$apply();
+});
+};
+vm.refreshCards=function(){
+CardService.clearCache();
+vm.loading=true;
+vm.error=null;
+vm.init();
+};
+vm.init();
+}]);
+})();

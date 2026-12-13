@@ -1,0 +1,19 @@
+(function(){
+'use strict';
+angular.module('creditCardDashboard').directive('dashboardView',function(){
+return{
+restrict:'E',
+templateUrl:'src/app/dashboard/dashboard-kpi-card.html',
+scope:{
+kpi:'=',
+label:'@',
+icon:'@'
+},
+link:function(scope,element,attrs){
+scope.formatCurrency=function(value){
+return'$'+(value||0).toFixed(2).replace(/\d(?=(\d{3})+\.)/g,'$&,');
+};
+}
+};
+});
+})();

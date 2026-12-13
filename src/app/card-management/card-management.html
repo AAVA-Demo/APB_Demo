@@ -1,0 +1,74 @@
+<div class="card-management-container">
+<div class="page-header">
+<h2>My Credit Cards</h2>
+<button class="btn btn-primary pull-right" ng-click="vm.refreshCards()" ng-disabled="vm.loading">
+<span class="glyphicon glyphicon-refresh" ng-class="{'glyphicon-refresh-animate':vm.loading}"></span> Refresh
+</button>
+</div>
+<div class="alert alert-danger" ng-if="vm.error">
+<strong>Error:</strong> {{vm.error}}
+</div>
+<div class="row kpi-summary" ng-if="!vm.loading&&!vm.error">
+<div class="col-xs-6 col-md-3">
+<div class="summary-box">
+<h4>Total Cards</h4>
+<h3>{{vm.kpis.cardCount}}</h3>
+</div>
+</div>
+<div class="col-xs-6 col-md-3">
+<div class="summary-box">
+<h4>Total Limit</h4>
+<h3>${{vm.kpis.totalCreditLimit|number:0}}</h3>
+</div>
+</div>
+<div class="col-xs-6 col-md-3">
+<div class="summary-box">
+<h4>Available</h4>
+<h3>${{vm.kpis.totalAvailableCredit|number:0}}</h3>
+</div>
+</div>
+<div class="col-xs-6 col-md-3">
+<div class="summary-box">
+<h4>Outstanding</h4>
+<h3>${{vm.kpis.totalOutstanding|number:0}}</h3>
+</div>
+</div>
+</div>
+<div class="row card-grid" ng-if="!vm.loading&&!vm.error">
+<div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.cards">
+<div class="credit-card" ng-class="{'card-visa':card.cardType==='Visa','card-mastercard':card.cardType==='Mastercard'}">
+<div class="card-header">
+<h4>{{card.bankName}}</h4>
+<span class="card-type">{{card.cardType}}</span>
+</div>
+<div class="card-body">
+<p class="card-number">{{card.cardNumber}}</p>
+<p class="card-holder">{{card.cardHolderName}}</p>
+</div>
+<div class="card-footer">
+<div class="card-stat">
+<span class="label">Balance</span>
+<span class="value">${{card.currentBalance|number:2}}</span>
+</div>
+<div class="card-stat">
+<span class="label">Limit</span>
+<span class="value">${{card.totalCreditLimit|number:2}}</span>
+</div>
+<div class="card-stat">
+<span class="label">Available</span>
+<span class="value text-success">${{card.availableCredit|number:2}}</span>
+</div>
+<div class="card-stat">
+<span class="label">Monthly Spend</span>
+<span class="value">${{card.monthlySpend|number:2}}</span>
+</div>
+</div>
+<a href="#/card/{{card.cardId}}" class="btn btn-info btn-block">View Analysis</a>
+</div>
+</div>
+</div>
+<div class="text-center" ng-if="vm.loading">
+<div class="spinner"><span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span></div>
+<p>Loading cards...</p>
+</div>
+</div>

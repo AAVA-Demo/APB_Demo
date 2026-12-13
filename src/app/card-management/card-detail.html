@@ -1,0 +1,125 @@
+<div class="card-detail-container">
+<div class="page-header">
+<button class="btn btn-default" ng-click="vm.goBack()">
+<span class="glyphicon glyphicon-arrow-left"></span> Back
+</button>
+<h2>Card Details & Analysis</h2>
+</div>
+<div class="alert alert-danger" ng-if="vm.error">
+<strong>Error:</strong> {{vm.error}}
+</div>
+<div ng-if="!vm.loading&&!vm.error&&vm.card">
+<div class="row">
+<div class="col-md-6">
+<div class="panel panel-primary">
+<div class="panel-heading"><h4>Card Information</h4></div>
+<div class="panel-body">
+<div class="detail-group">
+<label>Bank:</label>
+<span>{{vm.card.bankName}}</span>
+</div>
+<div class="detail-group">
+<label>Card Number:</label>
+<span>{{vm.card.cardNumber}}</span>
+</div>
+<div class="detail-group">
+<label>Card Type:</label>
+<span>{{vm.card.cardType}}</span>
+</div>
+<div class="detail-group">
+<label>Card Holder:</label>
+<span>{{vm.card.cardHolderName}}</span>
+</div>
+<div class="detail-group">
+<label>Status:</label>
+<span class="badge" ng-class="{'badge-success':vm.card.isActive,'badge-danger':!vm.card.isActive}">{{vm.card.isActive?'Active':'Inactive'}}</span>
+</div>
+<div class="detail-group">
+<label>Last Transaction:</label>
+<span>{{vm.card.lastTransactionDate|date:'MMM dd, yyyy'}}</span>
+</div>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="panel panel-info">
+<div class="panel-heading"><h4>Financial Summary</h4></div>
+<div class="panel-body">
+<div class="detail-group">
+<label>Total Credit Limit:</label>
+<span class="text-primary">${{vm.card.totalCreditLimit|number:2}}</span>
+</div>
+<div class="detail-group">
+<label>Current Balance:</label>
+<span class="text-warning">${{vm.card.currentBalance|number:2}}</span>
+</div>
+<div class="detail-group">
+<label>Available Credit:</label>
+<span class="text-success">${{vm.card.availableCredit|number:2}}</span>
+</div>
+<div class="detail-group">
+<label>Outstanding Amount:</label>
+<span class="text-danger">${{vm.card.outstandingAmount|number:2}}</span>
+</div>
+<div class="detail-group">
+<label>Monthly Spend:</label>
+<span>${{vm.card.monthlySpend|number:2}}</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row" ng-if="vm.analysis">
+<div class="col-md-12">
+<div class="panel panel-success">
+<div class="panel-heading"><h4>Spend Analysis</h4></div>
+<div class="panel-body">
+<div class="row">
+<div class="col-md-4">
+<div class="analysis-metric">
+<h5>Current Month Spend</h5>
+<h3>${{vm.analysis.currentMonthSpend|number:2}}</h3>
+</div>
+</div>
+<div class="col-md-4">
+<div class="analysis-metric">
+<h5>Previous Month Spend</h5>
+<h3>${{vm.analysis.previousMonthSpend|number:2}}</h3>
+</div>
+</div>
+<div class="col-md-4">
+<div class="analysis-metric">
+<h5>Spend Trend</h5>
+<h3>
+<span class="badge" ng-class="{'badge-success':vm.analysis.spendTrend==='decreasing','badge-warning':vm.analysis.spendTrend==='stable','badge-danger':vm.analysis.spendTrend==='increasing'}">{{vm.analysis.spendTrend}}</span>
+</h3>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-6">
+<h5>Utilization Rate</h5>
+<div class="progress">
+<div class="progress-bar" ng-class="{'progress-bar-success':vm.analysis.utilizationRate<30,'progress-bar-warning':vm.analysis.utilizationRate>=30&&vm.analysis.utilizationRate<70,'progress-bar-danger':vm.analysis.utilizationRate>=70}" role="progressbar" ng-style="{width:vm.analysis.utilizationRate+'%'}">{{vm.analysis.utilizationRate|number:1}}%</div>
+</div>
+</div>
+<div class="col-md-6">
+<h5>Category Breakdown</h5>
+<table class="table table-condensed">
+<tr ng-repeat="cat in vm.analysis.categoryBreakdown">
+<td>{{cat.category}}</td>
+<td class="text-right">${{cat.amount|number:2}}</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="text-center" ng-if="vm.loading">
+<div class="spinner"><span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span></div>
+<p>Loading card details...</p>
+</div>
+</div>
