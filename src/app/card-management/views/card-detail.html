@@ -1,0 +1,78 @@
+<div>
+  <div class="page-header">
+    <h1>Card Details <small>{{vm.card.cardNumber}}</small></h1>
+  </div>
+  <div ng-if="vm.error" class="error-message">
+    {{vm.error}}
+  </div>
+  <div ng-if="vm.loading" class="loading">
+    <span class="glyphicon glyphicon-refresh glyphicon-spin" style="font-size: 48px;"></span>
+    <p>Loading card details...</p>
+  </div>
+  <div ng-if="!vm.loading && vm.card">
+    <div class="row">
+      <div class="col-xs-12 col-md-6">
+        <div class="kpi-card">
+          <h3>Card Information</h3>
+          <div style="margin-top: 15px;">
+            <div style="margin-bottom: 10px;"><strong>Card Number:</strong> {{vm.card.cardNumber}}</div>
+            <div style="margin-bottom: 10px;"><strong>Card Type:</strong> {{vm.card.cardType}}</div>
+            <div style="margin-bottom: 10px;"><strong>Holder Name:</strong> {{vm.card.cardHolderName}}</div>
+            <div style="margin-bottom: 10px;"><strong>Expiry Date:</strong> {{vm.card.expiryDate}}</div>
+            <div style="margin-bottom: 10px;">
+              <strong>Status:</strong>
+              <span class="card-status" ng-class="vm.card.status.toLowerCase()">{{vm.card.status}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-xs-12 col-md-6">
+        <div class="kpi-card">
+          <h3>Credit Summary</h3>
+          <div style="margin-top: 15px;">
+            <div style="margin-bottom: 10px;"><strong>Credit Limit:</strong> {{vm.card.creditLimit | currency:"₹":0}}</div>
+            <div style="margin-bottom: 10px;"><strong>Available Credit:</strong> {{vm.card.availableCredit | currency:"₹":0}}</div>
+            <div style="margin-bottom: 10px;"><strong>Outstanding Amount:</strong> {{vm.card.outstandingAmount | currency:"₹":0}}</div>
+            <div style="margin-bottom: 10px;"><strong>Monthly Spend:</strong> {{vm.card.monthlySpend | currency:"₹":0}}</div>
+            <div style="margin-top: 15px;">
+              <div class="progress">
+                <div class="progress-bar" ng-class="{
+                  'progress-bar-success': (vm.card.outstandingAmount / vm.card.creditLimit * 100) < 30,
+                  'progress-bar-warning': (vm.card.outstandingAmount / vm.card.creditLimit * 100) >= 30 && (vm.card.outstandingAmount / vm.card.creditLimit * 100) < 70,
+                  'progress-bar-danger': (vm.card.outstandingAmount / vm.card.creditLimit * 100) >= 70
+                }" role="progressbar" style="width: {{(vm.card.outstandingAmount / vm.card.creditLimit * 100)}}%">
+                  {{(vm.card.outstandingAmount / vm.card.creditLimit * 100) | number:1}}%
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row" ng-if="vm.spendAnalysis">
+      <div class="col-xs-12">
+        <div class="kpi-card">
+          <h3>Spend Analysis - {{vm.spendAnalysis.month}}</h3>
+          <div style="margin-top: 15px;">
+            <div style="margin-bottom: 10px;"><strong>Total Spend:</strong> {{vm.spendAnalysis.totalSpend | currency:"₹":0}}</div>
+            <h4 style="margin-top: 20px; margin-bottom: 15px;">Category Breakdown</h4>
+            <div ng-repeat="item in vm.spendAnalysis.categoryBreakdown" style="margin-bottom: 10px;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span><strong>{{item.category}}:</strong></span>
+                <span>{{item.amount | currency:"₹":0}}</span>
+              </div>
+              <div class="progress" style="margin-top: 5px;">
+                <div class="progress-bar progress-bar-info" role="progressbar" style="width: {{(item.amount / vm.spendAnalysis.totalSpend * 100)}}%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row" style="margin-top: 20px;">
+      <div class="col-xs-12">
+        <button class="btn btn-default" ng-click="vm.goBack()">Back to Cards</button>
+      </div>
+    </div>
+  </div>
+</div>

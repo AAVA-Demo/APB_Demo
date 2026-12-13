@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html ng-app="creditCardApp">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Credit Card Analysis Dashboard</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <style>
+    body { padding-top: 20px; background: #f5f5f5; }
+    .kpi-card { background: white; padding: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    .kpi-card h3 { margin-top: 0; color: #333; font-size: 14px; text-transform: uppercase; }
+    .kpi-card .value { font-size: 32px; font-weight: bold; color: #2c3e50; }
+    .kpi-card .trend { font-size: 14px; margin-top: 5px; }
+    .kpi-card .trend.up { color: #27ae60; }
+    .kpi-card .trend.down { color: #e74c3c; }
+    .card-item { background: white; padding: 15px; margin-bottom: 15px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); cursor: pointer; transition: transform 0.2s; }
+    .card-item:hover { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.15); }
+    .card-item.selected { border: 2px solid #3498db; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .card-number { font-size: 18px; font-weight: bold; }
+    .card-type { font-size: 12px; color: #7f8c8d; text-transform: uppercase; }
+    .card-status { padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; }
+    .card-status.active { background: #d4edda; color: #155724; }
+    .card-status.blocked { background: #f8d7da; color: #721c24; }
+    .card-details { margin-top: 10px; }
+    .card-details div { margin-bottom: 5px; font-size: 14px; }
+    .chart-container { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 20px; }
+    .transaction-list { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    .transaction-item { padding: 12px; border-bottom: 1px solid #ecf0f1; }
+    .transaction-item:last-child { border-bottom: none; }
+    .category-badge { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; margin-left: 10px; }
+    .loading { text-align: center; padding: 40px; }
+    .error-message { background: #f8d7da; color: #721c24; padding: 15px; border-radius: 4px; margin-bottom: 20px; }
+    @media (max-width: 768px) {
+      .kpi-card .value { font-size: 24px; }
+      .card-item { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div ng-view></div>
+  </div>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular-route.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular-resource.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular-animate.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@2.9.4/dist/Chart.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/angular-chart.js@1.1.1/dist/angular-chart.min.js"></script>
+  <script src="src/app/app.module.js"></script>
+  <script src="src/app/app.config.js"></script>
+  <script src="src/app/services/auth.service.js"></script>
+  <script src="src/app/services/api-gateway.service.js"></script>
+  <script src="src/app/services/card-api.service.js"></script>
+  <script src="src/app/services/user-profile.service.js"></script>
+  <script src="src/app/services/analytics-engine.service.js"></script>
+  <script src="src/app/services/category.service.js"></script>
+  <script src="src/app/services/transaction.service.js"></script>
+  <script src="src/app/dashboard/dashboard.module.js"></script>
+  <script src="src/app/dashboard/services/dashboard.service.js"></script>
+  <script src="src/app/dashboard/factories/kpi-data.factory.js"></script>
+  <script src="src/app/dashboard/controllers/dashboard.controller.js"></script>
+  <script src="src/app/dashboard/directives/kpi-card.directive.js"></script>
+  <script src="src/app/dashboard/directives/monthly-spend.directive.js"></script>
+  <script src="src/app/dashboard/directives/credit-limit.directive.js"></script>
+  <script src="src/app/dashboard/interceptors/auth.interceptor.js"></script>
+  <script src="src/app/card-management/card-management.module.js"></script>
+  <script src="src/app/card-management/services/card-management.service.js"></script>
+  <script src="src/app/card-management/factories/card-cache.factory.js"></script>
+  <script src="src/app/card-management/controllers/card-list.controller.js"></script>
+  <script src="src/app/card-management/controllers/card-detail.controller.js"></script>
+  <script src="src/app/card-management/directives/card-selector.directive.js"></script>
+  <script src="src/app/analytics/analytics.module.js"></script>
+  <script src="src/app/analytics/services/analytics.service.js"></script>
+  <script src="src/app/analytics/controllers/analytics.controller.js"></script>
+  <script src="src/app/analytics/directives/spending-chart.directive.js"></script>
+  <script src="src/app/analytics/directives/transaction-list.directive.js"></script>
+  <script src="src/app/analytics/filters/category.filter.js"></script>
+</body>
+</html>
