@@ -1,0 +1,28 @@
+<div ng-controller="DashboardController as vm">
+<h2>Credit Card Dashboard</h2>
+<div ng-if="vm.loading" class="loading">Loading dashboard...</div>
+<div ng-if="vm.error" class="error-message">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+<div class="col-xs-12 col-sm-6 col-md-3">
+<kpi-card title="'Monthly Spend'" value="vm.kpis.monthlySpend" format="'currency'" icon="'💳'"></kpi-card>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<kpi-card title="'Total Credit Limit'" value="vm.kpis.totalCreditLimit" format="'currency'" icon="'💰'"></kpi-card>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<kpi-card title="'Available Credit'" value="vm.kpis.availableCredit" format="'currency'" icon="'✓'"></kpi-card>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<kpi-card title="'Outstanding Amount'" value="vm.kpis.outstandingAmount" format="'currency'" icon="'⚠'"></kpi-card>
+</div>
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+<div class="col-xs-12">
+<div class="kpi-card">
+<h3>Credit Utilization</h3>
+<div class="value">{{vm.kpis.utilizationPercentage}}%</div>
+<div style="margin-top:10px;color:#999;font-size:12px">Last updated: {{vm.kpis.lastUpdated | date:'short'}}</div>
+</div>
+</div>
+</div>
+</div>

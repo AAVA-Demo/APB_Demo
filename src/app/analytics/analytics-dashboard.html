@@ -1,0 +1,52 @@
+<div ng-controller="AnalyticsController as vm">
+<h2>Spending Analytics & Insights</h2>
+<category-filter filters="vm.filters" on-apply="vm.applyFilters()" on-clear="vm.clearFilters()"></category-filter>
+<div ng-if="vm.loading" class="loading">Loading analytics...</div>
+<div ng-if="vm.error" class="error-message">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row">
+<div class="col-xs-12 col-md-6">
+<div class="category-card">
+<h3>Category-Wise Spending</h3>
+<spending-chart chart-id="'categoryChart'" chart-type="'pie'"></spending-chart>
+</div>
+</div>
+<div class="col-xs-12 col-md-6">
+<div class="category-card">
+<h3>Monthly Spend Trends</h3>
+<spending-chart chart-id="'trendChart'" chart-type="'line'"></spending-chart>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-xs-12">
+<div class="category-card">
+<h3>Category Breakdown</h3>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Amount</th>
+<th>Percentage</th>
+<th>Transactions</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.analytics.categoryBreakdown">
+<td>{{cat.category}}</td>
+<td>{{cat.amount | currency}}</td>
+<td>{{cat.percentage}}%</td>
+<td>{{cat.transactionCount}}</td>
+</tr>
+<tr ng-if="vm.analytics.categoryBreakdown.length===0">
+<td colspan="4" style="text-align:center">No data available</td>
+</tr>
+</tbody>
+</table>
+<div style="margin-top:15px;font-weight:bold">Total Spend: {{vm.analytics.totalSpend | currency}}</div>
+<div style="color:#999;font-size:12px">Period: {{vm.analytics.period}}</div>
+</div>
+</div>
+</div>
+</div>
+</div>
