@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCard.dashboard').service('KPIService',['$http','$q','MockDataService',function($http,$q,MockDataService){this.getKPIs=function(){return $q.resolve(MockDataService.getDashboardSummary());};}]);})();

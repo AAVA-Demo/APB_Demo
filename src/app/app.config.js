@@ -1,14 +1,1 @@
-(function(){
-'use strict';
-angular.module('creditCardApp').config(['$routeProvider','$locationProvider',function($routeProvider,$locationProvider){
-$routeProvider
-.when('/',{templateUrl:'src/app/dashboard/dashboard.view.html',controller:'DashboardController',controllerAs:'vm'})
-.when('/main-dashboard',{templateUrl:'src/app/dashboard/main-dashboard.view.html',controller:'MainDashboardController',controllerAs:'vm'})
-.when('/cards',{templateUrl:'src/app/cards/card-list.view.html',controller:'CardListController',controllerAs:'vm'})
-.when('/cards/:cardId',{templateUrl:'src/app/cards/card-details.view.html',controller:'CardDetailsController',controllerAs:'vm'})
-.when('/multicard',{templateUrl:'src/app/cards/card-grid.view.html',controller:'MultiCardController',controllerAs:'vm'})
-.when('/analytics',{templateUrl:'src/app/analytics/analytics.view.html',controller:'AnalyticsController',controllerAs:'vm'})
-.when('/insights',{templateUrl:'src/app/insights/insights.view.html',controller:'InsightsController',controllerAs:'vm'})
-.otherwise({redirectTo:'/'});
-}]);
-})();
+(function(){'use strict';angular.module('creditCardApp').config(['$routeProvider','$httpProvider',function($routeProvider,$httpProvider){$routeProvider.when('/dashboard',{templateUrl:'src/app/dashboard/views/main-dashboard.html',controller:'MainDashboardController',controllerAs:'vm'}).when('/cards',{templateUrl:'src/app/multiCard/views/card-grid.html',controller:'MultiCardController',controllerAs:'vm'}).when('/cards/:cardId',{templateUrl:'src/app/multiCard/views/card-detail.html',controller:'CardDetailsController',controllerAs:'vm'}).when('/analytics',{templateUrl:'src/app/analytics/views/analytics.html',controller:'AnalyticsController',controllerAs:'vm'}).when('/insights',{templateUrl:'src/app/insights/views/insights.html',controller:'InsightsController',controllerAs:'vm'}).otherwise({redirectTo:'/dashboard'});$httpProvider.interceptors.push('HttpInterceptorService');}]).constant('API_CONFIG',{baseUrl:'/api',timeout:10000}).constant('CATEGORY_COLORS',{'Food & Dining':'#FF6384','Fuel':'#36A2EB','Shopping':'#FFCE56','Travel':'#4BC0C0','Entertainment':'#9966FF','Utilities':'#FF9F40','Healthcare':'#FF6384','Education':'#C9CBCF','Miscellaneous':'#4BC0C0'});})();

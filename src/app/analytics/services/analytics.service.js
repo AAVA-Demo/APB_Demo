@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCard.analytics').service('AnalyticsService',['$http','$q','MockDataService',function($http,$q,MockDataService){this.getCategorySpending=function(){return $q.resolve(MockDataService.getCategorySpending());};this.getMonthlyTrends=function(){return $q.resolve(MockDataService.getMonthlyTrends());};}]);})();
