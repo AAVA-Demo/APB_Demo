@@ -1,0 +1,49 @@
+(function(){
+'use strict';
+angular.module('creditCardApp').controller('AnalyticsController',['$scope','AnalyticsService','TrendAnalysisService','AuthService',function($scope,AnalyticsService,TrendAnalysisService,AuthService){
+var vm=this;
+vm.analytics=null;
+vm.loading=true;
+vm.error=null;
+vm.userId=AuthService.getUserId();
+vm.dateRange={from:null,to:null};
+vm.chartData={};
+vm.loadAnalytics=function(){
+vm.loading=true;
+vm.error=null;
+var range=vm.dateRange.from&&vm.dateRange.to?vm.dateRange:null;
+AnalyticsService.getSpendingAnalytics(vm.userId,range).then(function(data){
+vm.analytics=data;
+vm.prepareChartData();
+vm.loading=false;
+},function(error){
+vm.error='Failed to load analytics. Please try again.';
+vm.loading=false;
+});
+};
+vm.prepareChartData=function(){
+if(!vm.analytics)return;
+vm.chartData.category={labels:[],data:[],type:'pie'};
+angular.forEach(vm.analytics.categorySpending,function(cat){
+if(cat.amount>0){
+vm.chartData.category.labels.push(cat.categoryName);
+vm.chartData.category.data.push(cat.amount);
+}
+});
+vm.chartData.monthly={labels:[],data:[],type:'line'};
+angular.forEach(vm.analytics.monthlyTrends,function(trend){
+vm.chartData.monthly.labels.push(trend.month);
+vm.chartData.monthly.data.push(trend.totalSpend);
+});
+vm.chartData.card={labels:[],data:[],type:'bar'};
+angular.forEach(vm.analytics.cardWiseSpending,function(card){
+vm.chartData.card.labels.push(card.cardName);
+vm.chartData.card.data.push(card.totalSpend);
+});
+};
+vm.applyDateFilter=function(){
+vm.loadAnalytics();
+};
+vm.loadAnalytics();
+}]);
+})();

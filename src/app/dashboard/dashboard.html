@@ -1,0 +1,63 @@
+<div>
+<div class="row">
+<div class="col-md-12">
+<h2>Credit Card Dashboard
+<button class="btn btn-sm btn-primary refresh-btn" ng-click="vm.refresh()" ng-disabled="vm.loading">
+<span class="glyphicon glyphicon-refresh" ng-class="{'glyphicon-refresh-animate':vm.loading}"></span> Refresh
+</button>
+</h2>
+<div class="error-banner" ng-if="vm.error">{{vm.error}}</div>
+</div>
+</div>
+<div class="loading-spinner" ng-if="vm.loading&&!vm.kpis">
+<span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span> Loading dashboard...
+</div>
+<div ng-if="vm.kpis">
+<div class="row">
+<div class="col-md-3 col-sm-6">
+<div class="kpi-card">
+<div class="kpi-label">Monthly Spend</div>
+<div class="kpi-value">${{vm.kpis.monthlySpend|number:2}}</div>
+</div>
+</div>
+<div class="col-md-3 col-sm-6">
+<div class="kpi-card">
+<div class="kpi-label">Total Credit Limit</div>
+<div class="kpi-value">${{vm.kpis.totalCreditLimit|number:2}}</div>
+</div>
+</div>
+<div class="col-md-3 col-sm-6">
+<div class="kpi-card">
+<div class="kpi-label">Available Credit</div>
+<div class="kpi-value">${{vm.kpis.availableCredit|number:2}}</div>
+</div>
+</div>
+<div class="col-md-3 col-sm-6">
+<div class="kpi-card">
+<div class="kpi-label">Outstanding Amount</div>
+<div class="kpi-value">${{vm.kpis.outstandingAmount|number:2}}</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<h3>Credit Cards</h3>
+<div class="card-item" ng-repeat="card in vm.kpis.cards">
+<div class="row">
+<div class="col-md-3"><strong>{{card.cardName}}</strong><br><small>{{card.cardNumber}}</small></div>
+<div class="col-md-2">Type: {{card.cardType}}</div>
+<div class="col-md-2">Limit: ${{card.creditLimit|number:2}}</div>
+<div class="col-md-2">Available: ${{card.availableCredit|number:2}}</div>
+<div class="col-md-2">Outstanding: ${{card.outstandingBalance|number:2}}</div>
+<div class="col-md-1"><span class="label" ng-class="{'label-success':card.status==='Active','label-danger':card.status!=='Active'}">{{card.status}}</span></div>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<small class="text-muted">Last updated: {{vm.kpis.lastUpdated|date:'medium'}}</small>
+</div>
+</div>
+</div>
+</div>
