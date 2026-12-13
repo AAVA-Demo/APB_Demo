@@ -1,0 +1,43 @@
+<div class="analytics-container">
+  <h2>Spending Analytics</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading analytics...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && vm.categoryData.length>0">
+    <div class="row">
+      <div class="col-md-6">
+        <chart-directive chart-data="vm.categoryData" chart-type="pie" chart-title="Category-Wise Spending"></chart-directive>
+      </div>
+      <div class="col-md-6">
+        <chart-directive chart-data="vm.trendData" chart-type="bar" chart-title="Monthly Spending Trends"></chart-directive>
+      </div>
+    </div>
+    <div class="row" style="margin-top:30px;">
+      <div class="col-md-12">
+        <h4>Category Breakdown</h4>
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Total Spend</th>
+              <th>Transactions</th>
+              <th>% of Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="cat in vm.categoryData track by cat.category">
+              <td>{{cat.category}}</td>
+              <td>${{cat.totalSpend | number:2}}</td>
+              <td>{{cat.transactionCount}}</td>
+              <td>{{cat.percentageOfTotal}}%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div ng-if="!vm.loading && vm.categoryData.length===0">
+    <p class="text-center">No transaction data available for the selected period.</p>
+  </div>
+</div>

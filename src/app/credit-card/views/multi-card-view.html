@@ -1,0 +1,69 @@
+<div class="multi-card-container">
+  <h2>My Credit Cards</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading credit cards...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && vm.cards.length>0">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="form-group">
+          <input type="text" class="form-control" placeholder="Filter by card type, bank, or number" ng-model="vm.filterText">
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-4" ng-repeat="card in vm.getFilteredCards() track by card.cardId">
+        <div class="panel panel-default" ng-class="{'panel-primary':vm.selectedCard.cardId===card.cardId}" ng-click="vm.selectCard(card)" style="cursor:pointer;">
+          <div class="panel-heading">
+            <h4>{{card.cardType}} - {{card.bankName}}</h4>
+          </div>
+          <div class="panel-body">
+            <p><strong>Card Number:</strong> {{card.cardNumber}}</p>
+            <p><strong>Credit Limit:</strong> ${{card.creditLimit | number:2}}</p>
+            <p><strong>Available Credit:</strong> ${{card.availableCredit | number:2}}</p>
+            <p><strong>Outstanding:</strong> ${{card.outstandingAmount | number:2}}</p>
+            <p><strong>Utilization:</strong> {{card.utilizationPercent}}%</p>
+            <p><strong>Monthly Spend:</strong> ${{card.monthlySpend | number:2}}</p>
+            <p><strong>Transactions:</strong> {{card.transactionCount}}</p>
+            <p><strong>Expires:</strong> {{card.expiryDate | date:'MM/yyyy'}}</p>
+            <p><strong>Status:</strong> <span class="label label-success" ng-if="card.status==='active'">{{card.status}}</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div ng-if="!vm.loading && vm.cards.length===0">
+    <p class="text-center">No credit cards found.</p>
+  </div>
+  <div ng-if="vm.selectedCard" class="row">
+    <div class="col-md-12">
+      <div class="panel panel-info">
+        <div class="panel-heading">
+          <h4>Card Details: {{vm.selectedCard.cardType}} - {{vm.selectedCard.bankName}}</h4>
+          <button class="btn btn-sm btn-default pull-right" ng-click="vm.clearSelection()">Close</button>
+        </div>
+        <div class="panel-body">
+          <div class="row">
+            <div class="col-md-6">
+              <p><strong>Card ID:</strong> {{vm.selectedCard.cardId}}</p>
+              <p><strong>Card Number:</strong> {{vm.selectedCard.cardNumber}}</p>
+              <p><strong>Card Type:</strong> {{vm.selectedCard.cardType}}</p>
+              <p><strong>Bank:</strong> {{vm.selectedCard.bankName}}</p>
+              <p><strong>Expiry Date:</strong> {{vm.selectedCard.expiryDate | date:'MM/yyyy'}}</p>
+            </div>
+            <div class="col-md-6">
+              <p><strong>Credit Limit:</strong> ${{vm.selectedCard.creditLimit | number:2}}</p>
+              <p><strong>Available Credit:</strong> ${{vm.selectedCard.availableCredit | number:2}}</p>
+              <p><strong>Outstanding Amount:</strong> ${{vm.selectedCard.outstandingAmount | number:2}}</p>
+              <p><strong>Utilization Rate:</strong> {{vm.selectedCard.utilizationPercent}}%</p>
+              <p><strong>Monthly Spend:</strong> ${{vm.selectedCard.monthlySpend | number:2}}</p>
+              <p><strong>Transaction Count:</strong> {{vm.selectedCard.transactionCount}}</p>
+              <p><strong>Last Transaction:</strong> {{vm.selectedCard.lastTransactionDate | date:'medium'}}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
