@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').service('AutoRefreshService',['$interval',function($interval){var vm=this;vm.startRefresh=function(callback,intervalMs){return $interval(callback,intervalMs);};vm.stopRefresh=function(promise){if(promise){$interval.cancel(promise);}};}]);})();

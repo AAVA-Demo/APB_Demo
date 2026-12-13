@@ -1,0 +1,40 @@
+<div class="card-details-container">
+<div class="row">
+<div class="col-md-12">
+<a href="#/cards" class="btn btn-default btn-sm"><span class="glyphicon glyphicon-arrow-left"></span> Back to Cards</a>
+<h2>Card Details</h2>
+<hr>
+</div>
+</div>
+<div ng-if="vm.loading" class="loading-spinner">
+<span class="glyphicon glyphicon-refresh glyphicon-spin" style="font-size:48px"></span>
+<p>Loading card details...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading&&vm.card">
+<div class="row">
+<div class="col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading"><strong>Card Information</strong></div>
+<div class="panel-body">
+<table class="table table-condensed">
+<tr><td><strong>Card Number:</strong></td><td>{{vm.card.cardNumber}}</td></tr>
+<tr><td><strong>Card Holder:</strong></td><td>{{vm.card.cardHolderName}}</td></tr>
+<tr><td><strong>Card Type:</strong></td><td>{{vm.card.cardType}}</td></tr>
+<tr><td><strong>Credit Limit:</strong></td><td>${{vm.card.creditLimit|number:2}}</td></tr>
+<tr><td><strong>Available Credit:</strong></td><td class="text-success">${{vm.card.availableCredit|number:2}}</td></tr>
+<tr><td><strong>Outstanding Amount:</strong></td><td class="text-danger">${{vm.card.outstandingAmount|number:2}}</td></tr>
+<tr><td><strong>Monthly Spend:</strong></td><td>${{vm.card.monthlySpend|number:2}}</td></tr>
+</table>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="chart-container">
+<h4>Monthly Spend Trend</h4>
+<canvas class="chart chart-line" chart-data="vm.chartData" chart-labels="vm.chartLabels" chart-options="vm.chartOptions"></canvas>
+</div>
+</div>
+</div>
+</div>
+</div>
