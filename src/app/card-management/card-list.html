@@ -1,0 +1,44 @@
+<div class="row">
+<div class="col-xs-12">
+<h2>My Credit Cards</h2>
+<p class="text-muted">Manage and monitor all your credit cards</p>
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading cards...</p>
+</div>
+<div ng-if="!vm.loading">
+<div class="row">
+<div class="col-xs-12">
+<button class="btn btn-primary" ng-click="vm.compareSelectedCards()" ng-disabled="vm.selectedCards.length<2">Compare Selected Cards ({{vm.selectedCards.length}})</button>
+</div>
+</div>
+<div class="row" style="margin-top:20px;">
+<div class="col-xs-12 col-md-6" ng-repeat="card in vm.cards track by card.cardId">
+<card-item card="card" on-select="vm.toggleCardSelection(card.cardId)" on-click="vm.goToDetail(card.cardId)"></card-item>
+</div>
+</div>
+<div class="row" ng-if="vm.comparisonData">
+<div class="col-xs-12">
+<h3>Card Comparison</h3>
+<div class="chart-container">
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Card ID</th>
+<th>Monthly Spend</th>
+<th>Top Category</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="comp in vm.comparisonData">
+<td>{{comp.cardId}}</td>
+<td>{{comp.monthlySpend | currency}}</td>
+<td>{{getTopCategory(comp.categoryBreakdown)}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>

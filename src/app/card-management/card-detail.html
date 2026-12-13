@@ -1,0 +1,49 @@
+<div class="row">
+<div class="col-xs-12">
+<a href="#!/cards" class="btn btn-default">&larr; Back to Cards</a>
+<h2>Card Details</h2>
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading card details...</p>
+</div>
+<div ng-if="!vm.loading && vm.card">
+<div class="row">
+<div class="col-xs-12 col-md-6">
+<div class="card-item">
+<h3>{{vm.card.cardType}}</h3>
+<div class="card-number">{{vm.card.cardNumber | maskCardNumber}}</div>
+<div class="text-muted">{{vm.card.cardHolderName}}</div>
+<div class="text-muted">Expires: {{vm.card.expiryDate}}</div>
+<hr>
+<div class="row">
+<div class="col-xs-6">
+<small>Credit Limit</small><br>
+<strong>{{vm.card.creditLimit | currency}}</strong>
+</div>
+<div class="col-xs-6">
+<small>Available Balance</small><br>
+<strong>{{vm.card.availableBalance | currency}}</strong>
+</div>
+</div>
+<div class="row" style="margin-top:10px;">
+<div class="col-xs-12">
+<small>Outstanding Amount</small><br>
+<strong>{{vm.card.outstandingAmount | currency}}</strong>
+</div>
+</div>
+</div>
+</div>
+<div class="col-xs-12 col-md-6" ng-if="vm.spendData">
+<div class="chart-container">
+<h4>Monthly Spend: {{vm.spendData.monthlySpend | currency}}</h4>
+<h5>Category Breakdown</h5>
+<ul class="list-unstyled">
+<li ng-repeat="(category,amount) in vm.spendData.categoryBreakdown">
+<strong>{{category}}:</strong> {{amount | currency}}
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
