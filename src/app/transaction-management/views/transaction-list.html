@@ -1,0 +1,41 @@
+<div class="transaction-container">
+<div class="page-header">
+<h1>Transaction Management</h1>
+<p class="lead">View and filter your credit card transactions</p>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<div class="spinner"><i class="glyphicon glyphicon-refresh spinning"></i> Loading...</div>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+<strong>Error:</strong> {{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row filter-section">
+<div class="col-md-4">
+<label>Filter by Card:</label>
+<select class="form-control" ng-model="vm.filterCriteria.cardId" ng-change="vm.onCardFilterChange()">
+<option value="">All Cards</option>
+<option ng-repeat="card in vm.creditCards" value="{{card.cardId}}">{{card.cardName}}</option>
+</select>
+</div>
+<div class="col-md-3">
+<label>Start Date:</label>
+<input type="date" class="form-control" ng-model="vm.filterCriteria.startDate" ng-change="vm.onCardFilterChange()">
+</div>
+<div class="col-md-3">
+<label>End Date:</label>
+<input type="date" class="form-control" ng-model="vm.filterCriteria.endDate" ng-change="vm.onCardFilterChange()">
+</div>
+<div class="col-md-2">
+<label>&nbsp;</label>
+<button class="btn btn-default btn-block" ng-click="vm.clearFilters()">Clear Filters</button>
+</div>
+</div>
+<div class="row transaction-section">
+<div class="col-xs-12">
+<h3>Transaction History</h3>
+<transaction-list transactions="vm.transactions" pagination-config="vm.paginationConfig" on-page-change="vm.onPageChange()"></transaction-list>
+</div>
+</div>
+</div>
+</div>

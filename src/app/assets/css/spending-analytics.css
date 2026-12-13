@@ -1,0 +1,12 @@
+.spending-analytics-container { padding: 20px; }
+.filter-section { margin-bottom: 30px; }
+.spending-filter { background: #f9f9f9; padding: 20px; border-radius: 8px; }
+.spending-filter select[multiple] { height: 100px; }
+.chart-section { margin-top: 20px; }
+.category-chart-container { padding: 20px; min-height: 400px; }
+.detail-section { margin-top: 20px; }
+.panel-info { border-color: #5bc0de; }
+.panel-info .panel-heading { background: #5bc0de; color: #fff; }
+table.table-condensed { font-size: 13px; }
+table.table-condensed tbody tr:hover { background: #f5f5f5; }
+@media (max-width: 768px) { .spending-filter .col-md-3, .spending-filter .col-md-4, .spending-filter .col-md-2 { margin-bottom: 15px; } .chart-section .col-md-8, .chart-section .col-md-4 { margin-bottom: 20px; } }

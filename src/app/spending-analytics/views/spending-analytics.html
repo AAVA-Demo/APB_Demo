@@ -1,0 +1,75 @@
+<div class="spending-analytics-container">
+<div class="page-header">
+<h1>Spending Analytics</h1>
+<p class="lead">Interactive visualizations of your spending by category</p>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<div class="spinner"><i class="glyphicon glyphicon-refresh spinning"></i> Loading...</div>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+<strong>Error:</strong> {{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row filter-section">
+<div class="col-xs-12">
+<spending-filter filter-criteria="vm.filterCriteria" available-categories="vm.availableCategories" on-apply="vm.applyFilters()" on-clear="vm.clearFilters()"></spending-filter>
+</div>
+</div>
+<div class="row chart-section">
+<div class="col-md-8">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h3 class="panel-title">Category-wise Spending Visualization
+<button class="btn btn-xs btn-default pull-right" ng-click="vm.toggleChartType()">Toggle Chart Type</button>
+</h3>
+</div>
+<div class="panel-body">
+<category-chart data="vm.categorySpending" chart-type="{{vm.chartType}}" on-category-click="vm.onCategoryClick(category)"></category-chart>
+</div>
+</div>
+</div>
+<div class="col-md-4">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h3 class="panel-title">Category Breakdown</h3>
+</div>
+<div class="panel-body">
+<table class="table table-condensed">
+<thead>
+<tr>
+<th>Category</th>
+<th>Amount</th>
+<th>%</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.categorySpending" ng-click="vm.onCategoryClick(cat)" style="cursor: pointer;">
+<td>{{cat.category}}</td>
+<td>{{cat.totalAmount | currency}}</td>
+<td>{{cat.percentage | number:1}}%</td>
+</tr>
+<tr ng-if="vm.categorySpending.length === 0">
+<td colspan="3" class="text-center">No data available</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="row detail-section" ng-if="vm.selectedCategory">
+<div class="col-xs-12">
+<div class="panel panel-info">
+<div class="panel-heading">
+<h3 class="panel-title">Selected Category: {{vm.selectedCategory.category}}</h3>
+</div>
+<div class="panel-body">
+<p><strong>Total Amount:</strong> {{vm.selectedCategory.totalAmount | currency}}</p>
+<p><strong>Transaction Count:</strong> {{vm.selectedCategory.transactionCount}}</p>
+<p><strong>Percentage of Total:</strong> {{vm.selectedCategory.percentage | number:2}}%</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
