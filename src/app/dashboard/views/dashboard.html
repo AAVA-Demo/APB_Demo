@@ -1,0 +1,29 @@
+<div class="dashboard-view">
+<h2>Dashboard Overview</h2>
+<div ng-if="vm.loading" class="loading-spinner">
+<p>Loading dashboard...</p>
+</div>
+<div ng-if="vm.error" class="error-message">
+<p>{{vm.error}}</p>
+<button class="btn btn-primary" ng-click="vm.loadKPIs()">Retry</button>
+</div>
+<div ng-if="!vm.loading&&!vm.error" class="row">
+<div class="col-md-3 col-sm-6">
+<kpi-widget title="Monthly Spend" value="vm.kpis.monthlySpend" icon="💳" format="currency"></kpi-widget>
+</div>
+<div class="col-md-3 col-sm-6">
+<kpi-widget title="Total Credit Limit" value="vm.kpis.totalCreditLimit" icon="💰" format="currency"></kpi-widget>
+</div>
+<div class="col-md-3 col-sm-6">
+<kpi-widget title="Available Credit" value="vm.kpis.availableCredit" icon="✓" format="currency"></kpi-widget>
+</div>
+<div class="col-md-3 col-sm-6">
+<kpi-widget title="Outstanding Amount" value="vm.kpis.outstandingAmount" icon="⚠" format="currency"></kpi-widget>
+</div>
+</div>
+<div ng-if="!vm.loading&&!vm.error" class="row">
+<div class="col-md-12">
+<p class="text-muted text-right"><small>Last updated: {{vm.kpis.lastUpdated|date:'short'}}</small></p>
+</div>
+</div>
+</div>

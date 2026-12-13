@@ -1,0 +1,35 @@
+<div class="analytics-view">
+<h2>Spending Analytics</h2>
+<div ng-if="vm.loading" class="loading-spinner">
+<p>Loading analytics...</p>
+</div>
+<div ng-if="vm.error" class="error-message">
+<p>{{vm.error}}</p>
+<button class="btn btn-primary" ng-click="vm.loadAnalytics()">Retry</button>
+</div>
+<div ng-if="!vm.loading&&!vm.error">
+<div class="row">
+<div class="col-md-8">
+<div class="chart-container">
+<h3>Category-Wise Spending</h3>
+<div style="height:400px">
+<category-chart chart-data="vm.chartData" chart-labels="vm.chartLabels" chart-options="vm.chartOptions"></category-chart>
+</div>
+</div>
+</div>
+<div class="col-md-4">
+<div class="chart-container">
+<h3>Total Spend</h3>
+<p class="text-center" style="font-size:36px;font-weight:bold;color:#333">${{vm.analytics.totalSpend|number:2}}</p>
+<h4>Categories</h4>
+<ul class="category-list">
+<li ng-repeat="cat in vm.analytics.categories" ng-click="vm.filterByCategory(cat.category)" ng-class="{active:vm.selectedCategory===cat.category}">
+<span>{{cat.category}}</span>
+<span><strong>${{cat.amount|number:2}}</strong> ({{cat.percentage|number:1}}%)</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
