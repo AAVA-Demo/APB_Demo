@@ -1,0 +1,32 @@
+<div ng-if="vm.loading" class="text-center"><h3>Loading transactions...</h3></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error">
+<h2>Transactions</h2>
+<div class="panel panel-default">
+<div class="panel-body">
+<form class="form-inline">
+<div class="form-group">
+<label>Card:</label>
+<select class="form-control" ng-model="vm.filters.cardId" ng-change="vm.applyFilters()">
+<option value="">All Cards</option>
+<option ng-repeat="card in vm.cards" value="{{card.cardId}}">{{card.cardName}}</option>
+</select>
+</div>
+<div class="form-group">
+<label>Start Date:</label>
+<input type="date" class="form-control" ng-model="vm.filters.startDate" ng-change="vm.applyFilters()">
+</div>
+<div class="form-group">
+<label>End Date:</label>
+<input type="date" class="form-control" ng-model="vm.filters.endDate" ng-change="vm.applyFilters()">
+</div>
+<div class="form-group">
+<label>Search:</label>
+<input type="text" class="form-control" ng-model="vm.filters.searchText" ng-change="vm.applyFilters()" placeholder="Merchant, category...">
+</div>
+</form>
+</div>
+</div>
+<transaction-list transactions="vm.transactions" on-select="vm.viewDetails(txn.transactionId)"></transaction-list>
+<uib-pagination total-items="vm.totalCount" ng-model="vm.currentPage" items-per-page="vm.pageSize" ng-change="vm.pageChanged()" max-size="5" boundary-links="true"></uib-pagination>
+</div>
