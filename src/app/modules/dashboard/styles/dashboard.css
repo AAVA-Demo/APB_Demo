@@ -1,0 +1,31 @@
+.dashboard-container {
+  padding: 20px;
+}
+.kpi-cards {
+  margin-top: 20px;
+}
+.kpi-card {
+  min-height: 150px;
+  margin-bottom: 20px;
+}
+.kpi-card .panel-body {
+  text-align: center;
+  padding: 30px 15px;
+}
+.kpi-card h3 {
+  margin: 0;
+  font-size: 2em;
+  font-weight: bold;
+}
+.kpi-card .panel-heading h4 {
+  margin: 0;
+  font-size: 1.1em;
+}
+@media (max-width: 768px) {
+  .kpi-card {
+    margin-bottom: 15px;
+  }
+  .kpi-card h3 {
+    font-size: 1.5em;
+  }
+}

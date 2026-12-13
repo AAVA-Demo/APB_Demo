@@ -1,0 +1,43 @@
+.cards-container {
+  padding: 20px;
+}
+.filter-row {
+  margin-bottom: 20px;
+}
+.card-grid {
+  margin-top: 20px;
+}
+.card-panel {
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  margin-bottom: 20px;
+  min-height: 280px;
+}
+.card-panel:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+.card-panel .panel-heading h4 {
+  margin: 0;
+  font-size: 1em;
+}
+.card-panel .panel-body p {
+  margin: 8px 0;
+}
+.card-detail-container {
+  padding: 20px;
+}
+.card-detail-container .panel-body {
+  padding: 20px;
+}
+.card-detail-container h4 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 10px;
+}
+@media (max-width: 768px) {
+  .card-panel {
+    margin-bottom: 15px;
+  }
+}

@@ -1,0 +1,40 @@
+<div class="cards-container">
+  <h2>My Credit Cards</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading cards...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{ vm.error }}
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row filter-row">
+      <div class="col-md-4">
+        <label>Filter by Card Type:</label>
+        <select ng-model="vm.filterType" class="form-control">
+          <option value="">All Cards</option>
+          <option value="Visa">Visa</option>
+          <option value="MasterCard">MasterCard</option>
+          <option value="Amex">Amex</option>
+        </select>
+      </div>
+    </div>
+    <div class="row card-grid">
+      <div class="col-md-4 col-sm-6 col-xs-12" ng-repeat="card in vm.getFilteredCards() track by card.cardId">
+        <div class="panel panel-default card-panel" ng-click="vm.selectCard(card.cardId)">
+          <div class="panel-heading">
+            <h4>{{ card.cardType }} - {{ card.cardNumber }}</h4>
+          </div>
+          <div class="panel-body">
+            <p><strong>Cardholder:</strong> {{ card.cardholderName }}</p>
+            <p><strong>Credit Limit:</strong> ${{ card.creditLimit | number:2 }}</p>
+            <p><strong>Available Credit:</strong> ${{ card.availableCredit | number:2 }}</p>
+            <p><strong>Outstanding Balance:</strong> ${{ card.outstandingBalance || card.balance | number:2 }}</p>
+            <p><strong>Monthly Spend:</strong> ${{ card.monthlySpend | number:2 }}</p>
+            <p><strong>Utilization Rate:</strong> {{ card.utilizationRate }}%</p>
+            <p ng-if="card.spendingError" class="text-warning"><small>Spending data unavailable</small></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
