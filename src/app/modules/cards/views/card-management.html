@@ -1,0 +1,38 @@
+<div class="card-management-container">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading cards...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="vm.cards.length>0">
+<card-selector cards="vm.cards" selected-card="vm.selectedCard" on-change="vm.onCardChange(card)"></card-selector>
+<div class="card-details" ng-if="vm.selectedCard" style="margin-top:20px;">
+<div class="panel panel-primary">
+<div class="panel-heading"><h3 class="panel-title">Card Details</h3></div>
+<div class="panel-body">
+<div class="row">
+<div class="col-md-6"><p><strong>Card Name:</strong> {{vm.selectedCard.cardName}}</p><p><strong>Card Number:</strong> {{vm.selectedCard.cardNumber}}</p><p><strong>Card Type:</strong> {{vm.selectedCard.cardType}}</p><p><strong>Expiry Date:</strong> {{vm.selectedCard.expiryDate}}</p></div>
+<div class="col-md-6"><p><strong>Status:</strong> <span class="label label-success">{{vm.selectedCard.status}}</span></p><p><strong>Credit Limit:</strong> {{vm.selectedCard.creditLimit | currency:'₹':0}}</p><p><strong>Available Credit:</strong> {{vm.selectedCard.availableCredit | currency:'₹':0}}</p><p><strong>Outstanding:</strong> {{vm.selectedCard.outstandingAmount | currency:'₹':0}}</p></div>
+</div>
+</div>
+</div>
+</div>
+<div class="transaction-history" ng-if="vm.transactionData" style="margin-top:20px;">
+<h3>Transaction History</h3>
+<table class="table table-striped table-bordered">
+<thead>
+<tr><th>Date</th><th>Merchant</th><th>Description</th><th>Category</th><th>Amount</th><th>Status</th></tr>
+</thead>
+<tbody>
+<tr ng-repeat="txn in vm.transactionData.transactions">
+<td>{{txn.date | date:'dd-MMM-yyyy'}}</td>
+<td>{{txn.merchantName}}</td>
+<td>{{txn.description}}</td>
+<td>{{txn.category}}</td>
+<td>{{txn.amount | currency:'₹':0}}</td>
+<td><span class="label label-info">{{txn.status}}</span></td>
+</tr>
+</tbody>
+</table>
+<p class="text-muted">Page {{vm.transactionData.currentPage}} of {{vm.transactionData.totalPages}} (Total: {{vm.transactionData.totalRecords}} records)</p>
+</div>
+</div>
+</div>

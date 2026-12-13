@@ -1,0 +1,44 @@
+<div class="analytics-container">
+<h2>Credit Card Analytics</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading analytics...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="vm.analyticsData">
+<div class="row">
+<div class="col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading"><h4>Category-wise Spending</h4></div>
+<div class="panel-body">
+<spending-chart data="vm.analyticsData" chart-type="category"></spending-chart>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading"><h4>Monthly Spend Trends</h4></div>
+<div class="panel-body">
+<spending-chart data="vm.analyticsData" chart-type="trend"></spending-chart>
+</div>
+</div>
+</div>
+</div>
+<div class="row" style="margin-top:20px;">
+<div class="col-md-12">
+<div class="panel panel-info">
+<div class="panel-heading"><h4>Category Breakdown</h4></div>
+<div class="panel-body">
+<table class="table table-striped">
+<thead><tr><th>Category</th><th>Total Spend</th><th>Percentage</th></tr></thead>
+<tbody>
+<tr ng-repeat="cat in vm.analyticsData.categorySpending">
+<td>{{cat.category}}</td>
+<td>{{cat.total | currency:'₹':0}}</td>
+<td>{{cat.percentage}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
