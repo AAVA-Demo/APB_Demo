@@ -1,0 +1,11 @@
+.dashboard-container { padding: 20px; }
+.page-header { margin-bottom: 30px; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+.spinner { font-size: 18px; color: #337ab7; }
+.panel { box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+.panel-heading .row { display: flex; align-items: center; }
+.huge { font-size: 40px; font-weight: bold; }
+.glyphicon { font-size: 50px; }
+@media (max-width: 768px) {
+  .col-sm-6 { margin-bottom: 15px; }
+  .huge { font-size: 30px; }
+}

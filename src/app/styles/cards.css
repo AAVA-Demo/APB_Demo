@@ -1,0 +1,9 @@
+.cards-container { padding: 20px; }
+.card-panel { margin-bottom: 20px; cursor: pointer; transition: transform 0.2s; }
+.card-panel:hover { transform: translateY(-5px); box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+.card-detail-container { padding: 20px; }
+.comparison-results { margin-top: 30px; }
+.table { background-color: #fff; }
+@media (max-width: 768px) {
+  .col-md-4 { margin-bottom: 15px; }
+}

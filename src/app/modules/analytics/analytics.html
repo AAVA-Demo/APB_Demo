@@ -1,0 +1,37 @@
+<div class="analytics-container">
+  <div class="page-header">
+    <h1>Spending Analytics</h1>
+  </div>
+  <div ng-if="vm.loading" class="text-center">
+    <div class="spinner">Loading...</div>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger" role="alert">
+    {{vm.error}}
+    <button class="btn btn-sm btn-primary" ng-click="vm.init()">Retry</button>
+  </div>
+  <div ng-if="!vm.loading && vm.categoryData.length > 0" class="row">
+    <div class="col-md-6">
+      <div class="panel panel-default">
+        <div class="panel-heading">
+          <h3 class="panel-title">Category-Wise Spending</h3>
+        </div>
+        <div class="panel-body">
+          <category-chart data="vm.categoryData"></category-chart>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="panel panel-default">
+        <div class="panel-heading">
+          <h3 class="panel-title">Monthly Spend Trends</h3>
+        </div>
+        <div class="panel-body">
+          <trend-chart data="vm.trendData"></trend-chart>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div ng-if="!vm.loading && vm.categoryData.length === 0" class="alert alert-info">
+    No spending data available for analysis.
+  </div>
+</div>
