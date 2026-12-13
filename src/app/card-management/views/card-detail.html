@@ -1,0 +1,43 @@
+<div class="card-detail-view">
+  <a href="#!/card-management" class="btn btn-default">Back to Cards</a>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading card details...</p>
+  </div>
+  <div ng-if="!vm.loading && vm.selectedCard">
+    <h2>{{ vm.selectedCard.cardType }} - {{ vm.selectedCard.bankName }}</h2>
+    <div class="panel panel-default">
+      <div class="panel-body">
+        <p><strong>Card Number:</strong> {{ vm.selectedCard.cardNumber }}</p>
+        <p><strong>Card Holder:</strong> {{ vm.selectedCard.cardHolderName }}</p>
+        <p><strong>Credit Limit:</strong> {{ vm.selectedCard.creditLimit | currency }}</p>
+        <p><strong>Available Credit:</strong> {{ vm.selectedCard.availableCredit | currency }}</p>
+        <p><strong>Outstanding Amount:</strong> {{ vm.selectedCard.outstandingAmount | currency }}</p>
+        <p><strong>Monthly Spend:</strong> {{ vm.selectedCard.monthlySpend | currency }}</p>
+      </div>
+    </div>
+    <h3>Monthly Spend Trends</h3>
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Month</th>
+          <th>Total Spent</th>
+          <th>Transaction Count</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="trend in vm.trends">
+          <td>{{ trend.month }}</td>
+          <td>{{ trend.totalSpent | currency }}</td>
+          <td>{{ trend.transactionCount }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <h3>Transactions</h3>
+    <transaction-list transactions="vm.transactions" search-text="vm.searchText"></transaction-list>
+    <div class="text-center">
+      <button class="btn btn-default" ng-click="vm.prevPage()" ng-disabled="vm.currentPage === 1">Previous</button>
+      <span>Page {{ vm.currentPage }}</span>
+      <button class="btn btn-default" ng-click="vm.nextPage()" ng-disabled="vm.currentPage * vm.pageSize >= vm.totalCount">Next</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,45 @@
+<div class="analytics-view">
+  <h2>Category-wise Spending Analytics</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading analytics...</p>
+  </div>
+  <div ng-if="!vm.loading && vm.analytics">
+    <div class="row">
+      <div class="col-xs-12 col-md-6">
+        <div class="panel panel-default">
+          <div class="panel-heading"><h4>Spending Breakdown</h4></div>
+          <div class="panel-body">
+            <category-chart data="vm.analytics" on-select="vm.selectCategory(category)"></category-chart>
+          </div>
+        </div>
+      </div>
+      <div class="col-xs-12 col-md-6">
+        <div class="panel panel-default">
+          <div class="panel-heading"><h4>Category Details</h4></div>
+          <div class="panel-body">
+            <p><strong>Total Spent:</strong> {{ vm.analytics.totalSpent | currency }}</p>
+            <p><strong>Top Category:</strong> {{ vm.analytics.topCategory }}</p>
+            <table class="table table-striped">
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Amount</th>
+                  <th>Percentage</th>
+                  <th>Transactions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr ng-repeat="cat in vm.analytics.categories" ng-class="{info: cat.category === vm.selectedCategory}">
+                  <td>{{ cat.category }}</td>
+                  <td>{{ cat.totalSpent | currency }}</td>
+                  <td>{{ cat.percentageOfTotal }}%</td>
+                  <td>{{ cat.transactionCount }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
