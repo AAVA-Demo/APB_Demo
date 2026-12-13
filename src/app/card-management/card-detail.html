@@ -1,0 +1,49 @@
+<div class="row">
+  <div class="col-md-12">
+    <button class="btn btn-default" ng-click="vm.goBack()">&larr; Back to Cards</button>
+    <h2 style="margin-top: 20px;">Card Details</h2>
+  </div>
+</div>
+<div ng-if="vm.loading" class="row">
+  <div class="col-md-12 text-center">
+    <p>Loading card details...</p>
+  </div>
+</div>
+<div ng-if="vm.error" class="row">
+  <div class="col-md-12">
+    <div class="alert alert-danger">{{vm.error}}</div>
+  </div>
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+  <div class="col-md-6">
+    <div class="card-item" style="cursor: default;">
+      <div class="card-type">{{vm.card.cardType}}</div>
+      <div class="card-number">{{vm.card.cardNumber}}</div>
+      <div style="margin-top: 15px;">
+        <strong>{{vm.card.cardHolderName}}</strong>
+      </div>
+      <div style="margin-top: 15px;">
+        <div><strong>Issuer:</strong> {{vm.card.issuerName}}</div>
+        <div><strong>Status:</strong> <span class="status-{{vm.card.cardStatus.toLowerCase()}}">{{vm.card.cardStatus}}</span></div>
+        <div><strong>Expiry:</strong> {{vm.card.expiryDate}}</div>
+      </div>
+      <hr>
+      <div>
+        <div><strong>Credit Limit:</strong> ₹{{vm.card.creditLimit | number:0}}</div>
+        <div><strong>Available Credit:</strong> ₹{{vm.card.availableCredit | number:0}}</div>
+        <div><strong>Outstanding Balance:</strong> ₹{{vm.card.outstandingBalance | number:0}}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card-item" style="cursor: default;">
+      <h4>Card-Wise Spend Analysis</h4>
+      <hr>
+      <div>
+        <div><strong>Monthly Spend:</strong> ₹{{vm.spendSummary.monthlySpend | number:0}}</div>
+        <div><strong>Total Transactions:</strong> {{vm.spendSummary.totalTransactions}}</div>
+        <div><strong>Last Transaction:</strong> {{vm.spendSummary.lastTransactionDate | date:'medium'}}</div>
+      </div>
+    </div>
+  </div>
+</div>

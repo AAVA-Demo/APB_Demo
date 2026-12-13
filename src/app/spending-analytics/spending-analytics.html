@@ -1,0 +1,80 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>Spending Analytics</h2>
+    <p class="text-muted">Understand your spending patterns through interactive visualizations</p>
+  </div>
+</div>
+<div ng-if="vm.loading" class="row">
+  <div class="col-md-12 text-center">
+    <p>Loading analytics...</p>
+  </div>
+</div>
+<div ng-if="vm.error" class="row">
+  <div class="col-md-12">
+    <div class="alert alert-danger">{{vm.error}}</div>
+  </div>
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+  <div class="col-md-6">
+    <div class="chart-container">
+      <h4>Category-Wise Spending</h4>
+      <chart-visualizer chart-data="vm.categoryData" chart-type="pie" on-category-click="vm.filterByCategory(category)"></chart-visualizer>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="chart-container">
+      <h4>Monthly Spend Trends</h4>
+      <chart-visualizer chart-data="vm.monthlyTrends" chart-type="line"></chart-visualizer>
+    </div>
+  </div>
+</div>
+<div ng-if="!vm.loading && !vm.error && vm.categoryData.length > 0" class="row">
+  <div class="col-md-12">
+    <div class="chart-container">
+      <h4>Category Breakdown</h4>
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Total Amount</th>
+            <th>Transactions</th>
+            <th>Percentage</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="cat in vm.categoryData track by cat.category" ng-click="vm.filterByCategory(cat.category)" style="cursor: pointer;">
+            <td>{{cat.category}}</td>
+            <td>₹{{cat.totalAmount | number:0}}</td>
+            <td>{{cat.transactionCount}}</td>
+            <td>{{cat.percentage}}%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<div ng-if="vm.selectedCategory" class="row">
+  <div class="col-md-12">
+    <div class="chart-container">
+      <h4>Transactions for {{vm.selectedCategory}} <button class="btn btn-sm btn-default pull-right" ng-click="vm.clearFilter()">Clear Filter</button></h4>
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Merchant</th>
+            <th>Amount</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="txn in vm.filteredTransactions track by txn.transactionId">
+            <td>{{txn.transactionDate | date:'short'}}</td>
+            <td>{{txn.merchantName}}</td>
+            <td>₹{{txn.amount | number:0}}</td>
+            <td>{{txn.description}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

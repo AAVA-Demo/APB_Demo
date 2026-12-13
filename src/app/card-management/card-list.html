@@ -1,0 +1,36 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>My Credit Cards</h2>
+    <p class="text-muted">Manage and view all your registered credit cards</p>
+  </div>
+</div>
+<div ng-if="vm.loading" class="row">
+  <div class="col-md-12 text-center">
+    <p>Loading cards...</p>
+  </div>
+</div>
+<div ng-if="vm.error" class="row">
+  <div class="col-md-12">
+    <div class="alert alert-danger">{{vm.error}}</div>
+  </div>
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+  <div class="col-md-4 col-sm-6 col-xs-12" ng-repeat="card in vm.cards track by card.cardId">
+    <div class="card-item" ng-click="vm.viewCardDetail(card.cardId)">
+      <div class="card-type">{{card.cardType}}</div>
+      <div class="card-number">{{card.cardNumber}}</div>
+      <div style="margin-top: 10px;">
+        <strong>{{card.cardHolderName}}</strong>
+      </div>
+      <div style="margin-top: 10px;">
+        <span>Credit Limit: ₹{{card.creditLimit | number:0}}</span><br>
+        <span>Available: ₹{{card.availableCredit | number:0}}</span><br>
+        <span>Outstanding: ₹{{card.outstandingBalance | number:0}}</span>
+      </div>
+      <div style="margin-top: 10px;">
+        <span class="status-{{card.cardStatus.toLowerCase()}}">{{card.cardStatus}}</span>
+        <span class="pull-right">Exp: {{card.expiryDate}}</span>
+      </div>
+    </div>
+  </div>
+</div>
