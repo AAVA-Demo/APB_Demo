@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').service('DataRepositoryService',['$cacheFactory',function($cacheFactory){var cache=$cacheFactory('dataCache');var self=this;self.get=function(key){return cache.get(key);};self.put=function(key,value){cache.put(key,value);};self.remove=function(key){cache.remove(key);};self.clear=function(){cache.removeAll();};}]);})();
