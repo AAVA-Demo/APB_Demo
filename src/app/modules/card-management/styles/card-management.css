@@ -1,0 +1,116 @@
+.card-management-container {
+  padding: 20px;
+}
+.credit-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 15px;
+  padding: 25px;
+  color: #fff;
+  margin-bottom: 20px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  min-height: 280px;
+}
+.credit-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+.credit-card.selected {
+  border: 3px solid #ffd700;
+  box-shadow: 0 0 20px rgba(255,215,0,0.5);
+}
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.card-header h4 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+.badge-success {
+  background: rgba(255,255,255,0.3);
+  padding: 5px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+.card-number {
+  font-size: 20px;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+  font-family: 'Courier New', monospace;
+}
+.card-holder {
+  font-size: 14px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  opacity: 0.9;
+}
+.card-details {
+  margin-bottom: 15px;
+}
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+.label-text {
+  opacity: 0.8;
+}
+.value-text {
+  font-weight: 600;
+}
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  opacity: 0.8;
+}
+.card-detail-container {
+  padding: 20px;
+}
+.analytics-summary {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 20px;
+  text-align: center;
+}
+.summary-item h4 {
+  margin: 0 0 5px 0;
+  font-size: 14px;
+  color: #666;
+}
+.summary-item h3 {
+  margin: 0;
+  font-size: 24px;
+  color: #333;
+}
+.category-list {
+  margin-top: 15px;
+}
+.category-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+.category-name {
+  flex: 1;
+  font-weight: 500;
+}
+.category-amount {
+  margin-right: 10px;
+  color: #333;
+}
+.category-percentage {
+  color: #666;
+  font-size: 12px;
+}
+@media (max-width: 768px) {
+  .credit-card {
+    min-height: 250px;
+  }
+}

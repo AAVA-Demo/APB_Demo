@@ -1,0 +1,39 @@
+.analytics-container {
+  padding: 20px;
+}
+.summary-stat {
+  text-align: center;
+  padding: 20px;
+  margin-bottom: 15px;
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+.summary-stat h4 {
+  margin: 0 0 10px 0;
+  font-size: 14px;
+  color: #666;
+  text-transform: uppercase;
+}
+.summary-stat h2 {
+  margin: 0;
+  font-size: 36px;
+  color: #333;
+  font-weight: 700;
+}
+.summary-stat h3 {
+  margin: 0;
+  font-size: 24px;
+  color: #333;
+  font-weight: 600;
+}
+.panel-body canvas {
+  max-height: 300px;
+}
+.progress {
+  margin: 0;
+}
+@media (max-width: 768px) {
+  .summary-stat h2 {
+    font-size: 28px;
+  }
+}
