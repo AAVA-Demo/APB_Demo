@@ -1,0 +1,19 @@
+<div>
+<h2>Card Management</h2>
+<div class="row">
+<div class="col-md-4">
+<h3>Your Cards</h3>
+<card-list cards="vm.cards" on-select="vm.selectCard(card)"></card-list>
+</div>
+<div class="col-md-8" ng-if="vm.selectedCard">
+<h3>Card Details</h3>
+<card-detail card="vm.selectedCard" spend="vm.selectedCardSpend"></card-detail>
+</div>
+<div class="col-md-8" ng-if="!vm.selectedCard && !vm.loading">
+<p class="text-muted">Select a card to view details</p>
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading cards...</p>
+</div>
+</div>
