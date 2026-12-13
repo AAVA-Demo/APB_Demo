@@ -1,29 +1,28 @@
-(function(){
-'use strict';
-angular.module('cardsModule').controller('CardDetailController',['$scope','$routeParams','CreditCardDataRepository','TransactionDataService','CategorizationFactory','AnalyticsEngineFactory',function($scope,$routeParams,CreditCardDataRepository,TransactionDataService,CategorizationFactory,AnalyticsEngineFactory){
-var vm=this;
-vm.loading=true;
-vm.error=null;
-vm.card={};
-vm.transactions=[];
-vm.categorySpending=[];
-vm.cardId=$routeParams.cardId;
-vm.loadCardDetails=function(){
-vm.loading=true;
-vm.error=null;
-CreditCardDataRepository.fetchCardById(vm.cardId).then(function(card){
-vm.card=card;
-return TransactionDataService.fetchTransactions(vm.cardId);
-}).then(function(transactions){
-var categorized=CategorizationFactory.categorize(transactions);
-vm.transactions=categorized;
-vm.categorySpending=AnalyticsEngineFactory.aggregateByCategory(categorized);
-vm.loading=false;
-},function(err){
-vm.error='Failed to load card details. Please try again.';
-vm.loading=false;
-});
-};
-vm.loadCardDetails();
-}]);
+(function() {
+  'use strict';
+  angular.module('creditCardApp')
+    .controller('CardDetailController', ['$scope', '$routeParams', 'CreditCardDataService', 'TransactionDataService', function($scope, $routeParams, CreditCardDataService, TransactionDataService) {
+      var vm = this;
+      vm.loading = true;
+      vm.error = null;
+      vm.card = null;
+      vm.transactions = [];
+      vm.categorySpending = [];
+      vm.loadCardDetails = function() {
+        vm.loading = true;
+        var cardId = $routeParams.cardId;
+        CreditCardDataService.fetchCardById(cardId).then(function(card) {
+          vm.card = card;
+          return TransactionDataService.fetchTransactions(cardId);
+        }).then(function(data) {
+          vm.transactions = data.transactions;
+          vm.categorySpending = data.categorySpending;
+          vm.loading = false;
+        }).catch(function(err) {
+          vm.error = 'Unable to load card details. Please try again.';
+          vm.loading = false;
+        });
+      };
+      vm.loadCardDetails();
+    }]);
 })();

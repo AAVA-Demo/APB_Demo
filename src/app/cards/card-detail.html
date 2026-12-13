@@ -1,72 +1,65 @@
 <div>
-<div ng-if="vm.loading" class="loading-spinner">
-<i class="glyphicon glyphicon-refresh glyphicon-spin" style="font-size:48px"></i>
-<p>Loading card details...</p>
-</div>
-<div ng-if="vm.error" class="alert alert-danger error-alert">
-{{vm.error}}
-<button class="btn btn-sm btn-primary" ng-click="vm.loadCardDetails()">Retry</button>
-</div>
-<div ng-if="!vm.loading&&!vm.error">
-<div class="row">
-<div class="col-md-12">
-<h2>Card Details: {{vm.card.cardNumber}}
-<a href="#/cards" class="btn btn-default btn-sm pull-right">Back to Cards</a>
-</h2>
-</div>
-</div>
-<div class="row">
-<div class="col-md-3 col-sm-6">
-<div class="kpi-card">
-<h3>Credit Limit</h3>
-<div class="value">{{vm.card.creditLimit|currency}}</div>
-</div>
-</div>
-<div class="col-md-3 col-sm-6">
-<div class="kpi-card">
-<h3>Available Credit</h3>
-<div class="value">{{vm.card.availableCredit|currency}}</div>
-</div>
-</div>
-<div class="col-md-3 col-sm-6">
-<div class="kpi-card">
-<h3>Outstanding</h3>
-<div class="value">{{vm.card.outstandingAmount|currency}}</div>
-</div>
-</div>
-<div class="col-md-3 col-sm-6">
-<div class="kpi-card">
-<h3>Monthly Spend</h3>
-<div class="value">{{vm.card.monthlySpend|currency}}</div>
-</div>
-</div>
-</div>
-<div class="row">
-<div class="col-md-6">
-<div class="chart-container">
-<h3>Spending by Category</h3>
-<category-chart data="vm.categorySpending"></category-chart>
-</div>
-</div>
-<div class="col-md-6">
-<div class="transaction-list">
-<h3>Recent Transactions</h3>
-<div class="transaction-item" ng-repeat="txn in vm.transactions|limitTo:10">
-<div class="row">
-<div class="col-xs-6">
-<strong>{{txn.merchant}}</strong><br>
-<small>{{txn.date|date:'MMM d, yyyy'}}</small>
-</div>
-<div class="col-xs-3">
-<span class="label label-info">{{txn.category}}</span>
-</div>
-<div class="col-xs-3 text-right">
-<strong>{{txn.amount|currency}}</strong>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
+  <div class="row">
+    <div class="col-md-12">
+      <a href="#!/cards" class="btn btn-default btn-sm"><span class="glyphicon glyphicon-arrow-left"></span> Back to Cards</a>
+      <h2>Card Details</h2>
+    </div>
+  </div>
+  <div class="alert alert-danger" ng-if="vm.error">{{vm.error}}</div>
+  <div ng-if="vm.loading" class="text-center">
+    <p><span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span> Loading card details...</p>
+  </div>
+  <div ng-if="!vm.loading && vm.card">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="kpi-card">
+          <h4>{{vm.card.cardType}} - {{vm.card.cardNumber}}</h4>
+          <p class="text-muted">Issued by {{vm.card.issuer}}</p>
+          <div class="row">
+            <div class="col-md-3 col-sm-6">
+              <div class="kpi-label">Credit Limit</div>
+              <div class="kpi-value" style="font-size:24px;">{{vm.card.creditLimit | currency}}</div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+              <div class="kpi-label">Outstanding Amount</div>
+              <div class="kpi-value" style="font-size:24px;">{{vm.card.outstandingAmount | currency}}</div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+              <div class="kpi-label">Available Credit</div>
+              <div class="kpi-value" style="font-size:24px;">{{vm.card.availableCredit | currency}}</div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+              <div class="kpi-label">Monthly Spend</div>
+              <div class="kpi-value" style="font-size:24px;">{{vm.card.monthlySpend | currency}}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-6">
+        <div class="chart-container">
+          <h4>Spending by Category</h4>
+          <category-chart data="vm.categorySpending"></category-chart>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="kpi-card">
+          <h4>Recent Transactions</h4>
+          <div ng-repeat="txn in vm.transactions | limitTo:10" class="transaction-item">
+            <div class="row">
+              <div class="col-xs-8">
+                <strong>{{txn.merchant}}</strong><br>
+                <span class="text-muted">{{txn.date | date:'MMM d, yyyy'}}</span>
+                <span class="category-badge" style="background-color:#ecf0f1;color:#2c3e50;margin-left:8px;">{{txn.category}}</span>
+              </div>
+              <div class="col-xs-4 text-right">
+                <strong>{{txn.amount | currency}}</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>

@@ -1,43 +1,70 @@
 <div>
-<div ng-if="vm.loading" class="loading-spinner">
-<i class="glyphicon glyphicon-refresh glyphicon-spin" style="font-size:48px"></i>
-<p>Loading cards...</p>
-</div>
-<div ng-if="vm.error" class="alert alert-danger error-alert">
-{{vm.error}}
-<button class="btn btn-sm btn-primary" ng-click="vm.loadCards()">Retry</button>
-</div>
-<div ng-if="!vm.loading&&!vm.error">
-<div class="row">
-<div class="col-md-12">
-<h2>My Credit Cards</h2>
-</div>
-</div>
-<div class="row" style="margin-bottom:20px">
-<div class="col-md-12">
-<div class="kpi-card">
-<h3>Consolidated View</h3>
-<div class="row">
-<div class="col-sm-3">
-<strong>Total Cards:</strong> {{vm.aggregatedMetrics.totalCards}}
-</div>
-<div class="col-sm-3">
-<strong>Total Credit Limit:</strong> {{vm.aggregatedMetrics.totalCreditLimit|currency}}
-</div>
-<div class="col-sm-3">
-<strong>Total Available:</strong> {{vm.aggregatedMetrics.totalAvailableCredit|currency}}
-</div>
-<div class="col-sm-3">
-<strong>Total Outstanding:</strong> {{vm.aggregatedMetrics.totalOutstanding|currency}}
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="row">
-<div class="col-md-4" ng-repeat="card in vm.cards">
-<card-tile card="card" on-select="vm.selectCard(card)" selected="vm.isSelected(card)"></card-tile>
-</div>
-</div>
-</div>
+  <div class="row">
+    <div class="col-md-12">
+      <h2>My Credit Cards</h2>
+    </div>
+  </div>
+  <div class="alert alert-danger" ng-if="vm.error">{{vm.error}}</div>
+  <div ng-if="vm.loading" class="text-center">
+    <p><span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span> Loading cards...</p>
+  </div>
+  <div ng-if="!vm.loading">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="kpi-card">
+          <h4>Portfolio Summary</h4>
+          <div class="row">
+            <div class="col-md-3 col-sm-6">
+              <div class="kpi-label">Total Cards</div>
+              <div class="kpi-value">{{vm.aggregatedMetrics.totalCards}}</div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+              <div class="kpi-label">Total Credit Limit</div>
+              <div class="kpi-value">{{vm.aggregatedMetrics.totalCreditLimit | currency}}</div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+              <div class="kpi-label">Total Available Credit</div>
+              <div class="kpi-value">{{vm.aggregatedMetrics.totalAvailableCredit | currency}}</div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+              <div class="kpi-label">Total Outstanding</div>
+              <div class="kpi-value">{{vm.aggregatedMetrics.totalOutstanding | currency}}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <h4>All Cards</h4>
+        <div ng-repeat="card in vm.cards" class="card-tile" ng-click="vm.selectCard(card)">
+          <div class="row">
+            <div class="col-md-3 col-sm-6">
+              <strong>{{card.cardType}}</strong><br>
+              <span class="text-muted">{{card.cardNumber}}</span>
+            </div>
+            <div class="col-md-2 col-sm-6">
+              <div class="kpi-label">Issuer</div>
+              <div>{{card.issuer}}</div>
+            </div>
+            <div class="col-md-2 col-sm-4">
+              <div class="kpi-label">Credit Limit</div>
+              <div>{{card.creditLimit | currency}}</div>
+            </div>
+            <div class="col-md-2 col-sm-4">
+              <div class="kpi-label">Outstanding</div>
+              <div>{{card.outstandingAmount | currency}}</div>
+            </div>
+            <div class="col-md-2 col-sm-4">
+              <div class="kpi-label">Available</div>
+              <div>{{card.availableCredit | currency}}</div>
+            </div>
+            <div class="col-md-1 col-sm-12 text-right">
+              <span class="glyphicon glyphicon-chevron-right"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
