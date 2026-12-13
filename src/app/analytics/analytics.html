@@ -1,0 +1,54 @@
+<div class="analytics-container">
+  <h2>Transaction Analytics</h2>
+  <div ng-if="vm.loading" class="alert alert-info">Loading analytics...</div>
+  <div ng-if="!vm.loading" class="row">
+    <div class="col-xs-12 col-md-6">
+      <h3>Category-wise Spending</h3>
+      <category-chart category-data="vm.categorySpending" on-category-click="vm.onCategoryClick"></category-chart>
+    </div>
+    <div class="col-xs-12 col-md-6">
+      <h3>Spending Breakdown</h3>
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Total Spend</th>
+            <th>Transactions</th>
+            <th>Percentage</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="cat in vm.categorySpending" ng-click="vm.onCategoryClick(cat.category)" style="cursor: pointer;">
+            <td>{{ cat.category }}</td>
+            <td>₹{{ cat.totalSpend | number:0 }}</td>
+            <td>{{ cat.transactionCount }}</td>
+            <td>{{ cat.percentage }}%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div ng-if="vm.selectedCategory" class="row" style="margin-top: 30px;">
+    <div class="col-xs-12">
+      <h3>Transactions in {{ vm.selectedCategory }}</h3>
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Merchant</th>
+            <th>Amount</th>
+            <th>Card</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="txn in vm.categoryTransactions">
+            <td>{{ txn.transactionDate | date:'short' }}</td>
+            <td>{{ txn.merchantName }}</td>
+            <td>₹{{ txn.amount | number:0 }}</td>
+            <td>{{ txn.cardId }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
