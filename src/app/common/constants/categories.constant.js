@@ -1,0 +1,4 @@
+(function(){
+'use strict';
+angular.module('creditCardApp').constant('CATEGORIES',[{name:'Food & Dining',icon:'glyphicon-cutlery',color:'#FF6384'},{name:'Fuel',icon:'glyphicon-oil',color:'#36A2EB'},{name:'Shopping',icon:'glyphicon-shopping-cart',color:'#FFCE56'},{name:'Travel',icon:'glyphicon-plane',color:'#4BC0C0'},{name:'Entertainment',icon:'glyphicon-film',color:'#9966FF'},{name:'Utilities',icon:'glyphicon-flash',color:'#FF9F40'},{name:'Healthcare',icon:'glyphicon-heart',color:'#FF6384'},{name:'Education',icon:'glyphicon-education',color:'#C9CBCF'},{name:'Miscellaneous',icon:'glyphicon-tag',color:'#4BC0C0'}]);
+})();

@@ -1,0 +1,8 @@
+.analytics-container{padding:20px;}
+.chart-controls{margin-bottom:20px;}
+.chart-controls .btn{margin-right:10px;}
+.chart-controls .btn.active{background-color:#007bff;color:#fff;}
+.chart-container{background:#fff;border-radius:8px;padding:20px;margin-bottom:20px;box-shadow:0 2px 4px rgba(0,0,0,0.1);min-height:400px;}
+.analytics-summary{background:#fff;border-radius:8px;padding:20px;box-shadow:0 2px 4px rgba(0,0,0,0.1);}
+.analytics-summary h3{margin-top:0;color:#333;border-bottom:2px solid #007bff;padding-bottom:10px;}
+.analytics-summary table{margin-top:20px;}

@@ -1,0 +1,42 @@
+<div class="analytics-container">
+<h2>Spending Analytics & Insights</h2>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading analytics...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading&&!vm.error">
+<div class="chart-controls">
+<button class="btn btn-primary" ng-click="vm.switchChart('category')" ng-class="{'active':vm.chartType==='category'}">Category View</button>
+<button class="btn btn-primary" ng-click="vm.switchChart('monthly')" ng-class="{'active':vm.chartType==='monthly'}">Monthly Trends</button>
+<button class="btn btn-primary" ng-click="vm.switchChart('card')" ng-class="{'active':vm.chartType==='card'}">Card-wise</button>
+</div>
+<div class="chart-container">
+<spending-chart ng-if="vm.chartType==='category'" data="vm.analyticsData.categorySpends" chart-type="category"></spending-chart>
+<spending-chart ng-if="vm.chartType==='monthly'" data="vm.analyticsData.monthlyTrends" chart-type="monthly"></spending-chart>
+<spending-chart ng-if="vm.chartType==='card'" data="vm.analyticsData.cardWiseSpends" chart-type="card"></spending-chart>
+</div>
+<div class="analytics-summary" ng-if="vm.chartType==='category'">
+<h3>Category Breakdown</h3>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Total Amount</th>
+<th>Transactions</th>
+<th>Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.analyticsData.categorySpends">
+<td>{{cat.categoryName}}</td>
+<td>{{cat.totalAmount|currency}}</td>
+<td>{{cat.transactionCount}}</td>
+<td>{{cat.percentage|number:2}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
