@@ -1,0 +1,70 @@
+<div class="row">
+  <div class="col-xs-12">
+    <h2>My Credit Cards</h2>
+  </div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+  <p>Loading cards...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+  {{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error">
+  <div class="row">
+    <div class="col-xs-12 col-md-6">
+      <input type="text" class="form-control" placeholder="Filter cards..." ng-model="vm.filterText">
+    </div>
+    <div class="col-xs-12 col-md-6 text-right">
+      <button class="btn btn-primary" ng-click="vm.compareCards()" ng-disabled="vm.selectedCards.length < 2">
+        Compare Selected ({{vm.selectedCards.length}})
+      </button>
+    </div>
+  </div>
+  <div class="row" style="margin-top: 20px;">
+    <div class="col-xs-12">
+      <div class="btn-group" role="group">
+        <button class="btn btn-default" ng-click="vm.setSortBy('cardName')">Sort by Name</button>
+        <button class="btn btn-default" ng-click="vm.setSortBy('creditLimit')">Sort by Limit</button>
+        <button class="btn btn-default" ng-click="vm.setSortBy('spendSummary.monthlySpend')">Sort by Spend</button>
+      </div>
+    </div>
+  </div>
+  <div class="row" style="margin-top: 20px;">
+    <div class="col-xs-12 col-md-6" ng-repeat="card in vm.cards | filter:vm.filterText | orderBy:vm.sortBy:vm.sortReverse">
+      <div class="card-item" ng-click="vm.toggleCardSelection(card)" ng-class="{'panel-primary': vm.isCardSelected(card.cardId)}">
+        <div class="card-number">
+          <input type="checkbox" ng-checked="vm.isCardSelected(card.cardId)" ng-click="$event.stopPropagation()">
+          {{card.cardName}} ({{card.cardType}})
+        </div>
+        <div class="card-number" style="font-size: 14px; color: #7f8c8d;">{{card.cardNumber}}</div>
+        <div style="margin-top: 10px;">
+          <div class="card-metric">
+            <strong>Credit Limit:</strong> {{vm.formatCurrency(card.creditLimit)}}
+          </div>
+          <div class="card-metric">
+            <strong>Available:</strong> {{vm.formatCurrency(card.availableCredit)}}
+          </div>
+        </div>
+        <div style="margin-top: 5px;">
+          <div class="card-metric">
+            <strong>Outstanding:</strong> {{vm.formatCurrency(card.outstandingAmount)}}
+          </div>
+          <div class="card-metric" ng-if="card.spendSummary">
+            <strong>Monthly Spend:</strong> {{vm.formatCurrency(card.spendSummary.monthlySpend)}}
+          </div>
+        </div>
+        <div style="margin-top: 5px;" ng-if="card.spendSummary">
+          <div class="card-metric">
+            <strong>Utilization:</strong> {{card.spendSummary.utilizationPercentage}}%
+          </div>
+          <div class="card-metric">
+            <strong>Transactions:</strong> {{card.spendSummary.transactionCount}}
+          </div>
+        </div>
+        <div style="margin-top: 5px; font-size: 12px; color: #95a5a6;">
+          Status: {{card.status}} | Expires: {{card.expiryDate}}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

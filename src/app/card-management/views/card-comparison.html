@@ -1,0 +1,68 @@
+<div class="row">
+  <div class="col-xs-12">
+    <h2>Card Comparison</h2>
+    <a href="#!/cards" class="btn btn-default">Back to Cards</a>
+  </div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+  <p>Loading comparison...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+  {{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error" class="comparison-table">
+  <table class="table table-bordered table-striped">
+    <thead>
+      <tr>
+        <th>Metric</th>
+        <th ng-repeat="card in vm.cards">{{card.cardName}}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Card Number</strong></td>
+        <td ng-repeat="card in vm.cards">{{card.cardNumber}}</td>
+      </tr>
+      <tr>
+        <td><strong>Card Type</strong></td>
+        <td ng-repeat="card in vm.cards">{{card.cardType}}</td>
+      </tr>
+      <tr>
+        <td><strong>Credit Limit</strong></td>
+        <td ng-repeat="card in vm.cards">{{vm.formatCurrency(card.creditLimit)}}</td>
+      </tr>
+      <tr>
+        <td><strong>Available Credit</strong></td>
+        <td ng-repeat="card in vm.cards">{{vm.formatCurrency(card.availableCredit)}}</td>
+      </tr>
+      <tr>
+        <td><strong>Outstanding Amount</strong></td>
+        <td ng-repeat="card in vm.cards">{{vm.formatCurrency(card.outstandingAmount)}}</td>
+      </tr>
+      <tr>
+        <td><strong>Monthly Spend</strong></td>
+        <td ng-repeat="card in vm.cards">{{vm.formatCurrency(card.spendSummary.monthlySpend)}}</td>
+      </tr>
+      <tr>
+        <td><strong>Utilization %</strong></td>
+        <td ng-repeat="card in vm.cards">{{card.spendSummary.utilizationPercentage}}%</td>
+      </tr>
+      <tr>
+        <td><strong>Transaction Count</strong></td>
+        <td ng-repeat="card in vm.cards">{{card.spendSummary.transactionCount}}</td>
+      </tr>
+      <tr>
+        <td><strong>Last Transaction</strong></td>
+        <td ng-repeat="card in vm.cards">{{card.spendSummary.lastTransactionDate | date:'short'}}</td>
+      </tr>
+      <tr>
+        <td><strong>Status</strong></td>
+        <td ng-repeat="card in vm.cards">{{card.status}}</td>
+      </tr>
+      <tr>
+        <td><strong>Expiry Date</strong></td>
+        <td ng-repeat="card in vm.cards">{{card.expiryDate}}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,66 @@
+<div class="row">
+  <div class="col-xs-12">
+    <h2>Spending Analytics & Insights</h2>
+  </div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+  <p>Loading analytics...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+  {{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error && vm.analyticsSummary">
+  <div class="row">
+    <div class="col-xs-12">
+      <div class="form-inline">
+        <label>Analysis Period:</label>
+        <select class="form-control" ng-model="vm.selectedMonths" ng-change="vm.refreshAnalytics()">
+          <option value="3">Last 3 Months</option>
+          <option value="6">Last 6 Months</option>
+          <option value="12">Last 12 Months</option>
+        </select>
+        <span class="text-muted" style="margin-left: 15px;">
+          Period: {{vm.analyticsSummary.periodStart | date:'MMM yyyy'}} - {{vm.analyticsSummary.periodEnd | date:'MMM yyyy'}}
+        </span>
+      </div>
+    </div>
+  </div>
+  <div class="row" style="margin-top: 20px;">
+    <div class="col-xs-12 col-md-6">
+      <div class="chart-container">
+        <h4>Category-Wise Spending Breakdown</h4>
+        <p class="text-muted">Top Category: <strong>{{vm.analyticsSummary.topCategory}}</strong></p>
+        <spending-chart data="vm.analyticsSummary" type="category"></spending-chart>
+      </div>
+    </div>
+    <div class="col-xs-12 col-md-6">
+      <div class="chart-container">
+        <h4>Monthly Spend Trends</h4>
+        <spending-chart data="vm.analyticsSummary" type="trend"></spending-chart>
+      </div>
+    </div>
+  </div>
+  <div class="row" style="margin-top: 20px;">
+    <div class="col-xs-12">
+      <div class="chart-container">
+        <h4>Detailed Category Breakdown</h4>
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Total Spend</th>
+              <th>Percentage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="cat in vm.analyticsSummary.categoryBreakdown">
+              <td><span class="label" ng-style="{'background-color': cat.color}">{{cat.category}}</span></td>
+              <td>₹{{cat.totalSpend.toLocaleString('en-IN')}}</td>
+              <td>{{cat.percentage}}%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
