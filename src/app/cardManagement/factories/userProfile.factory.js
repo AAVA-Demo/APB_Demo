@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('cardManagement.module').factory('UserProfileFactory',['$http','$q',function($http,$q){var mockProfile={userId:'user123',userName:'John Doe',email:'john.doe@example.com',cardIds:['card001','card002','card003']};return{getUserProfile:function(userId){return $q.resolve(angular.copy(mockProfile));}};}]);})();

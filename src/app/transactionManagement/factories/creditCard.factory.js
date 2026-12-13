@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('transactionManagement.module').factory('CreditCardFactory',['$http','$q',function($http,$q){return{getUserCards:function(userId){return $q.resolve(['card001','card002','card003']);}};}]);})();

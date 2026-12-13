@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('analytics.module').service('CategorizationService',['CategorizationFactory',function(CategorizationFactory){var self=this;self.getCategoryMapping=function(){return CategorizationFactory.getCategoryMapping();};}]);})();

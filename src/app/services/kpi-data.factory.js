@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').factory('KPIDataFactory',['$http','$q',function($http,$q){return{getKPIData:function(userId){return $q.resolve({userId:userId,monthlySpend:4000,totalCreditLimit:45000,availableCredit:34500,outstandingAmount:10500,lastUpdated:new Date()});}};}]);})();
