@@ -1,0 +1,40 @@
+<div ng-if="vm.loading" class="loading">Loading card details...</div>
+<div ng-if="vm.error" class="error-message">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error">
+<button class="btn btn-default" ng-click="vm.goBack()">← Back to Cards</button>
+<h2>Card Details</h2>
+<div class="card-tile" style="cursor:default;">
+<h4>{{vm.card.cardType}}</h4>
+<div class="card-number">{{vm.card.cardNumber}}</div>
+<div style="margin-top:20px;">
+<div class="row">
+<div class="col-md-4">
+<div class="metric">
+<div class="metric-label">Credit Limit</div>
+<div class="metric-value">{{vm.card.creditLimit | currency}}</div>
+</div>
+</div>
+<div class="col-md-4">
+<div class="metric">
+<div class="metric-label">Outstanding Amount</div>
+<div class="metric-value">{{vm.card.outstandingAmount | currency}}</div>
+</div>
+</div>
+<div class="col-md-4">
+<div class="metric">
+<div class="metric-label">Available Credit</div>
+<div class="metric-value">{{vm.card.availableCredit | currency}}</div>
+</div>
+</div>
+</div>
+<div class="row" style="margin-top:20px;">
+<div class="col-md-12">
+<div class="metric">
+<div class="metric-label">Status</div>
+<div class="metric-value">{{vm.card.status}}</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

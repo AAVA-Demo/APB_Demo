@@ -1,0 +1,16 @@
+<div ng-if="vm.loading" class="loading">Loading spending trends...</div>
+<div ng-if="vm.error" class="error-message">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error">
+<h2>Monthly Spending Trends</h2>
+<div class="filter-bar">
+<label>Filter by Card:</label>
+<select class="form-control" ng-model="vm.selectedCard">
+<option value="">All Cards</option>
+<option ng-repeat="card in vm.transactions | unique:'cardId' track by card.cardId" value="{{card.cardId}}">{{card.cardId}}</option>
+</select>
+</div>
+<div class="chart-container">
+<spend-chart></spend-chart>
+</div>
+<p style="text-align:center;margin-top:20px;"><a href="#!/analytics/categories">View Category Breakdown →</a></p>
+</div>
