@@ -1,0 +1,52 @@
+<div class="analytics-container">
+<h2>Spending Analytics and Insights</h2>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading analytics...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading&&!vm.error">
+<div class="row">
+<div class="col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading">Category-wise Spending</div>
+<div class="panel-body" style="height:400px;">
+<spending-chart data="vm.categoryData" type="category" title="Spending by Category"></spending-chart>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading">Monthly Spend Trends</div>
+<div class="panel-body" style="height:400px;">
+<spending-chart data="vm.trendData" type="trend" title="Monthly Spending Trends"></spending-chart>
+</div>
+</div>
+</div>
+</div>
+<div class="row" style="margin-top:20px;">
+<div class="col-md-12">
+<div class="panel panel-info">
+<div class="panel-heading">Category Breakdown</div>
+<div class="panel-body">
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Total Spend</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="item in vm.categoryData">
+<td>{{item.category}}</td>
+<td>${{item.totalSpend|number:2}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
