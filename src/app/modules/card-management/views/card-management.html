@@ -1,0 +1,66 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>My Credit Cards</h2>
+    <div ng-if="vm.loading" class="alert alert-info">Loading credit cards...</div>
+    <div ng-if="vm.error" class="alert alert-danger">{{ vm.error }}</div>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading">
+  <div class="col-md-12">
+    <div class="filter-section">
+      <form class="form-inline">
+        <div class="form-group">
+          <label>Card Type:</label>
+          <select class="form-control" ng-model="vm.filterCriteria.cardType" ng-change="vm.applyFilter()">
+            <option value="">All</option>
+            <option value="Visa">Visa</option>
+            <option value="MasterCard">MasterCard</option>
+            <option value="Amex">Amex</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-left: 15px;">
+          <label>Issuer:</label>
+          <select class="form-control" ng-model="vm.filterCriteria.issuer" ng-change="vm.applyFilter()">
+            <option value="">All</option>
+            <option value="Chase">Chase</option>
+            <option value="Citi">Citi</option>
+            <option value="American Express">American Express</option>
+            <option value="Bank of America">Bank of America</option>
+            <option value="Wells Fargo">Wells Fargo</option>
+          </select>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading">
+  <div class="col-md-6" ng-repeat="card in vm.filteredCards">
+    <div class="card-item" ng-click="vm.selectCard(card)" style="cursor: pointer;">
+      <div class="card-header">{{ card.cardType }} - {{ card.issuer }}</div>
+      <div class="card-detail"><strong>Card Number:</strong> {{ card.cardNumber }}</div>
+      <div class="card-detail"><strong>Cardholder:</strong> {{ card.cardholderName }}</div>
+      <div class="card-detail"><strong>Expiry:</strong> {{ card.expiryDate }}</div>
+      <div class="card-detail"><strong>Credit Limit:</strong> ${{ card.creditLimit | number:2 }}</div>
+      <div class="card-detail"><strong>Current Balance:</strong> ${{ card.currentBalance | number:2 }}</div>
+      <div class="card-detail"><strong>Available Credit:</strong> ${{ card.availableCredit | number:2 }}</div>
+    </div>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading && vm.filteredCards.length === 0">
+  <div class="col-md-12">
+    <div class="alert alert-warning">No cards match the selected filters.</div>
+  </div>
+</div>
+<div class="row" ng-if="vm.selectedCard">
+  <div class="col-md-12">
+    <div class="card-item" style="background-color: #ecf0f1;">
+      <h4>Selected Card Details</h4>
+      <div class="card-detail"><strong>Card ID:</strong> {{ vm.selectedCard.cardId }}</div>
+      <div class="card-detail"><strong>Card Type:</strong> {{ vm.selectedCard.cardType }}</div>
+      <div class="card-detail"><strong>Issuer:</strong> {{ vm.selectedCard.issuer }}</div>
+      <div class="card-detail"><strong>Credit Limit:</strong> ${{ vm.selectedCard.creditLimit | number:2 }}</div>
+      <div class="card-detail"><strong>Current Balance:</strong> ${{ vm.selectedCard.currentBalance | number:2 }}</div>
+      <div class="card-detail"><strong>Available Credit:</strong> ${{ vm.selectedCard.availableCredit | number:2 }}</div>
+    </div>
+  </div>
+</div>

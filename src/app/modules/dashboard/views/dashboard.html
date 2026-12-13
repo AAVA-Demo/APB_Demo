@@ -1,0 +1,32 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>Dashboard - Financial Overview</h2>
+    <div ng-if="vm.loading" class="alert alert-info">Loading dashboard data...</div>
+    <div ng-if="vm.error" class="alert alert-danger">{{ vm.error }}</div>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading">
+  <div class="col-md-3">
+    <kpi-card label="Monthly Spend" value="${{ vm.kpis.monthlySpend | number:2 }}"></kpi-card>
+  </div>
+  <div class="col-md-3">
+    <kpi-card label="Total Credit Limit" value="${{ vm.kpis.totalCreditLimit | number:2 }}"></kpi-card>
+  </div>
+  <div class="col-md-3">
+    <kpi-card label="Available Credit" value="${{ vm.kpis.availableCredit | number:2 }}"></kpi-card>
+  </div>
+  <div class="col-md-3">
+    <kpi-card label="Outstanding Amount" value="${{ vm.kpis.outstandingAmount | number:2 }}"></kpi-card>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading">
+  <div class="col-md-12">
+    <div class="kpi-card">
+      <div class="kpi-label">Credit Utilization</div>
+      <div class="kpi-value">{{ vm.kpis.creditUtilization }}%</div>
+      <div class="progress">
+        <div class="progress-bar" role="progressbar" ng-style="{width: vm.kpis.creditUtilization + '%'}" aria-valuenow="{{ vm.kpis.creditUtilization }}" aria-valuemin="0" aria-valuemax="100"></div>
+      </div>
+    </div>
+  </div>
+</div>

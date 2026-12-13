@@ -1,0 +1,38 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>Spending Analytics & Transaction Insights</h2>
+    <div ng-if="vm.loading" class="alert alert-info">Loading analytics data...</div>
+    <div ng-if="vm.error" class="alert alert-danger">{{ vm.error }}</div>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading && vm.analyticsSummary">
+  <div class="col-md-12">
+    <div class="filter-section">
+      <p><strong>Total Transactions:</strong> {{ vm.analyticsSummary.totalTransactions }}</p>
+    </div>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading && vm.analyticsSummary">
+  <div class="col-md-12">
+    <div class="chart-container">
+      <h4>Category-wise Spending</h4>
+      <spending-chart chart-type="category"></spending-chart>
+    </div>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading && vm.analyticsSummary">
+  <div class="col-md-12">
+    <div class="chart-container">
+      <h4>Monthly Spending Trends</h4>
+      <spending-chart chart-type="trend"></spending-chart>
+    </div>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading && vm.analyticsSummary">
+  <div class="col-md-12">
+    <div class="chart-container">
+      <h4>Card-wise Spending Distribution</h4>
+      <spending-chart chart-type="card"></spending-chart>
+    </div>
+  </div>
+</div>
