@@ -1,1 +1,4 @@
-(function(){'use strict';angular.module('dashboard.module',[]);})();
+(function() {
+  'use strict';
+  angular.module('dashboard.module', ['ngRoute', 'ui.bootstrap']);
+})();

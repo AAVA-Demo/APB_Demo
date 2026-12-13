@@ -1,1 +1,4 @@
-(function(){'use strict';angular.module('analytics.module',[]);})();
+(function() {
+  'use strict';
+  angular.module('analytics.module', ['ngRoute', 'ui.bootstrap']);
+})();

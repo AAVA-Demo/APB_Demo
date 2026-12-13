@@ -1,1 +1,23 @@
-(function(){'use strict';angular.module('creditCardApp').factory('CategorizationFactory',['$http','$q','TransactionDataFactory',function($http,$q,TransactionDataFactory){var categoryMapping={cat001:{categoryId:'cat001',categoryName:'Food & Dining'},cat002:{categoryId:'cat002',categoryName:'Fuel'},cat003:{categoryId:'cat003',categoryName:'Shopping'},cat004:{categoryId:'cat004',categoryName:'Travel'},cat005:{categoryId:'cat005',categoryName:'Entertainment'},cat006:{categoryId:'cat006',categoryName:'Utilities'},cat007:{categoryId:'cat007',categoryName:'Healthcare'},cat008:{categoryId:'cat008',categoryName:'Education'},cat009:{categoryId:'cat009',categoryName:'Miscellaneous'}};return{getCategoryMapping:function(){return $q.resolve(angular.copy(categoryMapping));},getCategorizedTransactions:function(userId,dateRange){return TransactionDataFactory.getTransactions(userId,dateRange).then(function(transactions){return transactions;});}};}]);})();
+(function() {
+  'use strict';
+  angular.module('creditCardApp').factory('CategorizationFactory', ['$http', '$q', function($http, $q) {
+    return {
+      getCategorizedTransactions: function(userId, dateRange) {
+        return $q.resolve([]);
+      },
+      getCategoryMapping: function() {
+        return $q.resolve([
+          { categoryId: 'food', categoryName: 'Food & Dining' },
+          { categoryId: 'fuel', categoryName: 'Fuel' },
+          { categoryId: 'shopping', categoryName: 'Shopping' },
+          { categoryId: 'travel', categoryName: 'Travel' },
+          { categoryId: 'entertainment', categoryName: 'Entertainment' },
+          { categoryId: 'utilities', categoryName: 'Utilities' },
+          { categoryId: 'healthcare', categoryName: 'Healthcare' },
+          { categoryId: 'education', categoryName: 'Education' },
+          { categoryId: 'misc', categoryName: 'Miscellaneous' }
+        ]);
+      }
+    };
+  }]);
+})();

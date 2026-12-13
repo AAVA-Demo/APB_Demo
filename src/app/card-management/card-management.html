@@ -1,0 +1,21 @@
+<div class="row">
+  <div class="col-md-12"><h2>My Credit Cards</h2></div>
+</div>
+<div class="row" ng-if="!vm.loading">
+  <div class="col-md-12">
+    <card-list cards="vm.cards" on-select="vm.selectCard(card)"></card-list>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading && vm.cards.length > 1">
+  <div class="col-md-12">
+    <button class="btn btn-info" ng-click="vm.compareCards()">Compare All Cards</button>
+  </div>
+</div>
+<div class="row" ng-if="vm.comparison">
+  <div class="col-md-12">
+    <card-comparison comparison="vm.comparison"></card-comparison>
+  </div>
+</div>
+<div class="row" ng-if="vm.loading">
+  <div class="col-md-12 text-center"><p>Loading cards...</p></div>
+</div>

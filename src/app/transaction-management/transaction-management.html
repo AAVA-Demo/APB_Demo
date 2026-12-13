@@ -1,0 +1,21 @@
+<div class="row">
+  <div class="col-md-12"><h2>Transaction History</h2></div>
+</div>
+<div class="row">
+  <div class="col-md-12">
+    <transaction-filter filters="vm.filters" on-apply="vm.applyFilters()"></transaction-filter>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading">
+  <div class="col-md-12">
+    <transaction-list transactions="vm.transactions" on-view="vm.viewDetails(txnId)"></transaction-list>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading">
+  <div class="col-md-12">
+    <uib-pagination total-items="vm.pagination.totalCount" ng-model="vm.pagination.currentPage" items-per-page="vm.pagination.pageSize" ng-change="vm.pageChanged()" max-size="5" boundary-links="true"></uib-pagination>
+  </div>
+</div>
+<div class="row" ng-if="vm.loading">
+  <div class="col-md-12 text-center"><p>Loading transactions...</p></div>
+</div>

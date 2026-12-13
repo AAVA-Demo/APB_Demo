@@ -1,0 +1,29 @@
+<div class="row">
+  <div class="col-md-12"><h2>Spending Insights</h2></div>
+</div>
+<div class="row" ng-if="!vm.loading">
+  <div class="col-md-12">
+    <div class="chart-container">
+      <h3>Monthly Spend Trends (Last 12 Months)</h3>
+      <insights-chart data="vm.insights.monthlyTrends" chart-type="'line'"></insights-chart>
+    </div>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading">
+  <div class="col-md-6">
+    <div class="chart-container">
+      <h3>Card-Wise Spending</h3>
+      <insights-chart data="vm.insights.cardWiseSpend" chart-type="'bar'"></insights-chart>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="chart-container">
+      <h3>Category-Wise Spending</h3>
+      <insights-chart data="vm.insights.categoryWiseSpend" chart-type="'pie'"></insights-chart>
+      <table class="table table-sm"><thead><tr><th>Category</th><th>Amount</th><th>%</th></tr></thead><tbody><tr ng-repeat="cat in vm.insights.categoryWiseSpend" ng-click="vm.applyFilter(cat.categoryName)" style="cursor:pointer;"><td>{{cat.categoryName}}</td><td>${{cat.totalSpend | number:2}}</td><td>{{cat.percentage}}%</td></tr></tbody></table>
+    </div>
+  </div>
+</div>
+<div class="row" ng-if="vm.loading">
+  <div class="col-md-12 text-center"><p>Loading insights...</p></div>
+</div>
