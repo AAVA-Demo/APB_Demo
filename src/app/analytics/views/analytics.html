@@ -1,0 +1,61 @@
+<div class="analytics-container">
+  <h2>Spending Analytics</h2>
+  <div class="panel panel-default">
+    <div class="panel-heading">
+      <h4>Filters</h4>
+    </div>
+    <div class="panel-body">
+      <div class="row">
+        <div class="col-md-4">
+          <label>Start Date:</label>
+          <input type="date" class="form-control" ng-model="vm.filter.startDate">
+        </div>
+        <div class="col-md-4">
+          <label>End Date:</label>
+          <input type="date" class="form-control" ng-model="vm.filter.endDate">
+        </div>
+        <div class="col-md-4">
+          <label>&nbsp;</label>
+          <button class="btn btn-primary form-control" ng-click="vm.applyFilter()">Apply Filter</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading analytics...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && vm.chartData">
+    <div class="row">
+      <div class="col-md-6">
+        <spending-analytics-chart chart-data="vm.chartData" chart-type="pie"></spending-analytics-chart>
+      </div>
+      <div class="col-md-6">
+        <spending-analytics-chart chart-data="vm.chartData" chart-type="bar"></spending-analytics-chart>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <h3>Category-wise Breakdown</h3>
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Total Amount</th>
+              <th>Transaction Count</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="item in vm.chartData | orderBy:'-totalAmount'">
+              <td>{{item.category}}</td>
+              <td>₹{{item.totalAmount | number:2}}</td>
+              <td>{{item.transactionCount}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
