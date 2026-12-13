@@ -1,0 +1,5 @@
+.analytics-container{padding:20px;}
+.analytics-container .card{box-shadow:0 2px 8px rgba(0,0,0,0.1);border-radius:8px;margin-bottom:20px;}
+.transaction-list-container{padding:20px;}
+.transaction-list-container table{margin-top:15px;}
+.transaction-list-container .badge{font-size:0.85rem;}

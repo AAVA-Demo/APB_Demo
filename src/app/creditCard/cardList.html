@@ -1,0 +1,27 @@
+<div class="card-management-container">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="text-center mt-4">
+<div class="spinner-border text-primary" role="status"><span class="sr-only">Loading...</span></div>
+</div>
+<div ng-if="vm.error" class="alert alert-danger mt-3">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error" class="row mt-4">
+<div class="col-12 col-md-6 col-lg-4 mb-4" ng-repeat="card in vm.cards">
+<div class="card credit-card-item">
+<div class="card-body">
+<h5 class="card-title">{{card.cardName}}</h5>
+<p class="card-text"><strong>Type:</strong> {{card.cardType}}</p>
+<p class="card-text"><strong>Last 4 Digits:</strong> ****{{card.lastFourDigits}}</p>
+<p class="card-text"><strong>Credit Limit:</strong> {{card.creditLimit|currency}}</p>
+<p class="card-text"><strong>Available:</strong> {{card.availableCredit|currency}}</p>
+<p class="card-text"><strong>Outstanding:</strong> {{card.outstandingAmount|currency}}</p>
+<span class="badge" ng-class="{'badge-success':card.status==='Active','badge-secondary':card.status==='Inactive','badge-danger':card.status==='Blocked'}">{{card.status}}</span>
+<div class="mt-3">
+<button class="btn btn-primary btn-sm" ng-click="vm.viewCardDetails(card.cardId)">View Details</button>
+<button class="btn btn-danger btn-sm ml-2" ng-click="vm.deleteCard(card.cardId)">Delete</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="!vm.loading&&!vm.error&&vm.cards.length===0" class="alert alert-info mt-3">No credit cards registered. Please add a card to get started.</div>
+</div>

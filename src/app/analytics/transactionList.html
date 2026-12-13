@@ -1,0 +1,33 @@
+<div class="transaction-list-container">
+<h2>Transaction History</h2>
+<div ng-if="vm.selectedCategory" class="alert alert-info">
+Filtered by: <strong>{{vm.selectedCategory}}</strong> <button class="btn btn-sm btn-secondary ml-2" ng-click="vm.clearFilter()">Clear Filter</button>
+</div>
+<div ng-if="vm.loading" class="text-center mt-4">
+<div class="spinner-border text-primary" role="status"><span class="sr-only">Loading...</span></div>
+</div>
+<div ng-if="vm.error" class="alert alert-danger mt-3">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error">
+<table class="table table-bordered mt-3">
+<thead>
+<tr>
+<th>Date</th>
+<th>Merchant</th>
+<th>Category</th>
+<th>Amount</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="txn in vm.transactions">
+<td>{{txn.transactionDate|date:'short'}}</td>
+<td>{{txn.merchantName}}</td>
+<td>{{txn.category}}</td>
+<td>{{txn.amount|currency}}</td>
+<td><span class="badge" ng-class="{'badge-success':txn.status==='Posted','badge-warning':txn.status==='Pending'}">{{txn.status}}</span></td>
+</tr>
+</tbody>
+</table>
+<div ng-if="vm.transactions.length===0" class="alert alert-info">No transactions found.</div>
+</div>
+</div>

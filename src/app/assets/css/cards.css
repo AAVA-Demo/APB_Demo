@@ -1,0 +1,7 @@
+.card-management-container{padding:20px;}
+.credit-card-item{box-shadow:0 2px 8px rgba(0,0,0,0.1);border-radius:8px;transition:transform 0.2s;}
+.credit-card-item:hover{transform:translateY(-5px);}
+.credit-card-item .card-title{font-size:1.3rem;font-weight:bold;color:#333;}
+.credit-card-item .badge{font-size:0.85rem;}
+.card-details-container{padding:20px;}
+.card-details-container .card{box-shadow:0 2px 8px rgba(0,0,0,0.1);border-radius:8px;}
