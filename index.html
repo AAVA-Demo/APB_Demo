@@ -2,26 +2,17 @@
 <html ng-app="creditCardApp">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Credit Card Dashboard</title>
 <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
-<style>
-.kpi-card{margin:15px 0;padding:20px;border-radius:8px;box-shadow:0 2px 4px rgba(0,0,0,0.1);background:#fff}
-.kpi-value{font-size:28px;font-weight:bold;color:#2c3e50}
-.kpi-label{font-size:14px;color:#7f8c8d;margin-top:5px}
-.card-item{cursor:pointer;padding:15px;margin:10px 0;border:1px solid #ddd;border-radius:5px;transition:all 0.3s}
-.card-item:hover{background:#f8f9fa;border-color:#007bff}
-.card-item.active{background:#e7f3ff;border-color:#007bff}
-.chart-container{position:relative;height:300px;margin:20px 0}
-.error-msg{color:#d9534f;padding:10px;margin:10px 0;border:1px solid #d9534f;border-radius:4px;background:#f9e6e6}
-.loading{text-align:center;padding:40px}
-</style>
+<link rel="stylesheet" href="src/app/shared/styles/dashboard.css">
+<link rel="stylesheet" href="src/app/shared/styles/responsive.css">
 </head>
 <body>
 <nav class="navbar navbar-default">
 <div class="container-fluid">
 <div class="navbar-header">
-<a class="navbar-brand" href="#/">Credit Card Dashboard</a>
+<a class="navbar-brand" href="#/dashboard">Credit Card Dashboard</a>
 </div>
 <ul class="nav navbar-nav">
 <li><a href="#/dashboard">Dashboard</a></li>
@@ -35,24 +26,27 @@
 </div>
 <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular.min.js"></script>
 <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular-route.min.js"></script>
-<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular-resource.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@2.9.4/dist/Chart.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.min.js"></script>
 <script src="src/app/app.module.js"></script>
+<script src="src/app/app.config.js"></script>
 <script src="src/app/services/auth.service.js"></script>
-<script src="src/app/services/credit-card-data.service.js"></script>
-<script src="src/app/services/transaction.service.js"></script>
-<script src="src/app/services/kpi-calculation.factory.js"></script>
-<script src="src/app/services/card-management.service.js"></script>
-<script src="src/app/services/user-profile.service.js"></script>
+<script src="src/app/services/creditCardData.factory.js"></script>
+<script src="src/app/services/transactionData.factory.js"></script>
+<script src="src/app/services/kpiAggregation.service.js"></script>
+<script src="src/app/services/cardManagement.service.js"></script>
 <script src="src/app/services/analytics.service.js"></script>
 <script src="src/app/services/categorization.service.js"></script>
 <script src="src/app/dashboard/dashboard.module.js"></script>
-<script src="src/app/dashboard/dashboard-kpi.controller.js"></script>
-<script src="src/app/card-management/card-management.module.js"></script>
-<script src="src/app/card-management/card-management.controller.js"></script>
-<script src="src/app/card-management/card-switcher.directive.js"></script>
+<script src="src/app/dashboard/dashboard.controller.js"></script>
+<script src="src/app/cardManagement/cardManagement.module.js"></script>
+<script src="src/app/cardManagement/cardList.controller.js"></script>
+<script src="src/app/cardManagement/cardDetail.controller.js"></script>
 <script src="src/app/analytics/analytics.module.js"></script>
 <script src="src/app/analytics/analytics.controller.js"></script>
-<script src="src/app/analytics/chart-renderer.directive.js"></script>
+<script src="src/app/directives/kpiCard.directive.js"></script>
+<script src="src/app/directives/cardTile.directive.js"></script>
+<script src="src/app/directives/chart.directive.js"></script>
+<script src="src/app/directives/trendChart.directive.js"></script>
+<script src="src/app/directives/categoryPieChart.directive.js"></script>
 </body>
 </html>
