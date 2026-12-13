@@ -1,1 +1,1 @@
-.card-item{cursor:pointer;transition:all 0.3s;}.card-item:hover{box-shadow:0 4px 8px rgba(0,0,0,0.2);}.list-group-item{border-left:4px solid #007bff;}
+.btn-group{margin-bottom:15px;}.label{font-size:0.9em;padding:5px 10px;}.card-item{cursor:pointer;transition:background-color 0.2s;}.card-item:hover{background-color:#f0f0f0;}

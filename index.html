@@ -2,7 +2,7 @@
 <html ng-app="creditCardApp">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Credit Card Dashboard</title>
 <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
 <link rel="stylesheet" href="src/app/assets/css/dashboard.css">
@@ -17,9 +17,8 @@
 </div>
 <ul class="nav navbar-nav">
 <li><a href="#/dashboard">Dashboard</a></li>
-<li><a href="#/cards">Cards</a></li>
+<li><a href="#/cards">My Cards</a></li>
 <li><a href="#/analytics">Analytics</a></li>
-<li><a href="#/insights">Insights</a></li>
 </ul>
 </div>
 </nav>
@@ -38,21 +37,21 @@
 <script src="src/app/services/card-tracking.service.js"></script>
 <script src="src/app/services/user-profile.service.js"></script>
 <script src="src/app/services/spend-analysis.service.js"></script>
+<script src="src/app/services/card-comparison.service.js"></script>
+<script src="src/app/services/data-sync.service.js"></script>
 <script src="src/app/services/categorization.service.js"></script>
 <script src="src/app/services/trend-analysis.service.js"></script>
 <script src="src/app/services/analytics-engine.service.js"></script>
 <script src="src/app/services/data-aggregation.service.js"></script>
 <script src="src/app/services/visualization.service.js"></script>
-<script src="src/app/services/data-sync.service.js"></script>
-<script src="src/app/services/card-comparison.service.js"></script>
-<script src="src/app/factories/credit-card-data.factory.js"></script>
-<script src="src/app/factories/credit-card-service.factory.js"></script>
-<script src="src/app/factories/transaction-service.factory.js"></script>
-<script src="src/app/factories/transaction-data.factory.js"></script>
-<script src="src/app/factories/card-data.factory.js"></script>
-<script src="src/app/factories/card-repository.factory.js"></script>
-<script src="src/app/factories/card-aggregation.factory.js"></script>
-<script src="src/app/factories/transaction.factory.js"></script>
+<script src="src/app/services/credit-card-data.factory.js"></script>
+<script src="src/app/services/credit-card-service.factory.js"></script>
+<script src="src/app/services/transaction-service.factory.js"></script>
+<script src="src/app/services/card-repository.factory.js"></script>
+<script src="src/app/services/card-data.factory.js"></script>
+<script src="src/app/services/card-aggregation.factory.js"></script>
+<script src="src/app/services/transaction-data.factory.js"></script>
+<script src="src/app/services/transaction.factory.js"></script>
 <script src="src/app/dashboard/dashboard.module.js"></script>
 <script src="src/app/dashboard/dashboard.controller.js"></script>
 <script src="src/app/dashboard/dashboard-kpi.controller.js"></script>
@@ -64,8 +63,8 @@
 <script src="src/app/dashboard/components/financial-health-widget.directive.js"></script>
 <script src="src/app/cards/cards.module.js"></script>
 <script src="src/app/cards/card.controller.js"></script>
-<script src="src/app/cards/card-management.controller.js"></script>
 <script src="src/app/cards/multi-card.controller.js"></script>
+<script src="src/app/cards/card-management.controller.js"></script>
 <script src="src/app/cards/components/card-item.directive.js"></script>
 <script src="src/app/cards/components/card-comparison.directive.js"></script>
 <script src="src/app/cards/components/card-list.directive.js"></script>
@@ -74,11 +73,10 @@
 <script src="src/app/cards/components/card-spend-chart.directive.js"></script>
 <script src="src/app/analytics/analytics.module.js"></script>
 <script src="src/app/analytics/analytics.controller.js"></script>
+<script src="src/app/analytics/insights.controller.js"></script>
 <script src="src/app/analytics/category-analytics.controller.js"></script>
 <script src="src/app/analytics/directives/spending-chart.directive.js"></script>
+<script src="src/app/analytics/directives/interactive-chart.directive.js"></script>
 <script src="src/app/analytics/directives/category-chart.directive.js"></script>
-<script src="src/app/insights/insights.module.js"></script>
-<script src="src/app/insights/insights.controller.js"></script>
-<script src="src/app/insights/directives/interactive-chart.directive.js"></script>
 </body>
 </html>

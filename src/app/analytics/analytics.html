@@ -1,16 +1,1 @@
-<div class="row" ng-controller="AnalyticsController as vm">
-<div class="col-md-12">
-<h2>Spending Analytics</h2>
-<div ng-if="vm.loading" class="text-center"><p>Loading...</p></div>
-<div ng-if="!vm.loading">
-<div class="row">
-<div class="col-md-6">
-<spending-chart chart-data="vm.categoryData" chart-type="'pie'" title="'Category-wise Spending'"></spending-chart>
-</div>
-<div class="col-md-6">
-<spending-chart chart-data="vm.trendData" chart-type="'line'" title="'Monthly Spending Trends'"></spending-chart>
-</div>
-</div>
-</div>
-</div>
-</div>
+<div class="row" ng-if="vm.loading"><div class="col-xs-12 text-center"><h3>Loading...</h3></div></div><div class="row" ng-if="!vm.loading"><div class="col-xs-12 col-md-6"><spending-chart chart-data="vm.categoryData" chart-type="'pie'"></spending-chart></div><div class="col-xs-12 col-md-6"><spending-chart chart-data="vm.trendData" chart-type="'line'"></spending-chart></div></div>

@@ -1,1 +1,1 @@
-.chart-container{position:relative;height:300px;margin-bottom:20px;}canvas{max-width:100%;height:auto;}
+.panel{transition:transform 0.2s;}.panel:hover{transform:translateY(-5px);box-shadow:0 4px 8px rgba(0,0,0,0.2);}canvas{max-width:100%;height:auto;}

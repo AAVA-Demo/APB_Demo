@@ -1,1 +1,1 @@
-(function(){'use strict';angular.module('app.analytics',['app.services','app.factories']);})();
+(function(){'use strict';angular.module('app.analytics',['ngRoute']);})();
