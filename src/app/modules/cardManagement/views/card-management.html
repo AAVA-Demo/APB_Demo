@@ -1,0 +1,133 @@
+<div class="card-management-container">
+<div class="page-header">
+<h1>My Credit Cards <small>Manage and monitor your cards</small></h1>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{ vm.error }}
+</div>
+<div ng-if="vm.loading" class="text-center">
+<h3>Loading cards...</h3>
+</div>
+<div ng-if="!vm.loading && vm.cards.length === 0" class="alert alert-info">
+No credit cards found. Please add a card to get started.
+</div>
+<div ng-if="!vm.loading && vm.cards.length > 0">
+<div class="row">
+<div class="col-md-12">
+<card-switcher cards="vm.cards" selected-card="vm.selectedCard" on-card-select="vm.selectCard(card)"></card-switcher>
+</div>
+</div>
+<div class="row" style="margin-top: 20px;" ng-if="vm.selectedCard">
+<div class="col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h3 class="panel-title">Card Details</h3>
+</div>
+<div class="panel-body">
+<table class="table table-bordered">
+<tr>
+<th>Card Number</th>
+<td>{{ vm.selectedCard.cardNumber }}</td>
+</tr>
+<tr>
+<th>Card Type</th>
+<td>{{ vm.selectedCard.cardType }}</td>
+</tr>
+<tr>
+<th>Card Holder</th>
+<td>{{ vm.selectedCard.cardHolderName }}</td>
+</tr>
+<tr>
+<th>Credit Limit</th>
+<td>₹{{ vm.selectedCard.creditLimit | number:2 }}</td>
+</tr>
+<tr>
+<th>Available Credit</th>
+<td>₹{{ vm.selectedCard.availableCredit | number:2 }}</td>
+</tr>
+<tr>
+<th>Outstanding Balance</th>
+<td>₹{{ vm.selectedCard.outstandingBalance | number:2 }}</td>
+</tr>
+<tr>
+<th>Monthly Spend</th>
+<td>₹{{ vm.selectedCard.monthlySpend | number:2 }}</td>
+</tr>
+<tr>
+<th>Last Transaction</th>
+<td>{{ vm.selectedCard.lastTransactionDate | date:'medium' }}</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h3 class="panel-title">Recent Transactions</h3>
+</div>
+<div class="panel-body">
+<div ng-if="vm.transactions.length === 0" class="text-muted">
+No transactions found for this card.
+</div>
+<table ng-if="vm.transactions.length > 0" class="table table-striped">
+<thead>
+<tr>
+<th>Date</th>
+<th>Description</th>
+<th>Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="txn in vm.transactions | limitTo:10">
+<td>{{ txn.date | date:'short' }}</td>
+<td>{{ txn.description }}</td>
+<td>₹{{ txn.amount | number:2 }}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="row" style="margin-top: 20px;">
+<div class="col-md-12">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h3 class="panel-title">All Cards Overview</h3>
+</div>
+<div class="panel-body">
+<table class="table table-hover">
+<thead>
+<tr>
+<th>Card</th>
+<th>Type</th>
+<th>Credit Limit</th>
+<th>Available</th>
+<th>Outstanding</th>
+<th>Monthly Spend</th>
+<th>Utilization</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="card in vm.cards track by card.cardId" ng-click="vm.selectCard(card)" style="cursor: pointer;" ng-class="{info: vm.selectedCard.cardId === card.cardId}">
+<td>{{ card.cardNumber }}</td>
+<td>{{ card.cardType }}</td>
+<td>₹{{ card.creditLimit | number:2 }}</td>
+<td>₹{{ card.availableCredit | number:2 }}</td>
+<td>₹{{ card.outstandingBalance | number:2 }}</td>
+<td>₹{{ card.monthlySpend | number:2 }}</td>
+<td>
+<span ng-if="card.creditLimit > 0">
+{{ ((card.outstandingBalance / card.creditLimit) * 100) | number:1 }}%
+</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
