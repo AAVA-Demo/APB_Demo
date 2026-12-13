@@ -1,0 +1,41 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>Dashboard Overview</h2>
+    <div class="text-center" ng-if="vm.loading"><p>Loading dashboard...</p></div>
+    <div class="alert alert-danger" ng-if="vm.error">{{ vm.error }}</div>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading && !vm.error">
+  <div class="col-md-3 col-sm-6 col-xs-12">
+    <div class="kpi-card">
+      <div class="kpi-label">Monthly Spend</div>
+      <div class="kpi-value">{{ vm.kpis.totalMonthlySpend | currency }}</div>
+    </div>
+  </div>
+  <div class="col-md-3 col-sm-6 col-xs-12">
+    <div class="kpi-card">
+      <div class="kpi-label">Total Credit Limit</div>
+      <div class="kpi-value">{{ vm.kpis.totalCreditLimit | currency }}</div>
+    </div>
+  </div>
+  <div class="col-md-3 col-sm-6 col-xs-12">
+    <div class="kpi-card">
+      <div class="kpi-label">Available Credit</div>
+      <div class="kpi-value">{{ vm.kpis.totalAvailableCredit | currency }}</div>
+    </div>
+  </div>
+  <div class="col-md-3 col-sm-6 col-xs-12">
+    <div class="kpi-card">
+      <div class="kpi-label">Outstanding Amount</div>
+      <div class="kpi-value">{{ vm.kpis.totalOutstandingAmount | currency }}</div>
+    </div>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading && !vm.error">
+  <div class="col-md-12">
+    <div class="text-center" style="margin-top: 20px;">
+      <a ui-sref="cards" class="btn btn-primary">View All Cards</a>
+      <a ui-sref="analytics" class="btn btn-success">View Analytics</a>
+    </div>
+  </div>
+</div>
