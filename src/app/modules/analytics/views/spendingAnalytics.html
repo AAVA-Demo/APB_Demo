@@ -1,0 +1,69 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>Spending Analytics</h2>
+    <p class="text-muted">Analyze your spending patterns across categories</p>
+  </div>
+</div>
+<div class="row" style="margin-bottom: 20px;">
+  <div class="col-md-4">
+    <label>From:</label>
+    <input type="date" class="form-control" ng-model="vm.dateRange.from" ng-change="vm.refresh()">
+  </div>
+  <div class="col-md-4">
+    <label>To:</label>
+    <input type="date" class="form-control" ng-model="vm.dateRange.to" ng-change="vm.refresh()">
+  </div>
+  <div class="col-md-4">
+    <label>&nbsp;</label><br>
+    <button class="btn btn-primary" ng-click="vm.refresh()">Refresh</button>
+  </div>
+</div>
+<div ng-if="vm.loading" class="row">
+  <div class="col-md-12 text-center">
+    <p>Loading analytics...</p>
+  </div>
+</div>
+<div ng-if="vm.error" class="row">
+  <div class="col-md-12">
+    <div class="alert alert-danger">{{vm.error}}</div>
+  </div>
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+  <div class="col-md-6">
+    <div class="chart-container">
+      <h4>Category-Wise Spending</h4>
+      <category-chart chart-data="vm.categoryData" on-category-click="vm.onCategoryClick"></category-chart>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="chart-container">
+      <h4>Monthly Spend Trends</h4>
+      <canvas id="trendChart"></canvas>
+    </div>
+  </div>
+</div>
+<div ng-if="vm.selectedCategory" class="row" style="margin-top: 20px;">
+  <div class="col-md-12">
+    <div class="chart-container">
+      <h4>Transactions in {{vm.selectedCategory}} <button class="btn btn-sm btn-default" ng-click="vm.clearCategoryFilter()">Clear</button></h4>
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Merchant</th>
+            <th>Amount</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="txn in vm.filteredTransactions">
+            <td>{{txn.date | date:'short'}}</td>
+            <td>{{txn.merchant}}</td>
+            <td>{{txn.amount | currency}}</td>
+            <td>{{txn.description}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

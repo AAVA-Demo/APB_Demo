@@ -1,0 +1,41 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>My Credit Cards</h2>
+    <p class="text-muted">Manage and monitor all your credit cards</p>
+  </div>
+</div>
+<div ng-if="vm.loading" class="row">
+  <div class="col-md-12 text-center">
+    <p>Loading cards...</p>
+  </div>
+</div>
+<div ng-if="vm.error" class="row">
+  <div class="col-md-12">
+    <div class="alert alert-danger">{{vm.error}}</div>
+  </div>
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+  <div class="col-md-12">
+    <button class="btn btn-primary" ng-click="vm.compareCards()" ng-disabled="vm.selectedCards.length === 0">
+      Compare Selected Cards ({{vm.selectedCards.length}})
+    </button>
+  </div>
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row" style="margin-top: 20px;">
+  <div class="col-md-6" ng-repeat="card in vm.cards">
+    <div class="card-item">
+      <div class="card-header">
+        <input type="checkbox" ng-checked="vm.isCardSelected(card)" ng-click="vm.selectCard(card)" style="margin-right: 10px;">
+        {{card.cardType}} - {{card.cardNumber}}
+      </div>
+      <div><strong>Card Holder:</strong> {{card.cardHolderName}}</div>
+      <div><strong>Credit Limit:</strong> {{card.creditLimit | currency}}</div>
+      <div><strong>Available Credit:</strong> {{card.availableCredit | currency}}</div>
+      <div><strong>Outstanding:</strong> {{card.outstandingAmount | currency}}</div>
+      <div><strong>Expiry:</strong> {{card.expiryDate}}</div>
+      <div ng-if="card.spendSummary"><strong>Monthly Spend:</strong> {{card.spendSummary.monthlySpend | currency}}</div>
+      <div ng-if="card.isActive" class="text-success">Active</div>
+      <div ng-if="!card.isActive" class="text-danger">Inactive</div>
+    </div>
+  </div>
+</div>

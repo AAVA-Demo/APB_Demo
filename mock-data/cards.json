@@ -1,0 +1,35 @@
+[
+  {
+    "cardId": "card1",
+    "cardNumber": "**** **** **** 1234",
+    "cardHolderName": "John Doe",
+    "cardType": "Visa Platinum",
+    "creditLimit": 50000,
+    "availableCredit": 35000,
+    "outstandingAmount": 15000,
+    "expiryDate": "2026-12",
+    "isActive": true
+  },
+  {
+    "cardId": "card2",
+    "cardNumber": "**** **** **** 5678",
+    "cardHolderName": "John Doe",
+    "cardType": "Mastercard Gold",
+    "creditLimit": 30000,
+    "availableCredit": 22000,
+    "outstandingAmount": 8000,
+    "expiryDate": "2025-08",
+    "isActive": true
+  },
+  {
+    "cardId": "card3",
+    "cardNumber": "**** **** **** 9012",
+    "cardHolderName": "John Doe",
+    "cardType": "Amex Blue",
+    "creditLimit": 20000,
+    "availableCredit": 18000,
+    "outstandingAmount": 2000,
+    "expiryDate": "2027-03",
+    "isActive": true
+  }
+]

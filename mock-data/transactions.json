@@ -1,0 +1,11 @@
+[
+  {"transactionId": "t1", "cardId": "card1", "amount": 150.50, "category": "Food & Dining", "merchant": "Restaurant ABC", "date": "2024-12-01T10:30:00Z", "description": "Dinner"},
+  {"transactionId": "t2", "cardId": "card1", "amount": 80.00, "category": "Fuel", "merchant": "Gas Station XYZ", "date": "2024-12-03T08:15:00Z", "description": "Fuel"},
+  {"transactionId": "t3", "cardId": "card2", "amount": 500.00, "category": "Shopping", "merchant": "Mall Store", "date": "2024-12-05T14:00:00Z", "description": "Clothing"},
+  {"transactionId": "t4", "cardId": "card1", "amount": 1200.00, "category": "Travel", "merchant": "Airline", "date": "2024-12-07T06:00:00Z", "description": "Flight tickets"},
+  {"transactionId": "t5", "cardId": "card3", "amount": 50.00, "category": "Entertainment", "merchant": "Cinema", "date": "2024-12-10T19:00:00Z", "description": "Movie tickets"},
+  {"transactionId": "t6", "cardId": "card2", "amount": 200.00, "category": "Utilities", "merchant": "Electric Company", "date": "2024-12-12T09:00:00Z", "description": "Electricity bill"},
+  {"transactionId": "t7", "cardId": "card1", "amount": 300.00, "category": "Healthcare", "merchant": "Hospital", "date": "2024-12-15T11:00:00Z", "description": "Medical checkup"},
+  {"transactionId": "t8", "cardId": "card3", "amount": 450.00, "category": "Education", "merchant": "Online Course", "date": "2024-12-18T16:00:00Z", "description": "Course fee"},
+  {"transactionId": "t9", "cardId": "card2", "amount": 75.00, "category": "Miscellaneous", "merchant": "General Store", "date": "2024-12-20T13:00:00Z", "description": "Misc items"}
+]

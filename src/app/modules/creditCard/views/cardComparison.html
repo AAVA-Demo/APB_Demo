@@ -1,0 +1,34 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>Card Comparison</h2>
+    <button class="btn btn-default" ng-click="vm.viewAllCards()">Back to All Cards</button>
+  </div>
+</div>
+<div ng-if="vm.selectedCards.length === 0" class="row" style="margin-top: 20px;">
+  <div class="col-md-12">
+    <div class="alert alert-info">No cards selected for comparison. Please select cards from the main view.</div>
+  </div>
+</div>
+<div ng-if="vm.selectedCards.length > 0" class="row" style="margin-top: 20px;">
+  <div class="col-md-4" ng-repeat="card in vm.selectedCards">
+    <div class="card-item">
+      <div class="card-header">{{card.cardType}} - {{card.cardNumber}}</div>
+      <table class="table table-condensed">
+        <tr><td><strong>Card Holder</strong></td><td>{{card.cardHolderName}}</td></tr>
+        <tr><td><strong>Credit Limit</strong></td><td>{{card.creditLimit | currency}}</td></tr>
+        <tr><td><strong>Available Credit</strong></td><td>{{card.availableCredit | currency}}</td></tr>
+        <tr><td><strong>Outstanding</strong></td><td>{{card.outstandingAmount | currency}}</td></tr>
+        <tr><td><strong>Expiry</strong></td><td>{{card.expiryDate}}</td></tr>
+        <tr ng-if="card.spendSummary"><td><strong>Monthly Spend</strong></td><td>{{card.spendSummary.monthlySpend | currency}}</td></tr>
+        <tr ng-if="card.spendSummary && card.spendSummary.spendTrend.length > 0">
+          <td colspan="2">
+            <strong>Spend Trend:</strong>
+            <ul style="margin: 5px 0; padding-left: 20px;">
+              <li ng-repeat="trend in card.spendSummary.spendTrend | limitTo:3">{{trend.month}}: {{trend.amount | currency}}</li>
+            </ul>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</div>
