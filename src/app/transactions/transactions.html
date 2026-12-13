@@ -1,0 +1,49 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>Transaction Management & Monitoring</h2>
+    <p class="text-muted">View all transactions across your credit cards</p>
+  </div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+  <h4>Loading transactions...</h4>
+</div>
+<div ng-if="!vm.loading" class="row">
+  <div class="col-md-12">
+    <div class="form-group">
+      <label>Filter by Card:</label>
+      <select class="form-control" ng-model="vm.selectedCardId" ng-change="vm.filterTransactions()">
+        <option value="">All Cards</option>
+        <option ng-repeat="card in vm.cards" value="{{card.cardId}}">{{card.cardType}} - {{card.cardNumber}}</option>
+      </select>
+    </div>
+  </div>
+</div>
+<div ng-if="!vm.loading" class="row">
+  <div class="col-md-12">
+    <div class="chart-container">
+      <h4>Transaction List ({{vm.transactions.length}} transactions)</h4>
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Card</th>
+            <th>Merchant</th>
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="txn in vm.transactions | orderBy:'-date'" class="transaction-row">
+            <td>{{txn.date | date:'short'}}</td>
+            <td>{{txn.cardInfo.cardNumber}}</td>
+            <td>{{txn.merchant}}</td>
+            <td><span class="label label-info">{{txn.category}}</span></td>
+            <td>${{txn.amount | number:2}}</td>
+            <td>{{txn.description}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

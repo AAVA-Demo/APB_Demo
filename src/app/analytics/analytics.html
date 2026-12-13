@@ -1,0 +1,71 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>Spending Analytics & Category Insights</h2>
+    <p class="text-muted">Interactive visualizations of your spending patterns</p>
+  </div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+  <h4>Loading analytics...</h4>
+</div>
+<div ng-if="!vm.loading" class="row">
+  <div class="col-md-6">
+    <div class="chart-container">
+      <h4>Category-wise Spending Breakdown</h4>
+      <chart-visualization data="vm.analyticsData.categoryBreakdown" type="pie" on-click="vm.onCategoryClick(category)"></chart-visualization>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="chart-container">
+      <h4>Monthly Spend Trends</h4>
+      <chart-visualization data="vm.analyticsData.monthlyTrends" type="bar"></chart-visualization>
+    </div>
+  </div>
+</div>
+<div ng-if="!vm.loading && vm.analyticsData.categoryBreakdown" class="row">
+  <div class="col-md-12">
+    <div class="chart-container">
+      <h4>Category Details</h4>
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Total Amount</th>
+            <th>Transactions</th>
+            <th>Percentage</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="cat in vm.analyticsData.categoryBreakdown" ng-click="vm.onCategoryClick(cat.category)" style="cursor:pointer;">
+            <td>{{cat.category}}</td>
+            <td>${{cat.totalAmount | number:2}}</td>
+            <td>{{cat.transactionCount}}</td>
+            <td>{{cat.percentage}}%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<div ng-if="vm.selectedCategory" class="row">
+  <div class="col-md-12">
+    <div class="chart-container">
+      <h4>Transactions in {{vm.selectedCategory}}</h4>
+      <table class="table table-sm">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Merchant</th>
+            <th>Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="txn in vm.categoryDetails">
+            <td>{{txn.date | date:'short'}}</td>
+            <td>{{txn.merchant}}</td>
+            <td>${{txn.amount | number:2}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
