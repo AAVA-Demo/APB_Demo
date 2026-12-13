@@ -1,10 +1,1 @@
-(function(){
-'use strict';
-angular.module('creditCardApp').directive('kpiCard',[function(){
-return{
-restrict:'E',
-scope:{label:'@',value:'@',icon:'@'},
-template:'<div class="kpi-card"><div class="kpi-label">{{label}}</div><div class="kpi-value">{{value}}</div></div>'
-};
-}]);
-})();
+(function(){'use strict';angular.module('creditCardApp').directive('kpiCard',[function(){return{restrict:'E',scope:{label:'@',value:'@',icon:'@'},template:'<div class="kpi-card"><div><i class="glyphicon glyphicon-{{icon}}"></i></div><div class="kpi-value">{{value}}</div><div class="kpi-label">{{label}}</div></div>'};}]);})();
