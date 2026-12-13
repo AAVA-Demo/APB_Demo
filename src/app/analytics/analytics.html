@@ -1,0 +1,83 @@
+<div class="analytics-container">
+<div class="page-header">
+<h1>Spending Analytics and Insights</h1>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<p><span class="glyphicon glyphicon-refresh glyphicon-spin"></span> Loading analytics...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger alert-dismissible">
+<button type="button" class="close" ng-click="vm.error=null">&times;</button>
+<strong>Error!</strong> {{vm.error}}
+</div>
+<div ng-if="!vm.loading&&!vm.error&&vm.insights">
+<div class="row">
+<div class="col-xs-12 col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h4>Category-Wise Spending</h4>
+</div>
+<div class="panel-body">
+<div style="height:300px;">
+<chart-directive chart-data="vm.insights.categoryWise" chart-type="pie" chart-title="Spending by Category"></chart-directive>
+</div>
+</div>
+</div>
+</div>
+<div class="col-xs-12 col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h4>Card-Wise Spending</h4>
+</div>
+<div class="panel-body">
+<div style="height:300px;">
+<chart-directive chart-data="vm.insights.cardWise" chart-type="doughnut" chart-title="Spending by Card"></chart-directive>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-xs-12">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h4>Monthly Spend Trends</h4>
+</div>
+<div class="panel-body">
+<div style="height:350px;">
+<chart-directive chart-data="vm.insights.monthlyTrend" chart-type="line" chart-title="Monthly Spending Trends"></chart-directive>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-xs-12">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h4>Detailed Category Breakdown</h4>
+</div>
+<div class="panel-body">
+<div class="table-responsive">
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Total Amount</th>
+<th>Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="item in vm.insights.categoryWise track by item.category">
+<td>{{item.category}}</td>
+<td>${{item.totalAmount|number:2}}</td>
+<td>{{(item.totalAmount/(vm.insights.categoryWise|sumBy:'totalAmount'))*100|number:1}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
