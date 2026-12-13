@@ -1,0 +1,34 @@
+<div ng-controller="AnalyticsController as vm">
+<h2>Spending Analytics</h2>
+<div ng-if="vm.loading" class="loading-spinner">
+<i class="glyphicon glyphicon-refresh glyphicon-spin" style="font-size:48px"></i>
+<p>Loading analytics...</p>
+</div>
+<div ng-if="vm.error" class="error-message">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading && vm.analyticsData">
+<div class="row">
+<div class="col-md-6">
+<div class="chart-container">
+<h4>Category-wise Spending</h4>
+<category-chart data="vm.analyticsData.categorySpend"></category-chart>
+</div>
+</div>
+<div class="col-md-6">
+<div class="chart-container">
+<h4>Monthly Spend Trend</h4>
+<trend-chart data="vm.analyticsData.monthlyTrend"></trend-chart>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<div class="chart-container">
+<h4>Card-wise Spending</h4>
+<card-spend-chart data="vm.analyticsData.cardWiseSpend"></card-spend-chart>
+</div>
+</div>
+</div>
+</div>
+</div>
