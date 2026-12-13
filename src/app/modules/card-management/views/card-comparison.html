@@ -1,0 +1,30 @@
+<div class="card-comparison-container">
+  <h2>Card Comparison</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <div class="spinner">Loading...</div>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error">
+    <table class="table table-striped table-bordered">
+      <thead>
+        <tr>
+          <th>Card Name</th>
+          <th>Utilization %</th>
+          <th>Spend to Limit Ratio</th>
+          <th>Monthly Spend</th>
+          <th>Available Credit</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="card in vm.comparisonData">
+          <td>{{card.cardName}}</td>
+          <td><card-utilization utilization="card.utilizationPercent"></card-utilization></td>
+          <td>{{card.spendToLimitRatio}}%</td>
+          <td>{{card.monthlySpend | currency}}</td>
+          <td>{{card.availableCredit | currency}}</td>
+        </tr>
+      </tbody>
+    </table>
+    <a href="#!/cards" class="btn btn-default">Back to Cards</a>
+  </div>
+</div>

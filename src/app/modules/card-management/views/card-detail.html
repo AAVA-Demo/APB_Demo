@@ -1,0 +1,45 @@
+<div class="card-detail-container">
+  <h2>Card Details</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <div class="spinner">Loading...</div>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="panel panel-primary">
+      <div class="panel-heading">
+        <h3>{{vm.card.cardName}}</h3>
+      </div>
+      <div class="panel-body">
+        <div class="row">
+          <div class="col-md-6">
+            <h4>Card Information</h4>
+            <p><strong>Card Number:</strong> {{vm.card.cardNumber}}</p>
+            <p><strong>Card Type:</strong> {{vm.card.cardType}}</p>
+            <p><strong>Expiry Date:</strong> {{vm.card.expiryDate}}</p>
+            <p><strong>Status:</strong> <span class="label label-success">{{vm.card.status}}</span></p>
+          </div>
+          <div class="col-md-6">
+            <h4>Financial Summary</h4>
+            <p><strong>Credit Limit:</strong> {{vm.card.creditLimit | currency}}</p>
+            <p><strong>Available Credit:</strong> {{vm.card.availableCredit | currency}}</p>
+            <p><strong>Outstanding Amount:</strong> {{vm.card.outstandingAmount | currency}}</p>
+            <p><strong>Utilization:</strong> <card-utilization utilization="vm.card.utilizationPercent"></card-utilization></p>
+          </div>
+        </div>
+        <hr>
+        <div class="row">
+          <div class="col-md-12">
+            <h4>Spending Summary</h4>
+            <p><strong>Monthly Spend:</strong> {{vm.spendSummary.monthlySpend | currency}}</p>
+            <p><strong>Total Transactions:</strong> {{vm.spendSummary.totalTransactions}}</p>
+            <p><strong>Last Transaction:</strong> {{vm.spendSummary.lastTransactionDate | date:'medium'}}</p>
+            <p><strong>Top Category:</strong> {{vm.spendSummary.topCategory}}</p>
+          </div>
+        </div>
+      </div>
+      <div class="panel-footer">
+        <a href="#!/cards" class="btn btn-default">Back to Cards</a>
+      </div>
+    </div>
+  </div>
+</div>

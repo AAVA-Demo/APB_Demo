@@ -1,0 +1,30 @@
+<div class="card-list-container">
+  <h2>My Credit Cards</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <div class="spinner">Loading...</div>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error" class="row">
+    <div class="col-md-4" ng-repeat="card in vm.cards">
+      <div class="panel panel-default card-panel">
+        <div class="panel-heading">
+          <h4>{{card.cardName}}</h4>
+          <small>{{card.cardType}} - {{card.cardNumber}}</small>
+        </div>
+        <div class="panel-body">
+          <p><strong>Credit Limit:</strong> {{card.creditLimit | currency}}</p>
+          <p><strong>Available Credit:</strong> {{card.availableCredit | currency}}</p>
+          <p><strong>Outstanding:</strong> {{card.outstandingAmount | currency}}</p>
+          <p><strong>Monthly Spend:</strong> {{card.monthlySpend | currency}}</p>
+          <card-utilization utilization="card.utilizationPercent"></card-utilization>
+        </div>
+        <div class="panel-footer">
+          <a href="#!/cards/{{card.cardId}}" class="btn btn-primary btn-sm">View Details</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div ng-if="!vm.loading && !vm.error && vm.cards.length > 1">
+    <a href="#!/cards/compare" class="btn btn-info">Compare Cards</a>
+  </div>
+</div>

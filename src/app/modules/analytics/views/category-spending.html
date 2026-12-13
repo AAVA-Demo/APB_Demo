@@ -1,0 +1,33 @@
+<div class="category-spending-container">
+  <h2>Category-Wise Spending Breakdown</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <div class="spinner">Loading...</div>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row">
+      <div class="col-md-8">
+        <chart-directive chart-data="vm.categoryData.map(function(c){return c.amount;})" chart-labels="vm.categoryData.map(function(c){return c.category;})" chart-type="bar"></chart-directive>
+      </div>
+      <div class="col-md-4">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Amount</th>
+              <th>%</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="cat in vm.categoryData">
+              <td>{{cat.category}}</td>
+              <td>{{cat.amount | currency}}</td>
+              <td>{{cat.percentageOfTotal}}%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <a href="#!/analytics" class="btn btn-default">Back to Analytics</a>
+  </div>
+</div>

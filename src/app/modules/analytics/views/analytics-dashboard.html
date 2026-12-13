@@ -1,0 +1,37 @@
+<div class="analytics-dashboard-container">
+  <h2>Spending Analytics Dashboard</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <div class="spinner">Loading...</div>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row">
+      <div class="col-md-6">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h4>Category-Wise Spending</h4>
+          </div>
+          <div class="panel-body">
+            <chart-directive chart-data="vm.categoryData.map(function(c){return c.amount;})" chart-labels="vm.categoryData.map(function(c){return c.category;})" chart-type="pie"></chart-directive>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h4>Monthly Spend Trends</h4>
+          </div>
+          <div class="panel-body">
+            <chart-directive chart-data="vm.trendData.map(function(t){return t.totalSpend;})" chart-labels="vm.trendData.map(function(t){return t.month;})" chart-type="line"></chart-directive>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <a href="#!/analytics/category" class="btn btn-primary">View Category Details</a>
+        <a href="#!/analytics/trends" class="btn btn-info">View Trend Analysis</a>
+      </div>
+    </div>
+  </div>
+</div>
