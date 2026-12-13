@@ -1,0 +1,50 @@
+<div class="analytics-view">
+  <div class="row">
+    <div class="col-md-12">
+      <h2>Spending Analytics</h2>
+    </div>
+  </div>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading analytics...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{ vm.error }}
+  </div>
+  <div ng-if="!vm.loading && !vm.error" class="row">
+    <div class="col-md-6">
+      <div class="chart-container">
+        <h4>Category-Wise Spending</h4>
+        <spending-chart chart-data="vm.categorySpending" chart-type="'pie'"></spending-chart>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="chart-container">
+        <h4>Monthly Spend Trends</h4>
+        <spending-chart chart-data="vm.monthlyTrends" chart-type="'line'"></spending-chart>
+      </div>
+    </div>
+  </div>
+  <div ng-if="!vm.loading && !vm.error" class="row">
+    <div class="col-md-12">
+      <div class="chart-container">
+        <h4>Category Breakdown</h4>
+        <div ng-repeat="category in vm.categorySpending track by category.category" class="category-item">
+          <div class="row">
+            <div class="col-xs-6">
+              <strong>{{category.category}}</strong>
+            </div>
+            <div class="col-xs-3 text-right">
+              {{category.totalAmount | currency}}
+            </div>
+            <div class="col-xs-3 text-right">
+              {{category.percentage}}%
+            </div>
+          </div>
+          <div class="progress" style="height: 10px; margin-top: 5px;">
+            <div class="progress-bar" ng-style="{width: category.percentage + '%'}"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
