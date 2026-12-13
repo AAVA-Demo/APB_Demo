@@ -1,0 +1,11 @@
+.dashboard-container { padding: 20px; }
+.kpi-section { margin-bottom: 30px; }
+.kpi-card { background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; padding: 20px; text-align: center; margin-bottom: 15px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+.kpi-card h4 { margin: 0 0 10px 0; font-size: 14px; color: #6c757d; text-transform: uppercase; }
+.kpi-value { font-size: 24px; font-weight: bold; color: #007bff; margin: 0; }
+.cards-section { margin-top: 30px; }
+.credit-card-item { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+.card-header h4 { margin: 0 0 5px 0; font-size: 18px; }
+.card-header p { margin: 0; font-size: 16px; letter-spacing: 2px; }
+.card-body { margin-top: 15px; }
+.card-body p { margin: 5px 0; font-size: 14px; }

@@ -1,0 +1,39 @@
+<div class="analytics-container">
+  <div ng-if="vm.loading" class="text-center">
+    <h3>Loading...</h3>
+  </div>
+  <div ng-if="!vm.loading">
+    <h2>Spending Analytics</h2>
+    <div class="row">
+      <div class="col-md-8 col-sm-12">
+        <div class="chart-container">
+          <h3>Category-wise Spending Breakdown</h3>
+          <spending-chart chart-data="vm.chartData"></spending-chart>
+        </div>
+      </div>
+      <div class="col-md-4 col-sm-12">
+        <div class="category-list">
+          <h3>Categories</h3>
+          <ul class="list-group">
+            <li class="list-group-item" ng-repeat="cat in vm.categoryData" ng-click="vm.selectCategory(cat)" ng-class="{'active': vm.selectedCategory === cat}">
+              <strong>{{cat.category}}</strong>
+              <span class="badge">₹{{cat.totalAmount | number:2}}</span>
+              <br>
+              <small>{{cat.transactionCount}} transactions ({{cat.percentage | number:1}}%)</small>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="row" ng-if="vm.selectedCategory">
+      <div class="col-xs-12">
+        <div class="category-detail">
+          <h3>{{vm.selectedCategory.category}} Details</h3>
+          <p><strong>Total Spent:</strong> ₹{{vm.selectedCategory.totalAmount | number:2}}</p>
+          <p><strong>Transactions:</strong> {{vm.selectedCategory.transactionCount}}</p>
+          <p><strong>Percentage of Total:</strong> {{vm.selectedCategory.percentage | number:1}}%</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

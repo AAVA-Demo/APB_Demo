@@ -1,0 +1,7 @@
+.transactions-container { padding: 20px; }
+.trend-chart-section { background: #fff; border: 1px solid #dee2e6; border-radius: 8px; padding: 20px; margin-bottom: 30px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); min-height: 300px; }
+.table-responsive { margin-top: 15px; }
+.table { background: #fff; }
+.table thead { background: #007bff; color: white; }
+.list-group { margin-top: 15px; }
+.list-group-item { margin-bottom: 10px; border-radius: 5px; }
