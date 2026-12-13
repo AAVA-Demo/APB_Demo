@@ -1,0 +1,48 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>Spending Analytics</h2>
+    <p class="text-muted">Visualize your spending patterns and trends</p>
+  </div>
+</div>
+<div ng-if="vm.loading" class="row">
+  <div class="col-md-12 text-center">
+    <i class="fa fa-spinner fa-spin fa-3x"></i>
+    <p>Loading analytics...</p>
+  </div>
+</div>
+<div ng-if="vm.error" class="row">
+  <div class="col-md-12">
+    <div class="alert alert-danger">{{vm.error}}</div>
+  </div>
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+  <div class="col-md-6">
+    <div class="chart-container">
+      <h3>Category-Wise Spending</h3>
+      <p class="text-muted">Breakdown by spending category</p>
+      <spending-chart chart-data="vm.categoryChartData" chart-type="pie"></spending-chart>
+      <table class="table table-striped" style="margin-top: 20px;">
+        <thead>
+          <tr><th>Category</th><th>Amount</th><th>%</th></tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="item in vm.analyticsData.categoryBreakdown">
+            <td>{{item.category}}</td>
+            <td>${{item.totalSpend | number:2}}</td>
+            <td>{{item.percentage}}%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="chart-container">
+      <h3>Monthly Spend Trends</h3>
+      <p class="text-muted">12-month spending history</p>
+      <spending-chart chart-data="vm.monthlyChartData" chart-type="line"></spending-chart>
+      <div class="alert alert-info" style="margin-top: 20px;">
+        <i class="fa fa-info-circle"></i> Click on data points to drill down into specific months.
+      </div>
+    </div>
+  </div>
+</div>
