@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('analyticsModule').directive('categorySpendChart',function(){return{restrict:'E',scope:{chartData:'=',chartLabels:'=',chartOptions:'='},templateUrl:'src/app/modules/analytics/directives/categorySpendChart.html'};});})();

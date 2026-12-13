@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('dashboardModule').directive('kpiCard',function(){return{restrict:'E',scope:{kpiTitle:'@',kpiValue:'=',kpiIcon:'@'},templateUrl:'src/app/modules/dashboard/directives/kpiCard.html'};});})();

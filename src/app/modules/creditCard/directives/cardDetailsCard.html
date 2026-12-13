@@ -1,0 +1,15 @@
+<div class="card-item" ng-class="{selected:card.selected}">
+<div class="row">
+<div class="col-md-8">
+<h4>{{card.cardType}} - {{card.issuer}}</h4>
+<p><strong>Card Number:</strong> {{card.cardNumber}}</p>
+<p><strong>Card Holder:</strong> {{card.cardHolderName}}</p>
+</div>
+<div class="col-md-4 text-right">
+<p><strong>Credit Limit:</strong> {{card.totalLimit | currency}}</p>
+<p><strong>Available:</strong> {{card.availableCredit | currency}}</p>
+<p><strong>Outstanding:</strong> {{card.outstandingAmount | currency}}</p>
+<p><strong>Monthly Spend:</strong> {{card.monthlySpend | currency}}</p>
+</div>
+</div>
+</div>

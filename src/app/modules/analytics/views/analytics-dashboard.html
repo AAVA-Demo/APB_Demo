@@ -1,0 +1,43 @@
+<div>
+<h2>Transaction Analytics</h2>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading analytics...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row">
+<div class="col-md-8">
+<category-spend-chart chart-data="vm.chartData" chart-labels="vm.chartLabels" chart-options="vm.chartOptions"></category-spend-chart>
+</div>
+<div class="col-md-4">
+<h3>Category Breakdown</h3>
+<table class="table table-condensed">
+<thead>
+<tr>
+<th>Category</th>
+<th>Amount</th>
+<th>%</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.analyticsData.categories">
+<td>{{cat.category}}</td>
+<td>{{cat.totalSpend | currency}}</td>
+<td>{{cat.percentage | number:1}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="row" ng-if="vm.selectedCategory">
+<div class="col-md-12">
+<div class="category-detail">
+<h4>Selected Category: {{vm.selectedCategory.category}}</h4>
+<p><strong>Total Spend:</strong> {{vm.selectedCategory.totalSpend | currency}}</p>
+<p><strong>Transaction Count:</strong> {{vm.selectedCategory.transactionCount}}</p>
+<p><strong>Percentage:</strong> {{vm.selectedCategory.percentage | number:2}}%</p>
+</div>
+</div>
+</div>
+</div>
+</div>

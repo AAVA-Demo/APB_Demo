@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardModule').directive('cardDetailsCard',function(){return{restrict:'E',scope:{card:'='},templateUrl:'src/app/modules/creditCard/directives/cardDetailsCard.html'};});})();
