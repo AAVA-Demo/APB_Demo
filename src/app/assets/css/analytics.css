@@ -1,0 +1,4 @@
+.analytics-view { padding: 20px; }
+.chart-container { position: relative; height: 300px; width: 100%; }
+.panel-body { min-height: 350px; }
+@media (max-width: 768px) { .chart-container { height: 250px; } }

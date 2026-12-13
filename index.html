@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html ng-app="creditCardApp">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Credit Card Dashboard</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <link rel="stylesheet" href="src/app/assets/css/dashboard.css">
+  <link rel="stylesheet" href="src/app/assets/css/analytics.css">
+  <link rel="stylesheet" href="src/app/assets/css/cards.css">
+</head>
+<body>
+  <nav class="navbar navbar-inverse">
+    <div class="container-fluid">
+      <div class="navbar-header">
+        <a class="navbar-brand" href="#/">Credit Card Dashboard</a>
+      </div>
+      <ul class="nav navbar-nav">
+        <li><a href="#/dashboard">Dashboard</a></li>
+        <li><a href="#/cards">My Cards</a></li>
+        <li><a href="#/analytics">Analytics</a></li>
+      </ul>
+    </div>
+  </nav>
+  <div class="container-fluid">
+    <div ng-view></div>
+  </div>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular-route.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular-resource.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@2.9.4/dist/Chart.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/angular-chart.js@1.1.1/dist/angular-chart.min.js"></script>
+  <script src="src/app/app.module.js"></script>
+  <script src="src/app/app.routes.js"></script>
+  <script src="src/app/modules/dashboard/dashboard.module.js"></script>
+  <script src="src/app/modules/analytics/analytics.module.js"></script>
+  <script src="src/app/modules/cardManagement/cardManagement.module.js"></script>
+  <script src="src/app/services/creditCardApiService.js"></script>
+  <script src="src/app/services/analyticsApiService.js"></script>
+  <script src="src/app/services/cardManagementService.js"></script>
+  <script src="src/app/modules/dashboard/controllers/dashboardKpiController.js"></script>
+  <script src="src/app/modules/analytics/controllers/analyticsController.js"></script>
+  <script src="src/app/modules/cardManagement/controllers/cardListController.js"></script>
+  <script src="src/app/shared/directives/kpiCard.directive.js"></script>
+  <script src="src/app/modules/analytics/directives/categoryChart.directive.js"></script>
+  <script src="src/app/modules/cardManagement/directives/cardTile.directive.js"></script>
+  <script src="src/app/shared/directives/cardDetails.directive.js"></script>
+  <script src="src/app/shared/filters/currency.filter.js"></script>
+  <script src="src/app/shared/filters/cardFilter.filter.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<div class="card-list-view">
+  <div class="row">
+    <div class="col-md-12">
+      <h2>My Credit Cards</h2>
+      <div class="form-group">
+        <input type="text" class="form-control" placeholder="Search cards..." ng-model="vm.searchTerm">
+      </div>
+    </div>
+  </div>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading credit cards...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    <p>{{vm.error}}</p>
+  </div>
+  <div ng-if="!vm.loading && !vm.error" class="row">
+    <div class="col-md-4 col-sm-6" ng-repeat="card in vm.cards | cardFilter:vm.searchTerm">
+      <card-tile card="card" on-select="vm.selectCard(cardId)"></card-tile>
+    </div>
+  </div>
+  <div ng-if="vm.selectedCard" class="row">
+    <div class="col-md-12">
+      <button class="btn btn-default" ng-click="vm.clearSelection()">Close Details</button>
+      <card-details card="vm.selectedCard" spend-summary="vm.cardSpendSummary"></card-details>
+    </div>
+  </div>
+</div>

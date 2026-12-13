@@ -1,0 +1,8 @@
+.dashboard-kpi-view { padding: 20px; }
+.kpi-container { margin-top: 20px; }
+.kpi-card { text-align: center; padding: 20px; margin-bottom: 20px; cursor: pointer; transition: all 0.3s; }
+.kpi-card:hover { box-shadow: 0 4px 8px rgba(0,0,0,0.2); transform: translateY(-5px); }
+.kpi-card h4 { color: #555; font-size: 14px; margin-bottom: 10px; }
+.kpi-card h2 { color: #333; font-size: 28px; font-weight: bold; margin: 10px 0; }
+.kpi-card .glyphicon { font-size: 40px; color: #5bc0de; margin-top: 10px; }
+@media (max-width: 768px) { .kpi-card h2 { font-size: 22px; } .kpi-card .glyphicon { font-size: 30px; } }
