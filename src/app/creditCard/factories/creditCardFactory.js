@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardModule').factory('CreditCardFactory',['$resource','API_ENDPOINTS',function($resource,API_ENDPOINTS){return $resource(API_ENDPOINTS.creditCards,{},{getCreditCards:{method:'GET',isArray:true}});}]);})();

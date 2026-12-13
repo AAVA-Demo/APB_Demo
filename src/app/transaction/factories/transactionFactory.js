@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('transactionModule').factory('TransactionFactory',['$resource','API_ENDPOINTS',function($resource,API_ENDPOINTS){return $resource(API_ENDPOINTS.transactions+'/:transactionId',{transactionId:'@transactionId'},{getTransactions:{method:'GET',isArray:true},getTransactionById:{method:'GET',isArray:false}});}]);})();

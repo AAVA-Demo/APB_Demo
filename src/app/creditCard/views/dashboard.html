@@ -1,0 +1,77 @@
+<div class="dashboard-container">
+<div class="row" ng-if="vm.loading">
+<div class="col-md-12 text-center">
+<h3>Loading Dashboard...</h3>
+</div>
+</div>
+<div class="row" ng-if="vm.error">
+<div class="col-md-12">
+<div class="alert alert-danger">{{vm.error}}</div>
+</div>
+</div>
+<div ng-if="!vm.loading&&!vm.error">
+<div class="row">
+<div class="col-md-12">
+<h2>Credit Card Dashboard <button class="btn btn-sm btn-primary pull-right" ng-click="vm.refreshDashboard()">Refresh</button></h2>
+</div>
+</div>
+<div class="row kpi-section">
+<div class="col-md-3 col-sm-6">
+<div class="panel panel-primary">
+<div class="panel-heading">Monthly Spend</div>
+<div class="panel-body">
+<h3>${{vm.kpis.totalMonthlySpend|number:2}}</h3>
+</div>
+</div>
+</div>
+<div class="col-md-3 col-sm-6">
+<div class="panel panel-success">
+<div class="panel-heading">Total Credit Limit</div>
+<div class="panel-body">
+<h3>${{vm.kpis.aggregatedCreditLimit|number:2}}</h3>
+</div>
+</div>
+</div>
+<div class="col-md-3 col-sm-6">
+<div class="panel panel-info">
+<div class="panel-heading">Available Credit</div>
+<div class="panel-body">
+<h3>${{vm.kpis.aggregatedAvailableCredit|number:2}}</h3>
+</div>
+</div>
+</div>
+<div class="col-md-3 col-sm-6">
+<div class="panel panel-warning">
+<div class="panel-heading">Outstanding Amount</div>
+<div class="panel-body">
+<h3>${{vm.kpis.aggregatedOutstanding|number:2}}</h3>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<h3>Credit Card Portfolio</h3>
+<p class="text-muted">Last Updated: {{vm.kpis.lastUpdated|date:'medium'}}</p>
+</div>
+</div>
+<div class="row card-portfolio">
+<div class="col-md-4 col-sm-6" ng-repeat="card in vm.cards">
+<div class="panel panel-default">
+<div class="panel-heading">
+<strong>{{card.cardHolderName}}</strong> - {{card.cardType}}
+</div>
+<div class="panel-body">
+<p><strong>Card Number:</strong> {{card.cardNumber}}</p>
+<p><strong>Credit Limit:</strong> ${{card.totalCreditLimit|number:2}}</p>
+<p><strong>Available Credit:</strong> ${{card.availableCredit|number:2}}</p>
+<p><strong>Outstanding:</strong> ${{card.outstandingAmount|number:2}}</p>
+<p><strong>Monthly Spend:</strong> ${{card.monthlySpend|number:2}}</p>
+<p><strong>Expiry:</strong> {{card.expiryDate}}</p>
+<p><span class="label" ng-class="card.isActive?'label-success':'label-danger'">{{card.isActive?'Active':'Inactive'}}</span></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
