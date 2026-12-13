@@ -1,0 +1,58 @@
+<div class="analytics-container">
+  <h2>Spending Analytics and Insights</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <i class="glyphicon glyphicon-refresh spinning"></i> Loading analytics...
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row">
+      <div class="col-md-6">
+        <div class="panel panel-default">
+          <div class="panel-heading"><h4>Category-Wise Spending</h4></div>
+          <div class="panel-body">
+            <category-chart data="vm.categoryData" on-drill-down="vm.onCategoryDrillDown(category)"></category-chart>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="panel panel-default">
+          <div class="panel-heading"><h4>Monthly Spend Trends</h4></div>
+          <div class="panel-body">
+            <trend-chart data="vm.trendData"></trend-chart>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div ng-if="vm.selectedCategory" class="row">
+      <div class="col-md-12">
+        <div class="panel panel-info">
+          <div class="panel-heading">
+            <h4>Detailed Transactions - {{vm.selectedCategory}}
+              <button class="btn btn-xs btn-default pull-right" ng-click="vm.clearDrillDown()">Close</button>
+            </h4>
+          </div>
+          <div class="panel-body">
+            <table class="table table-striped">
+              <thead>
+                <tr>
+                  <th>Transaction ID</th>
+                  <th>Amount</th>
+                  <th>Date</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr ng-repeat="txn in vm.detailedTransactions">
+                  <td>{{txn.transactionId}}</td>
+                  <td>{{txn.amount | currency:'₹':0}}</td>
+                  <td>{{txn.date | date:'short'}}</td>
+                  <td>{{txn.description}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

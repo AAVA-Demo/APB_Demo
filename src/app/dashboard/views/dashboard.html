@@ -1,0 +1,24 @@
+<div class="dashboard-container">
+  <h2>Credit Card Dashboard</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <i class="glyphicon glyphicon-refresh spinning"></i> Loading dashboard...
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <dashboard-grid ng-if="!vm.loading && !vm.error">
+    <div class="col-xs-12 col-sm-6 col-md-3">
+      <kpi-card title="Monthly Spend" value="vm.kpiMetrics.monthlySpend" icon="glyphicon-shopping-cart" color="kpi-primary"></kpi-card>
+    </div>
+    <div class="col-xs-12 col-sm-6 col-md-3">
+      <kpi-card title="Total Credit Limit" value="vm.kpiMetrics.totalCreditLimit" icon="glyphicon-credit-card" color="kpi-success"></kpi-card>
+    </div>
+    <div class="col-xs-12 col-sm-6 col-md-3">
+      <kpi-card title="Available Credit" value="vm.kpiMetrics.totalAvailableCredit" icon="glyphicon-ok-circle" color="kpi-info"></kpi-card>
+    </div>
+    <div class="col-xs-12 col-sm-6 col-md-3">
+      <kpi-card title="Outstanding Amount" value="vm.kpiMetrics.totalOutstanding" icon="glyphicon-exclamation-sign" color="kpi-warning"></kpi-card>
+    </div>
+  </dashboard-grid>
+  <div ng-if="vm.lastUpdated" class="text-muted text-right" style="margin-top:15px;">
+    <small>Last updated: {{vm.lastUpdated | date:'medium'}}</small>
+  </div>
+</div>

@@ -1,0 +1,11 @@
+<div class="card-details-view">
+  <h2>Card Details</h2>
+  <a href="#!/cards" class="btn btn-default"><i class="glyphicon glyphicon-arrow-left"></i> Back to Cards</a>
+  <div ng-if="vm.loading" class="text-center">
+    <i class="glyphicon glyphicon-refresh spinning"></i> Loading card details...
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error">
+    <card-details card="vm.card" analysis="vm.spendAnalysis"></card-details>
+  </div>
+</div>
