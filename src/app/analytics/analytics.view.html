@@ -1,0 +1,28 @@
+<div class="analytics-container">
+<h2>Spending Analytics</h2>
+<div ng-if="vm.loading" class="loading-spinner">
+<p>Loading analytics...</p>
+</div>
+<div ng-if="vm.error" class="error-message">
+<p>{{vm.error}}</p>
+</div>
+<div ng-if="!vm.loading&&vm.analytics" class="row">
+<div class="col-md-12">
+<div class="chart-container">
+<h3>Monthly Spend Trends</h3>
+<p><strong>Total Spend (12 months):</strong> ₹{{vm.analytics.totalSpend|number:0}}</p>
+<p><strong>Total Transactions:</strong> {{vm.analytics.transactionCount}}</p>
+<spending-chart data="vm.monthlyTrends"></spending-chart>
+</div>
+</div>
+</div>
+<div ng-if="!vm.loading&&vm.categoryBreakdown" class="row">
+<div class="col-md-12">
+<div class="chart-container">
+<h3>Category-Wise Spending Breakdown</h3>
+<p><strong>Top Category:</strong> {{vm.analytics.topCategory}}</p>
+<category-breakdown data="vm.categoryBreakdown"></category-breakdown>
+</div>
+</div>
+</div>
+</div>

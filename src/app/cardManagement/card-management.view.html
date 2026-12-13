@@ -1,0 +1,37 @@
+<div class="card-management-container">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="loading-spinner">
+<p>Loading your cards...</p>
+</div>
+<div ng-if="vm.error" class="error-message">
+<p>{{vm.error}}</p>
+</div>
+<div ng-if="!vm.loading&&vm.portfolio" class="row">
+<div class="col-md-6">
+<h3>Card Portfolio ({{vm.portfolio.totalCards}} cards)</h3>
+<card-selector cards="vm.portfolio.cards" selected-card-id="vm.portfolio.selectedCardId" on-select="vm.selectCard(cardId)"></card-selector>
+</div>
+<div class="col-md-6" ng-if="vm.selectedCard">
+<h3>Card Details</h3>
+<div class="card-item selected">
+<div class="card-number">{{vm.selectedCard.cardType}} {{vm.selectedCard.cardNumber}}</div>
+<p><strong>Card Holder:</strong> {{vm.selectedCard.cardHolderName}}</p>
+<p><strong>Expiry:</strong> {{vm.selectedCard.expiryDate}}</p>
+<div class="card-details">
+<div><strong>Credit Limit:</strong><br>₹{{vm.selectedCard.creditLimit|number:0}}</div>
+<div><strong>Current Balance:</strong><br>₹{{vm.selectedCard.currentBalance|number:0}}</div>
+<div><strong>Available Credit:</strong><br>₹{{vm.selectedCard.availableCredit|number:0}}</div>
+</div>
+<p class="text-muted"><small>Status: {{vm.selectedCard.isActive?'Active':'Inactive'}}</small></p>
+</div>
+<div class="chart-container">
+<h4>Card-Wise Spend Analysis</h4>
+<p><strong>Total Spend:</strong> ₹{{vm.selectedCard.currentBalance|number:0}}</p>
+<p><strong>Credit Utilization:</strong> {{(vm.selectedCard.currentBalance/vm.selectedCard.creditLimit*100)|number:1}}%</p>
+<div class="progress">
+<div class="progress-bar" role="progressbar" style="width:{{(vm.selectedCard.currentBalance/vm.selectedCard.creditLimit*100)}}%">{{(vm.selectedCard.currentBalance/vm.selectedCard.creditLimit*100)|number:0}}%</div>
+</div>
+</div>
+</div>
+</div>
+</div>
