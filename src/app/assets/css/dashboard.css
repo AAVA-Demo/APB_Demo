@@ -1,0 +1,10 @@
+.dashboard-container{padding:20px;}
+.kpi-card{background:#fff;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.1);padding:20px;margin-bottom:20px;display:flex;align-items:center;transition:transform 0.2s;}
+.kpi-card:hover{transform:translateY(-5px);box-shadow:0 4px 12px rgba(0,0,0,0.15);}
+.kpi-icon{margin-right:20px;color:#3498db;}
+.kpi-content h4{margin:0;font-size:14px;color:#7f8c8d;text-transform:uppercase;}
+.kpi-content h2{margin:10px 0;font-size:32px;font-weight:bold;color:#2c3e50;}
+.kpi-trend{font-size:18px;}
+.trend-up{color:#27ae60;}
+.trend-down{color:#e74c3c;}
+.trend-neutral{color:#95a5a6;}

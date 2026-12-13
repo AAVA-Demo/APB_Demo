@@ -1,0 +1,18 @@
+.multi-card-container{padding:20px;}
+.portfolio-summary{background:#f8f9fa;border-radius:8px;padding:20px;margin-bottom:20px;}
+.summary-item{padding:10px;background:#fff;border-radius:4px;margin-bottom:10px;}
+.card-actions{margin:20px 0;}
+.credit-card{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;border-radius:12px;padding:20px;margin-bottom:20px;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s;}
+.credit-card:hover{transform:translateY(-5px);box-shadow:0 8px 16px rgba(0,0,0,0.2);}
+.credit-card.selected{border:3px solid #f39c12;}
+.card-header{display:flex;justify-content:space-between;margin-bottom:20px;}
+.card-type{font-weight:bold;font-size:16px;}
+.card-status{padding:4px 8px;border-radius:4px;font-size:12px;}
+.status-active{background:#27ae60;}
+.status-blocked{background:#e74c3c;}
+.card-number{font-size:20px;letter-spacing:2px;margin-bottom:10px;}
+.card-holder{font-size:14px;margin-bottom:5px;}
+.card-expiry{font-size:12px;margin-bottom:15px;}
+.card-details{border-top:1px solid rgba(255,255,255,0.3);padding-top:15px;}
+.detail-item{margin-bottom:8px;font-size:14px;}
+.comparison-view{margin-top:30px;background:#f8f9fa;padding:20px;border-radius:8px;}

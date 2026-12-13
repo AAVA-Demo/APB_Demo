@@ -1,0 +1,5 @@
+.analytics-container{padding:20px;}
+.analytics-summary{background:#f8f9fa;border-radius:8px;padding:20px;margin-bottom:20px;}
+.chart-container{background:#fff;border-radius:8px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,0.1);margin-bottom:20px;height:400px;}
+.chart{max-height:350px;}
+.category-details{margin-top:30px;background:#f8f9fa;padding:20px;border-radius:8px;}
