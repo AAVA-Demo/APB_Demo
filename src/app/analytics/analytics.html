@@ -1,0 +1,101 @@
+<div class="analytics-container">
+  <div class="page-header">
+    <h1>Spending Analytics and Insights</h1>
+  </div>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading analytics...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row">
+      <div class="col-xs-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h4>Category-Wise Spending Breakdown</h4>
+          </div>
+          <div class="panel-body">
+            <chart-directive chart-data="vm.categoryChartData" chart-type="pie" chart-options="{responsive: true, maintainAspectRatio: true}"></chart-directive>
+            <div class="table-responsive" style="margin-top: 20px;">
+              <table class="table table-striped">
+                <thead>
+                  <tr>
+                    <th>Category</th>
+                    <th>Amount</th>
+                    <th>Percentage</th>
+                    <th>Transactions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr ng-repeat="cat in vm.analyticsData.categorySpending">
+                    <td>{{cat.category}}</td>
+                    <td>${{cat.amount | number:2}}</td>
+                    <td>{{cat.percentage}}%</td>
+                    <td>{{cat.count}}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xs-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h4>Monthly Spend Trend Analysis</h4>
+          </div>
+          <div class="panel-body">
+            <chart-directive chart-data="vm.monthlyChartData" chart-type="line" chart-options="{responsive: true, maintainAspectRatio: true}"></chart-directive>
+            <div class="table-responsive" style="margin-top: 20px;">
+              <table class="table table-striped">
+                <thead>
+                  <tr>
+                    <th>Month</th>
+                    <th>Total Spend</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr ng-repeat="month in vm.analyticsData.monthlyTrend">
+                    <td>{{month.month}}</td>
+                    <td>${{month.totalSpend | number:2}}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xs-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h4>Card-Wise Spending Analysis</h4>
+          </div>
+          <div class="panel-body">
+            <chart-directive chart-data="vm.cardWiseChartData" chart-type="bar" chart-options="{responsive: true, maintainAspectRatio: true}"></chart-directive>
+            <div class="table-responsive" style="margin-top: 20px;">
+              <table class="table table-striped">
+                <thead>
+                  <tr>
+                    <th>Card</th>
+                    <th>Total Spend</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr ng-repeat="card in vm.analyticsData.cardWiseSpending">
+                    <td>{{card.cardName}}</td>
+                    <td>${{card.totalSpend | number:2}}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
