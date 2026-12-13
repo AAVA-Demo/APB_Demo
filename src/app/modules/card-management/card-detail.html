@@ -1,0 +1,39 @@
+<div class="card-detail-container">
+  <button class="btn btn-default" ng-click="vm.backToList()">&larr; Back to Cards</button>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading card details...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{ vm.error }}
+  </div>
+  <div ng-if="!vm.loading && !vm.error && vm.selectedCard" class="card-detail">
+    <h2>{{ vm.selectedCard.cardType }} - {{ vm.selectedCard.bankName }}</h2>
+    <div class="kpi-card">
+      <p class="card-number">{{ vm.selectedCard.cardNumber }}</p>
+      <div class="row">
+        <div class="col-xs-12 col-sm-6 col-md-3">
+          <h4>Credit Limit</h4>
+          <p class="kpi-value">{{ vm.selectedCard.creditLimit | currency:'₹' }}</p>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3">
+          <h4>Available Credit</h4>
+          <p class="kpi-value">{{ vm.selectedCard.availableCredit | currency:'₹' }}</p>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3">
+          <h4>Outstanding Amount</h4>
+          <p class="kpi-value">{{ vm.selectedCard.outstandingAmount | currency:'₹' }}</p>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3">
+          <h4>Monthly Spend</h4>
+          <p class="kpi-value">{{ vm.selectedCard.monthlySpend | currency:'₹' }}</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-xs-12">
+          <p><strong>Status:</strong> {{ vm.selectedCard.status }}</p>
+          <p><strong>Last Updated:</strong> {{ vm.selectedCard.lastUpdated | date:'medium' }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

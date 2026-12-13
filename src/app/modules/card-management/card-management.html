@@ -1,0 +1,60 @@
+<div class="card-management-container">
+  <h2>My Credit Cards</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading credit cards...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{ vm.error }}
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="filter-section">
+      <div class="row">
+        <div class="col-xs-12 col-sm-6">
+          <input type="text" class="form-control" placeholder="Search by card number, type, or bank" ng-model="vm.searchTerm">
+        </div>
+        <div class="col-xs-12 col-sm-6">
+          <select class="form-control" ng-model="vm.filterType">
+            <option value="">All Card Types</option>
+            <option value="Visa">Visa</option>
+            <option value="Mastercard">Mastercard</option>
+            <option value="Amex">Amex</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.filteredCards track by card.cardId">
+        <div class="card-item" ng-click="vm.selectCard(card)">
+          <h4>{{ card.cardType }} - {{ card.bankName }}</h4>
+          <p class="card-number">{{ card.cardNumber }}</p>
+          <div class="row">
+            <div class="col-xs-6">
+              <small>Credit Limit</small>
+              <p><strong>{{ card.creditLimit | currency:'₹' }}</strong></p>
+            </div>
+            <div class="col-xs-6">
+              <small>Available</small>
+              <p><strong>{{ card.availableCredit | currency:'₹' }}</strong></p>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-xs-6">
+              <small>Outstanding</small>
+              <p><strong>{{ card.outstandingAmount | currency:'₹' }}</strong></p>
+            </div>
+            <div class="col-xs-6">
+              <small>Monthly Spend</small>
+              <p><strong>{{ card.monthlySpend | currency:'₹' }}</strong></p>
+            </div>
+          </div>
+          <div ng-if="card.spendSummary">
+            <small>Total Spend: {{ card.spendSummary.totalSpend | currency:'₹' }}</small>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div ng-if="vm.filteredCards.length === 0" class="alert alert-info">
+      No credit cards found matching your criteria.
+    </div>
+  </div>
+</div>

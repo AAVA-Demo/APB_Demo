@@ -1,0 +1,66 @@
+<div class="analytics-container">
+  <h2>Spending Analytics</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading analytics...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{ vm.error }}
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="filter-section">
+      <div class="row">
+        <div class="col-xs-12 col-sm-4">
+          <label>Start Date</label>
+          <input type="date" class="form-control" ng-model="vm.startDate">
+        </div>
+        <div class="col-xs-12 col-sm-4">
+          <label>End Date</label>
+          <input type="date" class="form-control" ng-model="vm.endDate">
+        </div>
+        <div class="col-xs-12 col-sm-4">
+          <label>&nbsp;</label>
+          <button class="btn btn-primary btn-block" ng-click="vm.refreshData()">Refresh</button>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xs-12 col-md-6">
+        <div class="chart-container">
+          <h3>Category-Wise Spending</h3>
+          <category-chart data="vm.categoryData"></category-chart>
+        </div>
+      </div>
+      <div class="col-xs-12 col-md-6">
+        <div class="chart-container">
+          <h3>Monthly Spend Trends</h3>
+          <trend-chart data="vm.trendData"></trend-chart>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xs-12">
+        <div class="chart-container">
+          <h3>Category Breakdown</h3>
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Total Amount</th>
+                <th>Transaction Count</th>
+                <th>Percentage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="cat in vm.categoryData track by cat.category">
+                <td>{{ cat.category }}</td>
+                <td>{{ cat.totalAmount | currency:'₹' }}</td>
+                <td>{{ cat.transactionCount }}</td>
+                <td>{{ cat.percentage }}%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
