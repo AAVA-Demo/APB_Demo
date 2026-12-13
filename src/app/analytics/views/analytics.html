@@ -1,0 +1,23 @@
+<div>
+  <h2>Spending Analytics</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading analytics...</p>
+  </div>
+  <div ng-if="!vm.loading && vm.analyticsData">
+    <div class="row">
+      <div class="col-md-6">
+        <h3>Category-wise Spending</h3>
+        <spending-chart data="vm.analyticsData.categorySpending" on-category-click="vm.filterByCategory(category)"></spending-chart>
+      </div>
+      <div class="col-md-6">
+        <h3>Monthly Spend Trends</h3>
+        <trend-chart data="vm.analyticsData.monthlyTrends"></trend-chart>
+      </div>
+    </div>
+    <div ng-if="vm.selectedCategory" style="margin-top: 30px;">
+      <h3>Transactions - {{ vm.selectedCategory }}</h3>
+      <button class="btn btn-sm btn-default" ng-click="vm.clearFilter()">Clear Filter</button>
+      <transaction-list transactions="vm.transactions"></transaction-list>
+    </div>
+  </div>
+</div>

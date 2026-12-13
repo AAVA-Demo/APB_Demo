@@ -1,0 +1,48 @@
+<div>
+  <h2>My Credit Cards</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading cards...</p>
+  </div>
+  <div ng-if="!vm.loading">
+    <card-selector cards="vm.cards" on-select="vm.selectCard(cardId)"></card-selector>
+    <div class="row" style="margin-top: 20px;">
+      <div class="col-md-4" ng-repeat="card in vm.cards">
+        <div class="card-summary">
+          <h4>{{ card.cardName }}</h4>
+          <p><strong>Type:</strong> {{ card.cardType }}</p>
+          <p><strong>Card Number:</strong> {{ card.cardNumber }}</p>
+          <p><strong>Credit Limit:</strong> {{ card.creditLimit | currency }}</p>
+          <p><strong>Available Credit:</strong> {{ card.availableCredit | currency }}</p>
+          <p><strong>Outstanding:</strong> {{ card.outstandingAmount | currency }}</p>
+          <p><strong>Monthly Spend:</strong> {{ card.monthlySpend | currency }}</p>
+          <button class="btn btn-sm btn-primary" ng-click="vm.selectCard(card.cardId)">View Details</button>
+          <button class="btn btn-sm btn-default" ng-click="vm.toggleCardForComparison(card.cardId)">{{ vm.selectedCardsForComparison.indexOf(card.cardId) > -1 ? 'Remove from Compare' : 'Add to Compare' }}</button>
+        </div>
+      </div>
+    </div>
+    <div ng-if="vm.selectedCardsForComparison.length >= 2" style="margin-top: 20px;">
+      <button class="btn btn-success" ng-click="vm.compareSelectedCards()">Compare Selected Cards</button>
+    </div>
+    <div ng-if="vm.comparisonData.length > 0" style="margin-top: 30px;">
+      <h3>Card Comparison</h3>
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Card</th>
+            <th>Total Spend</th>
+            <th>Avg Spend</th>
+            <th>% of Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="data in vm.comparisonData">
+            <td>{{ data.cardId }}</td>
+            <td>{{ data.totalSpend | currency }}</td>
+            <td>{{ data.comparisonMetrics.avgSpend | currency }}</td>
+            <td>{{ data.comparisonMetrics.percentOfTotal }}%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

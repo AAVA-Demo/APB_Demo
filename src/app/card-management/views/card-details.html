@@ -1,0 +1,35 @@
+<div>
+  <h2>Card Details</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading card details...</p>
+  </div>
+  <div ng-if="!vm.loading && vm.activeCard">
+    <card-selector cards="vm.cards" on-select="vm.selectCard(cardId)"></card-selector>
+    <div class="card-summary" style="margin-top: 20px;">
+      <h3>{{ vm.activeCard.cardName }}</h3>
+      <div class="row">
+        <div class="col-md-6">
+          <p><strong>Card Type:</strong> {{ vm.activeCard.cardType }}</p>
+          <p><strong>Card Number:</strong> {{ vm.activeCard.cardNumber }}</p>
+          <p><strong>Credit Limit:</strong> {{ vm.activeCard.creditLimit | currency }}</p>
+          <p><strong>Available Credit:</strong> {{ vm.activeCard.availableCredit | currency }}</p>
+        </div>
+        <div class="col-md-6">
+          <p><strong>Outstanding Amount:</strong> {{ vm.activeCard.outstandingAmount | currency }}</p>
+          <p><strong>Monthly Spend:</strong> {{ vm.activeCard.monthlySpend | currency }}</p>
+          <p><strong>Status:</strong> {{ vm.activeCard.isActive ? 'Active' : 'Inactive' }}</p>
+        </div>
+      </div>
+    </div>
+    <div ng-if="vm.analytics" style="margin-top: 30px;">
+      <h3>Spending Analytics</h3>
+      <p><strong>Total Spend:</strong> {{ vm.analytics.totalSpend | currency }}</p>
+      <div ng-if="vm.analytics.categoryBreakdown.length > 0">
+        <h4>Category Breakdown</h4>
+        <ul>
+          <li ng-repeat="cat in vm.analytics.categoryBreakdown">{{ cat.category }}: {{ cat.amount | currency }}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
