@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').service('AuthService',['$window','$http',function($window,$http){var self=this;var token='mock-auth-token-12345';self.authenticate=function(){return token;};self.isAuthenticated=function(){return!!token;};self.getUserId=function(){return'user-001';};self.getAuthToken=function(){return token;};}]);})();

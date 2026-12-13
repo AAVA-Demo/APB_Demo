@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').service('CardTrackingService',['$rootScope',function($rootScope){var self=this;var selectedCard=null;self.setSelectedCard=function(card){selectedCard=card;$rootScope.$broadcast('card:selected',card);};self.getSelectedCard=function(){return selectedCard;};}]);})();

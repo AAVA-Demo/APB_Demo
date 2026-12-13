@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('app.cards').directive('cardList',['CardDataFactory',function(CardDataFactory){return{restrict:'E',scope:{},template:'<div class="row"><div class="col-md-4" ng-repeat="card in cards"><card-item card="card"></card-item></div></div>',link:function(scope){CardDataFactory.getCardsByIds([]).then(function(cards){scope.cards=cards;});}};}]);})();

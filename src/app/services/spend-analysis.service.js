@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').service('SpendAnalysisService',[function(){var self=this;self.analyzeCardSpending=function(cards){return cards.map(function(card){return{cardId:card.cardId,monthlySpend:card.monthlySpend||0,categoryBreakdown:[],utilizationRate:card.creditLimit>0?((card.currentBalance||0)/card.creditLimit*100).toFixed(2):0};});};}]);})();
