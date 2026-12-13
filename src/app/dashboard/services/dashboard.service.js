@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('dashboard.module').service('DashboardService',['KPIAggregatorService','$q',function(KPIAggregatorService,$q){const self=this;self.getKPIs=function(){return KPIAggregatorService.fetchAggregatedKPIs().then(function(kpis){return kpis;},function(error){return $q.reject(error);});};}]);})();

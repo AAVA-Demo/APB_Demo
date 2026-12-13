@@ -1,0 +1,50 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Category Insights Dashboard</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading category insights...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row">
+<div class="col-md-6">
+<div class="chart-container">
+<h4>Category-wise Spending Distribution</h4>
+<canvas id="categoryInsightChart" width="400" height="400"></canvas>
+</div>
+</div>
+<div class="col-md-6">
+<div class="chart-container">
+<h4>Category Details</h4>
+<div ng-if="!vm.selectedCategory" class="text-muted">Click on a category in the chart to view details</div>
+<div ng-if="vm.selectedCategory">
+<h5>{{vm.selectedCategory}}</h5>
+<p><strong>Total Amount:</strong> ₹{{vm.categoryDetails.totalAmount|number:2}}</p>
+<p><strong>Transactions:</strong> {{vm.categoryDetails.transactions.length}}</p>
+<h6>Recent Transactions:</h6>
+<ul>
+<li ng-repeat="txn in vm.categoryDetails.transactions|limitTo:5">{{txn.merchant}} - ₹{{txn.amount|number:2}} on {{txn.transactionDate|date:'dd/MM/yyyy'}}</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="row" style="margin-top:30px;">
+<div class="col-md-12">
+<h3>All Categories</h3>
+<table class="table table-bordered">
+<thead>
+<tr><th>Category</th><th>Total Amount</th><th>Transactions</th><th>Percentage</th></tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.analyticsData.categoryData track by cat.category">
+<td>{{cat.category}}</td>
+<td>₹{{cat.totalAmount|number:2}}</td>
+<td>{{cat.transactionCount}}</td>
+<td>{{cat.percentage}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>

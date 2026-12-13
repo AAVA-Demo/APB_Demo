@@ -1,0 +1,64 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Card Management</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading cards...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row">
+<div class="col-md-12">
+<button class="btn btn-primary" ng-click="vm.compareCards()" ng-disabled="vm.selectedCards.length<2">Compare Selected Cards ({{vm.selectedCards.length}})</button>
+</div>
+</div>
+<div class="row" style="margin-top:20px;">
+<div class="col-md-4" ng-repeat="card in vm.cards track by card.cardId">
+<div class="card-item" ng-class="{'border-primary':vm.isSelected(card)}" ng-click="vm.toggleCardSelection(card)">
+<input type="checkbox" ng-checked="vm.isSelected(card)" style="float:right;">
+<h4>{{card.cardType}} - {{card.bankName}}</h4>
+<p><strong>Card:</strong> ****{{card.cardNumber.slice(-4)}}</p>
+<p><strong>Limit:</strong> ₹{{card.creditLimit|number:2}}</p>
+<p><strong>Available:</strong> ₹{{card.availableCredit|number:2}}</p>
+<p><strong>Utilization:</strong> {{card.utilizationRate}}%</p>
+<p><strong>Monthly Spend:</strong> ₹{{card.monthlySpend|number:2}}</p>
+</div>
+</div>
+</div>
+<div class="row" ng-if="vm.showComparison" style="margin-top:30px;">
+<div class="col-md-12">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h3 class="panel-title">Card Comparison
+<button class="btn btn-sm btn-default pull-right" ng-click="vm.closeComparison()">Close</button>
+</h3>
+</div>
+<div class="panel-body">
+<table class="comparison-table table table-bordered">
+<thead>
+<tr>
+<th>Rank</th>
+<th>Card Type</th>
+<th>Card Number</th>
+<th>Credit Limit</th>
+<th>Available Credit</th>
+<th>Monthly Spend</th>
+<th>Utilization</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="comp in vm.comparisonData">
+<td>{{comp.rank}}</td>
+<td>{{comp.cardType}}</td>
+<td>****{{comp.cardNumber.slice(-4)}}</td>
+<td>₹{{comp.creditLimit|number:2}}</td>
+<td>₹{{comp.availableCredit|number:2}}</td>
+<td>₹{{comp.monthlySpend|number:2}}</td>
+<td>{{comp.utilizationRate}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
