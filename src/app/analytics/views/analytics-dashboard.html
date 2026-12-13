@@ -1,0 +1,44 @@
+<div class="analytics-container">
+  <h2>Spending Analytics</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading analytics...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error" class="analytics-content">
+    <div class="row">
+      <div class="col-md-6">
+        <h3>Monthly Spend Trends</h3>
+        <chart-visualization chart-type="line" chart-data="{labels: vm.monthlyTrends.map(function(t){return t.month;}), values: vm.monthlyTrends.map(function(t){return t.totalSpend;})}"></chart-visualization>
+      </div>
+      <div class="col-md-6">
+        <h3>Category-Wise Spending</h3>
+        <chart-visualization chart-type="pie" chart-data="{labels: vm.categoryInsights.map(function(c){return c.category;}), values: vm.categoryInsights.map(function(c){return c.totalAmount;})}"></chart-visualization>
+      </div>
+    </div>
+    <div class="row" style="margin-top:30px;">
+      <div class="col-md-12">
+        <h3>Category Insights</h3>
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Total Amount</th>
+              <th>Transaction Count</th>
+              <th>Percentage of Total</th>
+              <th>Trend</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="insight in vm.categoryInsights">
+              <td>{{insight.category}}</td>
+              <td>₹{{insight.totalAmount | number:2}}</td>
+              <td>{{insight.transactionCount}}</td>
+              <td>{{insight.percentageOfTotal}}%</td>
+              <td><span class="label label-info">{{insight.trend}}</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

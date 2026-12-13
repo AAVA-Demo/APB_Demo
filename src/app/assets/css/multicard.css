@@ -1,0 +1,14 @@
+.multicard-container { padding: 20px; }
+.card-tile { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+.card-header { display: flex; justify-content: space-between; margin-bottom: 15px; }
+.card-type { font-weight: bold; font-size: 16px; }
+.card-status { padding: 4px 8px; border-radius: 4px; font-size: 12px; }
+.status-active { background: #5cb85c; color: #fff; }
+.card-number { font-size: 18px; margin-bottom: 10px; letter-spacing: 2px; }
+.card-holder { color: #777; margin-bottom: 15px; }
+.card-spend, .card-limit, .card-available { margin-bottom: 10px; font-size: 14px; }
+.card-detail-container { padding: 20px; }
+.card-detail { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 30px; }
+@media (max-width: 768px) {
+  .card-tile { margin-bottom: 15px; }
+}

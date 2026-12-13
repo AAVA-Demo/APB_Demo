@@ -1,0 +1,67 @@
+<div class="card-detail-container">
+  <h2>Card Details</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading card details...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error && vm.card" class="card-detail">
+    <div class="row">
+      <div class="col-md-6">
+        <h3>{{vm.card.cardType}} - {{vm.card.cardNumber}}</h3>
+        <p><strong>Card Holder:</strong> {{vm.card.cardHolderName}}</p>
+        <p><strong>Issuer:</strong> {{vm.card.issuer}}</p>
+        <p><strong>Expiry Date:</strong> {{vm.card.expiryDate}}</p>
+        <p><strong>Status:</strong> <span class="label label-success" ng-if="vm.card.status === 'Active'">{{vm.card.status}}</span></p>
+      </div>
+      <div class="col-md-6">
+        <h4>Financial Summary</h4>
+        <p><strong>Credit Limit:</strong> ₹{{vm.card.creditLimit | number:2}}</p>
+        <p><strong>Available Credit:</strong> ₹{{vm.card.availableCredit | number:2}}</p>
+        <p><strong>Outstanding Amount:</strong> ₹{{vm.card.outstandingAmount | number:2}}</p>
+        <p><strong>Current Month Spend:</strong> ₹{{vm.card.currentMonthSpend | number:2}}</p>
+      </div>
+    </div>
+    <div class="row" style="margin-top:30px;">
+      <div class="col-md-12">
+        <h4>Spend Analysis</h4>
+        <div ng-if="vm.card.spendAnalysis">
+          <h5>Monthly Spend Trend</h5>
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Month</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="month in vm.card.spendAnalysis.monthlySpend">
+                <td>{{month.month}}</td>
+                <td>₹{{month.amount | number:2}}</td>
+              </tr>
+            </tbody>
+          </table>
+          <h5>Category Breakdown</h5>
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="cat in vm.card.spendAnalysis.categoryBreakdown">
+                <td>{{cat.category}}</td>
+                <td>₹{{cat.amount | number:2}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="row" style="margin-top:20px;">
+      <div class="col-xs-12">
+        <a href="#/multicard" class="btn btn-default">Back to Card List</a>
+      </div>
+    </div>
+  </div>
+</div>
