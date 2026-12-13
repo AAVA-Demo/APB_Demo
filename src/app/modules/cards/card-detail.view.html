@@ -1,0 +1,12 @@
+<div class="card-detail-container">
+<div ng-if="vm.selectedCard">
+<h3>Card Details</h3>
+<p><strong>Card Type:</strong> {{vm.selectedCard.cardType}}</p>
+<p><strong>Issuer:</strong> {{vm.selectedCard.issuer}}</p>
+<p><strong>Card Number:</strong> {{vm.selectedCard.cardNumber}}</p>
+<p><strong>Credit Limit:</strong> ${{vm.selectedCard.creditLimit | number:2}}</p>
+<p><strong>Balance:</strong> ${{vm.selectedCard.balance | number:2}}</p>
+<p><strong>Available Credit:</strong> ${{vm.selectedCard.availableCredit | number:2}}</p>
+<p><strong>Monthly Spend:</strong> ${{vm.selectedCard.monthlySpend | number:2}}</p>
+</div>
+</div>

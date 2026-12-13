@@ -1,0 +1,6 @@
+.analytics-container{padding:20px;}
+.chart-container{margin-bottom:30px;}
+canvas{max-width:100%;height:auto!important;}
+@media(max-width:768px){
+.analytics-container h3{font-size:18px;}
+}
