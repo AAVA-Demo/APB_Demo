@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').service('SpendAnalysisService',['$http','$q',function($http,$q){this.getCardSpend=function(cardId){return $http.get('/api/cards/'+cardId+'/spend').then(function(response){return response.data;}).catch(function(error){console.error('Error fetching card spend:',error);return $q.reject(error);});};}]);})();
