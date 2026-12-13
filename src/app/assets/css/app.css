@@ -1,0 +1,48 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f5f5f5;
+  padding-top: 70px;
+}
+.navbar {
+  margin-bottom: 20px;
+}
+.panel {
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
+.panel-body h2 {
+  margin-top: 0;
+  color: #333;
+}
+.glyphicon-refresh-animate {
+  animation: spin 1s infinite linear;
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.page-header {
+  border-bottom: 2px solid #e7e7e7;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+.dashboard-container, .card-list-container, .card-detail-container, .analytics-container {
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+canvas {
+  max-width: 100%;
+  height: auto !important;
+}
+.form-inline .form-group {
+  margin-right: 10px;
+}
+.progress {
+  height: 25px;
+  margin-top: 10px;
+}
+.progress-bar {
+  line-height: 25px;
+}
