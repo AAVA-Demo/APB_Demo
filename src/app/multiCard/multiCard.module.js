@@ -1,0 +1,1 @@
+angular.module('creditCard.multiCard',['ngRoute','ngAnimate']);

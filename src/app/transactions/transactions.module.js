@@ -1,0 +1,1 @@
+angular.module('creditCard.transactions',['ngRoute']);
