@@ -1,0 +1,38 @@
+<div>
+  <a href="#!/cards" class="btn btn-default">← Back to Cards</a>
+  <div ng-if="vm.loading" class="text-center"><p>Loading card details...</p></div>
+  <div ng-if="!vm.loading && vm.card">
+    <h2>{{vm.card.cardType}} {{vm.card.cardNumber}}</h2>
+    <div class="row">
+      <div class="col-md-6">
+        <div class="panel panel-primary">
+          <div class="panel-heading"><h4>Card Information</h4></div>
+          <div class="panel-body">
+            <p><strong>Cardholder:</strong> {{vm.card.cardHolderName}}</p>
+            <p><strong>Status:</strong> <span class="card-status" ng-class="{'status-active': vm.card.status === 'Active'}">{{vm.card.status}}</span></p>
+            <p><strong>Expiry:</strong> {{vm.card.expiryDate}}</p>
+            <p><strong>Credit Limit:</strong> {{vm.card.creditLimit | currency:"₹":0}}</p>
+            <p><strong>Available Credit:</strong> {{vm.card.availableCredit | currency:"₹":0}}</p>
+            <p><strong>Outstanding Balance:</strong> {{vm.card.outstandingBalance | currency:"₹":0}}</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="panel panel-info">
+          <div class="panel-heading"><h4>Spending Analysis</h4></div>
+          <div class="panel-body" ng-if="vm.spending">
+            <p><strong>Monthly Spend:</strong> {{vm.spending.totalSpend | currency:"₹":0}}</p>
+            <p><strong>Transactions:</strong> {{vm.spending.transactionCount}}</p>
+            <h5>Category Breakdown</h5>
+            <div ng-repeat="cat in vm.spending.categoryBreakdown">
+              <p>{{cat.category}}: <strong>{{cat.amount | currency:"₹":0}}</strong></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div ng-if="!vm.loading && !vm.card">
+    <p class="text-danger">Card not found.</p>
+  </div>
+</div>
