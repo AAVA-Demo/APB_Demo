@@ -1,0 +1,54 @@
+<div class="analytics-container">
+<h1 class="page-header">Spending Analytics</h1>
+<div class="filter-panel">
+<h4>Filters</h4>
+<div class="row">
+<div class="col-md-3">
+<label>Start Date</label>
+<input type="date" class="form-control" ng-model="vm.filters.startDate">
+</div>
+<div class="col-md-3">
+<label>End Date</label>
+<input type="date" class="form-control" ng-model="vm.filters.endDate">
+</div>
+<div class="col-md-3">
+<label>Category</label>
+<select class="form-control" ng-model="vm.filters.category">
+<option value="">All Categories</option>
+<option ng-repeat="cat in vm.categories" value="{{cat}}">{{cat}}</option>
+</select>
+</div>
+<div class="col-md-3">
+<label>&nbsp;</label><br>
+<button class="btn btn-primary" ng-click="vm.applyFilter()">Apply</button>
+<button class="btn btn-default" ng-click="vm.resetFilters()">Reset</button>
+</div>
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading analytics...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row">
+<div class="col-md-6">
+<div class="chart-container">
+<h4>Category-Wise Spending</h4>
+<spending-chart chart-type="pie" chart-data="vm.analyticsData.categoryChartData"></spending-chart>
+</div>
+</div>
+<div class="col-md-6">
+<div class="chart-container">
+<h4>Monthly Spend Trends</h4>
+<spending-chart chart-type="line" chart-data="vm.analyticsData.monthlyChartData"></spending-chart>
+</div>
+</div>
+</div>
+<div class="transaction-table">
+<h4>Transaction History</h4>
+<transaction-list transactions="vm.transactions"></transaction-list>
+</div>
+</div>
+</div>

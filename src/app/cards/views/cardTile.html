@@ -1,0 +1,7 @@
+<div class="card-tile" ng-click="selectCard()">
+<div class="card-number">{{card.cardType}} {{card.cardNumber}}</div>
+<div class="card-detail"><span class="card-detail-label">Credit Limit:</span> ${{card.creditLimit | number:2}}</div>
+<div class="card-detail"><span class="card-detail-label">Available Credit:</span> ${{card.availableCredit | number:2}}</div>
+<div class="card-detail"><span class="card-detail-label">Outstanding Balance:</span> ${{card.outstandingBalance | number:2}}</div>
+<div class="card-detail"><span class="card-detail-label">Current Month Spend:</span> ${{card.currentMonthSpend | number:2}}</div>
+</div>
