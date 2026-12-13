@@ -1,15 +1,3 @@
-(function(){
-'use strict';
-angular.module('creditCardApp').directive('chartDirective',[function(){
-return{restrict:'E',scope:{chartData:'=',chartType:'@'},link:function(scope,element,attrs){
-var canvas=document.createElement('canvas');
-element.append(canvas);
-var ctx=canvas.getContext('2d');
-scope.$watch('chartData',function(newData){
-if(newData){
-new Chart(ctx,{type:scope.chartType||'bar',data:newData,options:{responsive:true,maintainAspectRatio:false}});
-}
-});
-}};
-}]);
+(function(){'use strict';angular.module('creditCardApp').directive('chartDirective',[function(){return{restrict:'A',scope:{chartType:'@',chartData:'='},link:function(scope,element,attrs){var chart;function renderChart(){if(chart){chart.destroy();}if(!scope.chartData)return;var ctx=element[0].getContext('2d');var config={type:scope.chartType||'bar',data:scope.chartData,options:{responsive:true,maintainAspectRatio:true,legend:{display:scope.chartType==='pie'||scope.chartType==='doughnut'},scales:scope.chartType==='line'||scope.chartType==='bar'?{yAxes:[{ticks:{beginAtZero:true,callback:function(value){return'$'+value.toLocaleString();}}}],xAxes:[{ticks:{autoSkip:true,maxTicksLimit:12}}]}:undefined}};chart=new Chart(ctx,config);}scope.$watch('chartData',function(newVal){if(newVal){renderChart();}},true);scope.$on('$destroy',function(){if(chart){chart.destroy();}});}};}
+]);
 })();
