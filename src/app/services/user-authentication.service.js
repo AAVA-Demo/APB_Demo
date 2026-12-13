@@ -1,16 +1,21 @@
 (function(){
 'use strict';
 angular.module('creditCardApp').service('UserAuthenticationService',['$http','$q',function($http,$q){
-var vm=this;
-vm.authenticate=function(){
+var self=this;
+self.isAuthenticated=false;
+self.userToken=null;
+self.authenticate=function(){
 var deferred=$q.defer();
-$http.post('/api/auth/validate',{},{headers:{'Authorization':'Bearer '+sessionStorage.getItem('authToken')}})
-.then(function(response){
-deferred.resolve(response.data);
-},function(error){
-deferred.reject(error);
-});
+self.userToken='mock-token-'+Date.now();
+self.isAuthenticated=true;
+deferred.resolve({success:true,token:self.userToken});
 return deferred.promise;
+};
+self.getToken=function(){
+return self.userToken;
+};
+self.isUserAuthenticated=function(){
+return self.isAuthenticated;
 };
 }]);
 })();

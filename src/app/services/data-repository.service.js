@@ -1,18 +1,17 @@
 (function(){
 'use strict';
 angular.module('creditCardApp').service('DataRepositoryService',['$cacheFactory',function($cacheFactory){
-var vm=this;
 var cache=$cacheFactory('dataCache');
-vm.get=function(key){
+this.get=function(key){
 return cache.get(key);
 };
-vm.put=function(key,value){
+this.put=function(key,value){
 cache.put(key,value);
 };
-vm.remove=function(key){
+this.remove=function(key){
 cache.remove(key);
 };
-vm.clear=function(){
+this.removeAll=function(){
 cache.removeAll();
 };
 }]);

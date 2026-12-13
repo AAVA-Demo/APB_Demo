@@ -1,38 +1,27 @@
 (function(){
 'use strict';
-angular.module('dashboard.kpiMgmt',[]).controller('DashboardUIController',['DashboardService','CreditCardDataService','UserAuthenticationService','$scope','$interval',function(DashboardService,CreditCardDataService,UserAuthenticationService,$scope,$interval){
+angular.module('creditCardApp').controller('DashboardUIController',['DashboardService','$scope','$interval',function(DashboardService,$scope,$interval){
 var vm=this;
 vm.kpis={};
 vm.loading=true;
 vm.error=null;
-vm.authenticated=false;
-function init(){
-UserAuthenticationService.authenticate()
-.then(function(){
-vm.authenticated=true;
-loadKPIs();
-},function(error){
-vm.error='Authentication failed';
-vm.loading=false;
-});
-}
 function loadKPIs(){
-vm.loading=true;
-DashboardService.getKPIs()
-.then(function(kpis){
-vm.kpis=kpis;
+DashboardService.getKPIs().then(function(data){
+vm.kpis=data;
 vm.loading=false;
-},function(error){
-vm.error='Failed to load KPIs';
+},function(err){
+vm.error='Failed to load dashboard data';
 vm.loading=false;
 });
 }
-init();
+loadKPIs();
 var refreshInterval=$interval(function(){
-if(vm.authenticated){loadKPIs();}
+loadKPIs();
 },30000);
 $scope.$on('$destroy',function(){
+if(refreshInterval){
 $interval.cancel(refreshInterval);
+}
 });
 }]);
 })();

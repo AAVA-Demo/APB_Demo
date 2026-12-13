@@ -1,15 +1,24 @@
 (function(){
 'use strict';
 angular.module('creditCardApp').service('CategoryClassificationService',[function(){
-var vm=this;
-var validCategories=['Food & Dining','Fuel','Shopping','Travel','Entertainment','Utilities','Healthcare','Education','Miscellaneous'];
-vm.validateCategories=function(transactions){
-return transactions.filter(function(txn){
-return validCategories.indexOf(txn.category)!==-1;
+var categories=['Food & Dining','Fuel','Shopping','Travel','Entertainment','Utilities','Healthcare','Education','Miscellaneous'];
+this.getCategories=function(){
+return categories;
+};
+this.validateCategories=function(transactions){
+return transactions.filter(function(t){
+return categories.indexOf(t.category)!==-1;
 });
 };
-vm.getCategories=function(){
-return validCategories;
+this.groupByCategory=function(transactions){
+var grouped={};
+transactions.forEach(function(t){
+if(!grouped[t.category]){
+groupe[t.category]=[];
+}
+grouped[t.category].push(t);
+});
+return grouped;
 };
 }]);
 })();
