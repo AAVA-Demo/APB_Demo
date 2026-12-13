@@ -1,0 +1,57 @@
+<div>
+  <h2>Transaction Analytics</h2>
+  <div class="filter-panel">
+    <h4>Filters</h4>
+    <div class="row">
+      <div class="col-md-3">
+        <label>Start Date</label>
+        <input type="date" class="form-control" ng-model="vm.filter.startDate" ng-change="vm.updateFilter()">
+      </div>
+      <div class="col-md-3">
+        <label>End Date</label>
+        <input type="date" class="form-control" ng-model="vm.filter.endDate" ng-change="vm.updateFilter()">
+      </div>
+    </div>
+    <div class="row" style="margin-top: 15px;">
+      <div class="col-md-12">
+        <label>Categories</label><br>
+        <button class="btn btn-sm" ng-repeat="cat in vm.categories" ng-class="vm.filter.categories.indexOf(cat) > -1 ? 'btn-primary' : 'btn-default'" ng-click="vm.toggleCategory(cat)" style="margin: 2px;">{{cat}}</button>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-6">
+      <div class="chart-container">
+        <h4>Category-wise Spending</h4>
+        <category-chart data="vm.categoryData"></category-chart>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="chart-container">
+        <h4>Spending Breakdown</h4>
+        <table class="table table-condensed">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Amount</th>
+              <th>%</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="cat in vm.categoryData | orderBy:'-totalAmount'">
+              <td>{{cat.category}}</td>
+              <td>₹{{cat.totalAmount | number:0}}</td>
+              <td>{{cat.percentage.toFixed(1)}}%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="row" style="margin-top: 20px;">
+    <div class="col-md-12">
+      <h4>Transaction History</h4>
+      <transaction-list transactions="vm.transactions" on-sort="vm.sortTransactions(field)"></transaction-list>
+    </div>
+  </div>
+</div>

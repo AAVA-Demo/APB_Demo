@@ -1,0 +1,24 @@
+<div>
+  <h2>My Credit Cards</h2>
+  <div class="row" style="margin-bottom: 20px;">
+    <div class="col-md-12">
+      <button class="btn btn-primary" ng-click="vm.toggleComparison()">{{vm.comparisonMode ? 'Exit Comparison' : 'Compare Cards'}}</button>
+    </div>
+  </div>
+  <div ng-if="!vm.comparisonMode">
+    <card-list cards="vm.cards" on-select="vm.showCardDetails(cardId)"></card-list>
+  </div>
+  <div ng-if="vm.comparisonMode">
+    <card-list cards="vm.cards" comparison-mode="true" on-compare="vm.selectForComparison(card)"></card-list>
+    <div class="comparison-view" ng-if="vm.selectedCards.length > 0">
+      <div class="comparison-card" ng-repeat="card in vm.selectedCards">
+        <h4>{{card.cardNumber}}</h4>
+        <p><strong>Bank:</strong> {{card.bankName}}</p>
+        <p><strong>Limit:</strong> ₹{{card.creditLimit | number:0}}</p>
+        <p><strong>Available:</strong> ₹{{card.availableCredit | number:0}}</p>
+        <p><strong>Outstanding:</strong> ₹{{card.outstandingAmount | number:0}}</p>
+        <p><strong>Utilization:</strong> {{((card.outstandingAmount / card.creditLimit) * 100).toFixed(1)}}%</p>
+      </div>
+    </div>
+  </div>
+</div>
