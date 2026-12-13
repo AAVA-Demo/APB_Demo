@@ -1,0 +1,1 @@
+.multi-card-container{padding:20px}.card-list{margin-top:20px}.card-item{cursor:pointer;transition:all 0.3s;min-height:200px}.card-item:hover{box-shadow:0 4px 12px rgba(0,0,0,0.3);transform:translateY(-3px)}.card-item.panel-primary{border:2px solid #337ab7}.card-analysis{margin-top:30px}@media(max-width:768px){.card-item{min-height:150px}}

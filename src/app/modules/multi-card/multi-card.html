@@ -1,0 +1,32 @@
+<div class="multi-card-container" ng-controller="CardSelectionController as cardSelectionVm">
+<div class="page-header">
+<h2>My Credit Cards</h2>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading your cards...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading&&!vm.error" class="card-list">
+<div class="row">
+<div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.cards track by card.cardId">
+<div class="card-item panel" ng-class="{'panel-primary':cardSelectionVm.selectedCardId===card.cardId,'panel-default':cardSelectionVm.selectedCardId!==card.cardId}" ng-click="cardSelectionVm.selectCard(card.cardId)" card-details card-data="card"></div>
+</div>
+</div>
+</div>
+<div ng-if="cardSelectionVm.selectedCardAnalysis" class="card-analysis panel panel-info">
+<div class="panel-heading">Card Spend Analysis</div>
+<div class="panel-body">
+<p><strong>Card ID:</strong> {{cardSelectionVm.selectedCardAnalysis.cardId}}</p>
+<p><strong>Total Spend:</strong> ${{cardSelectionVm.selectedCardAnalysis.totalSpend|number:2}}</p>
+<p><strong>Transaction Count:</strong> {{cardSelectionVm.selectedCardAnalysis.transactionCount}}</p>
+<div ng-if="cardSelectionVm.selectedCardAnalysis.categoryBreakdown">
+<h4>Category Breakdown</h4>
+<ul>
+<li ng-repeat="(category,amount) in cardSelectionVm.selectedCardAnalysis.categoryBreakdown">{{category}}: ${{amount|number:2}}</li>
+</ul>
+</div>
+</div>
+</div>
+</div>

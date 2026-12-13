@@ -1,0 +1,72 @@
+<div class="analytics-container">
+<div class="page-header">
+<h2>Spending Analytics</h2>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading analytics...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading&&!vm.error&&vm.analyticsData">
+<div class="row">
+<div class="col-xs-12">
+<div class="panel panel-default">
+<div class="panel-heading">Total Spend: ${{vm.analyticsData.totalSpend|number:2}}</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-xs-12 col-md-6">
+<div class="panel panel-primary">
+<div class="panel-heading">Category-Wise Spending</div>
+<div class="panel-body">
+<div class="filter-controls">
+<label>Filter by Category:</label>
+<select class="form-control" ng-model="vm.selectedCategory" ng-change="vm.filterByCategory(vm.selectedCategory)">
+<option value="">All Categories</option>
+<option ng-repeat="cat in vm.categories" value="{{cat}}">{{cat}}</option>
+</select>
+</div>
+<div spending-chart chart-data="vm.getFilteredCategoryData()" chart-type="pie"></div>
+</div>
+</div>
+</div>
+<div class="col-xs-12 col-md-6">
+<div class="panel panel-success">
+<div class="panel-heading">Monthly Spend Trends</div>
+<div class="panel-body">
+<div spending-chart chart-data="vm.analyticsData.monthlyTrends" chart-type="line"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-xs-12">
+<div class="panel panel-info">
+<div class="panel-heading">Category Breakdown</div>
+<div class="panel-body">
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Total Amount</th>
+<th>Transaction Count</th>
+<th>Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="(cat,data) in vm.analyticsData.categorySpending">
+<td>{{cat}}</td>
+<td>${{data.totalAmount|number:2}}</td>
+<td>{{data.transactionCount}}</td>
+<td>{{data.percentage|number:1}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
