@@ -1,0 +1,48 @@
+<div class="card-management-container">
+<h2>Multi-Card Management</h2>
+<div ng-if="vm.loading" class="text-center">
+<span class="glyphicon glyphicon-refresh glyphicon-spin"></span> Loading...
+</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading&&vm.cardList.length>0">
+<div class="row">
+<div class="col-xs-12">
+<h3>Your Credit Cards ({{vm.cardList.length}})</h3>
+<button ng-if="vm.comparisonMode" class="btn btn-warning" ng-click="vm.clearComparison()">Clear Comparison</button>
+</div>
+</div>
+<div card-list cards="vm.cardList" on-select="vm.selectCard(cardId)" on-compare="vm.toggleComparison(card)"></div>
+<div ng-if="vm.selectedCard&&!vm.comparisonMode" class="row" style="margin-top:20px;">
+<div class="col-xs-12">
+<h3>Card Details - {{vm.selectedCard.cardId}}</h3>
+<div class="panel panel-default">
+<div class="panel-heading">Spend Analysis</div>
+<div class="panel-body">
+<p><strong>Total Spend:</strong> ₹{{vm.selectedCard.spendAnalysis.totalSpend|number:0}}</p>
+<h4>Category Breakdown</h4>
+<ul>
+<li ng-repeat="cat in vm.selectedCard.spendAnalysis.categoryBreakdown">
+{{cat.category}}: ₹{{cat.amount|number:0}}
+</li>
+</ul>
+<h4>Recent Transactions</h4>
+<table class="table table-sm">
+<thead>
+<tr><th>Date</th><th>Merchant</th><th>Category</th><th>Amount</th></tr>
+</thead>
+<tbody>
+<tr ng-repeat="txn in vm.selectedCard.spendAnalysis.transactionHistory">
+<td>{{txn.date|date:'short'}}</td>
+<td>{{txn.merchant}}</td>
+<td>{{txn.category}}</td>
+<td>₹{{txn.amount|number:0}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="vm.comparisonMode" card-comparison cards="vm.selectedCardsForComparison"></div>
+</div>
+</div>

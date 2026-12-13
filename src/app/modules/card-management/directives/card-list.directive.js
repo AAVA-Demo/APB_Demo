@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('multiCardManagement').directive('cardList',[function(){return{restrict:'A',scope:{cards:'=',onSelect:'&',onCompare:'&'},templateUrl:'src/app/modules/card-management/views/card-list.template.html'};}]);})();
