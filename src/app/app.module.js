@@ -1,1 +1,4 @@
-(function(){'use strict';angular.module('creditCardApp',['ngRoute']).config(['$routeProvider','$locationProvider',function($routeProvider,$locationProvider){$routeProvider.when('/dashboard',{templateUrl:'src/app/dashboard/dashboard.view.html',controller:'DashboardController',controllerAs:'vm'}).when('/cards',{templateUrl:'src/app/card-management/card-list.view.html',controller:'CardManagementController',controllerAs:'vm'}).when('/cards/:cardId',{templateUrl:'src/app/card-management/card-details.view.html',controller:'CardManagementController',controllerAs:'vm'}).when('/analytics',{templateUrl:'src/app/analytics/analytics-dashboard.view.html',controller:'AnalyticsController',controllerAs:'vm'}).when('/transactions',{templateUrl:'src/app/transactions/transaction-list.view.html',controller:'TransactionController',controllerAs:'vm'}).otherwise({redirectTo:'/dashboard'});}]).run(['$rootScope','AuthService',function($rootScope,AuthService){$rootScope.$on('$routeChangeStart',function(event,next,current){if(!AuthService.isAuthenticated()){AuthService.login();}});}]);})();
+(function(){
+'use strict';
+angular.module('creditCardApp',['ngRoute']);
+})();

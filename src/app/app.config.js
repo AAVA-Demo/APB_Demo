@@ -1,1 +1,16 @@
-(function(){'use strict';angular.module('creditCardApp').config(['$stateProvider','$urlRouterProvider','$httpProvider',function($stateProvider,$urlRouterProvider,$httpProvider){$urlRouterProvider.otherwise('/');$stateProvider.state('dashboard',{url:'/',templateUrl:'src/app/dashboard/dashboard.html',controller:'DashboardController',controllerAs:'vm'}).state('cards',{url:'/cards',templateUrl:'src/app/card-management/card-list.html',controller:'CardManagementController',controllerAs:'vm'}).state('card-details',{url:'/cards/:cardId',templateUrl:'src/app/card-management/card-details.html',controller:'CardManagementController',controllerAs:'vm'}).state('transactions',{url:'/transactions',templateUrl:'src/app/transactions/transaction-list.html',controller:'TransactionController',controllerAs:'vm'}).state('analytics',{url:'/analytics',templateUrl:'src/app/analytics/analytics-dashboard.html',controller:'AnalyticsController',controllerAs:'vm'});$httpProvider.interceptors.push(['$q','$window',function($q,$window){return{request:function(config){var token=$window.sessionStorage.getItem('authToken');if(token){config.headers.Authorization='Bearer '+token;}return config;},responseError:function(rejection){if(rejection.status===401){$window.location.href='#/login';}return $q.reject(rejection);}};}]);}]);})();
+(function(){
+'use strict';
+angular.module('creditCardApp').config(['$routeProvider','$locationProvider',function($routeProvider,$locationProvider){
+$routeProvider
+.when('/dashboard',{templateUrl:'src/app/dashboard/dashboard.html',controller:'DashboardCtrl',controllerAs:'vm'})
+.when('/dashboard-kpi',{templateUrl:'src/app/dashboard/dashboardKPI.html',controller:'DashboardKPICtrl',controllerAs:'vm'})
+.when('/dashboard-management',{templateUrl:'src/app/dashboard/dashboardManagement.html',controller:'DashboardManagementCtrl',controllerAs:'vm'})
+.when('/cards',{templateUrl:'src/app/cardManagement/cardManagement.html',controller:'CardManagementCtrl',controllerAs:'vm'})
+.when('/card-visualization',{templateUrl:'src/app/cardVisualization/cardVisualization.html',controller:'CardVisualizationCtrl',controllerAs:'vm'})
+.when('/analytics',{templateUrl:'src/app/analytics/analytics.html',controller:'AnalyticsCtrl',controllerAs:'vm'})
+.when('/category-analytics',{templateUrl:'src/app/categoryAnalytics/categoryAnalytics.html',controller:'CategoryAnalyticsCtrl',controllerAs:'vm'})
+.when('/spending-analytics',{templateUrl:'src/app/spendingAnalytics/spendingAnalytics.html',controller:'SpendingAnalyticsCtrl',controllerAs:'vm'})
+.when('/transactions',{templateUrl:'src/app/transactions/transactions.html',controller:'TransactionCtrl',controllerAs:'vm'})
+.otherwise({redirectTo:'/dashboard'});
+}]);
+})();
