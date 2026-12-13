@@ -1,0 +1,20 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Card Management & Tracking</h2>
+<div ng-if="vm.loading" class="alert alert-info">Loading card management...</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading&&!vm.error">
+<div class="col-md-4" ng-repeat="card in vm.cards track by card.cardId">
+<div ng-click="vm.toggleCardSelection(card)">
+<card-tile card="card" selected="vm.isSelected(card)"></card-tile>
+</div>
+</div>
+</div>
+<div class="row" ng-if="vm.selectedCards.length>0">
+<div class="col-md-12">
+<h3>Selected Cards Analysis</h3>
+<p>{{vm.selectedCards.length}} card(s) selected for detailed tracking</p>
+</div>
+</div>

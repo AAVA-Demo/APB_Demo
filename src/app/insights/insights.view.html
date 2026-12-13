@@ -1,0 +1,54 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Transaction Insights</h2>
+<div ng-if="vm.loading" class="alert alert-info">Loading insights...</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+</div>
+</div>
+<div class="filter-panel" ng-if="!vm.loading&&!vm.error">
+<h4>Filters</h4>
+<div class="row">
+<div class="col-md-4">
+<label>Date Range:</label>
+<input type="date" class="form-control" ng-model="vm.filters.dateRange.from" placeholder="From">
+</div>
+<div class="col-md-4">
+<input type="date" class="form-control" ng-model="vm.filters.dateRange.to" placeholder="To">
+</div>
+<div class="col-md-4">
+<button class="btn btn-primary" ng-click="vm.applyFilter()">Apply</button>
+</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading&&!vm.error">
+<div class="col-md-6">
+<div class="chart-container">
+<h3>Category Insights</h3>
+<insight-chart data="vm.categoryInsights" type="doughnut"></insight-chart>
+</div>
+</div>
+<div class="col-md-6">
+<div class="chart-container">
+<h3>Monthly Trends</h3>
+<insight-chart data="vm.monthlyTrends" type="line"></insight-chart>
+</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading&&!vm.error&&vm.highestCategory">
+<div class="col-md-12">
+<div class="alert alert-success">
+<strong>Spending Pattern:</strong> Your highest spending category is <strong>{{vm.highestCategory.category}}</strong> with ${{vm.highestCategory.totalSpend | number:2}}
+</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading&&!vm.error&&vm.selectedCategory">
+<div class="col-md-12">
+<h3>Transactions in {{vm.selectedCategory}}</h3>
+<div class="transaction-list">
+<div class="transaction-item" ng-repeat="txn in vm.filteredTransactions">
+<strong>{{txn.merchant}}</strong> - ${{txn.amount | number:2}} on {{txn.date | date:'short'}}
+<br><small>{{txn.description}}</small>
+</div>
+</div>
+</div>
+</div>
