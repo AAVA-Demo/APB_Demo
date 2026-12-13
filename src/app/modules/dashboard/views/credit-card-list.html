@@ -1,0 +1,20 @@
+<div class="card-list-container">
+  <h3>Your Credit Cards</h3>
+  <div class="row">
+    <div class="col-md-4 col-sm-6" ng-repeat="card in cards track by card.cardId">
+      <div class="credit-card-item">
+        <div class="card-header">
+          <span class="card-type">{{card.cardType}}</span>
+          <span class="card-status" ng-class="{'status-active': card.status === 'Active'}">{{card.status}}</span>
+        </div>
+        <div class="card-number">{{card.cardNumber}}</div>
+        <div class="card-holder">{{card.cardHolderName}}</div>
+        <div class="card-details">
+          <div class="detail-row"><span>Credit Limit:</span><strong>{{card.totalCreditLimit | currency:'₹':0}}</strong></div>
+          <div class="detail-row"><span>Outstanding:</span><strong>{{card.outstandingAmount | currency:'₹':0}}</strong></div>
+          <div class="detail-row"><span>Available:</span><strong class="text-success">{{card.availableCredit | currency:'₹':0}}</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

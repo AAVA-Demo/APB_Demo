@@ -1,0 +1,9 @@
+<div class="transaction-detail-container">
+  <h2>Transaction Details</h2>
+  <div ng-if="vm.loading" class="text-center"><p>Loading transaction details...</p></div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error && vm.selectedTransaction">
+    <transaction-detail transaction="vm.selectedTransaction"></transaction-detail>
+    <button class="btn btn-default" ng-click="vm.goBack()">Back to Transactions</button>
+  </div>
+</div>

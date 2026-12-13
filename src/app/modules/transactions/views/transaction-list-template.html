@@ -1,0 +1,12 @@
+<div class="transaction-list">
+  <div ng-repeat="transaction in transactions track by transaction.transactionId" class="transaction-item" ng-click="onSelect({transaction: transaction})">
+    <div class="transaction-row">
+      <div class="transaction-merchant">{{transaction.merchant}}</div>
+      <div class="transaction-amount">{{transaction.amount | currency:'₹':0}}</div>
+    </div>
+    <div class="transaction-row">
+      <div class="transaction-date">{{transaction.transactionDate | date:'dd MMM yyyy'}}</div>
+      <div class="transaction-category">{{transaction.category}}</div>
+    </div>
+  </div>
+</div>

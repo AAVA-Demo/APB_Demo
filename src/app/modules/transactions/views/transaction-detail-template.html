@@ -1,0 +1,15 @@
+<div class="transaction-detail-card">
+  <div class="detail-header">
+    <h3>{{transaction.merchant}}</h3>
+    <span class="detail-status" ng-class="{'status-posted': transaction.status === 'Posted', 'status-pending': transaction.status === 'Pending'}">{{transaction.status}}</span>
+  </div>
+  <div class="detail-body">
+    <div class="detail-row"><label>Transaction ID:</label><span>{{transaction.transactionId}}</span></div>
+    <div class="detail-row"><label>Date:</label><span>{{transaction.transactionDate | date:'dd MMM yyyy, hh:mm a'}}</span></div>
+    <div class="detail-row"><label>Amount:</label><span class="amount-highlight">{{transaction.amount | currency:'₹':0}}</span></div>
+    <div class="detail-row"><label>Card Used:</label><span>{{transaction.cardNumber}}</span></div>
+    <div class="detail-row"><label>Category:</label><span class="category-badge">{{transaction.category}}</span></div>
+    <div class="detail-row"><label>Transaction Type:</label><span>{{transaction.transactionType}}</span></div>
+    <div class="detail-row"><label>Description:</label><span>{{transaction.description}}</span></div>
+  </div>
+</div>
