@@ -1,0 +1,54 @@
+<div class="card-management-container">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading cards...</p>
+</div>
+<div ng-if="!vm.loading" class="row">
+<div class="col-md-4">
+<div class="list-group">
+<a href="#" class="list-group-item" ng-repeat="card in vm.cards" ng-click="vm.selectCard(card.cardId)" ng-class="{'active':vm.selectedCard&&vm.selectedCard.cardId===card.cardId}">
+<h4 class="list-group-item-heading">{{card.cardType}}</h4>
+<p class="list-group-item-text">{{card.cardNumber}}</p>
+<p class="list-group-item-text">Limit: ${{card.creditLimit | number:2}}</p>
+</a>
+</div>
+</div>
+<div class="col-md-8" ng-if="vm.selectedCard">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h3>{{vm.selectedCard.cardType}} - {{vm.selectedCard.cardNumber}}</h3>
+</div>
+<div class="panel-body">
+<div class="row">
+<div class="col-sm-6">
+<p><strong>Credit Limit:</strong> ${{vm.selectedCard.creditLimit | number:2}}</p>
+<p><strong>Outstanding:</strong> ${{vm.selectedCard.outstandingAmount | number:2}}</p>
+<p><strong>Status:</strong> {{vm.selectedCard.status}}</p>
+</div>
+<div class="col-sm-6" ng-if="vm.selectedCardAnalysis">
+<p><strong>Total Spend:</strong> ${{vm.selectedCardAnalysis.totalSpend | number:2}}</p>
+<p><strong>Utilization:</strong> {{vm.selectedCardAnalysis.utilizationPercentage | number:2}}%</p>
+</div>
+</div>
+<div ng-if="vm.monthlyTrends.length>0">
+<h4>Monthly Spend Trends</h4>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Month</th>
+<th>Spend</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="trend in vm.monthlyTrends">
+<td>{{trend.month}}</td>
+<td>${{trend.spend | number:2}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
