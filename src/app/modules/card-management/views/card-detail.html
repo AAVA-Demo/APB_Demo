@@ -1,0 +1,48 @@
+<div class="card-detail-container">
+<h2>Card Details</h2>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading card details...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading&&!vm.error&&vm.selectedCard" class="card-detail">
+<div class="row">
+<div class="col-md-6">
+<div class="kpi-card">
+<h3>Card Information</h3>
+<p><strong>Card Number:</strong> {{vm.selectedCard.cardNumber}}</p>
+<p><strong>Card Type:</strong> {{vm.selectedCard.cardType}}</p>
+<p><strong>Status:</strong> {{vm.selectedCard.status}}</p>
+<p><strong>Expiry Date:</strong> {{vm.selectedCard.expiryDate}}</p>
+</div>
+</div>
+<div class="col-md-6">
+<div class="kpi-card">
+<h3>Financial Summary</h3>
+<p><strong>Current Balance:</strong> ${{vm.selectedCard.balance|number:2}}</p>
+<p><strong>Credit Limit:</strong> ${{vm.selectedCard.creditLimit|number:2}}</p>
+<p><strong>Available Credit:</strong> ${{vm.selectedCard.availableCredit|number:2}}</p>
+<p><strong>Monthly Spend:</strong> ${{vm.selectedCard.monthlySpend|number:2}}</p>
+</div>
+</div>
+</div>
+<div class="row" style="margin-top:20px;">
+<div class="col-md-12">
+<h3>Card-Wise Spending Analysis</h3>
+<div class="chart-container">
+<p>Monthly spending pattern for this card:</p>
+<div style="padding:20px;background:#f9f9f9;border-radius:4px;">
+<p><strong>Current Month:</strong> ${{vm.selectedCard.monthlySpend|number:2}}</p>
+<p><em>Detailed category breakdown and historical trends coming soon...</em></p>
+</div>
+</div>
+</div>
+</div>
+<div class="row" style="margin-top:20px;">
+<div class="col-md-12">
+<a href="#!/cards" class="btn btn-default">Back to All Cards</a>
+</div>
+</div>
+</div>
+</div>

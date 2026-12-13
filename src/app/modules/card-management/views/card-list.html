@@ -1,0 +1,51 @@
+<div class="card-list-container">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading cards...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading&&!vm.error">
+<div class="row">
+<div class="col-md-12">
+<button class="btn btn-primary" ng-click="vm.compareCards()" ng-disabled="vm.cards.length<2">Compare Cards</button>
+</div>
+</div>
+<div class="row" style="margin-top:20px;">
+<div class="col-md-4 col-sm-6 col-xs-12" ng-repeat="card in vm.cards track by card.cardId">
+<div class="card-item" ng-click="vm.selectCard(card.cardId)">
+<div class="card-number">{{card.cardNumber}}</div>
+<div class="card-type">{{card.cardType}}</div>
+<div class="card-balance">Balance: ${{card.balance|number:2}}</div>
+<div class="card-limit">Limit: ${{card.creditLimit|number:2}}</div>
+<div class="card-limit">Available: ${{card.availableCredit|number:2}}</div>
+<div class="card-status">Status: {{card.status}}</div>
+</div>
+</div>
+</div>
+<div ng-if="vm.showComparison" class="comparison-table">
+<h3>Card Comparison</h3>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Rank</th>
+<th>Card Number</th>
+<th>Utilization Rate</th>
+<th>Monthly Spend</th>
+<th>Available Credit</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="comp in vm.comparisonData track by comp.cardId">
+<td>{{comp.rank}}</td>
+<td>{{comp.cardNumber}}</td>
+<td>{{comp.utilizationRate|number:2}}%</td>
+<td>${{comp.monthlySpend|number:2}}</td>
+<td>${{comp.availableCredit|number:2}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
