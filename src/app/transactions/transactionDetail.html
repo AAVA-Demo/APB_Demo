@@ -1,0 +1,18 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Transaction Details</h2>
+<a href="#!/transactions" class="btn btn-default">Back to Transactions</a>
+<div ng-if="vm.selectedTransaction" style="margin-top:20px;">
+<div class="card-item">
+<h3>Transaction ID: {{vm.selectedTransaction.transactionId}}</h3>
+<p><strong>Date:</strong> {{vm.selectedTransaction.date | date:'medium'}}</p>
+<p><strong>Merchant:</strong> {{vm.selectedTransaction.merchant}}</p>
+<p><strong>Amount:</strong> ${{vm.selectedTransaction.amount | number:2}}</p>
+<p><strong>Category:</strong> {{vm.selectedTransaction.category}}</p>
+<p><strong>Card Used:</strong> {{vm.selectedTransaction.cardNumber}}</p>
+<p><strong>Status:</strong> {{vm.selectedTransaction.status}}</p>
+<p><strong>Description:</strong> {{vm.selectedTransaction.description}}</p>
+</div>
+</div>
+</div>
+</div>

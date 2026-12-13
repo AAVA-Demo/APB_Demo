@@ -1,0 +1,47 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Credit Card Portfolio Management</h2>
+<div ng-if="vm.loading" class="alert alert-info">Loading portfolio data...</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && vm.portfolioSummary">
+<div class="row">
+<div class="col-md-3 col-sm-6">
+<div class="kpi-card">
+<h3>Total Credit Limit</h3>
+<div class="value">${{vm.portfolioSummary.totalCreditLimit | number:2}}</div>
+</div>
+</div>
+<div class="col-md-3 col-sm-6">
+<div class="kpi-card">
+<h3>Total Available Credit</h3>
+<div class="value">${{vm.portfolioSummary.totalAvailableCredit | number:2}}</div>
+</div>
+</div>
+<div class="col-md-3 col-sm-6">
+<div class="kpi-card">
+<h3>Total Monthly Spend</h3>
+<div class="value">${{vm.portfolioSummary.totalMonthlySpend | number:2}}</div>
+</div>
+</div>
+<div class="col-md-3 col-sm-6">
+<div class="kpi-card">
+<h3>Total Outstanding</h3>
+<div class="value">${{vm.portfolioSummary.totalOutstandingAmount | number:2}}</div>
+</div>
+</div>
+</div>
+<h3>All Credit Cards</h3>
+<div class="row">
+<div class="col-md-4" ng-repeat="card in vm.portfolioSummary.cards">
+<div class="card-item">
+<h4>{{card.cardType}} - {{card.cardNumber}}</h4>
+<p><strong>Credit Limit:</strong> ${{card.creditLimit | number:2}}</p>
+<p><strong>Available Credit:</strong> ${{card.availableCredit | number:2}}</p>
+<p><strong>Monthly Spend:</strong> ${{card.monthlySpend | number:2}}</p>
+<p><strong>Outstanding:</strong> ${{card.outstandingAmount | number:2}}</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

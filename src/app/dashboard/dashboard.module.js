@@ -1,1 +1,1 @@
-(function(){'use strict';angular.module('dashboardKPI',['ngRoute']);})();
+(function(){'use strict';angular.module('dashboardKPI',[]);})();

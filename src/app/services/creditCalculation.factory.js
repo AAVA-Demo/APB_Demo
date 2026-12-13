@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').factory('CreditCalculationFactory',[function(){return{calculateAvailableCredit:function(cards){return cards.map(function(card){card.availableCredit=card.creditLimit-card.currentBalance;return card;});}};}]);})();

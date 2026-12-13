@@ -1,1 +1,1 @@
-(function(){'use strict';angular.module('transactionManagement',['ngRoute']);})();
+(function(){'use strict';angular.module('transactionManagement',[]);})();

@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').service('CreditCardPortfolioService',['$http','$q',function($http,$q){this.getCardContext=function(cardId){var deferred=$q.defer();setTimeout(function(){deferred.resolve({cardId:cardId,context:'Card context data'});},100);return deferred.promise;};}]);})();

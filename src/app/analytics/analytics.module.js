@@ -1,1 +1,1 @@
-(function(){'use strict';angular.module('spendingAnalytics',['ngRoute']);})();
+(function(){'use strict';angular.module('spendingAnalytics',[]);})();

@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').service('TransactionAggregationService',['TransactionDataService','CreditCardPortfolioService','$q',function(TransactionDataService,CreditCardPortfolioService,$q){this.getTransactions=function(filter){return TransactionDataService.fetchTransactions(filter);};}]);})();

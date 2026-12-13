@@ -1,1 +1,1 @@
-(function(){'use strict';angular.module('transactionInsights',['ngRoute']);})();
+(function(){'use strict';angular.module('transactionInsights',[]);})();

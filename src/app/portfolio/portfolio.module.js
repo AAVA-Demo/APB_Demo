@@ -1,1 +1,1 @@
-(function(){'use strict';angular.module('creditCardPortfolio',['ngRoute']);})();
+(function(){'use strict';angular.module('creditCardPortfolio',[]);})();

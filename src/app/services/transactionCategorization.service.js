@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').service('TransactionCategorizationService',[function(){this.categorizeTransactions=function(transactions){return transactions.map(function(t){if(!t.category){t.category='Miscellaneous';}return t;});};}]);})();

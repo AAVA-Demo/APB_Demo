@@ -1,0 +1,22 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Multiple Credit Card Management</h2>
+<div ng-if="vm.loading" class="alert alert-info">Loading cards...</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && vm.cards.length>0">
+<div class="row">
+<div class="col-md-4" ng-repeat="card in vm.cards">
+<div class="card-item" ng-click="vm.selectCard(card.cardId)" style="cursor:pointer;">
+<h4>{{card.cardType}} - {{card.cardNumber}}</h4>
+<p><strong>Issuer:</strong> {{card.cardNetwork}}</p>
+<p><strong>Credit Limit:</strong> ${{card.creditLimit | number:2}}</p>
+<p><strong>Current Balance:</strong> ${{card.currentBalance | number:2}}</p>
+<p><strong>Available Credit:</strong> ${{card.availableCredit | number:2}}</p>
+<p><strong>Monthly Spend:</strong> ${{card.monthlySpend | number:2}}</p>
+<p><strong>Outstanding:</strong> ${{card.outstandingAmount | number:2}}</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

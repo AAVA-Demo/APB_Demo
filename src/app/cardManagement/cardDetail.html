@@ -1,0 +1,31 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Card Details</h2>
+<a href="#!/cards" class="btn btn-default">Back to Cards</a>
+<div ng-if="vm.selectedCard" style="margin-top:20px;">
+<div class="card-item">
+<h3>{{vm.selectedCard.cardType}} - {{vm.selectedCard.cardNumber}}</h3>
+<p><strong>Card Network:</strong> {{vm.selectedCard.cardNetwork}}</p>
+<p><strong>Credit Limit:</strong> ${{vm.selectedCard.creditLimit | number:2}}</p>
+<p><strong>Current Balance:</strong> ${{vm.selectedCard.currentBalance | number:2}}</p>
+<p><strong>Available Credit:</strong> ${{vm.selectedCard.availableCredit | number:2}}</p>
+<p><strong>Monthly Spend:</strong> ${{vm.selectedCard.monthlySpend | number:2}}</p>
+<p><strong>Outstanding Amount:</strong> ${{vm.selectedCard.outstandingAmount | number:2}}</p>
+<p><strong>Due Date:</strong> {{vm.selectedCard.dueDate | date:'mediumDate'}}</p>
+<p><strong>Minimum Payment:</strong> ${{vm.selectedCard.minimumPayment | number:2}}</p>
+</div>
+<div ng-if="vm.cardAnalytics" style="margin-top:20px;">
+<h3>Card Analytics</h3>
+<p><strong>Utilization Rate:</strong> {{vm.cardAnalytics.utilizationRate}}%</p>
+<h4>Spend by Category</h4>
+<ul>
+<li ng-repeat="cat in vm.cardAnalytics.spendByCategory">{{cat.category}}: ${{cat.amount | number:2}}</li>
+</ul>
+<h4>Monthly Trend</h4>
+<ul>
+<li ng-repeat="trend in vm.cardAnalytics.monthlyTrend">{{trend.month}}: ${{trend.spend | number:2}}</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
