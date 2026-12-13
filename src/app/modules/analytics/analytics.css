@@ -1,0 +1,5 @@
+.analytics-container{padding:20px;}
+.table{margin-top:20px;}
+@media(max-width:768px){
+.table{font-size:0.9em;}
+}

@@ -1,0 +1,6 @@
+.card-management-container{padding:20px;}
+.card-detail-box{cursor:pointer;margin-bottom:20px;}
+.card-detail-box:hover{box-shadow:0 4px 8px rgba(0,0,0,0.2);}
+@media(max-width:768px){
+.card-detail-box{margin-bottom:15px;}
+}

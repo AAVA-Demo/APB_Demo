@@ -1,0 +1,8 @@
+.dashboard-container{padding:20px;}
+.kpi-card{margin-bottom:20px;}
+.kpi-card .panel-body h3{margin:0;font-size:2em;font-weight:bold;}
+.kpi-card .panel-heading{font-weight:bold;font-size:1.1em;}
+@media(max-width:768px){
+.kpi-card{margin-bottom:15px;}
+.kpi-card .panel-body h3{font-size:1.5em;}
+}
