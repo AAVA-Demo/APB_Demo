@@ -1,0 +1,32 @@
+<div class="card-management-container">
+  <h2>My Credit Cards</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading cards...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">{{ vm.error }}</div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div ng-if="!vm.selectedCard" class="row">
+      <div ng-repeat="card in vm.cards" class="col-md-4 col-sm-6 col-xs-12">
+        <card-display card="card" on-select="vm.selectCard(card)"></card-display>
+      </div>
+    </div>
+    <div ng-if="vm.selectedCard" class="card-details">
+      <button class="btn btn-default" ng-click="vm.clearSelection()">Back to All Cards</button>
+      <div class="panel panel-info" style="margin-top: 15px;">
+        <div class="panel-heading"><h3>Card Details</h3></div>
+        <div class="panel-body">
+          <table class="table table-bordered">
+            <tr><th>Card Holder</th><td>{{ vm.selectedCard.cardHolderName }}</td></tr>
+            <tr><th>Card Number</th><td>{{ vm.selectedCard.cardNumber }}</td></tr>
+            <tr><th>Card Type</th><td>{{ vm.selectedCard.cardType }}</td></tr>
+            <tr><th>Credit Limit</th><td>{{ vm.selectedCard.creditLimit | currency }}</td></tr>
+            <tr><th>Current Balance</th><td>{{ vm.selectedCard.currentBalance | currency }}</td></tr>
+            <tr><th>Available Credit</th><td>{{ vm.selectedCard.availableCredit | currency }}</td></tr>
+            <tr><th>Expiry Date</th><td>{{ vm.selectedCard.expiryDate }}</td></tr>
+            <tr><th>Status</th><td><span ng-if="vm.selectedCard.isActive" class="label label-success">Active</span><span ng-if="!vm.selectedCard.isActive" class="label label-danger">Inactive</span></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

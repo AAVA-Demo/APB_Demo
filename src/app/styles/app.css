@@ -1,0 +1,11 @@
+body { font-family: Arial, sans-serif; background-color: #f4f4f4; }
+.navbar { margin-bottom: 20px; }
+.dashboard-container, .card-management-container, .analytics-container { padding: 20px; background: #fff; border-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+.kpi-widget { margin-bottom: 15px; text-align: center; }
+.kpi-widget h4 { color: #555; margin-bottom: 10px; }
+.kpi-widget h2 { color: #333; font-weight: bold; }
+.card-display { transition: transform 0.2s; }
+.card-display:hover { transform: scale(1.05); box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+.card-details { margin-top: 20px; }
+.panel { margin-bottom: 20px; }
+@media (max-width: 768px) { .kpi-widget h2 { font-size: 1.5em; } .card-display { margin-bottom: 15px; } }

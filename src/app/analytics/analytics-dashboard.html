@@ -1,0 +1,37 @@
+<div class="analytics-container">
+  <h2>Spending Analytics</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading analytics...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">{{ vm.error }}</div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row">
+      <div class="col-md-6 col-sm-12">
+        <div class="panel panel-default">
+          <div class="panel-heading"><h4>Category-Wise Spending</h4></div>
+          <div class="panel-body">
+            <spending-chart chart-type="'pie'" chart-data="vm.analyticsData.categoryWiseSpend" chart-title="'Spending by Category'"></spending-chart>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-sm-12">
+        <div class="panel panel-default">
+          <div class="panel-heading"><h4>Card-Wise Spending</h4></div>
+          <div class="panel-body">
+            <spending-chart chart-type="'bar'" chart-data="vm.analyticsData.cardWiseSpend" chart-title="'Spending by Card'"></spending-chart>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xs-12">
+        <div class="panel panel-default">
+          <div class="panel-heading"><h4>Monthly Spending Trend</h4></div>
+          <div class="panel-body">
+            <spending-chart chart-type="'line'" chart-data="vm.analyticsData.monthlyTrend" chart-title="'Monthly Trend'"></spending-chart>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
