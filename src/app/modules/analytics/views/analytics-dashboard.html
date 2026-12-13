@@ -1,0 +1,107 @@
+<div class="analytics-container">
+  <div class="page-header">
+    <h1>Spending Analytics</h1>
+  </div>
+  
+  <div class="alert alert-danger" ng-if="vm.error">
+    <span class="glyphicon glyphicon-exclamation-sign"></span> {{ vm.error }}
+  </div>
+  
+  <div class="loading-spinner text-center" ng-if="vm.isLoading">
+    <span class="glyphicon glyphicon-refresh spinning"></span>
+    <p>Loading analytics...</p>
+  </div>
+  
+  <div ng-if="!vm.isLoading && vm.analyticsData">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title">Date Range</h3>
+          </div>
+          <div class="panel-body">
+            <form class="form-inline">
+              <div class="form-group">
+                <label>From:</label>
+                <input type="date" class="form-control" ng-model="vm.dateRange.startDate" ng-change="vm.onDateRangeChange()">
+              </div>
+              <div class="form-group">
+                <label>To:</label>
+                <input type="date" class="form-control" ng-model="vm.dateRange.endDate" ng-change="vm.onDateRangeChange()">
+              </div>
+              <button type="button" class="btn btn-primary" ng-click="vm.loadAnalytics()">
+                <span class="glyphicon glyphicon-refresh"></span> Refresh
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="row">
+      <div class="col-md-12">
+        <div class="panel panel-info">
+          <div class="panel-body text-center">
+            <h2>Total Spending</h2>
+            <h1 class="text-primary">{{ vm.getTotalSpending() | currency }}</h1>
+            <p class="text-muted">{{ vm.dateRange.startDate | date:'mediumDate' }} - {{ vm.dateRange.endDate | date:'mediumDate' }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="row">
+      <div class="col-md-6">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title">Category-wise Spending</h3>
+          </div>
+          <div class="panel-body">
+            <category-chart data="vm.analyticsData"></category-chart>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-6">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title">Category Breakdown</h3>
+          </div>
+          <div class="panel-body">
+            <table class="table table-striped">
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th class="text-right">Amount</th>
+                  <th class="text-right">Percentage</th>
+                  <th class="text-right">Transactions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr ng-repeat="cat in vm.analyticsData.categorySpending | orderBy:'-amount'">
+                  <td>{{ cat.category }}</td>
+                  <td class="text-right">{{ cat.amount | currency }}</td>
+                  <td class="text-right">{{ cat.percentage | number:1 }}%</td>
+                  <td class="text-right">{{ cat.transactionCount }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="row">
+      <div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title">Monthly Spending Trends</h3>
+          </div>
+          <div class="panel-body">
+            <trend-visualization data="vm.analyticsData"></trend-visualization>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

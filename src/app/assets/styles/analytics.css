@@ -1,0 +1,23 @@
+.analytics-container {
+  padding: 20px;
+}
+.category-chart-container,
+.trend-chart-container {
+  position: relative;
+  height: 400px;
+  padding: 20px;
+}
+.category-chart-container canvas,
+.trend-chart-container canvas {
+  max-width: 100%;
+  height: auto;
+}
+.form-inline .form-group {
+  margin-right: 15px;
+}
+@media (max-width: 768px) {
+  .category-chart-container,
+  .trend-chart-container {
+    height: 300px;
+  }
+}

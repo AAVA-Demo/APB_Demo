@@ -1,0 +1,66 @@
+.card-list-container {
+  padding: 20px;
+}
+.card-panel {
+  transition: transform 0.2s, box-shadow 0.2s;
+  margin-bottom: 20px;
+}
+.card-panel:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+.card-header-info {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+}
+.card-type-icon {
+  font-size: 36px;
+  margin-right: 15px;
+  color: #337ab7;
+}
+.card-number {
+  font-size: 18px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin: 10px 0;
+}
+.card-metrics {
+  margin-bottom: 10px;
+}
+.utilization-bar {
+  margin-top: 15px;
+}
+.card-details-container {
+  padding: 20px;
+}
+.card-visual {
+  text-align: center;
+  padding: 30px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+.utilization-section {
+  margin-top: 20px;
+}
+.spend-comparison {
+  margin-bottom: 20px;
+}
+.spend-change {
+  margin-top: 15px;
+  font-size: 16px;
+  font-weight: bold;
+}
+.category-list {
+  margin-top: 15px;
+}
+.category-item {
+  margin-bottom: 15px;
+}
+@media (max-width: 768px) {
+  .card-visual {
+    padding: 20px;
+  }
+}

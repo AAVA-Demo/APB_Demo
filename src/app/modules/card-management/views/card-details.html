@@ -1,0 +1,127 @@
+<div class="card-details-container">
+  <div class="page-header">
+    <button class="btn btn-default" ng-click="vm.goBack()">
+      <span class="glyphicon glyphicon-arrow-left"></span> Back to Cards
+    </button>
+    <h1>Card Details</h1>
+  </div>
+  
+  <div class="alert alert-danger" ng-if="vm.error">
+    <span class="glyphicon glyphicon-exclamation-sign"></span> {{ vm.error }}
+  </div>
+  
+  <div class="loading-spinner text-center" ng-if="vm.isLoading">
+    <span class="glyphicon glyphicon-refresh spinning"></span>
+    <p>Loading card details...</p>
+  </div>
+  
+  <div ng-if="!vm.isLoading && vm.card">
+    <div class="row">
+      <div class="col-md-6">
+        <div class="panel panel-primary">
+          <div class="panel-heading">
+            <h3 class="panel-title">Card Information</h3>
+          </div>
+          <div class="panel-body">
+            <div class="card-visual">
+              <span class="glyphicon glyphicon-credit-card" style="font-size: 48px;"></span>
+              <h2>{{ vm.card.cardType }}</h2>
+              <h3>{{ vm.card.cardNumber }}</h3>
+              <p>{{ vm.card.cardHolderName }}</p>
+              <p class="text-muted">Expires: {{ vm.card.expiryDate }}</p>
+            </div>
+            <hr>
+            <div class="row">
+              <div class="col-xs-6">
+                <p class="text-muted">Credit Limit</p>
+                <h3>{{ vm.card.creditLimit | currency }}</h3>
+              </div>
+              <div class="col-xs-6">
+                <p class="text-muted">Available Credit</p>
+                <h3>{{ vm.card.availableCredit | currency }}</h3>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-xs-6">
+                <p class="text-muted">Outstanding</p>
+                <h3>{{ vm.card.outstandingAmount | currency }}</h3>
+              </div>
+              <div class="col-xs-6">
+                <p class="text-muted">Monthly Spend</p>
+                <h3>{{ vm.card.monthlySpend | currency }}</h3>
+              </div>
+            </div>
+            <div class="utilization-section">
+              <p class="text-muted">Credit Utilization</p>
+              <h2>{{ vm.getUtilizationPercentage() }}%</h2>
+              <div class="progress" style="height: 30px;">
+                <div class="progress-bar" 
+                     ng-class="{
+                       'progress-bar-success': vm.getUtilizationPercentage() < 30,
+                       'progress-bar-warning': vm.getUtilizationPercentage() >= 30 && vm.getUtilizationPercentage() < 70,
+                       'progress-bar-danger': vm.getUtilizationPercentage() >= 70
+                     }"
+                     role="progressbar" 
+                     ng-style="{width: vm.getUtilizationPercentage() + '%'}">
+                  {{ vm.getUtilizationPercentage() }}%
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-6">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title">Spending Analysis</h3>
+          </div>
+          <div class="panel-body" ng-if="vm.spendAnalysis">
+            <div class="spend-comparison">
+              <div class="row">
+                <div class="col-xs-6">
+                  <p class="text-muted">Current Month</p>
+                  <h3>{{ vm.spendAnalysis.currentMonthSpend | currency }}</h3>
+                </div>
+                <div class="col-xs-6">
+                  <p class="text-muted">Previous Month</p>
+                  <h3>{{ vm.spendAnalysis.previousMonthSpend | currency }}</h3>
+                </div>
+              </div>
+              <div class="spend-change" ng-if="vm.getSpendChange() != 0">
+                <span ng-if="vm.getSpendChange() > 0" class="text-danger">
+                  <span class="glyphicon glyphicon-arrow-up"></span> {{ vm.getSpendChange() }}% increase
+                </span>
+                <span ng-if="vm.getSpendChange() < 0" class="text-success">
+                  <span class="glyphicon glyphicon-arrow-down"></span> {{ Math.abs(vm.getSpendChange()) }}% decrease
+                </span>
+              </div>
+            </div>
+            <hr>
+            <h4>Category Breakdown</h4>
+            <div class="category-list">
+              <div class="category-item" ng-repeat="cat in vm.spendAnalysis.categoryBreakdown">
+                <div class="row">
+                  <div class="col-xs-8">
+                    <p>{{ cat.category }}</p>
+                  </div>
+                  <div class="col-xs-4 text-right">
+                    <strong>{{ cat.amount | currency }}</strong>
+                  </div>
+                </div>
+                <div class="progress" style="height: 10px;">
+                  <div class="progress-bar progress-bar-info" 
+                       role="progressbar" 
+                       ng-style="{width: ((cat.amount / vm.spendAnalysis.currentMonthSpend) * 100) + '%'}">
+                  </div>
+                </div>
+              </div>
+            </div>
+            <hr>
+            <p class="text-muted">Total Transactions: <strong>{{ vm.spendAnalysis.transactionCount }}</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

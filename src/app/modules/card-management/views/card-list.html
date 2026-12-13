@@ -1,0 +1,66 @@
+<div class="card-list-container">
+  <div class="page-header">
+    <h1>My Credit Cards</h1>
+  </div>
+  
+  <div class="alert alert-danger" ng-if="vm.error">
+    <span class="glyphicon glyphicon-exclamation-sign"></span> {{ vm.error }}
+  </div>
+  
+  <div class="loading-spinner text-center" ng-if="vm.isLoading">
+    <span class="glyphicon glyphicon-refresh spinning"></span>
+    <p>Loading cards...</p>
+  </div>
+  
+  <div class="row" ng-if="!vm.isLoading">
+    <div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.cards">
+      <div class="panel panel-default card-panel" ng-click="vm.selectCard(card.cardId)" style="cursor: pointer;">
+        <div class="panel-body">
+          <div class="card-header-info">
+            <span class="glyphicon glyphicon-credit-card card-type-icon"></span>
+            <h3>{{ card.cardType }}</h3>
+          </div>
+          <p class="card-number">{{ card.cardNumber }}</p>
+          <p class="text-muted">{{ card.cardHolderName }}</p>
+          <hr>
+          <div class="row card-metrics">
+            <div class="col-xs-6">
+              <p class="text-muted">Credit Limit</p>
+              <h4>{{ card.creditLimit | currency }}</h4>
+            </div>
+            <div class="col-xs-6">
+              <p class="text-muted">Available</p>
+              <h4>{{ card.availableCredit | currency }}</h4>
+            </div>
+          </div>
+          <div class="row card-metrics">
+            <div class="col-xs-6">
+              <p class="text-muted">Outstanding</p>
+              <h4>{{ card.outstandingAmount | currency }}</h4>
+            </div>
+            <div class="col-xs-6">
+              <p class="text-muted">Monthly Spend</p>
+              <h4>{{ card.monthlySpend | currency }}</h4>
+            </div>
+          </div>
+          <div class="utilization-bar">
+            <p class="text-muted">Utilization: {{ vm.getUtilizationPercentage(card) }}%</p>
+            <div class="progress">
+              <div class="progress-bar progress-bar-{{ vm.getUtilizationClass(vm.getUtilizationPercentage(card)) }}" 
+                   role="progressbar" 
+                   ng-style="{width: vm.getUtilizationPercentage(card) + '%'}">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="panel-footer text-right">
+          <small class="text-muted">Expires: {{ card.expiryDate }}</small>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="alert alert-info" ng-if="!vm.isLoading && vm.cards.length === 0">
+    <span class="glyphicon glyphicon-info-sign"></span> No credit cards found. Please contact support to add cards.
+  </div>
+</div>
