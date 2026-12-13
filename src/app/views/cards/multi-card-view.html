@@ -1,0 +1,53 @@
+<div class="multi-card-container">
+  <h2>My Credit Cards</h2>
+  <div ng-if="vm.loading" class="text-center"><p>Loading cards...</p></div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error" class="row">
+    <div class="col-xs-12 col-md-4">
+      <card-list cards="vm.cards" selected-card="vm.selectedCard" on-select="vm.selectCard(card)"></card-list>
+    </div>
+    <div class="col-xs-12 col-md-8">
+      <div ng-if="vm.selectedCard" class="panel panel-primary">
+        <div class="panel-heading"><h3>Card Details</h3></div>
+        <div class="panel-body">
+          <div class="row">
+            <div class="col-xs-12 col-sm-6">
+              <p><strong>Card Number:</strong> {{vm.selectedCard.cardNumber}}</p>
+              <p><strong>Card Type:</strong> {{vm.selectedCard.cardType}}</p>
+              <p><strong>Cardholder:</strong> {{vm.selectedCard.cardHolderName}}</p>
+              <p><strong>Expiry Date:</strong> {{vm.selectedCard.expiryDate}}</p>
+            </div>
+            <div class="col-xs-12 col-sm-6">
+              <p><strong>Credit Limit:</strong> ${{vm.selectedCard.creditLimit | number:2}}</p>
+              <p><strong>Available Credit:</strong> ${{vm.selectedCard.availableCredit | number:2}}</p>
+              <p><strong>Outstanding Balance:</strong> ${{vm.selectedCard.outstandingBalance | number:2}}</p>
+              <p><strong>Monthly Spend:</strong> ${{vm.selectedCard.monthlySpend | number:2}}</p>
+            </div>
+          </div>
+          <hr>
+          <h4>Spend Analysis</h4>
+          <div class="row">
+            <div class="col-xs-12 col-sm-4">
+              <div class="well text-center">
+                <p><strong>Monthly Spend</strong></p>
+                <p style="font-size: 1.5em;">${{vm.getCardSpendAnalysis(vm.selectedCard).monthlySpend | number:2}}</p>
+              </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+              <div class="well text-center">
+                <p><strong>Credit Utilization</strong></p>
+                <p style="font-size: 1.5em;">{{vm.getCardSpendAnalysis(vm.selectedCard).creditUtilization | number:2}}%</p>
+              </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+              <div class="well text-center">
+                <p><strong>Available Credit</strong></p>
+                <p style="font-size: 1.5em;">${{vm.getCardSpendAnalysis(vm.selectedCard).availableCredit | number:2}}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

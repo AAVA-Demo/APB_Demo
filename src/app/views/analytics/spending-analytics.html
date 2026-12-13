@@ -1,0 +1,45 @@
+<div class="analytics-container">
+  <h2>Spending Analytics & Transaction Insights</h2>
+  <div ng-if="vm.loading" class="text-center"><p>Loading analytics...</p></div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="panel panel-default">
+      <div class="panel-heading"><h4>Analytics Summary</h4></div>
+      <div class="panel-body">
+        <div class="row">
+          <div class="col-xs-12 col-sm-4">
+            <p><strong>Total Transactions:</strong> {{vm.analytics.totalTransactions}}</p>
+          </div>
+          <div class="col-xs-12 col-sm-4">
+            <p><strong>Total Spend:</strong> ${{vm.analytics.totalSpend | number:2}}</p>
+          </div>
+          <div class="col-xs-12 col-sm-4">
+            <p><strong>Date Range:</strong> {{vm.analytics.dateRange.startDate | date:'shortDate'}} - {{vm.analytics.dateRange.endDate | date:'shortDate'}}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <spending-chart analytics="vm.analytics"></spending-chart>
+    <div class="panel panel-default" style="margin-top: 30px;">
+      <div class="panel-heading"><h4>Category Breakdown</h4></div>
+      <div class="panel-body">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Amount</th>
+              <th>Percentage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="cat in vm.analytics.categoryBreakdown">
+              <td>{{cat.category}}</td>
+              <td>${{cat.amount | number:2}}</td>
+              <td>{{cat.percentage | number:2}}%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

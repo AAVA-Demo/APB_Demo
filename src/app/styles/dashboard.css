@@ -1,0 +1,7 @@
+.dashboard-container { padding: 20px; }
+.kpi-card { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); display: flex; align-items: center; }
+.kpi-icon { font-size: 3em; margin-right: 20px; color: #337ab7; }
+.kpi-content h4 { margin: 0 0 10px 0; font-size: 1em; color: #666; }
+.kpi-value { font-size: 1.8em; font-weight: bold; margin: 0; color: #333; }
+.progress { height: 30px; }
+.progress-bar { background-color: #5cb85c; }
