@@ -1,0 +1,33 @@
+<div>
+  <div class="row">
+    <div class="col-md-12">
+      <button class="btn btn-default" ng-click="vm.goBack()">← Back to Cards</button>
+      <h2>Card Details</h2>
+    </div>
+  </div>
+  <div ng-if="vm.loading" class="loading-spinner">
+    <p>Loading card details...</p>
+  </div>
+  <div ng-if="!vm.loading && vm.card">
+    <card-detail card="vm.card"></card-detail>
+    <div class="chart-container" ng-if="vm.spendTrends.length > 0">
+      <h4>Monthly Spend Trends</h4>
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Month</th>
+            <th>Total Spend</th>
+            <th>Transactions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="trend in vm.spendTrends track by trend.month">
+            <td>{{trend.month}}</td>
+            <td>{{trend.totalSpend | currency:"₹":0}}</td>
+            <td>{{trend.transactionCount}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

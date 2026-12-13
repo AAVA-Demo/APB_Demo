@@ -1,0 +1,37 @@
+<div>
+  <div class="row">
+    <div class="col-md-12">
+      <h2>Spending Analytics</h2>
+    </div>
+  </div>
+  <analytics-filter on-filter="vm.applyFilter(dateRange)"></analytics-filter>
+  <div ng-if="vm.loading" class="loading-spinner">
+    <p>Loading analytics...</p>
+  </div>
+  <div ng-if="!vm.loading">
+    <div class="row">
+      <div class="col-md-6">
+        <div class="chart-container">
+          <h4>Category-wise Spending</h4>
+          <category-chart config="vm.categoryChartConfig"></category-chart>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="chart-container">
+          <h4>Category Breakdown</h4>
+          <div ng-repeat="cat in vm.analyticsData.categories track by cat.category" class="category-item">
+            <strong>{{cat.category}}</strong>: {{cat.amount | currency:"₹":0}} ({{cat.percentage}}%)
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <div class="chart-container">
+          <h4>Monthly Spend Trends</h4>
+          <trend-chart config="vm.trendChartConfig"></trend-chart>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,16 @@
+<div>
+  <div class="row">
+    <div class="col-md-12">
+      <h2>My Credit Cards</h2>
+      <div class="form-group">
+        <input type="text" class="form-control" placeholder="Filter by card type, name, or status" ng-model="vm.filterText">
+      </div>
+    </div>
+  </div>
+  <div ng-if="vm.loading" class="loading-spinner">
+    <p>Loading cards...</p>
+  </div>
+  <div ng-if="!vm.loading">
+    <card-list cards="vm.filteredCards()" on-select="vm.selectCard(cardId)"></card-list>
+  </div>
+</div>
