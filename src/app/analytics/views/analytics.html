@@ -1,0 +1,41 @@
+<div class="analytics-view">
+<h2>Spending Analytics</h2>
+<div class="filter-panel">
+<h4>Date Range</h4>
+<div class="row">
+<div class="col-md-3">
+<label>Start Date</label>
+<input type="date" class="form-control" ng-model="vm.dateRange.startDate">
+</div>
+<div class="col-md-3">
+<label>End Date</label>
+<input type="date" class="form-control" ng-model="vm.dateRange.endDate">
+</div>
+<div class="col-md-3">
+<label>&nbsp;</label><br>
+<button class="btn btn-primary" ng-click="vm.refreshAnalytics()">Refresh</button>
+</div>
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading analytics...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row">
+<div class="col-md-12">
+<spend-chart data="vm.analyticsSummary.monthlyTrends"></spend-chart>
+</div>
+</div>
+<div class="row">
+<div class="col-md-6">
+<category-chart data="vm.analyticsSummary.categoryWiseSpend"></category-chart>
+</div>
+<div class="col-md-6">
+<trend-chart data="vm.analyticsSummary.cardWiseSpend"></trend-chart>
+</div>
+</div>
+</div>
+</div>

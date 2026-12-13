@@ -1,0 +1,13 @@
+<div class="transactions-view">
+<h2>Transaction Management</h2>
+<transaction-filter filter-criteria="vm.filterCriteria" cards="vm.cards" on-apply="vm.applyFilter()"></transaction-filter>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading transactions...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error">
+<transaction-list transactions="vm.transactions" pagination="vm.pagination" on-page-change="vm.changePage(page)"></transaction-list>
+</div>
+</div>
