@@ -1,0 +1,7 @@
+<div class="dashboard">
+<h2>Credit Card Dashboard</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading dashboard...</p></div>
+<div ng-if="!vm.loading">
+<dashboard-view kpi-data="vm.kpiData" cards="vm.cards"></dashboard-view>
+</div>
+</div>

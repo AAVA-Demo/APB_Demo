@@ -1,0 +1,11 @@
+<div class="multi-card">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading cards...</p></div>
+<div ng-if="!vm.loading">
+<card-switcher cards="vm.cards" selected-card="vm.selectedCard" on-select="vm.selectCard(card)"></card-switcher>
+<div ng-if="vm.selectedCard" class="selected-card-details">
+<h3>{{vm.selectedCard.cardType}} - {{vm.selectedCard.cardNumber}}</h3>
+<div class="row"><div class="col-md-6"><p><strong>Bank:</strong> {{vm.selectedCard.bankName}}</p><p><strong>Credit Limit:</strong> ₹{{vm.selectedCard.creditLimit | number:0}}</p><p><strong>Available Credit:</strong> ₹{{vm.selectedCard.availableCredit | number:0}}</p><p><strong>Outstanding:</strong> ₹{{vm.selectedCard.outstandingAmount | number:0}}</p></div><div class="col-md-6" ng-if="vm.cardSpend"><h4>Spending Analysis</h4><p><strong>Total Spend:</strong> ₹{{vm.cardSpend.totalSpend | number:0}}</p><div ng-repeat="cat in vm.cardSpend.categoryBreakdown"><p>{{cat.category}}: ₹{{cat.amount | number:0}}</p></div></div></div>
+</div>
+</div>
+</div>

@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').service('AuthService',['$window',function($window){const self=this;self.isAuthenticated=function(){return!!$window.localStorage.getItem('authToken');};self.login=function(){$window.localStorage.setItem('authToken','mock-token-12345');};self.logout=function(){$window.localStorage.removeItem('authToken');};}]);})();
