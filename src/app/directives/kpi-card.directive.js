@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').directive('kpiCard',[function(){return{restrict:'E',scope:{title:'@',value:'=',icon:'@'},template:'<div class="kpi-card"><div class="kpi-card-icon"><i class="{{icon}}"></i></div><div class="kpi-card-content"><h5>{{title}}</h5><p class="kpi-card-value">{{value | currency}}</p></div></div>'};}]);})();

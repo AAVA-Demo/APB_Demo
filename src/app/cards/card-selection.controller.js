@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').controller('CardSelectionController',['CardSelectionService','$rootScope','$scope',function(CardSelectionService,$rootScope,$scope){var vm=this;vm.selectedCardId=null;$scope.$on('card:selected',function(event,cardId){vm.selectedCardId=cardId;});}]);})();
