@@ -1,0 +1,39 @@
+<div ng-if="vm.error" class="error-banner">{{vm.error}}</div>
+<div ng-if="vm.isLoading" class="loading-spinner"><i class="fa fa-spinner fa-spin fa-3x"></i><p>Loading analytics...</p></div>
+<div ng-if="!vm.isLoading&&!vm.error">
+<div class="row">
+<div class="col-md-12"><h2>Transaction Analytics</h2></div>
+</div>
+<div class="row">
+<div class="col-md-6">
+<div class="chart-container">
+<h4>Category-wise Spending</h4>
+<category-chart data="vm.categoryData"></category-chart>
+</div>
+</div>
+<div class="col-md-6">
+<div class="chart-container">
+<h4>Monthly Spend Trends</h4>
+<trend-chart data="vm.trendData"></trend-chart>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<div class="chart-container">
+<h4>Category Breakdown</h4>
+<table class="table table-striped">
+<thead><tr><th>Category</th><th>Amount</th><th>Transactions</th><th>Percentage</th></tr></thead>
+<tbody>
+<tr ng-repeat="cat in vm.categoryData track by cat.category">
+<td>{{cat.category}}</td>
+<td>{{cat.amount | currency:"₹":0}}</td>
+<td>{{cat.transactionCount}}</td>
+<td>{{cat.percentage | number:1}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>

@@ -1,0 +1,19 @@
+<div ng-if="vm.error" class="error-banner">{{vm.error}} <button class="btn btn-sm btn-danger" ng-click="vm.retry()">Retry</button></div>
+<div ng-if="vm.isLoading" class="loading-spinner"><i class="fa fa-spinner fa-spin fa-3x"></i><p>Loading dashboard...</p></div>
+<div ng-if="!vm.isLoading&&!vm.error">
+<div class="row">
+<div class="col-md-12"><h2>Main Dashboard</h2></div>
+</div>
+<div class="row">
+<div class="col-md-3 col-sm-6 col-xs-12" ng-repeat="widget in vm.kpiWidgets track by $index"><kpi-widget config="widget"></kpi-widget></div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<div class="chart-container">
+<h4>Portfolio Summary</h4>
+<p>Total Cards: {{vm.summary.cardCount}}</p>
+<p>Utilization: {{vm.summary.utilizationPercentage}}%</p>
+</div>
+</div>
+</div>
+</div>

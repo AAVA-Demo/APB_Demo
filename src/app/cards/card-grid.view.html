@@ -1,0 +1,12 @@
+<div ng-if="vm.error" class="error-banner">{{vm.error}}</div>
+<div ng-if="vm.isLoading" class="loading-spinner"><i class="fa fa-spinner fa-spin fa-3x"></i><p>Loading cards...</p></div>
+<div ng-if="!vm.isLoading&&!vm.error">
+<div class="row">
+<div class="col-md-12"><h2>Multiple Credit Card Management</h2><p>Total Cards: {{vm.cards.length}}</p></div>
+</div>
+<div class="row">
+<div class="col-md-4 col-sm-6 col-xs-12" ng-repeat="card in vm.cards track by card.cardId">
+<card-tile card="card" on-select="vm.selectCard(cardId)" is-selected="vm.isSelected(card.cardId)"></card-tile>
+</div>
+</div>
+</div>

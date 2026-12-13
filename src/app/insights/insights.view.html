@@ -1,0 +1,41 @@
+<div ng-if="vm.error" class="error-banner">{{vm.error}}</div>
+<div ng-if="vm.isLoading" class="loading-spinner"><i class="fa fa-spinner fa-spin fa-3x"></i><p>Loading insights...</p></div>
+<div ng-if="!vm.isLoading&&!vm.error">
+<div class="row">
+<div class="col-md-12"><h2>Spending Insights</h2><p>Period: {{vm.insights.period.startDate | date:'mediumDate'}} to {{vm.insights.period.endDate | date:'mediumDate'}}</p></div>
+</div>
+<div class="row">
+<div class="col-md-3">
+<category-filter categories="vm.insights.categories" on-filter="vm.applyFilter(category)"></category-filter>
+<div class="chart-container">
+<h4>Summary</h4>
+<p><strong>Total Spend:</strong> {{vm.insights.totalSpend | currency:"₹":0}}</p>
+<p><strong>Top Category:</strong> {{vm.insights.topCategory}}</p>
+</div>
+</div>
+<div class="col-md-9">
+<div class="chart-container">
+<h4>Spending Visualizations</h4>
+<spending-chart categories="vm.filteredCategories" trends="vm.insights.monthlyTrends"></spending-chart>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<div class="chart-container">
+<h4>Category Details</h4>
+<table class="table table-bordered">
+<thead><tr><th>Category</th><th>Amount</th><th>Transactions</th><th>% of Total</th></tr></thead>
+<tbody>
+<tr ng-repeat="cat in vm.filteredCategories track by cat.category">
+<td>{{cat.category}}</td>
+<td>{{cat.amount | currency:"₹":0}}</td>
+<td>{{cat.transactionCount}}</td>
+<td>{{cat.percentageOfTotal | number:1}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>

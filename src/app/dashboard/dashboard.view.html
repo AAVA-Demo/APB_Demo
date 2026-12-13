@@ -1,0 +1,23 @@
+<div ng-if="vm.error" class="error-banner">{{vm.error}} <button class="btn btn-sm btn-danger" ng-click="vm.refresh()">Retry</button></div>
+<div ng-if="vm.isLoading" class="loading-spinner"><i class="fa fa-spinner fa-spin fa-3x"></i><p>Loading dashboard...</p></div>
+<div ng-if="!vm.isLoading&&!vm.error">
+<div class="row">
+<div class="col-md-12"><h2>Credit Card Dashboard <small ng-if="vm.lastRefreshTime">Last updated: {{vm.lastRefreshTime | date:'short'}}</small></h2></div>
+</div>
+<div class="row">
+<div class="col-md-3 col-sm-6 col-xs-12"><kpi-card label="Monthly Spend" value="vm.kpis.monthlySpend" icon="fa-credit-card" color-class="text-primary"></kpi-card></div>
+<div class="col-md-3 col-sm-6 col-xs-12"><kpi-card label="Total Credit Limit" value="vm.kpis.totalCreditLimit" icon="fa-bank" color-class="text-success"></kpi-card></div>
+<div class="col-md-3 col-sm-6 col-xs-12"><kpi-card label="Available Credit" value="vm.kpis.availableCredit" icon="fa-money" color-class="text-info"></kpi-card></div>
+<div class="col-md-3 col-sm-6 col-xs-12"><kpi-card label="Outstanding Amount" value="vm.kpis.outstandingAmount" icon="fa-exclamation-circle" color-class="text-warning"></kpi-card></div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<div class="chart-container">
+<h4>Credit Utilization Rate</h4>
+<div class="progress" style="height:30px;">
+<div class="progress-bar" ng-class="{'progress-bar-success':vm.kpis.utilizationRate<30,'progress-bar-warning':vm.kpis.utilizationRate>=30&&vm.kpis.utilizationRate<70,'progress-bar-danger':vm.kpis.utilizationRate>=70}" role="progressbar" ng-style="{width:vm.kpis.utilizationRate+'%'}">{{vm.kpis.utilizationRate | number:1}}%</div>
+</div>
+</div>
+</div>
+</div>
+</div>

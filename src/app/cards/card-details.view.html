@@ -1,0 +1,35 @@
+<div ng-if="vm.isLoading" class="loading-spinner"><i class="fa fa-spinner fa-spin fa-3x"></i><p>Loading card details...</p></div>
+<div ng-if="!vm.isLoading&&vm.card">
+<div class="row">
+<div class="col-md-12"><h2>Card Details</h2></div>
+</div>
+<div class="row">
+<div class="col-md-6">
+<div class="chart-container">
+<h4>{{vm.card.cardName}}</h4>
+<table class="table">
+<tr><td><strong>Card Number:</strong></td><td>{{vm.card.cardNumber}}</td></tr>
+<tr><td><strong>Card Type:</strong></td><td>{{vm.card.cardType}}</td></tr>
+<tr><td><strong>Issuer:</strong></td><td>{{vm.card.issuer}}</td></tr>
+<tr><td><strong>Cardholder:</strong></td><td>{{vm.card.cardholderName}}</td></tr>
+<tr><td><strong>Expiry Date:</strong></td><td>{{vm.card.expiryDate}}</td></tr>
+<tr><td><strong>Status:</strong></td><td><span class="label" ng-class="{'label-success':vm.card.status==='Active','label-danger':vm.card.status!=='Active'}">{{vm.card.status}}</span></td></tr>
+</table>
+</div>
+</div>
+<div class="col-md-6">
+<div class="chart-container">
+<h4>Financial Summary</h4>
+<table class="table">
+<tr><td><strong>Credit Limit:</strong></td><td>{{vm.card.creditLimit | currency:"₹":0}}</td></tr>
+<tr><td><strong>Available Credit:</strong></td><td>{{vm.card.availableCredit | currency:"₹":0}}</td></tr>
+<tr><td><strong>Outstanding Balance:</strong></td><td>{{vm.card.outstandingBalance | currency:"₹":0}}</td></tr>
+<tr><td><strong>Monthly Spend:</strong></td><td>{{vm.card.monthlySpend | currency:"₹":0}}</td></tr>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="!vm.isLoading&&!vm.card">
+<div class="alert alert-warning">Card not found.</div>
+</div>
