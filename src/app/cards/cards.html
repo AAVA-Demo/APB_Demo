@@ -1,0 +1,54 @@
+<div class="cards-container">
+<div class="page-header">
+<h2>My Credit Cards</h2>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<div class="spinner"><i class="glyphicon glyphicon-refresh spinning"></i> Loading...</div>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+<strong>Error:</strong> {{vm.error}}
+</div>
+<div ng-if="!vm.loading&&!vm.error">
+<div class="row">
+<div class="col-md-4 col-sm-6" ng-repeat="card in vm.cards track by card.cardId">
+<card-tile card="card" on-select="vm.selectCard(card)"></card-tile>
+</div>
+</div>
+<div ng-if="vm.selectedCard" class="row" style="margin-top:30px;">
+<div class="col-md-12">
+<div class="panel panel-success">
+<div class="panel-heading">
+Card Details: {{vm.selectedCard.cardType}} ending in {{vm.selectedCard.cardNumber|cardMask}}
+<button class="btn btn-xs btn-default pull-right" ng-click="vm.clearSelection()">Close</button>
+</div>
+<div class="panel-body">
+<div class="row">
+<div class="col-md-6">
+<h4>Card Information</h4>
+<p><strong>Card Type:</strong> {{vm.selectedCard.cardType}}</p>
+<p><strong>Credit Limit:</strong> {{vm.selectedCard.creditLimit|currency}}</p>
+<p><strong>Available Credit:</strong> {{vm.selectedCard.availableCredit|currency}}</p>
+<p><strong>Outstanding Balance:</strong> {{vm.selectedCard.outstandingBalance|currency}}</p>
+<p><strong>Monthly Spend:</strong> {{vm.selectedCard.monthlySpend|currency}}</p>
+</div>
+<div class="col-md-6" ng-if="vm.selectedCardAnalysis">
+<h4>Spend Analysis</h4>
+<p><strong>Total Transactions:</strong> {{vm.selectedCardAnalysis.transactionCount}}</p>
+<p><strong>Monthly Spend:</strong> {{vm.selectedCardAnalysis.monthlySpend|currency}}</p>
+<h5>Category Breakdown:</h5>
+<ul>
+<li ng-repeat="cat in vm.selectedCardAnalysis.categoryBreakdown">
+{{cat.category}}: {{cat.amount|currency}}
+</li>
+</ul>
+</div>
+<div class="col-md-6" ng-if="!vm.selectedCardAnalysis">
+<p class="text-muted">Loading analysis...</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

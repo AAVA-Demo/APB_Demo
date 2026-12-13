@@ -1,0 +1,39 @@
+<div class="dashboard-container">
+<div class="page-header">
+<h2>Credit Card Dashboard <button class="btn btn-sm btn-primary pull-right" ng-click="vm.refresh()" ng-disabled="vm.loading">Refresh</button></h2>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<div class="spinner"><i class="glyphicon glyphicon-refresh spinning"></i> Loading...</div>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+<strong>Error:</strong> {{vm.error}}
+</div>
+<div ng-if="!vm.loading&&!vm.error" class="row">
+<div class="col-md-3 col-sm-6">
+<kpi-card title="'Monthly Spend'" value="vm.kpiData.monthlySpend" format="'currency'"></kpi-card>
+</div>
+<div class="col-md-3 col-sm-6">
+<kpi-card title="'Total Credit Limit'" value="vm.kpiData.totalCreditLimit" format="'currency'"></kpi-card>
+</div>
+<div class="col-md-3 col-sm-6">
+<kpi-card title="'Available Credit'" value="vm.kpiData.availableCredit" format="'currency'"></kpi-card>
+</div>
+<div class="col-md-3 col-sm-6">
+<kpi-card title="'Outstanding Amount'" value="vm.kpiData.outstandingAmount" format="'currency'"></kpi-card>
+</div>
+</div>
+<div ng-if="!vm.loading&&!vm.error" class="row" style="margin-top:20px;">
+<div class="col-md-12">
+<div class="panel panel-info">
+<div class="panel-heading">Credit Utilization</div>
+<div class="panel-body">
+<div class="progress">
+<div class="progress-bar" role="progressbar" ng-style="{'width':vm.kpiData.creditUtilization+'%'}" aria-valuenow="{{vm.kpiData.creditUtilization}}" aria-valuemin="0" aria-valuemax="100">
+{{vm.kpiData.creditUtilization}}%
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

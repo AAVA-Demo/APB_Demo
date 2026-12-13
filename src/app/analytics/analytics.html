@@ -1,0 +1,66 @@
+<div class="analytics-container">
+<div class="page-header">
+<h2>Spending Analytics</h2>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<div class="spinner"><i class="glyphicon glyphicon-refresh spinning"></i> Loading...</div>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+<strong>Error:</strong> {{vm.error}}
+</div>
+<div ng-if="!vm.loading&&!vm.error">
+<div class="row">
+<div class="col-md-6">
+<div class="panel panel-primary">
+<div class="panel-heading">Category-Wise Spending</div>
+<div class="panel-body">
+<spending-chart chart-data="vm.categoryData" chart-type="'pie'"></spending-chart>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="panel panel-primary">
+<div class="panel-heading">Monthly Spend Trends</div>
+<div class="panel-body">
+<spending-chart chart-data="vm.trendData" chart-type="'line'"></spending-chart>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<div class="panel panel-info">
+<div class="panel-heading">Category Breakdown</div>
+<div class="panel-body">
+<div class="form-group">
+<label>Filter by Month:</label>
+<select class="form-control" ng-model="vm.selectedMonth" ng-change="vm.filterByMonth(vm.selectedMonth)">
+<option value="">All Months</option>
+<option ng-repeat="trend in vm.trendData" value="{{trend.month}}">{{trend.month}}</option>
+</select>
+<button class="btn btn-sm btn-default" ng-if="vm.selectedMonth" ng-click="vm.clearFilter()">Clear Filter</button>
+</div>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Total Amount</th>
+<th>Transactions</th>
+<th>Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.categoryData track by cat.category">
+<td>{{cat.category|categoryFormat}}</td>
+<td>{{cat.totalAmount|currency}}</td>
+<td>{{cat.transactionCount}}</td>
+<td>{{cat.percentage}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

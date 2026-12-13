@@ -1,0 +1,10 @@
+.cards-container{padding:20px;}
+.card-tile{cursor:pointer;transition:transform 0.2s,box-shadow 0.2s;}
+.card-tile:hover{transform:translateY(-5px);box-shadow:0 4px 8px rgba(0,0,0,0.2);}
+.card-number{font-family:monospace;font-size:16px;color:#555;}
+.badge-success{background-color:#5cb85c;}
+.badge-default{background-color:#999;}
+@media(max-width:768px){
+.card-tile{margin-bottom:15px;}
+.card-number{font-size:14px;}
+}
