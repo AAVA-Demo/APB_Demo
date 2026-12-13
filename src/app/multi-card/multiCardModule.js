@@ -1,1 +1,1 @@
-angular.module('multiCardModule',[]);
+(function(){'use strict';angular.module('multiCardModule',[]);})();

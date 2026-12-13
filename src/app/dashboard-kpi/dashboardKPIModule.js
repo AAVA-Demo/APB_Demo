@@ -1,1 +1,1 @@
-angular.module('dashboardKPIModule',[]);
+(function(){'use strict';angular.module('dashboardKPIModule',[]);})();

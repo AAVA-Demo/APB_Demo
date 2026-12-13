@@ -1,1 +1,1 @@
-angular.module('dashboardModule',[]);
+(function(){'use strict';angular.module('dashboardModule',[]);})();

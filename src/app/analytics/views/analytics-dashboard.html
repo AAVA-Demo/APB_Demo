@@ -1,0 +1,61 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Analytics Dashboard</h2>
+<p class="text-muted">Comprehensive spending insights and patterns</p>
+</div>
+</div>
+<div class="row" ng-if="vm.loading">
+<div class="col-md-12 text-center"><p>Loading insights...</p></div>
+</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-md-12">
+<div class="kpi-card">
+<h4>Total Transactions: {{vm.totalTransactions}}</h4>
+</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-md-12">
+<div class="chart-container">
+<h4>Spending Patterns</h4>
+<spending-chart categories="vm.categorySpending" trends="vm.monthlyTrends"></spending-chart>
+</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading && vm.categorySpending.length > 0">
+<div class="col-md-12">
+<div class="chart-container">
+<h4>Top Spending Categories</h4>
+<div class="row">
+<div class="col-md-4" ng-repeat="cat in vm.categorySpending | orderBy:'-totalAmount' | limitTo:3">
+<div class="category-item" ng-style="{'border-color': cat.color}">
+<h5>{{cat.category}}</h5>
+<p><strong>₹{{cat.totalAmount | number:0}}</strong></p>
+<p>{{cat.transactionCount}} transactions ({{cat.percentage}}%)</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading && vm.monthlyTrends.length > 0">
+<div class="col-md-12">
+<div class="chart-container">
+<h4>Monthly Trends</h4>
+<table class="table table-hover">
+<thead>
+<tr>
+<th>Month</th>
+<th>Total Spend</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="trend in vm.monthlyTrends track by trend.month">
+<td>{{trend.month}}</td>
+<td>₹{{trend.totalSpend | number:0}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>

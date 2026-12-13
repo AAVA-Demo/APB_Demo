@@ -1,1 +1,1 @@
-angular.module('spendingAnalyticsModule',[]);
+(function(){'use strict';angular.module('spendingAnalyticsModule',[]);})();

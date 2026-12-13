@@ -1,0 +1,47 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Credit Card Portfolio Dashboard</h2>
+<p class="text-muted" ng-if="vm.kpis.lastUpdated">Last updated: {{vm.kpis.lastUpdated | date:'medium'}}</p>
+</div>
+</div>
+<div class="row" ng-if="vm.loading">
+<div class="col-md-12 text-center"><p>Loading dashboard...</p></div>
+</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-md-3">
+<div class="kpi-card">
+<div class="kpi-value">₹{{vm.kpis.monthlySpend | number:0}}</div>
+<div class="kpi-label">Total Monthly Spend</div>
+</div>
+</div>
+<div class="col-md-3">
+<div class="kpi-card">
+<div class="kpi-value">₹{{vm.kpis.totalCreditLimit | number:0}}</div>
+<div class="kpi-label">Total Credit Limit</div>
+</div>
+</div>
+<div class="col-md-3">
+<div class="kpi-card">
+<div class="kpi-value">₹{{vm.kpis.availableCredit | number:0}}</div>
+<div class="kpi-label">Available Credit</div>
+</div>
+</div>
+<div class="col-md-3">
+<div class="kpi-card">
+<div class="kpi-value">₹{{vm.kpis.outstandingAmount | number:0}}</div>
+<div class="kpi-label">Total Outstanding</div>
+</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-md-12">
+<div class="kpi-card">
+<h4>Portfolio Utilization: {{vm.kpis.utilizationPercentage}}%</h4>
+<div class="progress">
+<div class="progress-bar" ng-class="{'progress-bar-success': vm.kpis.utilizationPercentage < 30, 'progress-bar-warning': vm.kpis.utilizationPercentage >= 30 && vm.kpis.utilizationPercentage < 70, 'progress-bar-danger': vm.kpis.utilizationPercentage >= 70}" role="progressbar" ng-style="{'width': vm.kpis.utilizationPercentage + '%'}">
+{{vm.kpis.utilizationPercentage}}%
+</div>
+</div>
+</div>
+</div>
+</div>

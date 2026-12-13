@@ -1,0 +1,43 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Card Management</h2>
+</div>
+</div>
+<div class="row" ng-if="vm.loading">
+<div class="col-md-12 text-center"><p>Loading cards...</p></div>
+</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-md-4">
+<div class="panel panel-default">
+<div class="panel-heading"><h4>Your Cards</h4></div>
+<div class="panel-body">
+<div class="list-group">
+<a href="javascript:void(0)" class="list-group-item" ng-repeat="card in vm.cards track by card.cardId" ng-class="{'active': card.cardId === vm.selectedCardId}" ng-click="vm.selectCard(card.cardId)">
+<h5>{{card.cardType}} {{card.cardNumber}}</h5>
+<p class="text-muted">{{card.cardHolderName}}</p>
+</a>
+</div>
+</div>
+</div>
+</div>
+<div class="col-md-8">
+<div class="panel panel-default" ng-if="vm.selectedCardId">
+<div class="panel-heading"><h4>Card Details</h4></div>
+<div class="panel-body">
+<div ng-repeat="card in vm.cards track by card.cardId" ng-if="card.cardId === vm.selectedCardId">
+<table class="table table-bordered">
+<tr><th>Card Number</th><td>{{card.cardNumber}}</td></tr>
+<tr><th>Card Holder</th><td>{{card.cardHolderName}}</td></tr>
+<tr><th>Card Type</th><td>{{card.cardType}}</td></tr>
+<tr><th>Issuer</th><td>{{card.issuer}}</td></tr>
+<tr><th>Expiry Date</th><td>{{card.expiryDate}}</td></tr>
+<tr><th>Credit Limit</th><td>₹{{card.creditLimit | number:0}}</td></tr>
+<tr><th>Available Credit</th><td>₹{{card.availableCredit | number:0}}</td></tr>
+<tr><th>Outstanding Balance</th><td>₹{{card.outstandingBalance | number:0}}</td></tr>
+<tr><th>Status</th><td><span class="label" ng-class="{'label-success': card.status === 'Active', 'label-danger': card.status !== 'Active'}">{{card.status}}</span></td></tr>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>

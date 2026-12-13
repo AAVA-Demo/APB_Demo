@@ -1,1 +1,1 @@
-angular.module('analyticsModule',[]);
+(function(){'use strict';angular.module('analyticsModule',[]);})();
