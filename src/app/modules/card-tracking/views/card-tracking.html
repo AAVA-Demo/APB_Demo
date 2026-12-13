@@ -1,0 +1,13 @@
+<div>
+<h2>Credit Card Management and Tracking</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading cards...</p></div>
+<div ng-if="!vm.loading" class="row">
+<div class="col-md-6">
+<h3>All Cards</h3>
+<card-grid cards="vm.cards" on-select="vm.selectCard(cardId)"></card-grid>
+</div>
+<div class="col-md-6">
+<card-details card="vm.selectedCard" analysis="vm.spendAnalysis"></card-details>
+</div>
+</div>
+</div>

@@ -1,0 +1,18 @@
+<div responsive-layout>
+<h2>Dashboard KPI Management</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading KPIs...</p></div>
+<div ng-if="!vm.loading" class="row">
+<div class="col-xs-12 col-sm-6 col-md-3">
+<kpi-widget icon="glyphicon-credit-card" label="Monthly Spend" value="vm.kpis.monthlySpend"></kpi-widget>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<kpi-widget icon="glyphicon-stats" label="Total Credit Limit" value="vm.kpis.totalCreditLimit"></kpi-widget>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<kpi-widget icon="glyphicon-ok-circle" label="Available Credit" value="vm.kpis.availableCredit"></kpi-widget>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<kpi-widget icon="glyphicon-exclamation-sign" label="Outstanding Amount" value="vm.kpis.outstandingAmount"></kpi-widget>
+</div>
+</div>
+</div>
