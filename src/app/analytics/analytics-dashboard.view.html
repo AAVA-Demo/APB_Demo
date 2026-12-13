@@ -1,0 +1,96 @@
+<div class="row">
+<div class="col-12">
+<h2>Transaction Analytics & Spending Insights</h2>
+<p class="text-muted">Analyze your spending patterns across categories</p>
+</div>
+</div>
+<div ng-if="vm.loading" class="loading-spinner">
+<i class="fas fa-spinner fa-spin fa-3x text-primary"></i>
+<p>Loading analytics...</p>
+</div>
+<div ng-if="vm.error" class="error-banner">
+<i class="fas fa-exclamation-triangle"></i> {{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row mb-4">
+<div class="col-md-4">
+<div class="card">
+<div class="card-body text-center">
+<h6 class="text-muted">Total Transactions</h6>
+<h3>{{vm.analytics.totalTransactions}}</h3>
+</div>
+</div>
+</div>
+<div class="col-md-4">
+<div class="card">
+<div class="card-body text-center">
+<h6 class="text-muted">Total Spend</h6>
+<h3>{{vm.analytics.totalSpend | currency:'₹':0}}</h3>
+</div>
+</div>
+</div>
+<div class="col-md-4">
+<div class="card">
+<div class="card-body text-center">
+<h6 class="text-muted">Top Category</h6>
+<h3>{{vm.analytics.topCategory}}</h3>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-6">
+<div class="card">
+<div class="card-body">
+<h5 class="card-title">Category-Wise Spending</h5>
+<div class="chart-container">
+<canvas id="categoryPieChart" class="chart chart-pie" chart-data="vm.categoryChartData" chart-labels="vm.categoryChartLabels" chart-colors="vm.categoryChartColors" chart-options="{responsive:true,maintainAspectRatio:false}"></canvas>
+</div>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="card">
+<div class="card-body">
+<h5 class="card-title">Monthly Spend Trends</h5>
+<div class="chart-container">
+<canvas id="monthlyLineChart" class="chart chart-line" chart-data="vm.monthlyChartData" chart-labels="vm.monthlyChartLabels" chart-options="{responsive:true,maintainAspectRatio:false}"></canvas>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row mt-4">
+<div class="col-12">
+<div class="card">
+<div class="card-body">
+<h5 class="card-title">Category Breakdown</h5>
+<div ng-if="vm.selectedCategory" class="alert alert-info">
+Filtered by: <strong>{{vm.selectedCategory}}</strong>
+<button class="btn btn-sm btn-outline-primary ml-2" ng-click="vm.clearFilter()">Clear Filter</button>
+</div>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Total Amount</th>
+<th>Transactions</th>
+<th>Percentage</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.analytics.categorySpending | categoryFilter:vm.selectedCategory">
+<td><span class="category-badge" ng-style="{backgroundColor:getCategoryColor(cat.category),color:'#fff'}">{{cat.category}}</span></td>
+<td>{{cat.totalAmount | currency:'₹':0}}</td>
+<td>{{cat.transactionCount}}</td>
+<td>{{cat.percentage}}%</td>
+<td><button class="btn btn-sm btn-outline-primary" ng-click="vm.filterByCategory(cat.category)" ng-if="!vm.selectedCategory">View Details</button></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>

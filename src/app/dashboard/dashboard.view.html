@@ -1,0 +1,42 @@
+<div class="row">
+<div class="col-12">
+<h2>Credit Card Dashboard</h2>
+<p class="text-muted" ng-if="vm.lastUpdated">Last updated: {{vm.lastUpdated | date:'medium'}}</p>
+</div>
+</div>
+<div ng-if="vm.loading" class="loading-spinner">
+<i class="fas fa-spinner fa-spin fa-3x text-primary"></i>
+<p>Loading dashboard...</p>
+</div>
+<div ng-if="vm.error" class="error-banner">
+<i class="fas fa-exclamation-triangle"></i> {{vm.error}}
+<button class="btn btn-sm btn-outline-danger ml-3" ng-click="vm.refreshKPIs()">Retry</button>
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+<div class="col-md-3 col-sm-6 col-12">
+<kpi-card label="Monthly Spend" value="vm.kpis.monthlySpend" icon="fa-shopping-cart"></kpi-card>
+</div>
+<div class="col-md-3 col-sm-6 col-12">
+<kpi-card label="Total Credit Limit" value="vm.kpis.totalCreditLimit" icon="fa-credit-card"></kpi-card>
+</div>
+<div class="col-md-3 col-sm-6 col-12">
+<kpi-card label="Available Credit" value="vm.kpis.availableCredit" icon="fa-wallet"></kpi-card>
+</div>
+<div class="col-md-3 col-sm-6 col-12">
+<kpi-card label="Outstanding Amount" value="vm.kpis.outstandingAmount" icon="fa-exclamation-circle"></kpi-card>
+</div>
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row mt-4">
+<div class="col-12">
+<div class="card">
+<div class="card-body">
+<h5 class="card-title">Quick Stats</h5>
+<p><strong>Total Cards:</strong> {{vm.kpis.cardCount}}</p>
+<p><strong>Credit Utilization:</strong> {{((vm.kpis.outstandingAmount/vm.kpis.totalCreditLimit)*100).toFixed(1)}}%</p>
+<div class="progress" style="height:25px;">
+<div class="progress-bar" ng-class="{\"bg-success\":(vm.kpis.outstandingAmount/vm.kpis.totalCreditLimit)<0.3,\"bg-warning\":(vm.kpis.outstandingAmount/vm.kpis.totalCreditLimit)>=0.3&&(vm.kpis.outstandingAmount/vm.kpis.totalCreditLimit)<0.7,\"bg-danger\":(vm.kpis.outstandingAmount/vm.kpis.totalCreditLimit)>=0.7}" role="progressbar" ng-style="{width:((vm.kpis.outstandingAmount/vm.kpis.totalCreditLimit)*100)+'%'}">{{((vm.kpis.outstandingAmount/vm.kpis.totalCreditLimit)*100).toFixed(1)}}%</div>
+</div>
+</div>
+</div>
+</div>
+</div>

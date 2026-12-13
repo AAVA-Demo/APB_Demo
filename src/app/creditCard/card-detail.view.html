@@ -1,0 +1,70 @@
+<div class="row">
+<div class="col-12">
+<button class="btn btn-secondary mb-3" ng-click="vm.goBack()"><i class="fas fa-arrow-left"></i> Back to Cards</button>
+<h2>Card Details</h2>
+</div>
+</div>
+<div class="row">
+<div class="col-md-6">
+<div class="card">
+<div class="card-body">
+<h5 class="card-title">{{vm.card.cardType}} - {{vm.card.issuer}}</h5>
+<p class="card-number">{{vm.card.cardNumber}}</p>
+<hr>
+<p><strong>Card Holder:</strong> {{vm.card.cardHolderName}}</p>
+<p><strong>Expiry Date:</strong> {{vm.card.expiryDate}}</p>
+<p><strong>Status:</strong> <span class="badge badge-success">{{vm.card.status}}</span></p>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="card">
+<div class="card-body">
+<h5 class="card-title">Financial Summary</h5>
+<hr>
+<p><strong>Credit Limit:</strong> {{vm.card.creditLimit | currency:'₹':0}}</p>
+<p><strong>Current Balance:</strong> {{vm.card.currentBalance | currency:'₹':0}}</p>
+<p><strong>Available Credit:</strong> {{vm.card.availableCredit | currency:'₹':0}}</p>
+<p><strong>Outstanding Amount:</strong> {{vm.card.outstandingAmount | currency:'₹':0}}</p>
+<p><strong>Monthly Spend:</strong> {{vm.card.monthlySpend | currency:'₹':0}}</p>
+<div class="progress" style="height:25px;">
+<div class="progress-bar" ng-class="{\"bg-success\":(vm.card.currentBalance/vm.card.creditLimit)<0.3,\"bg-warning\":(vm.card.currentBalance/vm.card.creditLimit)>=0.3&&(vm.card.currentBalance/vm.card.creditLimit)<0.7,\"bg-danger\":(vm.card.currentBalance/vm.card.creditLimit)>=0.7}" role="progressbar" ng-style="{width:((vm.card.currentBalance/vm.card.creditLimit)*100)+'%'}">{{((vm.card.currentBalance/vm.card.creditLimit)*100).toFixed(1)}}% Used</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row mt-4">
+<div class="col-12">
+<h4>Recent Transactions</h4>
+<div ng-if="vm.loading" class="loading-spinner">
+<i class="fas fa-spinner fa-spin fa-2x text-primary"></i>
+</div>
+<div ng-if="vm.error" class="error-banner">
+<i class="fas fa-exclamation-triangle"></i> {{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error">
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Date</th>
+<th>Merchant</th>
+<th>Category</th>
+<th>Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="txn in vm.transactions | orderBy:'-transactionDate' | limitTo:20">
+<td>{{txn.transactionDate | date:'short'}}</td>
+<td>{{txn.merchant}}</td>
+<td><span class="category-badge" style="background-color:#e9ecef;">{{txn.category}}</span></td>
+<td>{{txn.amount | currency:'₹':0}}</td>
+</tr>
+<tr ng-if="vm.transactions.length===0">
+<td colspan="4" class="text-center">No transactions found</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
