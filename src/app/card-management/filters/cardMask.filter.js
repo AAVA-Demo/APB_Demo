@@ -1,1 +1,1 @@
-(function(){'use strict';angular.module('ccCardManagement').filter('cardMask',function(){return function(cardNumber){if(!cardNumber)return'';var str=String(cardNumber);if(str.length<4)return str;return'**** **** **** '+str.slice(-4);};});})();
+(function(){'use strict';angular.module('ccCardManagement').filter('cardMask',[function(){return function(cardNumber){if(!cardNumber)return'';var cleaned=cardNumber.replace(/\s/g,'');if(cleaned.length<4)return cardNumber;return'**** **** **** '+cleaned.slice(-4);};}]);})();

@@ -1,62 +1,49 @@
 <div class="row">
-<div class="col-xs-12">
+<div class="col-md-12">
 <h2>Category Insights</h2>
-<p class="text-muted">Period: {{vm.insights.periodStart | date:'mediumDate'}} - {{vm.insights.periodEnd | date:'mediumDate'}}</p>
 </div>
 </div>
-<div class="row" ng-if="vm.loading">
-<div class="col-xs-12 text-center">
+<div ng-if="vm.isLoading" class="loading-spinner">
 <p>Loading insights...</p>
 </div>
-</div>
-<div class="row" ng-if="!vm.loading">
-<div class="col-xs-12 col-md-6">
-<div class="panel panel-primary">
-<div class="panel-heading">
-<h3 class="panel-title">Top Spending Category</h3>
-</div>
-<div class="panel-body">
-<h3>{{vm.insights.topCategory}}</h3>
-<h2>{{vm.insights.topCategoryAmount | currency}}</h2>
+<div ng-if="!vm.isLoading">
+<div class="row">
+<div class="col-md-12">
+<div class="kpi-card">
+<h4>Top Spending Category</h4>
+<p><strong>{{vm.insights.topCategory}}</strong> - ${{vm.insights.topCategoryAmount | number:2}}</p>
+<p>Total Spend: ${{vm.insights.totalSpend | number:2}}</p>
+<p>Period: {{vm.insights.periodStart | date:'shortDate'}} to {{vm.insights.periodEnd | date:'shortDate'}}</p>
 </div>
 </div>
 </div>
-<div class="col-xs-12 col-md-6">
-<div class="panel panel-info">
-<div class="panel-heading">
-<h3 class="panel-title">Total Spend</h3>
-</div>
-<div class="panel-body">
-<h2>{{vm.insights.totalSpend | currency}}</h2>
-<p class="text-muted">Last 12 months</p>
+<div class="row">
+<div class="col-md-12">
+<h4>Category-wise Spending</h4>
+<category-chart insights="vm.insights"></category-chart>
 </div>
 </div>
-</div>
-</div>
-<div class="row" ng-if="!vm.loading">
-<div class="col-xs-12 col-md-6">
-<h3>Spending by Category</h3>
-<category-chart data="vm.insights.categories" chart-type="pie"></category-chart>
-</div>
-<div class="col-xs-12 col-md-6">
-<h3>Category Breakdown</h3>
+<div class="row">
+<div class="col-md-12">
+<h4>Detailed Breakdown</h4>
 <table class="table table-striped">
 <thead>
 <tr>
 <th>Category</th>
-<th>Amount</th>
-<th>Transactions</th>
-<th>% of Total</th>
+<th>Total Spend</th>
+<th>Transaction Count</th>
+<th>Percentage</th>
 </tr>
 </thead>
 <tbody>
-<tr ng-repeat="cat in vm.insights.categories | orderBy:'-totalSpend'">
+<tr ng-repeat="cat in vm.insights.categories track by cat.category">
 <td>{{cat.category}}</td>
-<td>{{cat.totalSpend | currency}}</td>
+<td>${{cat.totalSpend | number:2}}</td>
 <td>{{cat.transactionCount}}</td>
-<td>{{cat.percentageOfTotal | number:1}}%</td>
+<td>{{cat.percentageOfTotal}}%</td>
 </tr>
 </tbody>
 </table>
+</div>
 </div>
 </div>

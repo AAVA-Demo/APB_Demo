@@ -2,7 +2,7 @@
 <html ng-app="creditCardApp">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Credit Card Dashboard</title>
 <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
 <link rel="stylesheet" href="src/app/assets/css/dashboard.css">
@@ -17,7 +17,7 @@
 <li><a href="#!/dashboard">Dashboard</a></li>
 <li><a href="#!/financial-dashboard">Financial Overview</a></li>
 <li><a href="#!/card-management">Card Management</a></li>
-<li><a href="#!/multi-card-management">Multi-Card Management</a></li>
+<li><a href="#!/multi-card">Multi-Card Management</a></li>
 <li><a href="#!/analytics">Analytics</a></li>
 <li><a href="#!/category-insights">Category Insights</a></li>
 </ul>
@@ -34,40 +34,37 @@
 <script src="src/app/app.module.js"></script>
 <script src="src/app/app.config.js"></script>
 <script src="src/app/services/AuthenticationService.js"></script>
-<script src="src/app/services/AuthService.js"></script>
+<script src="src/app/services/KpiManagementService.js"></script>
 <script src="src/app/services/TransactionService.js"></script>
+<script src="src/app/services/CreditCardDataFactory.js"></script>
+<script src="src/app/services/SpendingAnalyticsService.js"></script>
+<script src="src/app/services/CategorizationService.js"></script>
 <script src="src/app/services/CreditCardService.js"></script>
 <script src="src/app/services/CardTransactionService.js"></script>
-<script src="src/app/services/TransactionDataService.js"></script>
+<script src="src/app/services/CardManagementService.js"></script>
 <script src="src/app/services/UserProfileService.js"></script>
 <script src="src/app/services/DashboardKpiService.js"></script>
+<script src="src/app/services/CardDataRepository.js"></script>
+<script src="src/app/services/KpiAggregationService.js"></script>
 <script src="src/app/services/TransactionProcessingService.js"></script>
+<script src="src/app/services/AnalyticsEngineService.js"></script>
+<script src="src/app/services/CategorizationEngine.js"></script>
+<script src="src/app/services/TransactionDataService.js"></script>
 <script src="src/app/dashboard/dashboard.module.js"></script>
-<script src="src/app/dashboard/services/KpiManagementService.js"></script>
-<script src="src/app/dashboard/factories/CreditCardDataFactory.js"></script>
 <script src="src/app/dashboard/controllers/DashboardController.js"></script>
 <script src="src/app/financial-dashboard/financial-dashboard.module.js"></script>
-<script src="src/app/financial-dashboard/services/KpiAggregationService.js"></script>
-<script src="src/app/financial-dashboard/factories/CreditCardDataFactory.js"></script>
 <script src="src/app/financial-dashboard/controllers/FinancialDashboardController.js"></script>
 <script src="src/app/card-management/card-management.module.js"></script>
-<script src="src/app/card-management/services/CardManagementService.js"></script>
 <script src="src/app/card-management/controllers/CardManagementController.js"></script>
 <script src="src/app/card-management/filters/cardMask.filter.js"></script>
 <script src="src/app/multi-card-management/multi-card-management.module.js"></script>
-<script src="src/app/multi-card-management/services/CardManagementService.js"></script>
-<script src="src/app/multi-card-management/factories/CardDataRepository.js"></script>
 <script src="src/app/multi-card-management/controllers/MultiCardController.js"></script>
 <script src="src/app/multi-card-management/components/cardSummary.component.js"></script>
 <script src="src/app/analytics/analytics.module.js"></script>
-<script src="src/app/analytics/services/SpendingAnalyticsService.js"></script>
-<script src="src/app/analytics/services/CategorizationService.js"></script>
-<script src="src/app/analytics/directives/spendingChart.directive.js"></script>
 <script src="src/app/analytics/controllers/AnalyticsController.js"></script>
+<script src="src/app/analytics/directives/spendingChart.directive.js"></script>
 <script src="src/app/category-insights/category-insights.module.js"></script>
-<script src="src/app/category-insights/services/AnalyticsEngineService.js"></script>
-<script src="src/app/category-insights/services/CategorizationEngine.js"></script>
-<script src="src/app/category-insights/directives/categoryChart.directive.js"></script>
 <script src="src/app/category-insights/controllers/CategoryInsightsController.js"></script>
+<script src="src/app/category-insights/directives/categoryChart.directive.js"></script>
 </body>
 </html>
