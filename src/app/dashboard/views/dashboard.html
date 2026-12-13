@@ -1,0 +1,53 @@
+<div class="row">
+  <div class="col-lg-12">
+    <h1 class="page-header">Credit Card Dashboard</h1>
+  </div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+  <p>Loading dashboard...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+  {{ vm.error }}
+</div>
+<div ng-if="!vm.loading">
+  <div class="row">
+    <div class="col-xs-12 col-sm-6 col-md-3">
+      <kpi-card icon="glyphicon-credit-card" label="Monthly Spend" value="vm.kpis.totalMonthlySpend"></kpi-card>
+    </div>
+    <div class="col-xs-12 col-sm-6 col-md-3">
+      <kpi-card icon="glyphicon-stats" label="Total Credit Limit" value="vm.kpis.totalCreditLimit"></kpi-card>
+    </div>
+    <div class="col-xs-12 col-sm-6 col-md-3">
+      <kpi-card icon="glyphicon-ok-circle" label="Available Credit" value="vm.kpis.totalAvailableCredit"></kpi-card>
+    </div>
+    <div class="col-xs-12 col-sm-6 col-md-3">
+      <kpi-card icon="glyphicon-exclamation-sign" label="Outstanding Amount" value="vm.kpis.totalOutstanding"></kpi-card>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-lg-12">
+      <h2>Your Credit Cards <button class="btn btn-primary btn-sm" ng-click="vm.refreshDashboard()">Refresh</button></h2>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.cards track by card.cardId">
+      <div class="panel panel-default">
+        <div class="panel-heading">
+          <h3 class="panel-title">{{ card.cardName }} <span class="badge">{{ card.cardType }}</span></h3>
+        </div>
+        <div class="panel-body">
+          <p><strong>Card Number:</strong> {{ card.cardNumber }}</p>
+          <p><strong>Credit Limit:</strong> ₹{{ card.creditLimit | number:2 }}</p>
+          <p><strong>Available Credit:</strong> ₹{{ card.availableCredit | number:2 }}</p>
+          <p><strong>Outstanding:</strong> ₹{{ card.outstandingAmount | number:2 }}</p>
+          <p><strong>Monthly Spend:</strong> ₹{{ card.monthlySpend | number:2 }}</p>
+          <div class="progress">
+            <div class="progress-bar" role="progressbar" ng-style="{width: ((card.currentBalance / card.creditLimit) * 100) + '%'}">
+              {{ ((card.currentBalance / card.creditLimit) * 100).toFixed(1) }}%
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

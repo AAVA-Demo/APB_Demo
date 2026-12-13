@@ -1,0 +1,20 @@
+<div class="row">
+  <div class="col-lg-12">
+    <h2>Credit Card List</h2>
+  </div>
+</div>
+<div class="row">
+  <div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.cards track by card.cardId">
+    <div class="panel panel-info">
+      <div class="panel-heading">
+        <h3 class="panel-title">{{ card.cardName }}</h3>
+      </div>
+      <div class="panel-body">
+        <p><strong>Card:</strong> {{ card.cardNumber }}</p>
+        <p><strong>Type:</strong> {{ card.cardType }}</p>
+        <p><strong>Limit:</strong> ₹{{ card.creditLimit | number:2 }}</p>
+        <p><strong>Available:</strong> ₹{{ card.availableCredit | number:2 }}</p>
+      </div>
+    </div>
+  </div>
+</div>

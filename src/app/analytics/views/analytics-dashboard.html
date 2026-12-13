@@ -1,0 +1,123 @@
+<div class="row">
+  <div class="col-lg-12">
+    <h1 class="page-header">Spending Analytics & Insights</h1>
+  </div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+  <p>Loading analytics...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+  {{ vm.error }}
+</div>
+<div ng-if="!vm.loading">
+  <div class="row">
+    <div class="col-lg-12">
+      <div class="panel panel-default">
+        <div class="panel-heading">
+          <h3 class="panel-title">Date Range Filter</h3>
+        </div>
+        <div class="panel-body">
+          <form class="form-inline">
+            <div class="form-group">
+              <label>Start Date:</label>
+              <input type="date" class="form-control" ng-model="vm.dateRange.startDate">
+            </div>
+            <div class="form-group">
+              <label>End Date:</label>
+              <input type="date" class="form-control" ng-model="vm.dateRange.endDate">
+            </div>
+            <button type="button" class="btn btn-primary" ng-click="vm.loadAnalytics()">Update</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-lg-12">
+      <div class="panel panel-primary">
+        <div class="panel-heading">
+          <h3 class="panel-title">Monthly Spend Trends</h3>
+        </div>
+        <div class="panel-body">
+          <spending-chart data="vm.monthlyData" chart-type="line"></spending-chart>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-lg-6">
+      <div class="panel panel-success">
+        <div class="panel-heading">
+          <h3 class="panel-title">Category-Wise Spending</h3>
+        </div>
+        <div class="panel-body">
+          <category-chart data="vm.categoryData"></category-chart>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="panel panel-info">
+        <div class="panel-heading">
+          <h3 class="panel-title">Category Breakdown</h3>
+        </div>
+        <div class="panel-body">
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Amount</th>
+                <th>Percentage</th>
+                <th>Transactions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="cat in vm.categoryData track by cat.category">
+                <td>{{ cat.category }}</td>
+                <td>₹{{ cat.amount | number:2 }}</td>
+                <td>{{ cat.percentage | number:1 }}%</td>
+                <td>{{ cat.transactionCount }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-lg-12">
+      <div class="panel panel-warning">
+        <div class="panel-heading">
+          <h3 class="panel-title">Card-Wise Spending Analysis</h3>
+        </div>
+        <div class="panel-body">
+          <div class="row">
+            <div class="col-md-4" ng-repeat="card in vm.cardData track by card.cardId">
+              <div class="panel panel-default">
+                <div class="panel-heading">
+                  <h4>{{ card.cardName }}</h4>
+                </div>
+                <div class="panel-body">
+                  <p><strong>Total Spend:</strong> ₹{{ card.totalSpend | number:2 }}</p>
+                  <table class="table table-condensed">
+                    <thead>
+                      <tr>
+                        <th>Category</th>
+                        <th>Amount</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr ng-repeat="cat in card.categoryBreakdown | limitTo:5 track by cat.category">
+                        <td>{{ cat.category }}</td>
+                        <td>₹{{ cat.amount | number:0 }}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

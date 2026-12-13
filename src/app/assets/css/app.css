@@ -1,0 +1,49 @@
+body {
+  padding-top: 70px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.page-header {
+  margin-top: 0;
+  border-bottom: 2px solid #337ab7;
+}
+.huge {
+  font-size: 32px;
+  font-weight: bold;
+}
+.panel-body {
+  min-height: 120px;
+}
+.navbar {
+  margin-bottom: 0;
+}
+.table-responsive {
+  overflow-x: auto;
+}
+@media (max-width: 768px) {
+  .huge {
+    font-size: 24px;
+  }
+  .panel-body {
+    min-height: 80px;
+  }
+}
+.progress {
+  margin-bottom: 0;
+}
+.pagination {
+  margin: 10px 0;
+}
+.form-inline .form-group {
+  margin-right: 10px;
+  margin-bottom: 10px;
+}
+canvas {
+  max-width: 100%;
+  height: auto !important;
+}
+.dl-horizontal dt {
+  width: 150px;
+}
+.dl-horizontal dd {
+  margin-left: 170px;
+}
