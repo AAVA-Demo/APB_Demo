@@ -1,0 +1,28 @@
+<div class="card-management-container">
+  <div class="page-header">
+    <h1>My Credit Cards</h1>
+  </div>
+  <div ng-if="vm.isLoading" class="text-center">
+    <div class="spinner">Loading cards...</div>
+  </div>
+  <div ng-if="!vm.isLoading" class="row">
+    <div class="col-md-4 col-sm-6" ng-repeat="card in vm.cards track by card.cardId">
+      <div class="panel panel-default card-panel" ng-click="vm.selectCard(card.cardId)">
+        <div class="panel-heading">
+          <h3 class="panel-title">{{card.issuer}} {{card.cardType}}</h3>
+        </div>
+        <div class="panel-body">
+          <p><strong>Card Number:</strong> {{card.cardNumber}}</p>
+          <p><strong>Credit Limit:</strong> {{card.creditLimit | currency}}</p>
+          <p><strong>Available Credit:</strong> {{card.availableCredit | currency}}</p>
+          <p><strong>Outstanding Balance:</strong> {{card.outstandingBalance | currency}}</p>
+          <div ng-if="vm.cardSpendSummaries[card.cardId]">
+            <hr>
+            <p><strong>Monthly Spend:</strong> {{vm.cardSpendSummaries[card.cardId].monthlySpend | currency}}</p>
+            <p><strong>Transactions:</strong> {{vm.cardSpendSummaries[card.cardId].transactionCount}}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

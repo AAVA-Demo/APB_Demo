@@ -1,0 +1,59 @@
+<div class="analytics-container">
+  <div class="page-header">
+    <h1>Spending Analytics</h1>
+  </div>
+  <div class="row">
+    <div class="col-md-12">
+      <div class="form-group">
+        <label for="monthSelect">Select Month:</label>
+        <input type="month" id="monthSelect" class="form-control" ng-model="vm.selectedMonth" ng-change="vm.loadAnalytics()">
+      </div>
+    </div>
+  </div>
+  <div ng-if="vm.isLoading" class="text-center">
+    <div class="spinner">Loading analytics...</div>
+  </div>
+  <div ng-if="!vm.isLoading" class="row">
+    <div class="col-md-6">
+      <div class="panel panel-default">
+        <div class="panel-heading">
+          <h3 class="panel-title">Category-Wise Spending</h3>
+        </div>
+        <div class="panel-body" style="height: 400px;">
+          <category-chart chart-data="vm.chartData" chart-type="pie"></category-chart>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="panel panel-default">
+        <div class="panel-heading">
+          <h3 class="panel-title">Spending Summary</h3>
+        </div>
+        <div class="panel-body">
+          <p><strong>Total Spending:</strong> {{vm.totalSpending | currency}}</p>
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Amount</th>
+                <th>Transactions</th>
+                <th>%</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="summary in vm.categorySummaries | orderBy:'-totalSpent' track by summary.category">
+                <td>
+                  <span class="glyphicon {{vm.getCategoryMetadata(summary.category).icon}}"></span>
+                  {{summary.category}}
+                </td>
+                <td>{{summary.totalSpent | currency}}</td>
+                <td>{{summary.transactionCount}}</td>
+                <td>{{summary.percentageOfTotal | number:1}}%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
