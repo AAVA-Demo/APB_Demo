@@ -1,0 +1,56 @@
+<div class="analytics-container">
+<h2>Transaction Analytics</h2>
+<div class="row" ng-if="vm.loading">
+<div class="col-xs-12">
+<div class="loading-spinner"><i class="glyphicon glyphicon-refresh spinning"></i> Loading analytics...</div>
+</div>
+</div>
+<div class="alert alert-danger" ng-if="vm.error" ng-show="vm.error">{{vm.error}}</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-xs-12 col-md-6">
+<h3>Category Breakdown</h3>
+<category-chart data="vm.chartData" labels="vm.chartLabels"></category-chart>
+</div>
+<div class="col-xs-12 col-md-6">
+<h3>Category Summary</h3>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Total Spend</th>
+<th>Transactions</th>
+<th>%</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.categorySummary" ng-click="vm.filterByCategory(cat.category)" style="cursor:pointer">
+<td><span class="category-badge" ng-style="{'background-color': '#'+Math.floor(Math.random()*16777215).toString(16)}">{{cat.category}}</span></td>
+<td>${{cat.totalSpend | number:2}}</td>
+<td>{{cat.transactionCount}}</td>
+<td>{{cat.percentage | number:1}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-xs-12">
+<h3>Transactions <span ng-if="vm.selectedCategory">({{vm.selectedCategory}})</span></h3>
+<div>
+<label>Filter by category:</label>
+<select ng-model="vm.selectedCategory" ng-change="vm.filterByCategory(vm.selectedCategory)" class="form-control" style="width:200px;display:inline-block;margin-left:10px">
+<option value="">All Categories</option>
+<option ng-repeat="cat in vm.categories" value="{{cat}}">{{cat}}</option>
+</select>
+</div>
+<div class="transaction-row" ng-repeat="txn in vm.filteredTransactions | limitTo:50">
+<div class="row">
+<div class="col-xs-5"><strong>{{txn.merchant}}</strong></div>
+<div class="col-xs-3">{{txn.date | date:'short'}}</div>
+<div class="col-xs-2"><span class="category-badge">{{txn.category}}</span></div>
+<div class="col-xs-2 text-right">${{txn.amount | number:2}}</div>
+</div>
+</div>
+</div>
+</div>
+</div>

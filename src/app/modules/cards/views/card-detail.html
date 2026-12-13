@@ -1,0 +1,64 @@
+<div class="card-detail-container">
+<div class="row" ng-if="vm.loading">
+<div class="col-xs-12">
+<div class="loading-spinner"><i class="glyphicon glyphicon-refresh spinning"></i> Loading card details...</div>
+</div>
+</div>
+<div class="alert alert-danger" ng-if="vm.error" ng-show="vm.error">{{vm.error}}</div>
+<div ng-if="!vm.loading">
+<div class="row">
+<div class="col-xs-12">
+<h2>{{vm.card.cardType}}</h2>
+<p><strong>Card Number:</strong> ****{{vm.card.cardNumber.slice(-4)}}</p>
+<p><strong>Card Holder:</strong> {{vm.card.cardHolderName}}</p>
+</div>
+</div>
+<div class="row">
+<div class="col-xs-12 col-sm-6 col-md-3">
+<div class="kpi-card">
+<div class="kpi-label">Credit Limit</div>
+<div class="kpi-value">${{vm.card.creditLimit | number:2}}</div>
+</div>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<div class="kpi-card">
+<div class="kpi-label">Current Balance</div>
+<div class="kpi-value">${{vm.card.currentBalance | number:2}}</div>
+</div>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<div class="kpi-card">
+<div class="kpi-label">Available Credit</div>
+<div class="kpi-value">${{vm.card.availableCredit | number:2}}</div>
+</div>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<div class="kpi-card">
+<div class="kpi-label">Monthly Spend</div>
+<div class="kpi-value">${{vm.card.monthlySpend | number:2}}</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-xs-12">
+<h3>Monthly Spend Trends</h3>
+<canvas class="chart chart-line" chart-data="vm.chartData" chart-labels="vm.chartLabels"></canvas>
+</div>
+</div>
+<div class="row">
+<div class="col-xs-12">
+<h3>Recent Transactions</h3>
+<div class="transaction-row" ng-repeat="txn in vm.transactions | limitTo:10">
+<div class="row">
+<div class="col-xs-6"><strong>{{txn.merchant}}</strong></div>
+<div class="col-xs-3">{{txn.date | date:'short'}}</div>
+<div class="col-xs-3 text-right">${{txn.amount | number:2}}</div>
+</div>
+<div class="row">
+<div class="col-xs-12"><small>{{txn.category}}</small></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

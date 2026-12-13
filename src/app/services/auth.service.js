@@ -1,12 +1,1 @@
-(function(){
-'use strict';
-angular.module('creditCardApp').service('AuthService',AuthService);
-AuthService.$inject=['$http','$window','$q'];
-function AuthService($http,$window,$q){
-var vm=this;
-vm.getToken=function(){return $window.localStorage.getItem('authToken')||'mock-jwt-token';};
-vm.setToken=function(token){$window.localStorage.setItem('authToken',token);};
-vm.removeToken=function(){$window.localStorage.removeItem('authToken');};
-vm.isAuthenticated=function(){return!!vm.getToken();};
-}
-})();
+(function(){'use strict';angular.module('creditCardApp').factory('AuthService',['$http','$window','$q',function($http,$window,$q){var service={login:login,logout:logout,getToken:getToken,isAuthenticated:isAuthenticated};return service;function login(credentials){return $http.post('/api/auth/login',credentials).then(function(response){if(response.data.token){$window.localStorage.setItem('authToken',response.data.token)}return response.data})}function logout(){$window.localStorage.removeItem('authToken')}function getToken(){return $window.localStorage.getItem('authToken')}function isAuthenticated(){return!!getToken()}}]);AuthService.$inject=['$http','$window','$q']})();

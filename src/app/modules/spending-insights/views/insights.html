@@ -1,0 +1,77 @@
+<div class="insights-container">
+<h2>Spending Insights</h2>
+<div class="row" ng-if="vm.loading">
+<div class="col-xs-12">
+<div class="loading-spinner"><i class="glyphicon glyphicon-refresh spinning"></i> Loading insights...</div>
+</div>
+</div>
+<div class="alert alert-danger" ng-if="vm.error" ng-show="vm.error">{{vm.error}}</div>
+<ul class="nav nav-tabs" ng-if="!vm.loading">
+<li class="active"><a data-toggle="tab" href="#category-view">Category Breakdown</a></li>
+<li><a data-toggle="tab" href="#trend-view">Monthly Trends</a></li>
+<li><a data-toggle="tab" href="#transaction-view">Transactions</a></li>
+</ul>
+<div class="tab-content" ng-if="!vm.loading">
+<div id="category-view" class="tab-pane fade in active">
+<div class="row">
+<div class="col-xs-12 col-md-6">
+<h3>Category Spending</h3>
+<spend-chart data="vm.chartData" labels="vm.chartLabels" type="pie"></spend-chart>
+</div>
+<div class="col-xs-12 col-md-6">
+<h3>Category Details</h3>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Amount</th>
+<th>Transactions</th>
+<th>%</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.categorySpend" ng-click="vm.filterByCategory(cat.category)" style="cursor:pointer">
+<td><span class="category-badge">{{cat.category}}</span></td>
+<td>${{cat.totalAmount | number:2}}</td>
+<td>{{cat.transactionCount}}</td>
+<td>{{cat.percentage | number:1}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div id="trend-view" class="tab-pane fade">
+<div class="row">
+<div class="col-xs-12">
+<h3>Monthly Spend Trends</h3>
+<canvas class="chart chart-line" chart-data="vm.monthlyChartData" chart-labels="vm.monthlyChartLabels"></canvas>
+</div>
+</div>
+</div>
+<div id="transaction-view" class="tab-pane fade">
+<div class="row">
+<div class="col-xs-12">
+<h3>Transaction List</h3>
+<div>
+<label>Filter by category:</label>
+<select ng-model="vm.selectedCategory" ng-change="vm.filterByCategory(vm.selectedCategory)" class="form-control" style="width:200px;display:inline-block;margin-left:10px">
+<option value="">All Categories</option>
+<option ng-repeat="cat in vm.categories" value="{{cat}}">{{cat}}</option>
+</select>
+</div>
+<div class="transaction-row" ng-repeat="txn in vm.filteredTransactions | limitTo:50">
+<div class="row">
+<div class="col-xs-5"><strong>{{txn.merchant}}</strong></div>
+<div class="col-xs-3">{{txn.date | date:'short'}}</div>
+<div class="col-xs-2"><span class="category-badge">{{txn.category}}</span></td>
+<div class="col-xs-2 text-right">${{txn.amount | number:2}}</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+</div>

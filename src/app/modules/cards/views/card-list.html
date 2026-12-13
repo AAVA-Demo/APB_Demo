@@ -1,0 +1,24 @@
+<div class="card-list-container">
+<h2>My Credit Cards</h2>
+<div class="row" ng-if="vm.loading">
+<div class="col-xs-12">
+<div class="loading-spinner"><i class="glyphicon glyphicon-refresh spinning"></i> Loading cards...</div>
+</div>
+</div>
+<div class="alert alert-danger" ng-if="vm.error" ng-show="vm.error">{{vm.error}}</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.cards">
+<div class="card-item" ng-click="vm.viewCardDetail(card.cardId)">
+<h4>{{card.cardType}}</h4>
+<p><strong>****{{card.cardNumber.slice(-4)}}</strong></p>
+<p>Credit Limit: ${{card.creditLimit | number:2}}</p>
+<p>Balance: ${{card.currentBalance | number:2}}</p>
+<p>Available: ${{card.availableCredit | number:2}}</p>
+<div class="progress utilization-bar">
+<div class="progress-bar" ng-class="{'progress-bar-success': card.currentBalance/card.creditLimit < 0.3, 'progress-bar-warning': card.currentBalance/card.creditLimit >= 0.3 && card.currentBalance/card.creditLimit < 0.7, 'progress-bar-danger': card.currentBalance/card.creditLimit >= 0.7}" ng-style="{width: (card.currentBalance/card.creditLimit*100) + '%'}"></div>
+</div>
+<p><small>Monthly Spend: ${{card.monthlySpend | number:2}}</small></p>
+</div>
+</div>
+</div>
+</div>

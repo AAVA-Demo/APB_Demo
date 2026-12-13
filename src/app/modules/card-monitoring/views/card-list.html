@@ -1,0 +1,40 @@
+<div class="card-monitoring-container">
+<h2>Card Monitoring</h2>
+<div class="row">
+<div class="col-xs-12">
+<label>Sort by:</label>
+<select ng-model="vm.sortBy" class="form-control" style="width:200px;display:inline-block;margin-left:10px">
+<option value="monthlySpend">Monthly Spend</option>
+<option value="creditLimit">Credit Limit</option>
+<option value="utilizationRate">Utilization Rate</option>
+</select>
+</div>
+</div>
+<div class="row" ng-if="vm.loading">
+<div class="col-xs-12">
+<div class="loading-spinner"><i class="glyphicon glyphicon-refresh spinning"></i> Loading cards...</div>
+</div>
+</div>
+<div class="alert alert-danger" ng-if="vm.error" ng-show="vm.error">{{vm.error}}</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.cards | orderBy:vm.sortBy:true">
+<div class="card-item">
+<input type="checkbox" ng-change="vm.toggleCardSelection(card)" style="float:right">
+<h4>{{card.cardType}}</h4>
+<p><strong>****{{card.cardNumber.slice(-4)}}</strong></p>
+<p>Limit: ${{card.creditLimit | number:2}}</p>
+<p>Balance: ${{card.currentBalance | number:2}}</p>
+<p>Available: ${{card.availableCredit | number:2}}</p>
+<p>Monthly Spend: ${{card.monthlySpend | number:2}}</p>
+<div class="progress utilization-bar">
+<div class="progress-bar" ng-class="{'progress-bar-success': card.utilizationRate < 30, 'progress-bar-warning': card.utilizationRate >= 30 && card.utilizationRate < 70, 'progress-bar-danger': card.utilizationRate >= 70}" ng-style="{width: card.utilizationRate + '%'}">{{card.utilizationRate}}%</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading && vm.selectedCards.length > 1">
+<div class="col-xs-12">
+<button class="btn btn-primary" ng-click="vm.compareCards()">Compare Selected Cards</button>
+</div>
+</div>
+</div>

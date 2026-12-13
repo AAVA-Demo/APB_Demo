@@ -1,0 +1,50 @@
+<div class="kpi-overview-container">
+<div class="row" ng-if="vm.loading">
+<div class="col-xs-12">
+<div class="loading-spinner"><i class="glyphicon glyphicon-refresh spinning"></i> Loading KPIs...</div>
+</div>
+</div>
+<div class="alert alert-danger" ng-if="vm.error" ng-show="vm.error">{{vm.error}}</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-xs-12 col-sm-6 col-md-3">
+<div class="kpi-card">
+<div class="kpi-label">Monthly Spend</div>
+<div class="kpi-value">${{vm.kpis.monthlySpend | number:2}}</div>
+</div>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<div class="kpi-card">
+<div class="kpi-label">Total Credit Limit</div>
+<div class="kpi-value">${{vm.kpis.totalCreditLimit | number:2}}</div>
+</div>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<div class="kpi-card">
+<div class="kpi-label">Available Credit</div>
+<div class="kpi-value">${{vm.kpis.availableCredit | number:2}}</div>
+</div>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<div class="kpi-card">
+<div class="kpi-label">Outstanding Amount</div>
+<div class="kpi-value">${{vm.kpis.outstandingAmount | number:2}}</div>
+</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-xs-12">
+<div class="kpi-card">
+<div class="kpi-label">Utilization Rate</div>
+<div class="kpi-value">{{vm.kpis.utilizationPercentage | number:1}}%</div>
+<div class="progress" style="margin-top:10px">
+<div class="progress-bar" role="progressbar" ng-style="{width: vm.kpis.utilizationPercentage + '%'}">{{vm.kpis.utilizationPercentage | number:1}}%</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading && vm.kpis.lastUpdated">
+<div class="col-xs-12">
+<small class="text-muted">Last updated: {{vm.kpis.lastUpdated | date:'medium'}}</small>
+</div>
+</div>
+</div>
