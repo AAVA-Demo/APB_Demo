@@ -1,0 +1,33 @@
+<div class="card-detail-container">
+  <a href="#!/cards" class="btn btn-default">&larr; Back to Cards</a>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading card details...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && !vm.error && vm.selectedCard">
+    <h1>{{vm.selectedCard.cardType}} - {{vm.selectedCard.issuerName}}</h1>
+    <div class="panel panel-info">
+      <div class="panel-heading">
+        <h3 class="panel-title">Card Information</h3>
+      </div>
+      <div class="panel-body">
+        <div class="row">
+          <div class="col-md-6">
+            <p><strong>Card Number:</strong> {{vm.selectedCard.cardNumber | cardMask}}</p>
+            <p><strong>Card Holder:</strong> {{vm.selectedCard.cardHolderName}}</p>
+            <p><strong>Expiry Date:</strong> {{vm.selectedCard.expiryDate}}</p>
+            <p><strong>Status:</strong> <span class="label" ng-class="vm.selectedCard.isActive ? 'label-success' : 'label-danger'">{{vm.selectedCard.isActive ? 'Active' : 'Inactive'}}</span></p>
+          </div>
+          <div class="col-md-6">
+            <p><strong>Credit Limit:</strong> {{vm.selectedCard.creditLimit | currencyFormat}}</p>
+            <p><strong>Available Credit:</strong> {{vm.selectedCard.availableCredit | currencyFormat}}</p>
+            <p><strong>Outstanding Amount:</strong> {{vm.selectedCard.outstandingAmount | currencyFormat}}</p>
+            <p><strong>Monthly Spend:</strong> {{vm.selectedCard.monthlySpend | currencyFormat}}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
