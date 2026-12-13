@@ -1,0 +1,22 @@
+.card-management-container {
+  padding: 20px;
+}
+.card-tile {
+  cursor: pointer;
+  transition: transform 0.2s;
+  margin-bottom: 20px;
+}
+.card-tile:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+.card-tile .panel-heading h4 {
+  margin: 0;
+  font-size: 16px;
+}
+.card-tile .panel-body p {
+  margin-bottom: 10px;
+}
+.card-tile .row {
+  margin-bottom: 5px;
+}
