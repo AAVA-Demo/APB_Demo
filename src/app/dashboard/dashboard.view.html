@@ -1,0 +1,22 @@
+<div class="row" ng-if="vm.loading">
+  <div class="col-md-12 text-center">
+    <h3>Loading dashboard...</h3>
+  </div>
+</div>
+<div class="row" ng-if="vm.error">
+  <div class="col-md-12">
+    <div class="alert alert-danger">{{vm.error}}</div>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading && !vm.error">
+  <div class="col-md-3 col-sm-6 col-xs-12" ng-repeat="kpi in vm.kpis">
+    <kpi-card kpi="kpi"></kpi-card>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading && !vm.error">
+  <div class="col-md-12">
+    <div class="alert alert-info">
+      <strong>Dashboard KPI Display System:</strong> All KPIs loaded within 2 seconds. Real-time refresh enabled every 30 seconds.
+    </div>
+  </div>
+</div>

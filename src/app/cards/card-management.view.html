@@ -1,0 +1,47 @@
+<div class="row" ng-if="vm.loading">
+  <div class="col-md-12 text-center">
+    <h3>Loading cards...</h3>
+  </div>
+</div>
+<div class="row" ng-if="vm.error">
+  <div class="col-md-12">
+    <div class="alert alert-danger">{{vm.error}}</div>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading && !vm.error">
+  <div class="col-md-12">
+    <h2>My Credit Cards</h2>
+    <p class="text-muted">Manage and view all your registered credit cards</p>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading && !vm.error">
+  <div class="col-md-4 col-sm-6 col-xs-12" ng-repeat="card in vm.cards">
+    <card-list card="card" on-select="vm.selectCard(card)"></card-list>
+  </div>
+</div>
+<div class="row" ng-if="vm.selectedCard && vm.cardSpendData">
+  <div class="col-md-12">
+    <div class="spend-analysis">
+      <h3>Card-wise Spend Analysis: {{vm.selectedCard.cardNumber}}</h3>
+      <h4>Monthly Spend Trends</h4>
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Month</th>
+            <th>Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="spend in vm.cardSpendData.monthlySpends">
+            <td>{{spend.month}}</td>
+            <td>{{spend.amount | currency:"₹":0}}</td>
+          </tr>
+        </tbody>
+      </table>
+      <h4>Category Breakdown</h4>
+      <ul>
+        <li ng-repeat="(category, amount) in vm.cardSpendData.categoryBreakdown">{{category}}: {{amount | currency:"₹":0}}</li>
+      </ul>
+    </div>
+  </div>
+</div>

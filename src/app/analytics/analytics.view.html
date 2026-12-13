@@ -1,0 +1,75 @@
+<div class="row" ng-if="vm.loading">
+  <div class="col-md-12 text-center">
+    <h3>Loading analytics...</h3>
+  </div>
+</div>
+<div class="row" ng-if="vm.error">
+  <div class="col-md-12">
+    <div class="alert alert-danger">{{vm.error}}</div>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading && !vm.error">
+  <div class="col-md-12">
+    <h2>Transaction Analytics</h2>
+    <p class="text-muted">Category-wise spending insights and transaction filtering</p>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading && !vm.error">
+  <div class="col-md-6">
+    <spending-chart data="vm.categoryData" on-category-click="vm.filterByCategory(category)"></spending-chart>
+  </div>
+  <div class="col-md-6">
+    <div class="chart-container">
+      <h4>Category Summary</h4>
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Total Spend</th>
+            <th>Transactions</th>
+            <th>Percentage</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="cat in vm.categoryData">
+            <td>{{cat.category}}</td>
+            <td>{{cat.totalSpend | currency:"₹":0}}</td>
+            <td>{{cat.transactionCount}}</td>
+            <td>{{cat.percentage}}%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading && !vm.error">
+  <div class="col-md-12">
+    <div class="filter-bar">
+      <h4>Filter Transactions</h4>
+      <div class="form-inline">
+        <label>Category:</label>
+        <select class="form-control" ng-model="vm.selectedCategory" ng-change="vm.filterByCategory(vm.selectedCategory)">
+          <option value="">All Categories</option>
+          <option ng-repeat="cat in vm.categories" value="{{cat}}">{{cat}}</option>
+        </select>
+        <button class="btn btn-default" ng-click="vm.sortTransactions('transactionDate')">Sort by Date</button>
+        <button class="btn btn-default" ng-click="vm.sortTransactions('amount')">Sort by Amount</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading && !vm.error">
+  <div class="col-md-12">
+    <div class="transaction-list">
+      <h4>Transactions ({{vm.filteredTransactions.length}})</h4>
+      <div class="transaction-item" ng-repeat="txn in vm.filteredTransactions">
+        <div>
+          <div class="merchant">{{txn.merchantName}}</div>
+          <div class="category">{{txn.category}} • {{txn.transactionDate | date:'MMM dd, yyyy'}}</div>
+          <div style="font-size: 12px; color: #95a5a6;">{{txn.description}}</div>
+        </div>
+        <div class="amount">₹{{txn.amount | number:0}}</div>
+      </div>
+    </div>
+  </div>
+</div>
