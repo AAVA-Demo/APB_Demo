@@ -1,0 +1,1 @@
+angular.module('creditCardApp',['ngRoute','ngAnimate','creditCardDashboard','cardManagement','spendingAnalytics']);

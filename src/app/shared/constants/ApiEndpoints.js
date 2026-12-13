@@ -1,0 +1,1 @@
+angular.module('creditCardApp').constant('ApiEndpoints',{DASHBOARD_KPIS:'/api/dashboard/kpis',CARDS:'/api/cards',TRANSACTIONS:'/api/transactions',ANALYTICS_SPENDING:'/api/analytics/spending',AUTH:'/api/auth'});
