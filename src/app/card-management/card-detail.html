@@ -1,0 +1,35 @@
+<div>
+  <h4>Card Details</h4>
+  <div class="panel panel-default">
+    <div class="panel-body">
+      <div class="row">
+        <div class="col-xs-12 col-sm-6">
+          <p><strong>Card Number:</strong> {{ card.cardNumber }}</p>
+          <p><strong>Card Holder:</strong> {{ card.cardHolderName }}</p>
+          <p><strong>Card Type:</strong> {{ card.cardType }}</p>
+          <p><strong>Issuer:</strong> {{ card.issuer }}</p>
+          <p><strong>Expiry Date:</strong> {{ card.expiryDate }}</p>
+          <p><strong>Status:</strong> <span class="label" ng-class="{'label-success': card.status === 'Active', 'label-danger': card.status !== 'Active'}">{{ card.status }}</span></p>
+        </div>
+        <div class="col-xs-12 col-sm-6">
+          <p><strong>Credit Limit:</strong> {{ formatCurrency(card.creditLimit) }}</p>
+          <p><strong>Available Credit:</strong> {{ formatCurrency(card.availableCredit) }}</p>
+          <p><strong>Outstanding Balance:</strong> {{ formatCurrency(card.outstandingBalance) }}</p>
+          <p><strong>Monthly Spend:</strong> {{ formatCurrency(card.monthlySpend) }}</p>
+          <p><strong>Payment Due Date:</strong> {{ card.dueDate | date:'mediumDate' }}</p>
+          <p><strong>Credit Utilization:</strong> {{ getUtilizationPercentage() }}%</p>
+        </div>
+      </div>
+      <div class="row" style="margin-top: 20px;">
+        <div class="col-xs-12">
+          <h5>Spending Analysis</h5>
+          <div class="progress">
+            <div class="progress-bar" role="progressbar" ng-style="{width: getUtilizationPercentage() + '%'}" aria-valuenow="{{ getUtilizationPercentage() }}" aria-valuemin="0" aria-valuemax="100">
+              {{ getUtilizationPercentage() }}% Used
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

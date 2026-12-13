@@ -1,0 +1,46 @@
+<div class="row">
+  <div class="col-xs-12">
+    <h2>Spending Analytics</h2>
+    <p class="text-muted">Understand your spending patterns and trends</p>
+  </div>
+</div>
+<div ng-if="vm.loading" class="row">
+  <div class="col-xs-12 text-center">
+    <p>Loading analytics...</p>
+  </div>
+</div>
+<div ng-if="vm.error" class="row">
+  <div class="col-xs-12">
+    <div class="alert alert-danger">{{ vm.error }}</div>
+  </div>
+</div>
+<div ng-if="!vm.loading && !vm.error">
+  <div class="row">
+    <div class="col-xs-12">
+      <div class="chart-container">
+        <h4>Monthly Spend Trends</h4>
+        <spending-chart chart-data="vm.chartData" chart-type="line"></spending-chart>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-xs-12 col-md-6">
+      <div class="chart-container">
+        <h4>Category-Wise Spending</h4>
+        <spending-chart chart-data="vm.categoryChartData" chart-type="pie"></spending-chart>
+      </div>
+    </div>
+    <div class="col-xs-12 col-md-6">
+      <div class="chart-container">
+        <h4>Category Breakdown</h4>
+        <div ng-repeat="(category, amount) in vm.analytics.categoryBreakdown" class="category-item">
+          <div>
+            <strong>{{ category }}</strong>
+            <span class="pull-right">{{ vm.formatCurrency(amount) }} ({{ vm.getCategoryPercentage(category) }}%)</span>
+          </div>
+          <div class="category-bar" ng-style="{width: vm.getCategoryPercentage(category) + '%'}"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
