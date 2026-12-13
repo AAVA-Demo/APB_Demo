@@ -1,0 +1,16 @@
+<div class="row">
+<div class="col-md-6" ng-repeat="card in cards">
+<div class="panel panel-info">
+<div class="panel-heading">
+<h4>{{card.cardName}} ({{card.cardType}})</h4>
+</div>
+<div class="panel-body">
+<p><strong>Card Number:</strong> {{card.cardNumber}}</p>
+<p><strong>Credit Limit:</strong> {{formatCurrency(card.creditLimit)}}</p>
+<p><strong>Available Credit:</strong> {{formatCurrency(card.availableCredit)}}</p>
+<p><strong>Outstanding Balance:</strong> {{formatCurrency(card.outstandingBalance)}}</p>
+<p><strong>Monthly Spend:</strong> {{formatCurrency(card.monthlySpend)}}</p>
+</div>
+</div>
+</div>
+</div>

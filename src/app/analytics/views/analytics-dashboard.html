@@ -1,0 +1,60 @@
+<div class="analytics-container">
+<h2>Spending Analytics and Insights</h2>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading analytics data...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row">
+<div class="col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h4>Category-Wise Spending</h4>
+</div>
+<div class="panel-body">
+<spending-chart data="vm.categorySpending"></spending-chart>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h4>Monthly Spend Trends</h4>
+</div>
+<div class="panel-body">
+<category-chart data="vm.monthlyTrends"></category-chart>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h4>Category Breakdown</h4>
+</div>
+<div class="panel-body">
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Total Amount</th>
+<th>Transaction Count</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.categorySpending">
+<td>{{cat.category}}</td>
+<td>${{cat.totalAmount.toFixed(2)}}</td>
+<td>{{cat.transactionCount}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

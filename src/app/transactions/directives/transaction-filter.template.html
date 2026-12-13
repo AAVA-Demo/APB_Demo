@@ -1,0 +1,35 @@
+<div class="panel panel-default">
+<div class="panel-heading">
+<h4>Filter Transactions</h4>
+</div>
+<div class="panel-body">
+<div class="row">
+<div class="col-md-3">
+<label>Credit Card</label>
+<select class="form-control" ng-model="selectedCard">
+<option value="">All Cards</option>
+<option ng-repeat="card in cards" value="{{card.cardId}}">{{card.cardName}}</option>
+</select>
+</div>
+<div class="col-md-3">
+<label>Category</label>
+<select class="form-control" ng-model="selectedCategory">
+<option value="">All Categories</option>
+<option ng-repeat="cat in categories" value="{{cat}}">{{cat}}</option>
+</select>
+</div>
+<div class="col-md-2">
+<label>Start Date</label>
+<input type="date" class="form-control" ng-model="startDate">
+</div>
+<div class="col-md-2">
+<label>End Date</label>
+<input type="date" class="form-control" ng-model="endDate">
+</div>
+<div class="col-md-2">
+<label>&nbsp;</label>
+<button class="btn btn-primary btn-block" ng-click="clearFilters()">Clear Filters</button>
+</div>
+</div>
+</div>
+</div>

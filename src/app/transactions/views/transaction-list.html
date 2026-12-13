@@ -1,0 +1,39 @@
+<div class="transactions-container">
+<h2>Transaction Management</h2>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading transactions...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error">
+<transaction-filter cards="vm.creditCards" selected-card="vm.selectedCard" selected-category="vm.selectedCategory" start-date="vm.startDate" end-date="vm.endDate" on-apply="vm.applyFilters()" on-clear="vm.clearFilters()"></transaction-filter>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+<thead>
+<tr>
+<th><a href="" ng-click="vm.setSortBy('date')">Date</a></th>
+<th><a href="" ng-click="vm.setSortBy('merchant')">Merchant</a></th>
+<th><a href="" ng-click="vm.setSortBy('amount')">Amount</a></th>
+<th><a href="" ng-click="vm.setSortBy('category')">Category</a></th>
+<th>Card</th>
+<th><a href="" ng-click="vm.setSortBy('status')">Status</a></th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="txn in vm.filteredTransactions">
+<td>{{txn.date | date:'MM/dd/yyyy HH:mm'}}</td>
+<td>{{txn.merchant}}</td>
+<td>{{vm.formatCurrency(txn.amount)}}</td>
+<td>{{txn.category}}</td>
+<td>{{txn.cardId}}</td>
+<td><span class="label" ng-class="{'label-success':txn.status==='Posted','label-warning':txn.status==='Pending','label-danger':txn.status==='Declined'}">{{txn.status}}</span></td>
+<td><a href="#/transactions/{{txn.transactionId}}" class="btn btn-sm btn-info">View Details</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="text-muted">Showing {{vm.filteredTransactions.length}} of {{vm.transactions.length}} transactions</p>
+</div>
+</div>
