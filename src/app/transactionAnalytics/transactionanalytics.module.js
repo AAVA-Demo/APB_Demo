@@ -1,0 +1,1 @@
+angular.module('transactionAnalytics',['ngRoute','chart.js']);

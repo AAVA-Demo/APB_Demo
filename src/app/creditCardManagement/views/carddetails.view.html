@@ -1,0 +1,36 @@
+<div class="card-details-container">
+<h2>Card Details</h2>
+<div ng-if="vm.loading" class="loading-spinner">
+<i class="glyphicon glyphicon-refresh spinning"></i> Loading...
+</div>
+<div ng-if="vm.error" class="alert alert-danger alert-banner">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error && vm.card">
+<div class="panel panel-default">
+<div class="panel-heading"><h3>{{vm.card.cardType}} - {{vm.card.cardNumber}}</h3></div>
+<div class="panel-body">
+<div class="row">
+<div class="col-md-6">
+<p><strong>Cardholder:</strong> {{vm.card.cardHolderName}}</p>
+<p><strong>Credit Limit:</strong> ₹{{vm.card.creditLimit | number}}</p>
+<p><strong>Available Credit:</strong> ₹{{vm.card.availableCredit | number}}</p>
+<p><strong>Outstanding Amount:</strong> ₹{{vm.card.outstandingAmount | number}}</p>
+<p><strong>Expiry Date:</strong> {{vm.card.expiryDate}}</p>
+<p><strong>Status:</strong> <span ng-class="{'text-success':vm.card.isActive,'text-danger':!vm.card.isActive}">{{vm.card.isActive?'Active':'Inactive'}}</span></p>
+</div>
+<div class="col-md-6" ng-if="vm.spendAnalysis">
+<h4>Spending Analysis</h4>
+<p><strong>Monthly Spend:</strong> ₹{{vm.spendAnalysis.monthlySpend | number}}</p>
+<p><strong>Transaction Count:</strong> {{vm.spendAnalysis.transactionCount}}</p>
+<h5>Category Breakdown</h5>
+<ul class="list-group">
+<li class="list-group-item" ng-repeat="cat in vm.spendAnalysis.categoryBreakdown">
+{{cat.category}}: ₹{{cat.amount | number}}
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<a href="#!/cards" class="btn btn-default">Back to Card List</a>
+</div>
+</div>

@@ -1,0 +1,1 @@
+angular.module('creditCardManagement',['ngRoute','ngResource']);
