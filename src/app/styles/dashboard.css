@@ -1,0 +1,13 @@
+.dashboard-container { padding: 20px; }
+.page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+.kpi-row { margin-top: 20px; }
+.kpi-card { transition: transform 0.2s; cursor: pointer; }
+.kpi-card:hover { transform: translateY(-5px); box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+.kpi-card .panel-body { display: flex; align-items: center; padding: 20px; }
+.kpi-icon { font-size: 48px; margin-right: 20px; color: #337ab7; }
+.kpi-content { flex: 1; }
+.kpi-label { margin: 0 0 10px 0; font-size: 14px; color: #666; }
+.kpi-value { margin: 0; font-size: 28px; font-weight: bold; color: #333; }
+.glyphicon-refresh-animate { animation: spin 1s infinite linear; }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@media (max-width: 768px) { .kpi-row .col-sm-6 { margin-bottom: 15px; } .page-header { flex-direction: column; align-items: flex-start; } }

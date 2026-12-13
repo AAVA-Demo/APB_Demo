@@ -1,0 +1,6 @@
+.analytics-container { padding: 20px; }
+.category-filters { margin: 15px 0; }
+.category-filters button { margin-right: 5px; margin-bottom: 5px; }
+canvas { max-width: 100%; height: auto !important; }
+.panel-body canvas { min-height: 300px; }
+@media (max-width: 768px) { .analytics-container .col-md-6 { margin-bottom: 20px; } }

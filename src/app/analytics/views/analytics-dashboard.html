@@ -1,0 +1,86 @@
+<div class="analytics-container">
+  <div class="page-header">
+    <h1>Spending Analytics</h1>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{ vm.error }}
+    <button class="btn btn-sm btn-default" ng-click="vm.loadAnalytics()">Retry</button>
+  </div>
+  <div ng-if="vm.isLoading" class="text-center">
+    <i class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></i> Loading analytics...
+  </div>
+  <div ng-if="!vm.isLoading" class="row">
+    <div class="col-md-6">
+      <div class="panel panel-default">
+        <div class="panel-heading">
+          <h3 class="panel-title">Category-Wise Spending</h3>
+        </div>
+        <div class="panel-body">
+          <spending-chart chart-data="vm.categorySpending" chart-type="pie"></spending-chart>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="panel panel-default">
+        <div class="panel-heading">
+          <h3 class="panel-title">Monthly Spend Trends</h3>
+        </div>
+        <div class="panel-body">
+          <spending-chart chart-data="vm.monthlyTrends" chart-type="line"></spending-chart>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div ng-if="vm.categorySpending.length > 0" class="row">
+    <div class="col-md-12">
+      <h3>Spending Breakdown</h3>
+      <div class="category-filters">
+        <button class="btn btn-sm btn-default" ng-click="vm.clearFilter()">All Categories</button>
+        <button class="btn btn-sm btn-primary" ng-repeat="cat in vm.categorySpending" ng-click="vm.filterByCategory(cat.category)">{{ cat.category }}</button>
+      </div>
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Total Amount</th>
+            <th>Transaction Count</th>
+            <th>Percentage</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="cat in vm.categorySpending | filter:{category: vm.selectedCategory}">
+            <td>{{ cat.category }}</td>
+            <td>{{ cat.totalAmount | currency }}</td>
+            <td>{{ cat.transactionCount }}</td>
+            <td>{{ cat.percentage | number:2 }}%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div ng-if="vm.transactions.length > 0" class="row">
+    <div class="col-md-12">
+      <h3>Transaction History</h3>
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Merchant</th>
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="txn in vm.transactions | categoryFilter:vm.selectedCategory | orderBy:'transactionDate':true | limitTo:50">
+            <td>{{ txn.transactionDate | date:'short' }}</td>
+            <td>{{ txn.merchant }}</td>
+            <td>{{ txn.category }}</td>
+            <td>{{ txn.amount | currency }}</td>
+            <td>{{ txn.status }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

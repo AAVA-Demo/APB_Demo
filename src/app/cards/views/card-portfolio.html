@@ -1,0 +1,40 @@
+<div class="card-portfolio-container">
+  <div class="page-header">
+    <h1>My Credit Cards</h1>
+    <button class="btn btn-info" ng-if="vm.selectedCards.length > 1" ng-click="vm.compareCards()">Compare Selected Cards</button>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{ vm.error }}
+    <button class="btn btn-sm btn-default" ng-click="vm.loadCards()">Retry</button>
+  </div>
+  <div ng-if="vm.isLoading" class="text-center">
+    <i class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></i> Loading cards...
+  </div>
+  <div ng-if="!vm.comparisonMode" class="row">
+    <div class="col-md-4 col-sm-6" ng-repeat="card in vm.cards">
+      <card-tile card="card" on-select="vm.selectCard(cardId)"></card-tile>
+    </div>
+  </div>
+  <div ng-if="vm.comparisonMode" class="comparison-view">
+    <h2>Card Comparison</h2>
+    <button class="btn btn-default" ng-click="vm.exitComparison()">Exit Comparison</button>
+    <table class="table table-bordered table-striped">
+      <thead>
+        <tr>
+          <th>Card Number</th>
+          <th>Monthly Spend</th>
+          <th>Utilization %</th>
+          <th>Available Credit</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="comp in vm.comparisonData">
+          <td>{{ comp.cardNumber }}</td>
+          <td>{{ comp.monthlySpend | currency }}</td>
+          <td>{{ comp.utilizationPercentage | number:2 }}%</td>
+          <td>{{ comp.availableCredit | currency }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

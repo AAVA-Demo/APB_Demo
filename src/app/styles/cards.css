@@ -1,0 +1,8 @@
+.card-portfolio-container { padding: 20px; }
+.card-tile { cursor: pointer; transition: transform 0.2s; margin-bottom: 20px; }
+.card-tile:hover { transform: translateY(-5px); box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+.card-tile .panel-body p { margin: 5px 0; }
+.comparison-view { margin-top: 30px; }
+.card-detail-container { padding: 20px; }
+.card-detail-container .panel { margin-bottom: 20px; }
+@media (max-width: 768px) { .card-tile { margin-bottom: 15px; } }
