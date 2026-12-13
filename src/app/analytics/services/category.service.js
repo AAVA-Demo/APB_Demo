@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('transactionAnalytics').service('CategoryService',function(){var vm=this;var categories=['Food & Dining','Fuel','Shopping','Travel','Entertainment','Utilities','Healthcare','Education','Miscellaneous'];vm.getCategories=function(){return categories;};vm.isValidCategory=function(category){return categories.indexOf(category)!==-1;};});})();

@@ -1,37 +1,58 @@
-<div class="row">
-<div class="col-md-12">
-<h2>Credit Card Dashboard <button class="btn btn-sm btn-primary pull-right" ng-click="vm.refreshData()"><span class="glyphicon glyphicon-refresh"></span> Refresh</button></h2>
-<p class="text-muted" ng-if="vm.lastUpdated">Last updated: {{vm.lastUpdated | date:'medium'}}</p>
+<div class="dashboard-container">
+<div class="page-header">
+<h2>Credit Card Dashboard</h2>
+<button class="btn btn-primary pull-right" ng-click="vm.refresh()" ng-disabled="vm.loading">Refresh</button>
 </div>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading dashboard...</p>
 </div>
-<div class="row" ng-if="!vm.loading">
-<div class="col-md-3 col-sm-6 col-xs-12">
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+<div class="col-xs-12 col-sm-6 col-md-3">
 <div class="kpi-card">
-<div class="kpi-label">Monthly Spend</div>
-<div class="kpi-value">₹{{vm.kpiData.monthlySpend | number:0}}</div>
+<h4>Monthly Spend</h4>
+<p class="kpi-value">${{vm.kpis.monthlySpend | number:2}}</p>
 </div>
 </div>
-<div class="col-md-3 col-sm-6 col-xs-12">
+<div class="col-xs-12 col-sm-6 col-md-3">
 <div class="kpi-card">
-<div class="kpi-label">Total Credit Limit</div>
-<div class="kpi-value">₹{{vm.kpiData.totalCreditLimit | number:0}}</div>
+<h4>Total Credit Limit</h4>
+<p class="kpi-value">${{vm.kpis.totalCreditLimit | number:2}}</p>
 </div>
 </div>
-<div class="col-md-3 col-sm-6 col-xs-12">
+<div class="col-xs-12 col-sm-6 col-md-3">
 <div class="kpi-card">
-<div class="kpi-label">Available Credit</div>
-<div class="kpi-value">₹{{vm.kpiData.availableCredit | number:0}}</div>
+<h4>Available Credit</h4>
+<p class="kpi-value">${{vm.kpis.totalAvailableCredit | number:2}}</p>
 </div>
 </div>
-<div class="col-md-3 col-sm-6 col-xs-12">
+<div class="col-xs-12 col-sm-6 col-md-3">
 <div class="kpi-card">
-<div class="kpi-label">Outstanding Amount</div>
-<div class="kpi-value">₹{{vm.kpiData.outstandingAmount | number:0}}</div>
+<h4>Outstanding Amount</h4>
+<p class="kpi-value">${{vm.kpis.totalOutstanding | number:2}}</p>
 </div>
 </div>
 </div>
-<div class="row" ng-if="vm.loading">
-<div class="col-md-12 text-center">
-<p>Loading dashboard data...</p>
+<div ng-if="!vm.loading && !vm.error" class="row" style="margin-top:20px;">
+<div class="col-xs-12 col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading">Portfolio Summary</div>
+<div class="panel-body">
+<p><strong>Total Cards:</strong> {{vm.kpis.cardCount}}</p>
+<p><strong>Utilization Rate:</strong> {{vm.kpis.utilizationRate}}%</p>
+</div>
+</div>
+</div>
+<div class="col-xs-12 col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading">Quick Actions</div>
+<div class="panel-body">
+<a href="#!/cards" class="btn btn-default btn-block">View All Cards</a>
+<a href="#!/analytics" class="btn btn-default btn-block">View Analytics</a>
+</div>
+</div>
+</div>
 </div>
 </div>

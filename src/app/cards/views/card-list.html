@@ -1,0 +1,63 @@
+<div class="card-list-container">
+<div class="page-header">
+<h2>My Credit Cards</h2>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading cards...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row">
+<div class="col-xs-12 col-md-6">
+<input type="text" class="form-control" placeholder="Filter cards..." ng-model="vm.filterText">
+</div>
+<div class="col-xs-12 col-md-6">
+<button class="btn btn-primary pull-right" ng-click="vm.compareCards()">Compare Cards</button>
+</div>
+</div>
+<div class="row" style="margin-top:20px;">
+<div class="col-xs-12 col-md-4" ng-repeat="card in vm.cards | filter:vm.filterCards">
+<div class="panel panel-default" ng-click="vm.viewCardDetail(card.cardId)" style="cursor:pointer;">
+<div class="panel-heading">
+<h4>{{card.cardType}}</h4>
+</div>
+<div class="panel-body">
+<p><strong>Card Number:</strong> {{card.cardNumber}}</p>
+<p><strong>Credit Limit:</strong> ${{card.creditLimit | number:2}}</p>
+<p><strong>Available:</strong> ${{card.availableCredit | number:2}}</p>
+<p><strong>Outstanding:</strong> ${{card.outstandingAmount | number:2}}</p>
+<p><strong>Monthly Spend:</strong> ${{card.monthlySpend | number:2}}</p>
+<p><strong>Utilization:</strong> {{card.utilizationRate}}%</p>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="vm.comparisonData.length>0" class="row" style="margin-top:30px;">
+<div class="col-xs-12">
+<div class="panel panel-info">
+<div class="panel-heading">Card Comparison</div>
+<div class="panel-body">
+<table class="table table-bordered">
+<thead>
+<tr>
+<th>Card</th>
+<th>Utilization</th>
+<th>Monthly Spend</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="comp in vm.comparisonData">
+<td>{{comp.cardName}}</td>
+<td>{{comp.utilizationRate}}%</td>
+<td>${{comp.monthlySpend | number:2}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

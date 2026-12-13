@@ -1,4 +1,1 @@
-(function(){
-'use strict';
-angular.module('analytics',[]);
-})();
+(function(){'use strict';angular.module('transactionAnalytics',['ngRoute']);})();

@@ -1,51 +1,56 @@
+<div class="analytics-container">
+<div class="page-header">
+<h2>Transaction Analytics</h2>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading analytics...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error">
 <div class="row">
-<div class="col-md-12">
-<h2>Transaction Analytics & Spending Insights</h2>
+<div class="col-xs-12 col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading">Category-wise Spending</div>
+<div class="panel-body">
+<spending-chart data="vm.categorySpending" type="pie"></spending-chart>
 </div>
 </div>
-<div class="row filter-section">
-<div class="col-md-4">
-<label>Filter by Category:</label>
-<select class="form-control" ng-model="vm.selectedCategory" ng-change="vm.filterByCategory()">
-<option value="">All Categories</option>
-<option value="Food & Dining">Food & Dining</option>
-<option value="Fuel">Fuel</option>
-<option value="Shopping">Shopping</option>
-<option value="Travel">Travel</option>
-<option value="Entertainment">Entertainment</option>
-<option value="Utilities">Utilities</option>
-<option value="Healthcare">Healthcare</option>
-<option value="Education">Education</option>
-<option value="Miscellaneous">Miscellaneous</option>
-</select>
 </div>
+<div class="col-xs-12 col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading">Monthly Trends</div>
+<div class="panel-body">
+<spending-chart data="vm.monthlyTrends" type="line"></spending-chart>
 </div>
-<div class="row">
-<div class="col-md-6">
-<div class="chart-container">
-<h4>Category-wise Spending</h4>
-<canvas chart-directive chart-data="vm.chartData" chart-type="bar" ng-if="vm.chartData"></canvas>
-</div>
-</div>
-<div class="col-md-6">
-<div class="chart-container">
-<h4>Monthly Spend Trends</h4>
-<canvas chart-directive chart-data="vm.trendChartData" chart-type="line" ng-if="vm.trendChartData"></canvas>
 </div>
 </div>
 </div>
 <div class="row">
-<div class="col-md-12">
-<div class="chart-container">
-<h4>Spending Breakdown by Category</h4>
-<div class="category-item" ng-repeat="cat in vm.categorySpending track by cat.category">
-<div>
-<strong>{{cat.category}}</strong><br>
-<small>{{cat.transactionCount}} transactions</small>
+<div class="col-xs-12">
+<div class="panel panel-default">
+<div class="panel-heading">Category Breakdown</div>
+<div class="panel-body">
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Total Amount</th>
+<th>Transactions</th>
+<th>Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.categorySpending" ng-click="vm.selectCategory(cat.category)" style="cursor:pointer;">
+<td>{{cat.category}}</td>
+<td>${{cat.totalAmount | number:2}}</td>
+<td>{{cat.transactionCount}}</td>
+<td>{{cat.percentage}}%</td>
+</tr>
+</tbody>
+</table>
 </div>
-<div>
-<strong>₹{{cat.totalSpend | number:0}}</strong><br>
-<small>{{cat.percentageOfTotal}}% of total</small>
 </div>
 </div>
 </div>

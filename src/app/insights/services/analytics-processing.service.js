@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('transactionInsights').service('AnalyticsProcessingService',function(){var vm=this;vm.calculateTrends=function(data){return data;};vm.calculatePercentages=function(data,total){return data.map(function(item){item.percentage=total>0?((item.value/total)*100).toFixed(2):0;return item;});};});})();

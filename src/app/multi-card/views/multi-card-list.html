@@ -1,0 +1,58 @@
+<div class="multi-card-container">
+<div class="page-header">
+<h2>Multi-Card Management</h2>
+<button class="btn btn-success pull-right" ng-click="vm.compareSelected()" ng-disabled="vm.selectedCards.length===0">Compare Selected</button>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading cards...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row">
+<div class="col-xs-12">
+<div class="btn-group" role="group">
+<button class="btn btn-default" ng-click="vm.sortCards('monthlySpend')">Sort by Spend</button>
+<button class="btn btn-default" ng-click="vm.sortCards('utilizationRate')">Sort by Utilization</button>
+<button class="btn btn-default" ng-click="vm.sortCards('creditLimit')">Sort by Limit</button>
+</div>
+</div>
+</div>
+<div class="row" style="margin-top:20px;">
+<div class="col-xs-12 col-md-4" ng-repeat="card in vm.cards">
+<div class="panel panel-info">
+<div class="panel-heading">
+<input type="checkbox" ng-click="vm.selectCard(card)" style="margin-right:10px;">
+<strong>{{card.cardType}}</strong>
+</div>
+<div class="panel-body">
+<p><strong>Card:</strong> {{card.cardNumber}}</p>
+<p><strong>Issuer:</strong> {{card.issuer}}</p>
+<p><strong>Limit:</strong> ${{card.creditLimit | number:2}}</p>
+<p><strong>Available:</strong> ${{card.availableCredit | number:2}}</p>
+<p><strong>Outstanding:</strong> ${{card.outstandingAmount | number:2}}</p>
+<p><strong>Monthly Spend:</strong> ${{card.monthlySpend | number:2}}</p>
+<p><strong>Utilization:</strong> {{card.utilizationRate}}%</p>
+<button class="btn btn-primary btn-sm btn-block" ng-click="vm.analyzeCard(card.cardId)">Analyze</button>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="vm.analysisData" class="row" style="margin-top:30px;">
+<div class="col-xs-12">
+<div class="panel panel-success">
+<div class="panel-heading">Card Analysis: {{vm.analysisData.cardName}}</div>
+<div class="panel-body">
+<p><strong>Total Spend:</strong> ${{vm.analysisData.totalSpend | number:2}}</p>
+<p><strong>Rank:</strong> #{{vm.analysisData.comparisonRank}}</p>
+<h5>Category Breakdown:</h5>
+<ul>
+<li ng-repeat="cat in vm.analysisData.categoryBreakdown">{{cat.category}}: ${{cat.amount | number:2}}</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
