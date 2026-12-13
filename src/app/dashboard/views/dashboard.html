@@ -1,0 +1,32 @@
+<div ng-controller="DashboardController as vm">
+  <div class="row">
+    <div class="col-md-12">
+      <h2>Dashboard Overview <small class="text-muted" ng-if="vm.lastUpdated">Last updated: {{vm.lastUpdated | date:'short'}}</small></h2>
+    </div>
+  </div>
+  <div ng-if="vm.loading" class="text-center">
+    <h4>Loading dashboard...</h4>
+  </div>
+  <div ng-if="!vm.loading">
+    <div class="row">
+      <div class="col-md-3">
+        <kpi-card label="Monthly Spend" value="vm.dashboardKPI.monthlySpend"></kpi-card>
+      </div>
+      <div class="col-md-3">
+        <kpi-card label="Total Credit Limit" value="vm.dashboardKPI.totalCreditLimit"></kpi-card>
+      </div>
+      <div class="col-md-3">
+        <kpi-card label="Available Credit" value="vm.dashboardKPI.totalAvailableCredit"></kpi-card>
+      </div>
+      <div class="col-md-3">
+        <kpi-card label="Outstanding Amount" value="vm.dashboardKPI.totalOutstandingAmount"></kpi-card>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <h3>Your Credit Cards</h3>
+        <credit-card-list cards="vm.cards"></credit-card-list>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,55 @@
+<div ng-controller="AnalyticsController as vm">
+  <div class="row">
+    <div class="col-md-12">
+      <h2>Spending Analytics & Insights</h2>
+    </div>
+  </div>
+  <div ng-if="vm.loading" class="text-center">
+    <h4>Loading analytics...</h4>
+  </div>
+  <div ng-if="!vm.loading">
+    <div class="row">
+      <div class="col-md-6">
+        <div class="chart-container">
+          <h4>Category-Wise Spending</h4>
+          <spending-chart data="vm.categorySpending" type="pie"></spending-chart>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="chart-container">
+          <h4>Card-Wise Spending</h4>
+          <spending-chart data="vm.cardWiseSpending" type="doughnut"></spending-chart>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <div class="chart-container">
+          <h4>Monthly Spend Trends (Last 12 Months)</h4>
+          <trend-chart data="vm.monthlyTrends"></trend-chart>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <h4>Category Breakdown</h4>
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Amount</th>
+              <th>Percentage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="cat in vm.categorySpending">
+              <td>{{cat.category}}</td>
+              <td><strong>₹{{cat.amount | number:2}}</strong></td>
+              <td><span class="label label-info">{{cat.percentage}}%</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
