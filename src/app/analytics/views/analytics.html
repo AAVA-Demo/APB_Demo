@@ -1,0 +1,54 @@
+<div class="analytics-container">
+<h2>Spending Analytics and Trends</h2>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading analytics...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row">
+<div class="col-md-12">
+<div class="chart-container">
+<h3>Monthly Spend Trends</h3>
+<spending-chart chart-data="vm.analyticsData.monthlyTrends" chart-type="line" chart-title="Monthly Spending"></spending-chart>
+</div>
+</div>
+</div>
+<div class="row" style="margin-top:20px">
+<div class="col-md-12">
+<div class="chart-container">
+<h3>Category-Wise Spending Breakdown</h3>
+<spending-chart chart-data="vm.analyticsData.categoryBreakdown" chart-type="bar" chart-title="Category Spending"></spending-chart>
+</div>
+</div>
+</div>
+<div class="row" style="margin-top:20px">
+<div class="col-md-12">
+<div class="chart-container">
+<h3>Spending by Category (Detailed)</h3>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Total Spend</th>
+<th>Transaction Count</th>
+<th>Visual</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.analyticsData.categoryBreakdown track by cat.category">
+<td>{{cat.category}}</td>
+<td>{{cat.totalSpend|currency}}</td>
+<td>{{cat.transactionCount}}</td>
+<td>
+<div class="category-bar" ng-style="{width:(cat.totalSpend/vm.analyticsData.categoryBreakdown[0].totalSpend*100)+'%'}">{{cat.totalSpend|currency}}</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>

@@ -1,0 +1,128 @@
+<div class="card-analysis-container">
+<h2>Card-Wise Transaction and Spend Analysis</h2>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading card analysis...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row">
+<div class="col-md-6">
+<div class="form-group">
+<label>Select Card:</label>
+<select class="form-control" ng-model="vm.selectedCardId" ng-change="vm.loadCardData(vm.selectedCardId)" ng-options="card.cardId as (card.cardType+' - '+card.cardNumber) for card in vm.allCards"></select>
+</div>
+</div>
+<div class="col-md-6 text-right">
+<button class="btn btn-primary" ng-click="vm.toggleComparisonMode()">{{vm.comparisonMode?'Exit Comparison Mode':'Compare Cards'}}</button>
+</div>
+</div>
+<div ng-if="vm.comparisonMode">
+<div class="alert alert-info">
+<strong>Comparison Mode:</strong> Select up to 5 cards to compare ({{vm.selectedCardsForComparison.length}}/5 selected)
+</div>
+<div class="row">
+<div class="col-md-3" ng-repeat="card in vm.allCards track by card.cardId">
+<div class="card-item" ng-class="{'comparison-card':vm.selectedCardsForComparison.indexOf(card.cardId)>-1}" ng-click="vm.toggleCardSelection(card.cardId)" style="cursor:pointer">
+<div class="card-type">{{card.cardType}}</div>
+<div class="card-number">{{card.cardNumber}}</div>
+<div style="margin-top:10px">
+<input type="checkbox" ng-checked="vm.selectedCardsForComparison.indexOf(card.cardId)>-1"> Select
+</div>
+</div>
+</div>
+</div>
+<div class="text-center" style="margin-top:20px">
+<button class="btn btn-success" ng-click="vm.compareSelectedCards()" ng-disabled="vm.selectedCardsForComparison.length<2">Compare Selected Cards</button>
+</div>
+<div ng-if="vm.comparisonData" style="margin-top:30px">
+<h3>Comparison Results</h3>
+<table class="table table-bordered table-striped">
+<thead>
+<tr>
+<th>Card</th>
+<th>Total Spend</th>
+<th>Transaction Count</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="comp in vm.comparisonData.spendComparison track by comp.cardId">
+<td>{{comp.cardNumber}}</td>
+<td>{{comp.totalSpend|currency}}</td>
+<td>{{comp.transactionCount}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div ng-if="!vm.comparisonMode && vm.cardData">
+<div class="row" style="margin-top:20px">
+<div class="col-md-12">
+<div class="card-item">
+<h3>Card Details</h3>
+<div class="row">
+<div class="col-md-6">
+<p><strong>Card Type:</strong> {{vm.cardData.cardDetail.cardType}}</p>
+<p><strong>Card Number:</strong> {{vm.cardData.cardDetail.cardNumber}}</p>
+<p><strong>Card Holder:</strong> {{vm.cardData.cardDetail.cardHolderName}}</p>
+</div>
+<div class="col-md-6">
+<p><strong>Credit Limit:</strong> {{vm.cardData.cardDetail.creditLimit|currency}}</p>
+<p><strong>Available Credit:</strong> {{vm.cardData.cardDetail.availableCredit|currency}}</p>
+<p><strong>Outstanding:</strong> {{vm.cardData.cardDetail.outstandingAmount|currency}}</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row" style="margin-top:20px">
+<div class="col-md-4">
+<div class="kpi-card">
+<div class="kpi-value">{{vm.cardData.totalSpend|currency}}</div>
+<div class="kpi-label">Total Spend</div>
+</div>
+</div>
+<div class="col-md-4">
+<div class="kpi-card">
+<div class="kpi-value">{{vm.cardData.transactionCount}}</div>
+<div class="kpi-label">Transaction Count</div>
+</div>
+</div>
+<div class="col-md-4">
+<div class="kpi-card">
+<div class="kpi-value">{{vm.cardData.topCategory}}</div>
+<div class="kpi-label">Top Category</div>
+</div>
+</div>
+</div>
+<div class="row" style="margin-top:30px">
+<div class="col-md-12">
+<div class="transaction-table">
+<h3>Transaction History</h3>
+<table class="table table-striped table-hover table-responsive">
+<thead>
+<tr>
+<th>Transaction ID</th>
+<th>Date</th>
+<th>Merchant</th>
+<th>Category</th>
+<th>Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="txn in vm.cardData.transactions track by txn.transactionId">
+<td>{{txn.transactionId}}</td>
+<td>{{txn.transactionDate|date:'MMM dd, yyyy'}}</td>
+<td>{{txn.merchantName}}</td>
+<td><span class="label label-info">{{txn.category}}</span></td>
+<td>{{txn.amount|currency}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
