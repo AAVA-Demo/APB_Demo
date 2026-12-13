@@ -1,0 +1,89 @@
+<div>
+<h2>Transaction Analytics</h2>
+<div ng-if="vm.loading" class="loading">
+<p>Loading analytics...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger error-alert">{{vm.error}}</div>
+<div ng-if="!vm.loading">
+<div class="filter-bar">
+<h4>Filters</h4>
+<div class="row">
+<div class="col-xs-12 col-sm-4">
+<label>Category</label>
+<select class="form-control" ng-model="vm.filters.category">
+<option value="">All Categories</option>
+<option ng-repeat="cat in vm.categories" value="{{cat}}">{{cat}}</option>
+</select>
+</div>
+<div class="col-xs-12 col-sm-3">
+<label>From Date</label>
+<input type="date" class="form-control" ng-model="vm.filters.dateFrom">
+</div>
+<div class="col-xs-12 col-sm-3">
+<label>To Date</label>
+<input type="date" class="form-control" ng-model="vm.filters.dateTo">
+</div>
+<div class="col-xs-12 col-sm-2" style="padding-top:25px">
+<button class="btn btn-primary btn-block" ng-click="vm.applyFilters()">Apply</button>
+<button class="btn btn-default btn-block" ng-click="vm.resetFilters()" style="margin-top:5px">Reset</button>
+</div>
+</div>
+</div>
+<div class="row" style="margin-top:20px">
+<div class="col-xs-12 col-md-6">
+<div class="chart-container">
+<h4>Category-wise Spending</h4>
+<chart-directive chart-data="vm.chartData" chart-type="pie"></chart-directive>
+</div>
+</div>
+<div class="col-xs-12 col-md-6">
+<div class="chart-container">
+<h4>Spending Breakdown</h4>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Amount</th>
+<th>Transactions</th>
+<th>%</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.categoryBreakdown">
+<td><span class="category-badge" ng-style="{'background-color':vm.getCategoryColor(cat.category)||'#ccc'}">{{cat.category}}</span></td>
+<td>${{cat.totalAmount|number:2}}</td>
+<td>{{cat.transactionCount}}</td>
+<td>{{cat.percentage}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="transaction-table" style="margin-top:20px">
+<h4>Transaction History</h4>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Date</th>
+<th>Merchant</th>
+<th>Category</th>
+<th>Amount</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="txn in vm.filteredTransactions|limitTo:50">
+<td>{{txn.transactionDate|date:'short'}}</td>
+<td>{{txn.merchantName}}</td>
+<td>{{txn.category}}</td>
+<td>${{txn.amount|number:2}}</td>
+<td>{{txn.status}}</td>
+</tr>
+</tbody>
+</table>
+<p ng-if="vm.filteredTransactions.length>50" class="text-muted">Showing first 50 of {{vm.filteredTransactions.length}} transactions</p>
+<p ng-if="vm.filteredTransactions.length===0" class="text-muted">No transactions found matching your filters.</p>
+</div>
+</div>
+</div>

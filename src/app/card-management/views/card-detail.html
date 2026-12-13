@@ -1,0 +1,49 @@
+<div>
+<div ng-if="vm.loading" class="loading">
+<p>Loading card details...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger error-alert">{{vm.error}}</div>
+<div ng-if="!vm.loading&&vm.selectedCard">
+<button class="btn btn-default" ng-click="vm.backToList()">&larr; Back to Cards</button>
+<h2>{{vm.selectedCard.bankName}} - {{vm.selectedCard.cardType}}</h2>
+<div class="row" style="margin-top:20px">
+<div class="col-xs-12 col-md-6">
+<div class="kpi-card">
+<h3>Card Details</h3>
+<p><strong>Card Number:</strong> {{vm.selectedCard.cardNumber}}</p>
+<p><strong>Card Holder:</strong> {{vm.selectedCard.cardHolderName}}</p>
+<p><strong>Credit Limit:</strong> ${{vm.selectedCard.creditLimit|number:2}}</p>
+<p><strong>Available Credit:</strong> ${{vm.selectedCard.availableCredit|number:2}}</p>
+<p><strong>Outstanding Amount:</strong> ${{vm.selectedCard.outstandingAmount|number:2}}</p>
+<p><strong>Utilization Rate:</strong> {{vm.selectedCard.utilizationRate}}%</p>
+</div>
+</div>
+<div class="col-xs-12 col-md-6">
+<div class="kpi-card">
+<h3>Monthly Spend Trends</h3>
+<div ng-if="vm.monthlyTrends&&vm.monthlyTrends.monthlyData.length>0">
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Month</th>
+<th>Spend</th>
+<th>Transactions</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="month in vm.monthlyTrends.monthlyData">
+<td>{{month.month}} {{month.year}}</td>
+<td>${{month.totalSpend|number:2}}</td>
+<td>{{month.transactionCount}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div ng-if="!vm.monthlyTrends||vm.monthlyTrends.monthlyData.length===0">
+<p class="text-muted">No trend data available.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

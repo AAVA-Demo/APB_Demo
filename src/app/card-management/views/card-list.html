@@ -1,0 +1,38 @@
+<div>
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="loading">
+<p>Loading your cards...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger error-alert">{{vm.error}}</div>
+<div ng-if="!vm.loading&&vm.cards.length>0">
+<div class="row">
+<div class="col-xs-12 col-md-6" ng-repeat="card in vm.cards track by card.cardId">
+<div class="card-item" ng-click="vm.viewCardDetail(card.cardId)">
+<h4>{{card.bankName}} - {{card.cardType}}</h4>
+<div class="card-number">{{card.cardNumber}}</div>
+<div class="metrics">
+<div class="metric">
+<div class="metric-label">Credit Limit</div>
+<div class="metric-value">${{card.creditLimit|number:0}}</div>
+</div>
+<div class="metric">
+<div class="metric-label">Available</div>
+<div class="metric-value">${{card.availableCredit|number:0}}</div>
+</div>
+<div class="metric">
+<div class="metric-label">Monthly Spend</div>
+<div class="metric-value">${{card.monthlySpend|number:0}}</div>
+</div>
+<div class="metric">
+<div class="metric-label">Utilization</div>
+<div class="metric-value">{{card.utilizationRate}}%</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="!vm.loading&&vm.cards.length===0">
+<p class="text-muted">No credit cards found. Please add a card to get started.</p>
+</div>
+</div>
