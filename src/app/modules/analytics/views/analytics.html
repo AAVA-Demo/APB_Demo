@@ -1,0 +1,50 @@
+<div class="row">
+  <div class="col-md-12">
+    <h1>Transaction Analytics</h1>
+    <p class="lead">Category-wise spending insights</p>
+  </div>
+</div>
+<div ng-if="vm.loading" class="row">
+  <div class="col-md-12 text-center">
+    <span class="glyphicon glyphicon-refresh glyphicon-spin" style="font-size:48px;"></span>
+    <p>Loading analytics...</p>
+  </div>
+</div>
+<div ng-if="vm.error" class="row">
+  <div class="col-md-12">
+    <div class="alert alert-danger">{{ vm.error }}</div>
+  </div>
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+  <div class="col-md-3 col-sm-12">
+    <category-filter selected="vm.selectedCategories"></category-filter>
+  </div>
+  <div class="col-md-9 col-sm-12">
+    <div class="panel panel-primary">
+      <div class="panel-heading">Category-wise Spending</div>
+      <div class="panel-body" style="height:400px;">
+        <category-chart data="categoryData"></category-chart>
+      </div>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Total Spend</th>
+            <th>Transaction Count</th>
+            <th>% of Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="item in categoryData">
+            <td>{{ item.category }}</td>
+            <td>{{ item.totalSpend | currencyFormat }}</td>
+            <td>{{ item.transactionCount }}</td>
+            <td>{{ item.percentageOfTotal }}%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
