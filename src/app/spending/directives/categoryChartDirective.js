@@ -1,0 +1,1 @@
+angular.module('spendingAnalyticsModule').directive('categoryChart',[function(){return{restrict:'E',scope:{chartData:'='},link:(scope,element)=>{const canvas=document.createElement('canvas');element.append(canvas);scope.$watch('chartData',data=>{if(data&&data.labels){new Chart(canvas,{type:'bar',data:data,options:{responsive:true,maintainAspectRatio:true}});}});}};}]);

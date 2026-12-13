@@ -1,0 +1,1 @@
+angular.module('creditCardApp').factory('TransactionProcessingFactory',['$http','$q',function($http,$q){const mockSpending=[{cardId:'C001',month:'2024-01',totalSpend:18500},{cardId:'C002',month:'2024-01',totalSpend:22300},{cardId:'C003',month:'2024-01',totalSpend:15700}];return{fetchMonthlySpend:()=>$q.resolve(mockSpending)};}]);

@@ -1,0 +1,1 @@
+angular.module('creditCardApp').service('CardSelectionService',['$rootScope',function($rootScope){let selectedCardId=null;this.selectCard=cardId=>{selectedCardId=cardId;$rootScope.$broadcast('cardSelected',cardId);};this.getSelectedCard=()=>selectedCardId;}]);

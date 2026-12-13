@@ -1,0 +1,1 @@
+angular.module('creditCardApp',['dashboardModule','dashboardKPIModule','cardManagementModule','multiCardModule','analyticsModule','spendingAnalyticsModule']);

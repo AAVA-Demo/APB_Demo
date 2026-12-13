@@ -1,0 +1,1 @@
+angular.module('creditCardApp').service('CardAggregatorService',['CreditCardDataFactory',function(CreditCardDataFactory){this.aggregateCardData=()=>CreditCardDataFactory.fetchCardSummary();}]);

@@ -1,0 +1,1 @@
+angular.module('creditCardApp').service('VisualizationService',['CategoryService','TrendAnalysisService',function(CategoryService,TrendAnalysisService){this.getSpendingData=()=>CategoryService.getCategoryData().then(categoryData=>TrendAnalysisService.getTrendData().then(trendData=>({categoryData,trendData})));}]);
