@@ -1,0 +1,45 @@
+<div>
+  <h2>Spending Analytics</h2>
+  <div ng-if="vm.loading" class="alert alert-info">Loading analytics...</div>
+  <div ng-if="vm.error" class="alert alert-danger">{{ vm.error }}</div>
+  <div class="row">
+    <div class="col-md-6">
+      <div class="chart-container">
+        <h3>Category-Wise Spending</h3>
+        <analytics-chart chart-data="vm.categoryInsights" chart-type="category"></analytics-chart>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="chart-container">
+        <h3>Monthly Spend Trends</h3>
+        <analytics-chart chart-data="vm.monthlyTrends" chart-type="monthly"></analytics-chart>
+      </div>
+    </div>
+  </div>
+  <div class="chart-container">
+    <h3>Transaction List</h3>
+    <div class="form-group">
+      <label>Filter by Category:</label>
+      <select class="form-control" ng-model="vm.selectedCategory" ng-change="vm.filterByCategory(vm.selectedCategory)">
+        <option value="">All Categories</option>
+        <option ng-repeat="insight in vm.categoryInsights" value="{{ insight.category }}">{{ insight.category }}</option>
+      </select>
+    </div>
+    <div class="transaction-list">
+      <div class="transaction-item" ng-repeat="transaction in vm.filteredTransactions">
+        <div class="row">
+          <div class="col-xs-6">
+            <strong>{{ transaction.merchant }}</strong><br>
+            <small>{{ transaction.category }}</small>
+          </div>
+          <div class="col-xs-3">
+            <small>{{ transaction.date | date:'MMM dd, yyyy' }}</small>
+          </div>
+          <div class="col-xs-3 text-right">
+            <strong>${{ transaction.amount | number:2 }}</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

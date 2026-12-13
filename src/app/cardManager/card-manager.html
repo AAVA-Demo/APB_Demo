@@ -1,0 +1,14 @@
+<div>
+  <h2>My Credit Cards</h2>
+  <div ng-if="vm.loading" class="alert alert-info">Loading cards...</div>
+  <div ng-if="vm.error" class="alert alert-danger">{{ vm.error }}</div>
+  <div class="row">
+    <div class="col-md-6" ng-repeat="card in vm.cards">
+      <card-item card="card" selected="vm.isCardSelected(card.cardId)" on-select="vm.toggleCardSelection(card)"></card-item>
+    </div>
+  </div>
+  <div ng-if="vm.selectedCards.length === 2" class="alert alert-success">
+    <h4>Card Comparison</h4>
+    <p>Comparing {{ vm.selectedCards.length }} cards. Select cards above to compare.</p>
+  </div>
+</div>
