@@ -1,0 +1,5 @@
+.analytics-container { padding: 20px; }
+.chart-container { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 20px; }
+.chart-container h4 { margin-top: 0; margin-bottom: 20px; color: #333; }
+.chart-container canvas { max-height: 400px; }
+.loading-spinner { text-align: center; padding: 50px; }

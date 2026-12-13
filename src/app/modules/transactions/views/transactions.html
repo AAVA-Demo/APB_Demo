@@ -1,0 +1,36 @@
+<div class="transactions-container">
+  <h2>Transaction Management</h2>
+  <div ng-if="vm.loading" class="loading-spinner">
+    <p>Loading transactions...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="filter-section panel panel-default">
+      <div class="panel-body">
+        <div class="row">
+          <div class="col-md-4">
+            <label>Search Merchant:</label>
+            <input type="text" class="form-control" ng-model="vm.searchCriteria.merchantName" placeholder="Enter merchant name">
+          </div>
+          <div class="col-md-3">
+            <label>Start Date:</label>
+            <input type="date" class="form-control" ng-model="vm.searchCriteria.startDate">
+          </div>
+          <div class="col-md-3">
+            <label>End Date:</label>
+            <input type="date" class="form-control" ng-model="vm.searchCriteria.endDate">
+          </div>
+          <div class="col-md-2">
+            <label>&nbsp;</label>
+            <button class="btn btn-primary btn-block" ng-click="vm.applyFilter()">Apply Filter</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <transaction-list transactions="vm.transactions" on-view-detail="vm.viewDetail(transaction)"></transaction-list>
+    <pagination current-page="vm.pagination.currentPage" total-pages="vm.pagination.totalPages" on-page-change="vm.onPageChange(page)"></pagination>
+  </div>
+  <transaction-detail ng-if="vm.showDetail" transaction="vm.selectedTransaction" on-close="vm.closeDetail()"></transaction-detail>
+</div>
