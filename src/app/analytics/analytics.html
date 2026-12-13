@@ -1,0 +1,24 @@
+<div>
+  <h2>Spending Analytics & Insights</h2>
+  <category-filter on-filter="vm.applyFilter(dateRange)"></category-filter>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading analytics...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">{{ vm.error }}</div>
+  <div ng-if="vm.analytics && !vm.loading">
+    <div class="row">
+      <div class="col-md-6">
+        <div class="chart-container">
+          <h4>Category-wise Spending</h4>
+          <spending-chart chart-data="vm.analytics.categorySpending" chart-type="'pie'"></spending-chart>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="chart-container">
+          <h4>Monthly Spend Trends</h4>
+          <spending-chart chart-data="vm.analytics.monthlyTrends" chart-type="'line'"></spending-chart>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
