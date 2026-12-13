@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').factory('CreditCardService',['CreditCardDataService',function(CreditCardDataService){return{getAllCards:CreditCardDataService.getAllCards,getCardById:CreditCardDataService.getCardById};}]);})();

@@ -1,0 +1,43 @@
+<div class="row">
+<div class="col-xs-12">
+<h2>Transaction Management</h2>
+</div>
+</div>
+<div class="filter-panel">
+<div class="row">
+<div class="col-xs-12 col-sm-3">
+<label>Card</label>
+<select class="form-control" ng-model="vm.filters.cardId">
+<option value="">All Cards</option>
+<option ng-repeat="card in vm.cards" value="{{card.cardId}}">{{card.cardNumber}} - {{card.cardType}}</option>
+</select>
+</div>
+<div class="col-xs-12 col-sm-3">
+<label>Category</label>
+<select class="form-control" ng-model="vm.filters.category">
+<option value="">All Categories</option>
+<option ng-repeat="cat in vm.categories" value="{{cat}}">{{cat}}</option>
+</select>
+</div>
+<div class="col-xs-12 col-sm-2">
+<label>Start Date</label>
+<input type="date" class="form-control" ng-model="vm.filters.startDate">
+</div>
+<div class="col-xs-12 col-sm-2">
+<label>End Date</label>
+<input type="date" class="form-control" ng-model="vm.filters.endDate">
+</div>
+<div class="col-xs-12 col-sm-2">
+<label>&nbsp;</label>
+<button class="btn btn-primary btn-block" ng-click="vm.applyFilters()">Apply</button>
+<button class="btn btn-default btn-block" ng-click="vm.clearFilters()">Clear</button>
+</div>
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<h4>Loading transactions...</h4>
+</div>
+<div ng-if="!vm.loading">
+<transaction-list transactions="vm.transactions" on-view-details="vm.viewDetails(transactionId)"></transaction-list>
+<pagination current-page="vm.pagination.currentPage" total-pages="vm.pagination.totalPages" on-page-change="vm.goToPage(page)"></pagination>
+</div>

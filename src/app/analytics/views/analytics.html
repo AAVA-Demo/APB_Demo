@@ -1,0 +1,34 @@
+<div class="row">
+<div class="col-xs-12">
+<h2>Spending Analytics & Insights</h2>
+</div>
+</div>
+<div class="row" style="margin-bottom:20px;">
+<div class="col-xs-12">
+<div class="btn-group" role="group">
+<button type="button" class="btn" ng-class="vm.selectedView==='category'?'btn-primary':'btn-default'" ng-click="vm.changeView('category')">Category-wise</button>
+<button type="button" class="btn" ng-class="vm.selectedView==='monthly'?'btn-primary':'btn-default'" ng-click="vm.changeView('monthly')">Monthly Trends</button>
+<button type="button" class="btn" ng-class="vm.selectedView==='card'?'btn-primary':'btn-default'" ng-click="vm.changeView('card')">Card-wise</button>
+</div>
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<h4>Loading analytics...</h4>
+</div>
+<div ng-if="!vm.loading && vm.analytics">
+<div ng-show="vm.selectedView==='category'" class="row">
+<div class="col-xs-12">
+<spending-chart chart-type="'pie'" chart-data="vm.analytics.categorySpending" title="'Category-wise Spending'"></spending-chart>
+</div>
+</div>
+<div ng-show="vm.selectedView==='monthly'" class="row">
+<div class="col-xs-12">
+<spending-chart chart-type="'line'" chart-data="vm.analytics.monthlyTrends" title="'Monthly Spend Trends'"></spending-chart>
+</div>
+</div>
+<div ng-show="vm.selectedView==='card'" class="row">
+<div class="col-xs-12">
+<spending-chart chart-type="'bar'" chart-data="vm.analytics.cardWiseSpending" title="'Card-wise Spending'"></spending-chart>
+</div>
+</div>
+</div>
