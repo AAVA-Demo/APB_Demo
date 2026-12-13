@@ -1,0 +1,63 @@
+<div class="card-management-container">
+  <div class="row" ng-if="vm.loading">
+    <div class="col-xs-12 text-center">
+      <h3>Loading cards...</h3>
+    </div>
+  </div>
+  <div class="row" ng-if="vm.error">
+    <div class="col-xs-12">
+      <div class="alert alert-danger">{{vm.error}}</div>
+    </div>
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row">
+      <div class="col-xs-12">
+        <h2>My Credit Cards</h2>
+        <p class="text-muted">Manage and view your credit card details</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xs-12 col-md-4">
+        <h3>Your Cards</h3>
+        <div class="list-group">
+          <a href="javascript:void(0)" class="list-group-item" ng-repeat="card in vm.cards" ng-click="vm.selectCard(card)" ng-class="{active: card === vm.selectedCard}">
+            <h4 class="list-group-item-heading">{{card.cardType}}</h4>
+            <p class="list-group-item-text">{{card.cardNumber}}</p>
+          </a>
+        </div>
+      </div>
+      <div class="col-xs-12 col-md-8">
+        <h3>Card Details</h3>
+        <div ng-if="vm.selectedCard" class="panel panel-primary">
+          <div class="panel-heading">
+            <h3 class="panel-title">{{vm.selectedCard.cardType}} - {{vm.selectedCard.cardNumber}}</h3>
+          </div>
+          <div class="panel-body">
+            <div class="row">
+              <div class="col-xs-12 col-sm-6">
+                <p><strong>Card Holder:</strong> {{vm.selectedCard.cardHolderName}}</p>
+                <p><strong>Expiry Date:</strong> {{vm.selectedCard.expiryDate}}</p>
+                <p><strong>Card Type:</strong> {{vm.selectedCard.cardType}}</p>
+              </div>
+              <div class="col-xs-12 col-sm-6">
+                <p><strong>Credit Limit:</strong> {{vm.selectedCard.creditLimit | currency:"₹":0}}</p>
+                <p><strong>Available Credit:</strong> {{vm.selectedCard.availableCredit | currency:"₹":0}}</p>
+                <p><strong>Outstanding:</strong> {{vm.selectedCard.outstandingAmount | currency:"₹":0}}</p>
+              </div>
+            </div>
+            <hr>
+            <h4>Card-wise Spending</h4>
+            <div class="well">
+              <p><strong>Monthly Spend:</strong> {{vm.selectedCard.monthlySpend | currency:"₹":0}}</p>
+              <div class="progress">
+                <div class="progress-bar progress-bar-info" role="progressbar" ng-style="{width: (vm.selectedCard.outstandingAmount / vm.selectedCard.creditLimit * 100) + '%'}">
+                  {{(vm.selectedCard.outstandingAmount / vm.selectedCard.creditLimit * 100).toFixed(1)}}% utilized
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

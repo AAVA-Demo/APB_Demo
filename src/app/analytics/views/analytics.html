@@ -1,0 +1,86 @@
+<div class="analytics-container">
+  <div class="row" ng-if="vm.loading">
+    <div class="col-xs-12 text-center">
+      <h3>Loading analytics...</h3>
+    </div>
+  </div>
+  <div class="row" ng-if="vm.error">
+    <div class="col-xs-12">
+      <div class="alert alert-danger">{{vm.error}}</div>
+    </div>
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row">
+      <div class="col-xs-12">
+        <h2>Spending Analytics</h2>
+        <p class="text-muted">Insights into your spending patterns and transaction history</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xs-12 col-md-6">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title">Category-wise Spending</h3>
+          </div>
+          <div class="panel-body">
+            <spending-chart data="vm.categoryData" type="pie"></spending-chart>
+          </div>
+        </div>
+      </div>
+      <div class="col-xs-12 col-md-6">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title">Monthly Spend Trends</h3>
+          </div>
+          <div class="panel-body">
+            <spending-chart data="vm.monthlyTrends" type="line"></spending-chart>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xs-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title">Spending Breakdown</h3>
+          </div>
+          <div class="panel-body">
+            <table class="table table-bordered">
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Total Amount</th>
+                  <th>Transactions</th>
+                  <th>Percentage</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr ng-repeat="cat in vm.categoryData">
+                  <td>{{cat.category}}</td>
+                  <td>{{cat.totalAmount | currency:"₹":0}}</td>
+                  <td>{{cat.transactionCount}}</td>
+                  <td>{{cat.percentage.toFixed(1)}}%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xs-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title">Recent Transactions</h3>
+          </div>
+          <div class="panel-body">
+            <div class="btn-group" role="group" style="margin-bottom: 15px;">
+              <button type="button" class="btn btn-default" ng-repeat="cat in vm.categories" ng-click="vm.filterByCategory(cat)" ng-class="{active: vm.selectedCategory === cat}">{{cat}}</button>
+            </div>
+            <transaction-list transactions="vm.filteredTransactions"></transaction-list>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
