@@ -1,0 +1,45 @@
+<div class="row">
+  <div class="col-xs-12">
+    <h2>Credit Card Management</h2>
+    <div ng-show="vm.cardManagementViewModel.isLoading" class="text-center">
+      <i class="fa fa-spinner fa-spin fa-3x"></i>
+    </div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-xs-12 col-md-6">
+    <h3>Your Cards</h3>
+    <div ng-repeat="card in vm.cardManagementViewModel.cards track by card.cardId">
+      <card-list-item card="card" on-select="vm.onCardSelect(card.cardId)" is-selected="vm.isCardSelected(card.cardId)"></card-list-item>
+    </div>
+  </div>
+  <div class="col-xs-12 col-md-6" ng-if="vm.cardManagementViewModel.selectedCard">
+    <h3>Card Details</h3>
+    <div class="card-item">
+      <h4>{{vm.cardManagementViewModel.selectedCard.cardType}} - {{vm.cardManagementViewModel.selectedCard.cardNumber}}</h4>
+      <p><strong>Card Holder:</strong> {{vm.cardManagementViewModel.selectedCard.cardHolderName}}</p>
+      <p><strong>Expiry:</strong> {{vm.cardManagementViewModel.selectedCard.expiryDate}}</p>
+      <p><strong>Credit Limit:</strong> {{vm.cardManagementViewModel.selectedCard.creditLimit | currency:'₹'}}</p>
+      <p><strong>Current Balance:</strong> {{vm.cardManagementViewModel.selectedCard.currentBalance | currency:'₹'}}</p>
+      <p><strong>Available Credit:</strong> {{vm.cardManagementViewModel.selectedCard.availableCredit | currency:'₹'}}</p>
+      <p><strong>Utilization:</strong> {{vm.cardManagementViewModel.selectedCard.utilizationPercentage}}%</p>
+      <div class="utilization-bar">
+        <div class="utilization-fill" ng-class="{'high': vm.cardManagementViewModel.selectedCard.utilizationPercentage > 50 && vm.cardManagementViewModel.selectedCard.utilizationPercentage <= 75, 'critical': vm.cardManagementViewModel.selectedCard.utilizationPercentage > 75}" ng-style="{width: vm.cardManagementViewModel.selectedCard.utilizationPercentage + '%'}"></div>
+      </div>
+    </div>
+    <div ng-if="vm.cardManagementViewModel.selectedCardSpending">
+      <h3>Spending Analysis</h3>
+      <div class="card-item">
+        <p><strong>Current Month Spend:</strong> {{vm.cardManagementViewModel.selectedCardSpending.currentMonthSpend | currency:'₹'}}</p>
+        <p><strong>Last Month Spend:</strong> {{vm.cardManagementViewModel.selectedCardSpending.lastMonthSpend | currency:'₹'}}</p>
+        <p><strong>Top Category:</strong> {{vm.cardManagementViewModel.selectedCardSpending.topCategory}}</p>
+        <p><strong>Transaction Count:</strong> {{vm.cardManagementViewModel.selectedCardSpending.transactionCount}}</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-xs-12 text-center" style="margin-top: 20px;">
+    <a href="#!/dashboard" class="btn btn-default">Back to Dashboard</a>
+  </div>
+</div>

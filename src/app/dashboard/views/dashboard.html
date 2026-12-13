@@ -1,0 +1,30 @@
+<div class="row">
+  <div class="col-xs-12">
+    <h2>Dashboard <small ng-if="vm.dashboardViewModel.lastUpdated">Last updated: {{vm.dashboardViewModel.lastUpdated | date:'short'}}</small></h2>
+    <div ng-show="vm.dashboardViewModel.isLoading" class="text-center">
+      <i class="fa fa-spinner fa-spin fa-3x"></i>
+    </div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-xs-12 col-sm-6 col-md-3">
+    <kpi-card icon="fa-calendar" label="Monthly Spend" value="{{vm.dashboardViewModel.kpis.monthlySpend | currency:'₹'}}"></kpi-card>
+  </div>
+  <div class="col-xs-12 col-sm-6 col-md-3">
+    <kpi-card icon="fa-credit-card" label="Total Credit Limit" value="{{vm.dashboardViewModel.kpis.totalCreditLimit | currency:'₹'}}"></kpi-card>
+  </div>
+  <div class="col-xs-12 col-sm-6 col-md-3">
+    <kpi-card icon="fa-check-circle" label="Available Credit" value="{{vm.dashboardViewModel.kpis.availableCredit | currency:'₹'}}"></kpi-card>
+  </div>
+  <div class="col-xs-12 col-sm-6 col-md-3">
+    <kpi-card icon="fa-exclamation-circle" label="Outstanding Amount" value="{{vm.dashboardViewModel.kpis.outstandingAmount | currency:'₹'}}"></kpi-card>
+  </div>
+</div>
+<div class="row">
+  <div class="col-xs-12">
+    <div class="text-center" style="margin-top: 30px;">
+      <a href="#!/cards" class="btn btn-primary btn-lg">Manage Cards</a>
+      <a href="#!/analytics" class="btn btn-success btn-lg">View Analytics</a>
+    </div>
+  </div>
+</div>

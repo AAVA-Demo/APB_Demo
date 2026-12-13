@@ -1,0 +1,54 @@
+<div class="row">
+  <div class="col-xs-12">
+    <h2>Spending Analytics</h2>
+  </div>
+</div>
+<div class="row">
+  <div class="col-xs-12 col-md-6">
+    <div class="chart-container">
+      <h3>Category-wise Spending</h3>
+      <cc-spending-chart chart-data="vm.analyticsViewModel.categorySpending" chart-type="pie" on-select="vm.onCategorySelect(category)"></cc-spending-chart>
+    </div>
+  </div>
+  <div class="col-xs-12 col-md-6">
+    <div class="chart-container">
+      <h3>Monthly Trends</h3>
+      <cc-spending-chart chart-data="vm.analyticsViewModel.monthlyTrends" chart-type="line"></cc-spending-chart>
+    </div>
+  </div>
+</div>
+<div class="row" ng-if="vm.analyticsViewModel.selectedCategory">
+  <div class="col-xs-12">
+    <div class="alert alert-info">
+      <strong>Selected Category:</strong> {{vm.analyticsViewModel.selectedCategory}}
+    </div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-xs-12">
+    <h3>Category Breakdown</h3>
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>Total Amount</th>
+          <th>Transactions</th>
+          <th>Percentage</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="cat in vm.analyticsViewModel.categorySpending">
+          <td>{{cat.category}}</td>
+          <td>{{cat.totalAmount | currency:'₹'}}</td>
+          <td>{{cat.transactionCount}}</td>
+          <td>{{cat.percentage}}%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="row">
+  <div class="col-xs-12 text-center" style="margin-top: 20px;">
+    <a href="#!/dashboard" class="btn btn-default">Back to Dashboard</a>
+  </div>
+</div>
