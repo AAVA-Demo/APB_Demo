@@ -1,0 +1,8 @@
+<div ng-controller="CardSelectorController as vm">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="text-center"><h3>Loading cards...</h3></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error">
+<card-list cards="vm.cards" on-select="vm.selectCard(cardId)"></card-list>
+</div>
+</div>

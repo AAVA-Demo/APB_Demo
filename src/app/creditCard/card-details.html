@@ -1,0 +1,23 @@
+<div ng-controller="CardDetailsController as vm">
+<h2>Card Details</h2>
+<div ng-if="vm.loading" class="text-center"><h3>Loading...</h3></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error" class="kpi-card">
+<h3>{{vm.card.cardType}} ****{{vm.card.cardNumber.slice(-4)}}</h3>
+<p><strong>Cardholder:</strong> {{vm.card.cardHolderName}}</p>
+<p><strong>Status:</strong> <span class="card-status" ng-class="{active:vm.card.status==='Active',blocked:vm.card.status==='Blocked'}">{{vm.card.status}}</span></p>
+<p><strong>Issuer:</strong> {{vm.card.issuerName}}</p>
+<p><strong>Expiry:</strong> {{vm.card.expiryDate}}</p>
+<hr>
+<div class="row">
+<div class="col-sm-6"><strong>Credit Limit:</strong> ${{vm.card.creditLimit|number:2}}</div>
+<div class="col-sm-6"><strong>Available Credit:</strong> ${{vm.card.availableCredit|number:2}}</div>
+</div>
+<div class="row">
+<div class="col-sm-6"><strong>Outstanding Amount:</strong> ${{vm.card.outstandingAmount|number:2}}</div>
+<div class="col-sm-6"><strong>Monthly Spend:</strong> ${{vm.card.monthlySpend|number:2}}</div>
+</div>
+<hr>
+<a href="#!/cards" class="btn btn-default">Back to Cards</a>
+</div>
+</div>

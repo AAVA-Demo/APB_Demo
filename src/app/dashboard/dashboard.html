@@ -1,0 +1,29 @@
+<div ng-controller="DashboardController as vm">
+<div ng-if="vm.loading" class="text-center"><h3>Loading...</h3></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error">
+<div class="row">
+<div class="col-md-3 col-sm-6">
+<kpi-widget label="Monthly Spend" value="vm.dashboardData.consolidatedKPI.monthlySpend" prefix="$"></kpi-widget>
+</div>
+<div class="col-md-3 col-sm-6">
+<kpi-widget label="Total Credit Limit" value="vm.dashboardData.consolidatedKPI.totalCreditLimit" prefix="$"></kpi-widget>
+</div>
+<div class="col-md-3 col-sm-6">
+<kpi-widget label="Available Credit" value="vm.dashboardData.consolidatedKPI.availableCredit" prefix="$"></kpi-widget>
+</div>
+<div class="col-md-3 col-sm-6">
+<kpi-widget label="Outstanding Amount" value="vm.dashboardData.consolidatedKPI.outstandingAmount" prefix="$"></kpi-widget>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<div class="kpi-card">
+<h3>Quick Actions</h3>
+<a href="#!/cards" class="btn btn-primary">View All Cards</a>
+<a href="#!/analytics" class="btn btn-info">View Analytics</a>
+</div>
+</div>
+</div>
+</div>
+</div>
