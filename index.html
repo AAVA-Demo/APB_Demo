@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html ng-app="creditCardApp">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Credit Card Management Dashboard</title>
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+<style>
+.kpi-card{background:#fff;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.1);padding:20px;margin-bottom:20px;text-align:center}
+.kpi-card h3{margin:0 0 10px;font-size:16px;color:#666}
+.kpi-card .value{font-size:32px;font-weight:bold;color:#2c3e50}
+.card-item{border:2px solid #e0e0e0;border-radius:8px;padding:15px;margin-bottom:15px;cursor:pointer;transition:all 0.3s}
+.card-item:hover{border-color:#3498db;box-shadow:0 4px 12px rgba(52,152,219,0.2)}
+.card-item.active{border-color:#2ecc71;background:#f0fff4}
+.card-number{font-size:18px;font-weight:bold;letter-spacing:2px}
+.chart-container{background:#fff;border-radius:8px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,0.1);margin-bottom:20px}
+.category-filter{margin-bottom:20px}
+.loading{text-align:center;padding:40px;font-size:18px;color:#3498db}
+.error-alert{margin:20px 0}
+</style>
+</head>
+<body>
+<nav class="navbar navbar-inverse">
+<div class="container-fluid">
+<div class="navbar-header">
+<a class="navbar-brand" href="#/">Credit Card Dashboard</a>
+</div>
+<ul class="nav navbar-nav">
+<li><a href="#/dashboard">Dashboard</a></li>
+<li><a href="#/cards">My Cards</a></li>
+<li><a href="#/analytics">Analytics</a></li>
+</ul>
+</div>
+</nav>
+<div class="container-fluid">
+<div ng-view></div>
+</div>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular-route.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@2.9.4/dist/Chart.min.js"></script>
+<script src="src/app/app.module.js"></script>
+<script src="src/app/services/AuthService.js"></script>
+<script src="src/app/modules/dashboard/dashboard.module.js"></script>
+<script src="src/app/modules/dashboard/services/DashboardService.js"></script>
+<script src="src/app/modules/dashboard/services/CreditCardDataService.js"></script>
+<script src="src/app/modules/dashboard/factories/KPICalculatorFactory.js"></script>
+<script src="src/app/modules/dashboard/controllers/DashboardController.js"></script>
+<script src="src/app/modules/card-management/card-management.module.js"></script>
+<script src="src/app/modules/card-management/services/UserProfileService.js"></script>
+<script src="src/app/modules/card-management/services/CardRepositoryService.js"></script>
+<script src="src/app/modules/card-management/services/CardAnalyticsService.js"></script>
+<script src="src/app/modules/card-management/services/CardManagementService.js"></script>
+<script src="src/app/modules/card-management/factories/CardSelectionFactory.js"></script>
+<script src="src/app/modules/card-management/controllers/CardManagementController.js"></script>
+<script src="src/app/modules/analytics/analytics.module.js"></script>
+<script src="src/app/modules/analytics/services/TransactionDataService.js"></script>
+<script src="src/app/modules/analytics/services/CategoryService.js"></script>
+<script src="src/app/modules/analytics/factories/AnalyticsEngineFactory.js"></script>
+<script src="src/app/modules/analytics/services/AnalyticsService.js"></script>
+<script src="src/app/modules/analytics/directives/spendingChartDirective.js"></script>
+<script src="src/app/modules/analytics/controllers/AnalyticsController.js"></script>
+</body>
+</html>
