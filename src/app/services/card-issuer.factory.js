@@ -1,0 +1,1 @@
+angular.module('creditCardApp').factory('CardIssuerFactory',[function(){return{normalizeCardData:function(rawData){return rawData.map(function(card){return{cardId:card.id,cardNumber:card.number,cardType:card.type,issuerName:card.issuer,creditLimit:card.limit,currentBalance:card.balance,availableCredit:card.available,monthlySpend:card.spend,lastUpdated:new Date()}})}}}]);
