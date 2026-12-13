@@ -1,0 +1,72 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Spending Analytics</h2>
+<hr>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<div class="filter-panel">
+<form class="form-inline">
+<div class="form-group">
+<label>Start Date:</label>
+<input type="date" class="form-control" ng-model="vm.dateRange.start">
+</div>
+<div class="form-group">
+<label>End Date:</label>
+<input type="date" class="form-control" ng-model="vm.dateRange.end">
+</div>
+<button type="button" class="btn btn-primary" ng-click="vm.applyFilter()">Apply Filter</button>
+</form>
+</div>
+</div>
+</div>
+<div ng-if="vm.loading" class="row">
+<div class="col-md-12">
+<p>Loading analytics...</p>
+</div>
+</div>
+<div ng-if="vm.error" class="row">
+<div class="col-md-12">
+<div class="alert alert-danger">{{vm.error}}</div>
+</div>
+</div>
+<div ng-if="!vm.loading && vm.chartData" class="row">
+<div class="col-md-6">
+<div class="chart-container">
+<h3>Category-Wise Spending</h3>
+<canvas id="categoryChart" class="chart chart-pie" chart-data="categoryData" chart-labels="categoryLabels" chart-colors="categoryColors"></canvas>
+</div>
+</div>
+<div class="col-md-6">
+<div class="chart-container">
+<h3>Monthly Spend Trends</h3>
+<canvas id="trendChart" class="chart chart-line" chart-data="trendData" chart-labels="trendLabels" chart-series="trendSeries"></canvas>
+</div>
+</div>
+</div>
+<div ng-if="!vm.loading && vm.chartData" class="row">
+<div class="col-md-12">
+<div class="chart-container">
+<h3>Category Breakdown</h3>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Total Amount</th>
+<th>Transactions</th>
+<th>Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.chartData.categorySpend track by cat.category">
+<td>{{cat.category}}</td>
+<td>${{cat.totalAmount | number:2}}</td>
+<td>{{cat.transactionCount}}</td>
+<td>{{cat.percentage | number:1}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>

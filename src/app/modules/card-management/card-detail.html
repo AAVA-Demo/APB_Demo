@@ -1,0 +1,67 @@
+<div class="row">
+<div class="col-md-12">
+<button class="btn btn-default btn-sm" ng-click="vm.backToList()">← Back to Cards</button>
+<hr>
+</div>
+</div>
+<div ng-if="vm.loading" class="row">
+<div class="col-md-12">
+<p>Loading card details...</p>
+</div>
+</div>
+<div ng-if="vm.error" class="row">
+<div class="col-md-12">
+<div class="alert alert-danger">{{vm.error}}</div>
+</div>
+</div>
+<div ng-if="!vm.loading && vm.selectedCard" class="row">
+<div class="col-md-6">
+<div class="card-tile">
+<h3>{{vm.selectedCard.bankName}}</h3>
+<p><strong>Card Number:</strong> {{vm.selectedCard.cardNumber}}</p>
+<p><strong>Card Type:</strong> {{vm.selectedCard.cardType}}</p>
+<p><strong>Cardholder:</strong> {{vm.selectedCard.cardHolderName}}</p>
+<p><strong>Expiry:</strong> {{vm.selectedCard.expiryDate}}</p>
+<p><strong>Status:</strong> {{vm.selectedCard.status}}</p>
+<hr>
+<p><strong>Credit Limit:</strong> ${{vm.selectedCard.creditLimit | number:2}}</p>
+<p><strong>Available Credit:</strong> ${{vm.selectedCard.availableCredit | number:2}}</p>
+<p><strong>Outstanding:</strong> ${{vm.selectedCard.outstandingAmount | number:2}}</p>
+</div>
+</div>
+<div class="col-md-6" ng-if="vm.selectedCard.spendData">
+<div class="card-tile">
+<h4>Spend Analysis</h4>
+<p><strong>Current Month:</strong> ${{vm.selectedCard.spendData.currentMonthSpend | number:2}}</p>
+<p><strong>Last Month:</strong> ${{vm.selectedCard.spendData.lastMonthSpend | number:2}}</p>
+<p><strong>Year to Date:</strong> ${{vm.selectedCard.spendData.yearToDateSpend | number:2}}</p>
+<p><strong>Top Category:</strong> {{vm.selectedCard.spendData.topCategory}}</p>
+<p><strong>Transactions:</strong> {{vm.selectedCard.spendData.transactionCount}}</p>
+</div>
+</div>
+</div>
+<div ng-if="!vm.loading && vm.transactions.length>0" class="row">
+<div class="col-md-12">
+<h3>Transaction History</h3>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Date</th>
+<th>Merchant</th>
+<th>Category</th>
+<th>Amount</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="txn in vm.transactions track by txn.transactionId">
+<td>{{txn.transactionDate | date:'short'}}</td>
+<td>{{txn.merchant}}</td>
+<td>{{txn.category}}</td>
+<td>${{txn.amount | number:2}}</td>
+<td>{{txn.status}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
