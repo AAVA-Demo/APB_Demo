@@ -1,0 +1,25 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>Credit Card Dashboard</h2>
+    <p class="text-muted">Monitor your credit card portfolio health and key performance indicators</p>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading">
+  <div class="col-md-3 col-sm-6 col-xs-12">
+    <kpi-card kpi="vm.kpis.monthlySpend"></kpi-card>
+  </div>
+  <div class="col-md-3 col-sm-6 col-xs-12">
+    <kpi-card kpi="vm.kpis.totalCreditLimit"></kpi-card>
+  </div>
+  <div class="col-md-3 col-sm-6 col-xs-12">
+    <kpi-card kpi="vm.kpis.availableCredit"></kpi-card>
+  </div>
+  <div class="col-md-3 col-sm-6 col-xs-12">
+    <kpi-card kpi="vm.kpis.outstandingAmount"></kpi-card>
+  </div>
+</div>
+<div class="row" ng-if="vm.loading">
+  <div class="col-md-12 text-center">
+    <p>Loading dashboard...</p>
+  </div>
+</div>
