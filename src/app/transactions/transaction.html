@@ -1,0 +1,52 @@
+<div class="row" ng-if="vm.loading">
+<div class="col-md-12 text-center">
+<h3>Loading transactions...</h3>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-md-12">
+<h2>Transaction History</h2>
+<div class="form-group">
+<label>Filter by Category:</label>
+<select class="form-control" ng-model="vm.filterCategory" ng-change="vm.applyFilter()">
+<option value="">All Categories</option>
+<option value="Food & Dining">Food & Dining</option>
+<option value="Fuel">Fuel</option>
+<option value="Shopping">Shopping</option>
+<option value="Travel">Travel</option>
+<option value="Entertainment">Entertainment</option>
+<option value="Utilities">Utilities</option>
+<option value="Healthcare">Healthcare</option>
+<option value="Education">Education</option>
+<option value="Miscellaneous">Miscellaneous</option>
+</select>
+</div>
+<div class="transaction-table">
+<table class="table table-striped">
+<thead>
+<tr>
+<th ng-click="vm.sortField='date';vm.sortReverse=!vm.sortReverse">Date</th>
+<th ng-click="vm.sortField='merchantName';vm.sortReverse=!vm.sortReverse">Merchant</th>
+<th ng-click="vm.sortField='category';vm.sortReverse=!vm.sortReverse">Category</th>
+<th ng-click="vm.sortField='amount';vm.sortReverse=!vm.sortReverse">Amount</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="t in vm.filteredTransactions | orderBy:vm.sortField:vm.sortReverse track by t.transactionId">
+<td>{{t.date | date:'short'}}</td>
+<td>{{t.merchantName}}</td>
+<td>{{t.category}}</td>
+<td>{{t.amount | currency}}</td>
+<td>{{t.description}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="row" ng-if="vm.error">
+<div class="col-md-12">
+<div class="alert alert-danger">{{vm.error}}</div>
+</div>
+</div>

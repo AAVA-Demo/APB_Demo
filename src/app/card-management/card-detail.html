@@ -1,0 +1,35 @@
+<div class="row" ng-if="vm.loading">
+<div class="col-md-12 text-center">
+<h3>Loading card details...</h3>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading&&vm.selectedCard">
+<div class="col-md-12">
+<h2>{{vm.selectedCard.cardType}} {{vm.selectedCard.cardNumber}}</h2>
+<a href="#/cards" class="btn btn-default">Back to Cards</a>
+</div>
+<div class="col-md-6">
+<div class="kpi-card">
+<h3>Card Details</h3>
+<p><strong>Card Holder:</strong> {{vm.selectedCard.cardHolderName}}</p>
+<p><strong>Expiry Date:</strong> {{vm.selectedCard.expiryDate}}</p>
+<p><strong>Credit Limit:</strong> {{vm.selectedCard.creditLimit | currency}}</p>
+<p><strong>Current Balance:</strong> {{vm.selectedCard.currentBalance | currency}}</p>
+<p><strong>Available Credit:</strong> {{vm.selectedCard.availableCredit | currency}}</p>
+<p><strong>Outstanding Amount:</strong> {{vm.selectedCard.outstandingAmount | currency}}</p>
+</div>
+</div>
+<div class="col-md-6" ng-if="vm.cardSpending">
+<div class="kpi-card">
+<h3>Spending Metrics</h3>
+<p><strong>Monthly Spend:</strong> {{vm.cardSpending.monthlySpend | currency}}</p>
+<p><strong>Transaction Count:</strong> {{vm.cardSpending.transactionCount}}</p>
+<p><strong>Last Transaction:</strong> {{vm.cardSpending.lastTransactionDate | date:'short'}}</p>
+</div>
+</div>
+</div>
+<div class="row" ng-if="vm.error">
+<div class="col-md-12">
+<div class="alert alert-danger">{{vm.error}}</div>
+</div>
+</div>

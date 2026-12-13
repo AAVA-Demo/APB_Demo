@@ -1,32 +1,35 @@
 (function(){
 'use strict';
-angular.module('creditCardApp').controller('CardManagementController',['CreditCardDataService','AuthService','TransactionService','$routeParams','$location',function(CreditCardDataService,AuthService,TransactionService,$routeParams,$location){
-const vm=this;
+angular.module('cardManagementModule').controller('CardManagementController',['CreditCardRepository','TransactionService','$stateParams','$q',function(CreditCardRepository,TransactionService,$stateParams,$q){
+var vm=this;
 vm.cards=[];
 vm.selectedCard=null;
 vm.cardSpending=null;
 vm.loading=true;
-vm.init=function(){
-AuthService.validateSession().then(()=>{
-const userId='user123';
-CreditCardDataService.getUserCards(userId).then(cards=>{
-vm.cards=cards;
-if($routeParams.cardId){
-vm.selectCard($routeParams.cardId);
-}
-vm.loading=false;
-}).catch(err=>{console.error('Error:',err);vm.loading=false;});
-});
-};
 vm.selectCard=function(cardId){
-vm.selectedCard=vm.cards.find(c=>c.cardId===cardId);
-TransactionService.getCardSpending(cardId).then(spending=>{
-vm.cardSpending=spending;
+vm.loading=true;
+$q.all({card:CreditCardRepository.getCardDetails(cardId),spending:TransactionService.getCardSpending(cardId)}).then(function(data){
+vm.selectedCard=data.card;
+vm.cardSpending=data.spending;
+vm.loading=false;
+},function(err){
+vm.loading=false;
+vm.error='Failed to load card details';
 });
 };
-vm.viewCardDetails=function(cardId){
-$location.path('/cards/'+cardId);
-};
-vm.init();
+function init(){
+if($stateParams.cardId){
+vm.selectCard($stateParams.cardId);
+}else{
+CreditCardRepository.getAllCards('user1').then(function(cards){
+vm.cards=cards;
+vm.loading=false;
+},function(err){
+vm.loading=false;
+vm.error='Failed to load cards';
+});
+}
+}
+init();
 }]);
 })();

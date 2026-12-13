@@ -1,0 +1,23 @@
+<div class="row" ng-if="vm.loading">
+<div class="col-md-12 text-center">
+<h3>Loading cards...</h3>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading&&vm.cards.length>0">
+<div class="col-md-12">
+<h2>My Credit Cards</h2>
+</div>
+<div class="col-md-4" ng-repeat="card in vm.cards track by card.cardId">
+<div class="card-item" ng-click="vm.selectCard(card.cardId)">
+<div class="card-number">{{card.cardType}} {{card.cardNumber}}</div>
+<p><strong>Credit Limit:</strong> {{card.creditLimit | currency}}</p>
+<p><strong>Available Credit:</strong> {{card.availableCredit | currency}}</p>
+<p><strong>Outstanding:</strong> {{card.outstandingAmount | currency}}</p>
+</div>
+</div>
+</div>
+<div class="row" ng-if="vm.error">
+<div class="col-md-12">
+<div class="alert alert-danger">{{vm.error}}</div>
+</div>
+</div>

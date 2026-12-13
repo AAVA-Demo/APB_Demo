@@ -1,37 +1,32 @@
 (function(){
 'use strict';
-angular.module('creditCardApp').controller('TransactionController',['TransactionService','AnalyticsEngineService',function(TransactionService,AnalyticsEngineService){
-const vm=this;
+angular.module('transactionModule').controller('TransactionController',['TransactionService','TrendAnalysisService',function(TransactionService,TrendAnalysisService){
+var vm=this;
 vm.transactions=[];
-vm.trendData=[];
+vm.filteredTransactions=[];
+vm.trends={};
 vm.loading=true;
+vm.filterCategory='';
 vm.sortField='date';
 vm.sortReverse=true;
-vm.init=function(){
-const userId='user123';
-TransactionService.fetchTransactions(userId).then(transactions=>{
-vm.transactions=transactions;
-vm.trendData=AnalyticsEngineService.aggregateByMonth(transactions);
-vm.loading=false;
-vm.renderChart();
-}).catch(err=>{console.error('Error:',err);vm.loading=false;});
-};
-vm.renderChart=function(){
-const labels=vm.trendData.map(t=>t.month);
-const data=vm.trendData.map(t=>t.total);
-const ctx=document.getElementById('trendChart');
-if(ctx){
-new Chart(ctx,{type:'line',data:{labels:labels,datasets:[{label:'Monthly Spend',data:data,borderColor:'#4BC0C0',fill:false}]},options:{responsive:true}});
-}
-};
-vm.sortBy=function(field){
-if(vm.sortField===field){
-vm.sortReverse=!vm.sortReverse;
+vm.applyFilter=function(){
+if(vm.filterCategory){
+vm.filteredTransactions=vm.transactions.filter(function(t){return t.category===vm.filterCategory;});
 }else{
-vm.sortField=field;
-vm.sortReverse=false;
+vm.filteredTransactions=vm.transactions;
 }
 };
-vm.init();
+function init(){
+TransactionService.fetchTransactions('user1',null).then(function(transactions){
+vm.transactions=transactions;
+vm.filteredTransactions=transactions;
+vm.trends=TrendAnalysisService.computeTrends(transactions);
+vm.loading=false;
+},function(err){
+vm.loading=false;
+vm.error='Failed to load transactions';
+});
+}
+init();
 }]);
 })();

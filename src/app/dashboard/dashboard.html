@@ -1,0 +1,36 @@
+<div class="row" ng-if="vm.loading">
+<div class="col-md-12 text-center">
+<h3>Loading dashboard...</h3>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-lg-3 col-md-6 col-sm-12">
+<div class="kpi-card">
+<h3>Monthly Spend</h3>
+<div class="kpi-value">{{vm.kpis.monthlySpend | currency}}</div>
+</div>
+</div>
+<div class="col-lg-3 col-md-6 col-sm-12">
+<div class="kpi-card">
+<h3>Total Credit Limit</h3>
+<div class="kpi-value">{{vm.kpis.totalCreditLimit | currency}}</div>
+</div>
+</div>
+<div class="col-lg-3 col-md-6 col-sm-12">
+<div class="kpi-card">
+<h3>Available Credit</h3>
+<div class="kpi-value">{{vm.kpis.availableCredit | currency}}</div>
+</div>
+</div>
+<div class="col-lg-3 col-md-6 col-sm-12">
+<div class="kpi-card">
+<h3>Outstanding Amount</h3>
+<div class="kpi-value">{{vm.kpis.outstandingAmount | currency}}</div>
+</div>
+</div>
+</div>
+<div class="row" ng-if="vm.error">
+<div class="col-md-12">
+<div class="alert alert-danger">{{vm.error}}</div>
+</div>
+</div>

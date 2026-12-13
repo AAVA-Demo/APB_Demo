@@ -1,18 +1,20 @@
 (function(){
 'use strict';
-angular.module('creditCardApp').controller('DashboardController',['CreditCardDataService','TransactionService','KpiCalculatorService',function(CreditCardDataService,TransactionService,KpiCalculatorService){
-const vm=this;
+angular.module('dashboardModule').controller('DashboardController',['CreditCardRepository','TransactionService','KPICalculator','$q',function(CreditCardRepository,TransactionService,KPICalculator,$q){
+var vm=this;
 vm.kpis={};
 vm.loading=true;
-vm.init=function(){
-const userId='user123';
-Promise.all([CreditCardDataService.fetchCards(),TransactionService.fetchMonthlyTransactions(userId)]).then(results=>{
-const cards=results[0];
-const transactions=results[1];
-vm.kpis=KpiCalculatorService.calculateKPIs(cards,transactions);
+function init(){
+$q.all({cards:CreditCardRepository.getAllCards('user1'),transactions:TransactionService.getMonthlyTransactions('user1')}).then(function(data){
+vm.cards=data.cards;
+vm.transactions=data.transactions;
+vm.kpis=KPICalculator.computeKPIs(data.cards,data.transactions);
 vm.loading=false;
-}).catch(err=>{console.error('Error loading dashboard:',err);vm.loading=false;});
-};
-vm.init();
+},function(err){
+vm.loading=false;
+vm.error='Failed to load dashboard data';
+});
+}
+init();
 }]);
 })();
