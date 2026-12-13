@@ -1,0 +1,27 @@
+<div class="row" ng-if="vm.selectedCard">
+<div class="col-xs-12">
+<h2>{{vm.selectedCard.cardName}}</h2>
+<a href="#/cards" class="btn btn-default">Back to All Cards</a>
+<div class="chart-container">
+<h3>Card Details</h3>
+<div class="row">
+<div class="col-xs-12 col-sm-6">
+<p><strong>Card Number:</strong> {{vm.selectedCard.cardNumber}}</p>
+<p><strong>Card Type:</strong> {{vm.selectedCard.cardType}}</p>
+<p><strong>Credit Limit:</strong> {{vm.formatCurrency(vm.selectedCard.creditLimit)}}</p>
+<p><strong>Current Balance:</strong> {{vm.formatCurrency(vm.selectedCard.currentBalance)}}</p>
+</div>
+<div class="col-xs-12 col-sm-6">
+<p><strong>Available Credit:</strong> {{vm.formatCurrency(vm.selectedCard.availableCredit)}}</p>
+<p><strong>Outstanding Amount:</strong> {{vm.formatCurrency(vm.selectedCard.outstandingAmount)}}</p>
+<p><strong>Monthly Spend:</strong> {{vm.formatCurrency(vm.selectedCard.monthlySpend)}}</p>
+<p><strong>Status:</strong> {{vm.selectedCard.status}}</p>
+</div>
+</div>
+</div>
+<div class="chart-container" ng-if="vm.monthlyTrends">
+<h3>12-Month Spending Trend</h3>
+<trend-chart trends="vm.monthlyTrends"></trend-chart>
+</div>
+</div>
+</div>

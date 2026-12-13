@@ -1,0 +1,36 @@
+<div class="row">
+<div class="col-xs-12">
+<h2>My Credit Cards</h2>
+<button class="btn btn-primary" ng-click="vm.toggleComparison()">{{vm.showComparison?'Hide':'Show'}} Comparison</button>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading credit cards...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading&&!vm.error">
+<card-list cards="vm.cards" on-card-click="vm.viewCardDetails(card.cardId)"></card-list>
+</div>
+<div ng-if="vm.showComparison&&vm.comparisonMetrics" class="comparison-table">
+<h3>Card Comparison</h3>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Card Name</th>
+<th>Utilization Rate (%)</th>
+<th>Spend Rate (%)</th>
+<th>Normalized Score</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="metric in vm.comparisonMetrics">
+<td>{{metric.cardName}}</td>
+<td>{{metric.utilizationRate}}</td>
+<td>{{metric.spendRate}}</td>
+<td>{{metric.normalizedScore}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
