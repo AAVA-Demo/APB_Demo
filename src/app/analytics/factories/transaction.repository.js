@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('analyticsModule').factory('TransactionRepository',['$resource',function($resource){return $resource('/api/transactions/:id',{id:'@transactionId'},{query:{method:'GET',isArray:true}});}]);})();
