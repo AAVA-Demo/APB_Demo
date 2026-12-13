@@ -1,4 +1,1 @@
-(function(){
-'use strict';
-angular.module('portfolioModule',[]);
-})();
+(function(){'use strict';angular.module('portfolioModule',[]);})();

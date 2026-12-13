@@ -1,16 +1,1 @@
-(function(){
-'use strict';
-angular.module('portfolioModule').factory('KPIAggregationFactory',[function(){
-return{calculateKPIs:function(cards){
-var totalLimit=0,totalAvailable=0,totalOutstanding=0,totalMonthlySpend=0;
-cards.forEach(function(card){
-totalLimit+=card.creditLimit||0;
-totalAvailable+=card.availableCredit||0;
-totalOutstanding+=card.outstandingAmount||0;
-totalMonthlySpend+=card.monthlySpend||0;
-});
-var utilization=totalLimit>0?(totalOutstanding/totalLimit)*100:0;
-return{monthlySpend:totalMonthlySpend,totalCreditLimit:totalLimit,availableCredit:totalAvailable,outstandingAmount:totalOutstanding,creditUtilization:utilization,cardCount:cards.length,lastUpdated:new Date()};
-}};
-}]);
-})();
+(function(){'use strict';angular.module('portfolioModule').factory('KPIAggregationFactory',[function(){var factory={};factory.calculateKPIs=function(cards){var totalSpend=0,totalLimit=0,totalAvailable=0,totalOutstanding=0;cards.forEach(function(card){totalSpend+=card.monthlySpend||0;totalLimit+=card.creditLimit||0;totalAvailable+=card.availableCredit||0;totalOutstanding+=card.outstandingAmount||0;});var utilization=totalLimit>0?((totalLimit-totalAvailable)/totalLimit*100).toFixed(2):0;return{monthlySpend:totalSpend,totalCreditLimit:totalLimit,availableCredit:totalAvailable,outstandingAmount:totalOutstanding,creditUtilization:utilization,cardCount:cards.length,lastUpdated:new Date()};};return factory;}]);})();

@@ -1,4 +1,1 @@
-(function(){
-'use strict';
-angular.module('trendsModule',[]);
-})();
+(function(){'use strict';angular.module('trendsModule',[]);})();

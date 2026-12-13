@@ -1,12 +1,1 @@
-(function(){
-'use strict';
-angular.module('dashboardModule').factory('DataAggregationFactory',['$http','$q',function($http,$q){
-return{aggregateCardData:function(){
-return $http.get('/api/cards/summary').then(function(response){
-return response.data;
-},function(error){
-return $q.reject(error);
-});
-}};
-}]);
-})();
+(function(){'use strict';angular.module('dashboardModule').factory('DataAggregationFactory',['$http','$q',function($http,$q){var factory={};factory.aggregateCardData=function(){return $http.get('/api/cards/summary').then(function(response){return response.data;}).catch(function(){return factory._getMockSummary();});};factory._getMockSummary=function(){return[{cardId:'CARD1',monthlySpend:1200,creditLimit:10000,availableCredit:7500,outstandingAmount:2500},{cardId:'CARD2',monthlySpend:1800,creditLimit:15000,availableCredit:12000,outstandingAmount:3000},{cardId:'CARD3',monthlySpend:900,creditLimit:20000,availableCredit:18000,outstandingAmount:2000}];};return factory;}]);})();

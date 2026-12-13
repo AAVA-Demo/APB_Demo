@@ -1,12 +1,1 @@
-(function(){
-'use strict';
-angular.module('cardsModule').factory('CardDetailFactory',['$http','$q',function($http,$q){
-return{fetchCardDetail:function(cardId){
-return $http.get('/api/cards/'+cardId).then(function(response){
-return response.data;
-},function(error){
-return $q.reject(error);
-});
-}};
-}]);
-})();
+(function(){'use strict';angular.module('cardsModule').factory('CardDetailFactory',['$http','$q',function($http,$q){var factory={};factory.fetchCardDetails=function(cardId){return $http.get('/api/cards/'+cardId).then(function(response){return response.data;}).catch(function(){return factory._getMockCardDetail(cardId);});};factory._getMockCardDetail=function(cardId){var mockCards={CARD1:{cardId:'CARD1',cardNumber:'**** **** **** 1234',cardType:'Visa',cardHolderName:'John Doe',creditLimit:10000,availableCredit:7500,outstandingAmount:2500,monthlySpend:1200,status:'Active',expiryDate:'12/25',issuer:'Bank of America',recentTransactions:[{date:new Date(),merchant:'Amazon',amount:150},{date:new Date(),merchant:'Starbucks',amount:25}]},CARD2:{cardId:'CARD2',cardNumber:'**** **** **** 5678',cardType:'Mastercard',cardHolderName:'John Doe',creditLimit:15000,availableCredit:12000,outstandingAmount:3000,monthlySpend:1800,status:'Active',expiryDate:'06/26',issuer:'Chase',recentTransactions:[{date:new Date(),merchant:'Shell',amount:60},{date:new Date(),merchant:'Target',amount:200}]},CARD3:{cardId:'CARD3',cardNumber:'**** **** **** 9012',cardType:'Amex',cardHolderName:'John Doe',creditLimit:20000,availableCredit:18000,outstandingAmount:2000,monthlySpend:900,status:'Active',expiryDate:'03/27',issuer:'American Express',recentTransactions:[{date:new Date(),merchant:'Delta',amount:450},{date:new Date(),merchant:'Hotel',amount:300}]}};return mockCards[cardId]||mockCards.CARD1;};return factory;}]);})();

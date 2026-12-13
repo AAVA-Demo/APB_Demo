@@ -1,4 +1,1 @@
-(function(){
-'use strict';
-angular.module('categoryAnalyticsModule',[]);
-})();
+(function(){'use strict';angular.module('categoryAnalyticsModule',[]);})();
