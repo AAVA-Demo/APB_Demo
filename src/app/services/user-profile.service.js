@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('app.services').service('UserProfileService',['$http','$q',function($http,$q){var vm=this;vm.getUserCards=function(){var deferred=$q.defer();deferred.resolve(['card-1','card-2','card-3','card-4','card-5']);return deferred.promise;};}]);})();

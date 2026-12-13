@@ -1,1 +1,1 @@
-(function(){'use strict';angular.module('app.analytics',[]);})();
+(function(){'use strict';angular.module('app.analytics',['app.services','app.factories']);})();

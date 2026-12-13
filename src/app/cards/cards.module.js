@@ -1,1 +1,1 @@
-(function(){'use strict';angular.module('app.cards',[]);})();
+(function(){'use strict';angular.module('app.cards',['app.services','app.factories']);})();

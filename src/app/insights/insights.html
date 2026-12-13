@@ -1,1 +1,16 @@
-<div class="insights-container"><h1>Spending Insights</h1><div ng-if="vm.loading" class="text-center"><p>Loading insights...</p></div><div ng-if="!vm.loading"><div class="row"><div class="col-md-6"><h3>Category Insights</h3><interactive-chart insights-data="vm.insights"></interactive-chart></div><div class="col-md-6"><h3>Top Spending Categories</h3><table class="table table-striped"><thead><tr><th>Category</th><th>Total Spend</th><th>Percentage</th></tr></thead><tbody><tr ng-repeat="cat in vm.insights.categoryInsights | orderBy:'-totalSpend' | limitTo:3"><td>{{cat.category}}</td><td>₹{{cat.totalSpend}}</td><td>{{cat.percentageOfTotal}}%</td></tr></tbody></table></div></div><div class="row" style="margin-top:30px;"><div class="col-md-12"><h3>Monthly Spending Trends</h3><table class="table table-bordered"><thead><tr><th>Month</th><th>Total Spend</th></tr></thead><tbody><tr ng-repeat="trend in vm.insights.monthlyTrends"><td>{{trend.month}}</td><td>₹{{trend.totalSpend}}</td></tr></tbody></table></div></div><div ng-if="vm.selectedCategory" class="row" style="margin-top:30px;"><div class="col-md-12"><h3>Detailed View: {{vm.selectedCategory}}</h3><p>Filtered insights for selected category</p></div></div></div></div>
+<div class="row" ng-controller="InsightsController as vm">
+<div class="col-md-12">
+<h2>Spending Insights</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading...</p></div>
+<div ng-if="!vm.loading">
+<div class="row">
+<div class="col-md-6">
+<interactive-chart chart-data="vm.insights.categoryInsights" chart-type="'pie'" title="'Category Insights'" on-click="vm.drillDown"></interactive-chart>
+</div>
+<div class="col-md-6">
+<interactive-chart chart-data="vm.insights.monthlyTrends" chart-type="'bar'" title="'Monthly Trends'" on-click="vm.drillDown"></interactive-chart>
+</div>
+</div>
+</div>
+</div>
+</div>
