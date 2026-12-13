@@ -1,1 +1,1 @@
-(function(){'use strict';angular.module('dashboardModule',['ngRoute']);})();
+(function(){'use strict';angular.module('creditCardApp.dashboard',[]);})();

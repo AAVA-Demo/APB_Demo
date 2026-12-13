@@ -1,0 +1,73 @@
+<div class="cards-container">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="loading-spinner">
+<p>Loading cards...</p>
+</div>
+<div ng-if="vm.error" class="error-message">
+<p>{{vm.error}}</p>
+</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row">
+<div class="col-xs-12">
+<button class="btn btn-primary" ng-click="vm.toggleComparisonMode()">
+{{vm.comparisonMode ? 'Exit Comparison Mode' : 'Compare Cards'}}
+</button>
+</div>
+</div>
+<div class="row" style="margin-top:20px;">
+<div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.cards track by card.cardId">
+<div class="card-tile" ng-class="{selected: vm.selectedCard.cardId === card.cardId || vm.isCardSelectedForComparison(card)}" ng-click="vm.comparisonMode ? vm.toggleCardForComparison(card) : vm.selectCard(card)">
+<div class="card-number">**** **** **** {{card.cardNumber.slice(-4)}}</div>
+<div class="card-info">
+<span><strong>{{card.bankName}}</strong></span>
+<span>{{card.cardType}}</span>
+</div>
+<div class="card-info">
+<span>Limit: ${{card.creditLimit | number:2}}</span>
+<span>Balance: ${{card.outstandingAmount | number:2}}</span>
+</div>
+<div class="card-info">
+<span>Utilization: {{vm.getUtilizationPercentage(card)}}%</span>
+<span class="label label-{{vm.getUtilizationClass(card)}}">{{vm.getUtilizationClass(card)}}</span>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="vm.comparisonMode && vm.selectedCardsForComparison.length > 0" style="margin-top:30px;">
+<card-comparison cards="vm.selectedCardsForComparison"></card-comparison>
+</div>
+<div ng-if="!vm.comparisonMode && vm.selectedCard" style="margin-top:30px;">
+<h3>Card Details</h3>
+<div class="panel panel-default">
+<div class="panel-body">
+<div class="row">
+<div class="col-xs-12 col-md-6">
+<h4>Balance Information</h4>
+<p ng-if="vm.cardBalance"><strong>Current Balance:</strong> ${{vm.cardBalance.balance | number:2}}</p>
+<p ng-if="vm.cardBalance"><strong>Credit Limit:</strong> ${{vm.cardBalance.limit | number:2}}</p>
+<p ng-if="vm.cardBalance"><strong>Available Credit:</strong> ${{(vm.cardBalance.limit - vm.cardBalance.balance) | number:2}}</p>
+</div>
+<div class="col-xs-12 col-md-6">
+<h4>Card Metadata</h4>
+<p ng-if="vm.cardMetadata"><strong>Issuer:</strong> {{vm.cardMetadata.issuerName}}</p>
+<p ng-if="vm.cardMetadata"><strong>Network:</strong> {{vm.cardMetadata.cardNetwork}}</p>
+<p ng-if="vm.cardMetadata"><strong>Rewards:</strong> {{vm.cardMetadata.rewardsProgram}}</p>
+</div>
+</div>
+<div class="row" style="margin-top:20px;">
+<div class="col-xs-12">
+<h4>Spending Analysis</h4>
+<p ng-if="vm.spendAnalysis"><strong>Monthly Spend:</strong> ${{vm.spendAnalysis.monthlySpend | number:2}}</p>
+<div ng-if="vm.spendAnalysis && vm.spendAnalysis.categoryBreakdown">
+<h5>Category Breakdown</h5>
+<ul>
+<li ng-repeat="(category, amount) in vm.spendAnalysis.categoryBreakdown">{{category}}: ${{amount | number:2}}</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

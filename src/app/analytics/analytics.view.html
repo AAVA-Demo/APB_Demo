@@ -1,0 +1,28 @@
+<div class="analytics-container">
+<h2>Spending Analytics</h2>
+<div ng-if="vm.loading" class="loading-spinner">
+<p>Loading analytics...</p>
+</div>
+<div ng-if="vm.error" class="error-message">
+<p>{{vm.error}}</p>
+</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row">
+<div class="col-xs-12 col-md-6">
+<h3>Category-wise Spending</h3>
+<spending-chart chart-data="vm.categoryBreakdown" chart-type="pie" on-category-click="vm.filterByCategory"></spending-chart>
+</div>
+<div class="col-xs-12 col-md-6">
+<h3>Monthly Trends</h3>
+<spending-chart chart-data="vm.monthlyTrends" chart-type="line"></spending-chart>
+</div>
+</div>
+<div class="row" style="margin-top:30px;">
+<div class="col-xs-12">
+<h3>Transaction History <span ng-if="vm.selectedCategory">({{vm.selectedCategory}})</span></h3>
+<button class="btn btn-default btn-sm" ng-if="vm.selectedCategory" ng-click="vm.filterByCategory(null)">Clear Filter</button>
+<transaction-list transactions="vm.filteredTransactions"></transaction-list>
+</div>
+</div>
+</div>
+</div>

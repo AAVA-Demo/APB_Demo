@@ -1,1 +1,1 @@
-(function(){'use strict';angular.module('analyticsModule',['ngRoute','chart.js']);})();
+(function(){'use strict';angular.module('creditCardApp.analytics',[]);})();
