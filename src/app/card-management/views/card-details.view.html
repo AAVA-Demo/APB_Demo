@@ -1,0 +1,41 @@
+<div class="card-details-container">
+  <button class="btn btn-default" ng-click="vm.goBack()">← Back to Cards</button>
+  <h2>Card Details</h2>
+  <div ng-if="vm.loading" class="spinner">
+    <p>Loading card details...</p>
+  </div>
+  <div ng-if="vm.error" class="error-message">
+    {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && !vm.error && vm.card" class="card-item">
+    <div class="row">
+      <div class="col-md-6">
+        <h3>{{vm.card.cardType}}</h3>
+        <p class="card-number">{{vm.card.cardNumber}}</p>
+      </div>
+      <div class="col-md-6">
+        <p><strong>Card ID:</strong> {{vm.card.cardId}}</p>
+        <p><strong>Last Updated:</strong> {{vm.card.lastUpdated | date:'medium'}}</p>
+      </div>
+    </div>
+    <hr>
+    <div class="row">
+      <div class="col-md-3">
+        <h4>Credit Limit</h4>
+        <p class="value">${{vm.card.creditLimit | number:2}}</p>
+      </div>
+      <div class="col-md-3">
+        <h4>Current Balance</h4>
+        <p class="value">${{vm.card.currentBalance | number:2}}</p>
+      </div>
+      <div class="col-md-3">
+        <h4>Available Credit</h4>
+        <p class="value">${{vm.card.availableCredit | number:2}}</p>
+      </div>
+      <div class="col-md-3">
+        <h4>Outstanding Amount</h4>
+        <p class="value">${{vm.card.outstandingAmount | number:2}}</p>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,17 @@
+<div class="card-list-container">
+  <h2>My Credit Cards</h2>
+  <div ng-if="vm.loading" class="spinner">
+    <p>Loading credit cards...</p>
+  </div>
+  <div ng-if="vm.error" class="error-message">
+    {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && !vm.error" class="row">
+    <div class="col-md-4" ng-repeat="card in vm.cards">
+      <card-display card="card" on-click="vm.viewCardDetails(cardId)"></card-display>
+    </div>
+  </div>
+  <div ng-if="!vm.loading && !vm.error && vm.cards.length === 0">
+    <p>No credit cards found. Please add a card to get started.</p>
+  </div>
+</div>
