@@ -1,0 +1,17 @@
+.multi-card-container { padding: 20px; }
+.card-panel { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; border-radius: 12px; padding: 20px; margin-bottom: 20px; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; }
+.card-panel:hover { transform: translateY(-5px); box-shadow: 0 8px 16px rgba(0,0,0,0.2); }
+.card-header { display: flex; justify-content: space-between; margin-bottom: 15px; }
+.card-type-badge { background: rgba(255,255,255,0.3); padding: 5px 10px; border-radius: 4px; font-size: 12px; }
+.card-status.active { background: #5cb85c; padding: 5px 10px; border-radius: 4px; font-size: 12px; }
+.card-number { font-size: 20px; letter-spacing: 2px; margin-bottom: 10px; }
+.card-holder { font-size: 14px; margin-bottom: 15px; opacity: 0.9; }
+.card-details { background: rgba(255,255,255,0.1); padding: 10px; border-radius: 6px; }
+.detail-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 13px; }
+.detail-label { opacity: 0.8; }
+.detail-value { font-weight: bold; }
+.card-footer { margin-top: 10px; font-size: 12px; opacity: 0.7; }
+.card-detail-container { padding: 20px; }
+.card-switcher { display: flex; gap: 10px; flex-wrap: wrap; }
+.card-item { background: #f5f5f5; padding: 10px; border-radius: 6px; cursor: pointer; transition: background 0.2s; }
+.card-item:hover { background: #e0e0e0; }

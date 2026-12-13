@@ -1,0 +1,17 @@
+.dashboard-container { padding: 20px; }
+.kpi-card { background: #fff; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); padding: 20px; margin-bottom: 20px; display: flex; align-items: center; transition: transform 0.2s; }
+.kpi-card:hover { transform: translateY(-5px); box-shadow: 0 4px 8px rgba(0,0,0,0.15); }
+.kpi-icon { font-size: 48px; margin-right: 20px; }
+.kpi-content { flex: 1; }
+.kpi-label { font-size: 14px; color: #666; text-transform: uppercase; }
+.kpi-value { font-size: 28px; font-weight: bold; color: #333; }
+.kpi-primary { border-left: 4px solid #337ab7; }
+.kpi-primary .kpi-icon { color: #337ab7; }
+.kpi-success { border-left: 4px solid #5cb85c; }
+.kpi-success .kpi-icon { color: #5cb85c; }
+.kpi-info { border-left: 4px solid #5bc0de; }
+.kpi-info .kpi-icon { color: #5bc0de; }
+.kpi-warning { border-left: 4px solid #f0ad4e; }
+.kpi-warning .kpi-icon { color: #f0ad4e; }
+.spinning { animation: spin 1s linear infinite; }
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }

@@ -1,0 +1,86 @@
+<div class="card-detail-container">
+<div class="page-header">
+<h1>Card Details <small>Monthly Spend Trends</small></h1>
+<a href="#/multi-card" class="btn btn-default">Back to All Cards</a>
+</div>
+<div ng-if="vm.errorMessage" class="alert alert-danger">{{vm.errorMessage}}</div>
+<div ng-if="vm.isLoading" class="text-center">
+<i class="glyphicon glyphicon-refresh spinning"></i> Loading card details...
+</div>
+<div ng-if="!vm.isLoading && vm.selectedCard" class="row">
+<div class="col-md-4">
+<div class="panel panel-primary">
+<div class="panel-heading">Card Information</div>
+<div class="panel-body">
+<p><strong>Card Number:</strong> {{vm.selectedCard.cardNumber}}</p>
+<p><strong>Card Holder:</strong> {{vm.selectedCard.cardHolderName}}</p>
+<p><strong>Card Type:</strong> {{vm.selectedCard.cardType}}</p>
+<p><strong>Credit Limit:</strong> {{vm.selectedCard.creditLimit | currency}}</p>
+<p><strong>Available Credit:</strong> {{vm.selectedCard.availableCredit | currency}}</p>
+<p><strong>Outstanding:</strong> {{vm.selectedCard.outstandingAmount | currency}}</p>
+<p><strong>Monthly Spend:</strong> {{vm.selectedCard.monthlySpend | currency}}</p>
+<p><strong>Expiry Date:</strong> {{vm.selectedCard.expiryDate}}</p>
+<p><strong>Status:</strong> <span class="label" ng-class="vm.selectedCard.isActive ? 'label-success' : 'label-default'">{{vm.selectedCard.isActive ? 'Active' : 'Inactive'}}</span></p>
+</div>
+</div>
+</div>
+<div class="col-md-8">
+<div class="panel panel-info">
+<div class="panel-heading">Monthly Spend Trends (Last 12 Months)</div>
+<div class="panel-body">
+<canvas id="trendChart" width="400" height="200"></canvas>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">Trend Data</div>
+<div class="panel-body">
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Month</th>
+<th>Total Spend</th>
+<th>Transaction Count</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="trend in vm.selectedCardTrends">
+<td>{{trend.month}}</td>
+<td>{{trend.totalSpend | currency}}</td>
+<td>{{trend.transactionCount}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<script>
+angular.element(document).ready(function() {
+var ctx = document.getElementById('trendChart');
+if (ctx && window.Chart) {
+var scope = angular.element(ctx).scope();
+if (scope && scope.vm && scope.vm.selectedCardTrends) {
+var labels = scope.vm.selectedCardTrends.map(function(t) { return t.month; });
+var data = scope.vm.selectedCardTrends.map(function(t) { return t.totalSpend; });
+new Chart(ctx, {
+type: 'line',
+data: {
+labels: labels,
+datasets: [{
+label: 'Monthly Spend',
+data: data,
+borderColor: 'rgb(75, 192, 192)',
+backgroundColor: 'rgba(75, 192, 192, 0.2)',
+tension: 0.1
+}]
+},
+options: {
+responsive: true,
+maintainAspectRatio: true
+}
+});
+}
+}
+});
+</script>
+</div>

@@ -1,0 +1,45 @@
+<div class="analytics-container">
+<div class="page-header">
+<h1>Transaction Analytics <small>Category-wise Spending Insights</small></h1>
+</div>
+<div ng-if="vm.errorMessage" class="alert alert-danger">{{vm.errorMessage}}</div>
+<div ng-if="vm.isLoading" class="text-center">
+<i class="glyphicon glyphicon-refresh spinning"></i> Loading analytics...
+</div>
+<div ng-if="!vm.isLoading" class="row">
+<div class="col-md-6">
+<div class="panel panel-primary">
+<div class="panel-heading">Category-wise Spending Visualization</div>
+<div class="panel-body text-center">
+<chart-directive data="vm.categoryData" on-select="vm.onCategorySelect(category)"></chart-directive>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="panel panel-info">
+<div class="panel-heading">Spending Breakdown</div>
+<div class="panel-body">
+<p><strong>Total Spend:</strong> {{vm.totalSpend | currency}}</p>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Amount</th>
+<th>Transactions</th>
+<th>% of Total</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.categoryData" ng-click="vm.onCategorySelect(cat.category)" style="cursor: pointer;">
+<td>{{cat.category}}</td>
+<td>{{cat.totalSpend | currency}}</td>
+<td>{{cat.transactionCount}}</td>
+<td>{{cat.percentageOfTotal | number:2}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
