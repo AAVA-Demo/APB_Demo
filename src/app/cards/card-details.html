@@ -1,0 +1,14 @@
+<div class="container-fluid">
+<div class="row">
+<div class="col-md-12">
+<h3>Card Details</h3>
+<div ng-if="vm.loading">Loading...</div>
+<div ng-if="!vm.loading">
+<h4>Monthly Spend Trends</h4>
+<ul>
+<li ng-repeat="trend in vm.trends">{{trend.month}}: ${{trend.amount | number:2}}</li>
+</ul>
+</div>
+</div>
+</div>
+</div>

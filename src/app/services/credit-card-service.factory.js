@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').factory('CreditCardServiceFactory',['$resource','API_BASE',function($resource,API_BASE){return $resource(API_BASE+'/creditcards/:cardId',{cardId:'@cardId'},{query:{method:'GET',isArray:true,params:{userId:'@userId'}},get:{method:'GET'}});}]);})();

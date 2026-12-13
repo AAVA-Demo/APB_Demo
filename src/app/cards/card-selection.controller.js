@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').controller('CardSelectionController',['$scope','$rootScope',function($scope,$rootScope){var vm=this;vm.activeCardId=null;vm.selectCard=function(cardId){vm.activeCardId=cardId;$rootScope.$broadcast('card-selected',cardId);};}]);})();

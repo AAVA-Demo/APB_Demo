@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').controller('SpendAnalysisController',['SpendAnalysisService','$routeParams','$scope',function(SpendAnalysisService,$routeParams,$scope){var vm=this;vm.cardId=$routeParams.cardId;vm.trends=[];vm.loading=true;SpendAnalysisService.getMonthlyTrends(vm.cardId).then(function(trends){vm.trends=trends;vm.loading=false;});}]);})();

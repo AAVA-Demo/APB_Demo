@@ -1,0 +1,53 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Transaction Analytics</h2>
+<p class="text-muted">Category-wise spending analysis</p>
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center"><p>Loading analytics...</p></div>
+<div ng-if="!vm.loading">
+<div class="row">
+<div class="col-md-8">
+<div class="chart-container">
+<category-chart data="vm.analytics" on-category-click="vm.onCategoryClick"></category-chart>
+</div>
+</div>
+<div class="col-md-4">
+<div class="filter-section">
+<h4>Filters</h4>
+<div class="form-group">
+<label>Category</label>
+<select class="form-control" ng-model="vm.filterCriteria.category" ng-change="vm.applyFilter()">
+<option value="">All Categories</option>
+<option value="Food & Dining">Food & Dining</option>
+<option value="Fuel">Fuel</option>
+<option value="Shopping">Shopping</option>
+<option value="Travel">Travel</option>
+<option value="Entertainment">Entertainment</option>
+<option value="Utilities">Utilities</option>
+<option value="Healthcare">Healthcare</option>
+<option value="Education">Education</option>
+<option value="Miscellaneous">Miscellaneous</option>
+</select>
+</div>
+<div class="form-group">
+<label>Search</label>
+<input type="text" class="form-control" ng-model="vm.filterCriteria.searchText" ng-change="vm.applyFilter()" placeholder="Search merchant...">
+</div>
+<button class="btn btn-default btn-block" ng-click="vm.clearFilters()">Clear Filters</button>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<h4>Transactions ({{vm.filteredTransactions.length}})</h4>
+<div class="transaction-row" ng-repeat="txn in vm.filteredTransactions | limitTo:50">
+<div class="row">
+<div class="col-xs-6"><strong>{{txn.merchant}}</strong><br><small>{{txn.date | date:'mediumDate'}}</small></div>
+<div class="col-xs-3"><span class="category-badge" style="background:#e0e0e0">{{txn.category}}</span></div>
+<div class="col-xs-3 text-right"><strong>${{txn.amount | number:2}}</strong></div>
+</div>
+</div>
+</div>
+</div>
+</div>

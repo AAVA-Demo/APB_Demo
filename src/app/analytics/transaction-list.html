@@ -1,0 +1,12 @@
+<div class="container-fluid">
+<h4>Transaction List</h4>
+<div class="transaction-row" ng-repeat="txn in vm.filteredTransactions">
+<div class="row">
+<div class="col-md-4">{{txn.merchant}}</div>
+<div class="col-md-2">{{txn.date | date:'shortDate'}}</div>
+<div class="col-md-2">{{txn.category}}</div>
+<div class="col-md-2">${{txn.amount | number:2}}</div>
+<div class="col-md-2">{{txn.description}}</div>
+</div>
+</div>
+</div>
