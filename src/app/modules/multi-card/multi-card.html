@@ -1,0 +1,168 @@
+<div class="multi-card-container">
+  <div ng-if="vm.loading" class="text-center">
+    <div class="spinner-border" role="status">
+      <span class="sr-only">Loading...</span>
+    </div>
+    <p>Loading cards...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger" role="alert">
+    {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <h2>Multi-Card Management</h2>
+    <div class="row">
+      <div class="col-xs-12 col-md-6">
+        <div class="form-group">
+          <input type="text" class="form-control" ng-model="vm.searchText" placeholder="Search cards by bank, type, or card number...">
+        </div>
+      </div>
+      <div class="col-xs-12 col-md-3">
+        <div class="form-group">
+          <select class="form-control" ng-model="vm.filterStatus">
+            <option value="">All Status</option>
+            <option value="Active">Active</option>
+            <option value="Blocked">Blocked</option>
+          </select>
+        </div>
+      </div>
+      <div class="col-xs-12 col-md-3">
+        <button class="btn btn-primary btn-block" ng-click="vm.compareSelectedCards()" ng-disabled="vm.selectedCards.length < 2">
+          Compare Selected ({{vm.selectedCards.length}})
+        </button>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.getFilteredCards()">
+        <div class="panel panel-default card-panel" ng-class="{'selected-card': vm.isCardSelected(card)}">
+          <div class="panel-heading">
+            <div class="checkbox pull-left">
+              <label>
+                <input type="checkbox" ng-checked="vm.isCardSelected(card)" ng-click="vm.toggleCardSelection(card)">
+              </label>
+            </div>
+            <h4>{{card.bankName}}</h4>
+          </div>
+          <div class="panel-body">
+            <card-detail card="card"></card-detail>
+            <button class="btn btn-info btn-sm btn-block" ng-click="vm.viewCardDetails(card.cardId)">
+              View Spend Analysis
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal" ng-show="vm.showComparison" style="display: block; background: rgba(0,0,0,0.5);">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" ng-click="vm.closeComparison()">&times;</button>
+            <h4 class="modal-title">Card Comparison</h4>
+          </div>
+          <div class="modal-body">
+            <table class="table table-bordered">
+              <thead>
+                <tr>
+                  <th>Metric</th>
+                  <th ng-repeat="card in vm.comparisonResult.cards">{{card.bankName}}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Card Type</strong></td>
+                  <td ng-repeat="card in vm.comparisonResult.cards">{{card.cardType}}</td>
+                </tr>
+                <tr>
+                  <td><strong>Credit Limit</strong></td>
+                  <td ng-repeat="limit in vm.comparisonResult.comparisonMetrics.creditLimit">${{limit | number:2}}</td>
+                </tr>
+                <tr>
+                  <td><strong>Available Credit</strong></td>
+                  <td ng-repeat="avail in vm.comparisonResult.comparisonMetrics.availableCredit">${{avail | number:2}}</td>
+                </tr>
+                <tr>
+                  <td><strong>Monthly Spend</strong></td>
+                  <td ng-repeat="spend in vm.comparisonResult.comparisonMetrics.monthlySpend">${{spend | number:2}}</td>
+                </tr>
+                <tr>
+                  <td><strong>Outstanding Amount</strong></td>
+                  <td ng-repeat="out in vm.comparisonResult.comparisonMetrics.outstandingAmount">${{out | number:2}}</td>
+                </tr>
+                <tr>
+                  <td><strong>Benefits</strong></td>
+                  <td ng-repeat="card in vm.comparisonResult.cards">
+                    <span ng-repeat="benefit in card.benefits" class="label label-info">{{benefit}}</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-default" ng-click="vm.closeComparison()">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal" ng-show="vm.selectedCardAnalysis" style="display: block; background: rgba(0,0,0,0.5);">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" ng-click="vm.closeCardDetails()">&times;</button>
+            <h4 class="modal-title">Card Spend Analysis</h4>
+          </div>
+          <div class="modal-body">
+            <div class="row">
+              <div class="col-xs-6">
+                <div class="panel panel-info">
+                  <div class="panel-heading">Current Month</div>
+                  <div class="panel-body">
+                    <h3>${{vm.selectedCardAnalysis.currentMonthSpend | number:2}}</h3>
+                  </div>
+                </div>
+              </div>
+              <div class="col-xs-6">
+                <div class="panel panel-info">
+                  <div class="panel-heading">Last Month</div>
+                  <div class="panel-body">
+                    <h3>${{vm.selectedCardAnalysis.lastMonthSpend | number:2}}</h3>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-xs-12">
+                <div class="panel panel-success">
+                  <div class="panel-heading">Year to Date</div>
+                  <div class="panel-body">
+                    <h3>${{vm.selectedCardAnalysis.yearToDateSpend | number:2}}</h3>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-xs-12">
+                <h4>Top Spending Categories</h4>
+                <table class="table table-striped">
+                  <thead>
+                    <tr>
+                      <th>Category</th>
+                      <th>Amount</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr ng-repeat="cat in vm.selectedCardAnalysis.topCategories">
+                      <td>{{cat.category}}</td>
+                      <td>${{cat.amount | number:2}}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-default" ng-click="vm.closeCardDetails()">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

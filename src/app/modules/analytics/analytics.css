@@ -1,0 +1,13 @@
+.analytics-container {
+  padding: 20px;
+}
+.chart-container {
+  position: relative;
+  height: 300px;
+  margin-bottom: 20px;
+}
+@media (max-width: 768px) {
+  .chart-container {
+    height: 250px;
+  }
+}

@@ -1,0 +1,23 @@
+.multi-card-container {
+  padding: 20px;
+}
+.card-panel {
+  margin-bottom: 20px;
+  min-height: 320px;
+  transition: all 0.3s ease;
+}
+.card-panel:hover {
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+.selected-card {
+  border: 2px solid #337ab7;
+  background-color: #f0f8ff;
+}
+.modal {
+  overflow-y: auto;
+}
+@media (max-width: 768px) {
+  .card-panel {
+    min-height: auto;
+  }
+}
