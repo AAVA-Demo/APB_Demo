@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').factory('CardRepositoryFactory',['$resource','$cacheFactory',function($resource,$cacheFactory){var cache=$cacheFactory('cardCache');return $resource('/api/cards/:cardId',{cardId:'@cardId'},{query:{method:'GET',isArray:true,cache:cache},get:{method:'GET',cache:cache}});}]);}());

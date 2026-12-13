@@ -1,14 +1,1 @@
-<div class="container-fluid">
-<div class="row">
-<div class="col-md-12">
-<h3>Card Details</h3>
-<div ng-if="vm.loading">Loading...</div>
-<div ng-if="!vm.loading">
-<h4>Monthly Spend Trends</h4>
-<ul>
-<li ng-repeat="trend in vm.trends">{{trend.month}}: ${{trend.amount | number:2}}</li>
-</ul>
-</div>
-</div>
-</div>
-</div>
+<div class="container-fluid"><h2>Card Details</h2><div ng-if="vm.loading" class="text-center"><p>Loading card details...</p></div><div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div><div ng-if="!vm.loading&&!vm.error&&vm.card"><div class="row"><div class="col-md-6"><cc-card-details card="vm.card"></cc-card-details></div><div class="col-md-6" ng-if="vm.analysis"><div class="chart-container"><h4>Spending Analysis</h4><p><strong>Monthly Spend:</strong> ${{vm.analysis.monthlySpend|number:2}}</p><h5>Category Breakdown</h5><ul><li ng-repeat="cat in vm.analysis.categoryBreakdown">{{cat.category}}: ${{cat.amount|number:2}}</li></ul><h5>Monthly Trends</h5><ul><li ng-repeat="trend in vm.analysis.trendData">{{trend.month}}: ${{trend.spend|number:2}}</li></ul></div></div></div></div></div>

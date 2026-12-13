@@ -1,0 +1,1 @@
+<div class="container-fluid"><h2>Card Comparison</h2><div class="row"><div class="col-md-6" ng-repeat="card in vm.cards"><div class="card-item"><h4>{{card.cardType}} - {{card.bankName}}</h4><p>Monthly Spend: ${{card.monthlySpend|number:2}}</p><p>Utilization: {{card.utilizationRate|number:1}}%</p></div></div></div></div>

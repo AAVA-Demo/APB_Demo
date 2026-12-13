@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').factory('TransactionDataFactory',['$resource',function($resource){return $resource('/api/transactions/:transactionId',{transactionId:'@transactionId'},{query:{method:'GET',isArray:true,params:{limit:10000}},get:{method:'GET'}});}]);}());
