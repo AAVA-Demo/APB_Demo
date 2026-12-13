@@ -1,0 +1,21 @@
+<div class="panel panel-default">
+<div class="panel-heading">
+<h4>{{card.cardHolderName}}</h4>
+</div>
+<div class="panel-body">
+<div class="row">
+<div class="col-xs-12 col-md-6">
+<p><strong>Card Number:</strong> {{maskCardNumber(card.cardNumber)}}</p>
+<p><strong>Bank:</strong> {{card.bankName}}</p>
+<p><strong>Card Type:</strong> {{card.cardType}}</p>
+<p><strong>Expiry Date:</strong> {{card.expiryDate}}</p>
+</div>
+<div class="col-xs-12 col-md-6">
+<p><strong>Credit Limit:</strong> ${{card.creditLimit | number:2}}</p>
+<p><strong>Available Credit:</strong> ${{card.availableCredit | number:2}}</p>
+<p><strong>Outstanding Amount:</strong> ${{card.outstandingAmount | number:2}}</p>
+<p><strong>Status:</strong> <span ng-class="{'text-success':card.isActive,'text-danger':!card.isActive}">{{card.isActive?'Active':'Inactive'}}</span></p>
+</div>
+</div>
+</div>
+</div>
