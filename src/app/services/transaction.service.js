@@ -1,0 +1,4 @@
+(function(){
+'use strict';
+angular.module('creditCardApp').service('TransactionService',['$http','API_CONFIG','$q',function($http,API_CONFIG,$q){this.getMonthlySpend=function(){var now=new Date();var firstDay=new Date(now.getFullYear(),now.getMonth(),1);var lastDay=new Date(now.getFullYear(),now.getMonth()+1,0);return $http.get(API_CONFIG.baseUrl+'/api/transactions/monthly',{params:{from:firstDay.toISOString().split('T')[0],to:lastDay.toISOString().split('T')[0]},timeout:API_CONFIG.timeout}).then(function(response){return response.data.totalSpend||0;}).catch(function(error){return $q.reject(error);});};}]);
+})();

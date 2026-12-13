@@ -1,0 +1,4 @@
+(function(){
+'use strict';
+angular.module('creditCardApp').constant('API_CONFIG',{baseUrl:'https://api.creditcard.demo/v1',timeout:5000}).config(['$routeProvider',function($routeProvider){$routeProvider.when('/dashboard',{templateUrl:'src/app/modules/dashboard/dashboard.html',controller:'DashboardController',controllerAs:'vm'}).when('/analytics',{templateUrl:'src/app/modules/analytics/analytics.html',controller:'AnalyticsController',controllerAs:'vm'}).when('/cards',{templateUrl:'src/app/modules/card-management/card-management.html',controller:'CardManagementController',controllerAs:'vm'}).otherwise({redirectTo:'/dashboard'});}]).run(['$http','AuthFactory',function($http,AuthFactory){$http.defaults.headers.common['Authorization']='Bearer '+AuthFactory.getAuthToken();}]);
+})();

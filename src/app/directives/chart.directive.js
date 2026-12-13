@@ -1,0 +1,4 @@
+(function(){
+'use strict';
+angular.module('creditCardApp').directive('chartDirective',function(){return{restrict:'E',scope:{chartData:'=',chartLabels:'=',chartType:'@',chartOptions:'='},template:'<canvas id="{{chartId}}" class="chart chart-{{chartType}}"></canvas>',link:function(scope,element,attrs){scope.chartId='chart-'+Math.random().toString(36).substr(2,9);scope.$watchGroup(['chartData','chartLabels'],function(newVals){if(newVals[0]&&newVals[1]){var ctx=element.find('canvas')[0].getContext('2d');if(scope.chartInstance){scope.chartInstance.destroy();}scope.chartInstance=new Chart(ctx,{type:scope.chartType||'bar',data:{labels:scope.chartLabels,datasets:[{data:scope.chartData,backgroundColor:['#FF6384','#36A2EB','#FFCE56','#4BC0C0','#9966FF','#FF9F40','#FF6384','#C9CBCF','#4BC0C0']}]},options:scope.chartOptions||{responsive:true,maintainAspectRatio:false}});}});}};});
+})();

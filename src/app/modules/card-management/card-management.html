@@ -1,0 +1,52 @@
+<div class="card-management-container">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="alert alert-info">Loading credit cards...</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row">
+<div class="col-md-4 col-xs-12">
+<div class="panel panel-default">
+<div class="panel-heading">All Cards</div>
+<div class="panel-body">
+<card-selector cards="vm.cards" on-select="vm.selectCard(card)"></card-selector>
+</div>
+</div>
+</div>
+<div class="col-md-8 col-xs-12" ng-if="vm.selectedCard">
+<div class="panel panel-primary">
+<div class="panel-heading">Card Details</div>
+<div class="panel-body">
+<h4>{{vm.selectedCard.cardType}} - {{vm.selectedCard.cardNumber}}</h4>
+<p><strong>Cardholder:</strong> {{vm.selectedCard.cardholderName}}</p>
+<p><strong>Expiry:</strong> {{vm.selectedCard.expiryDate}}</p>
+<p><strong>Credit Limit:</strong> ${{vm.selectedCard.creditLimit | number:2}}</p>
+<p><strong>Available Credit:</strong> ${{vm.selectedCard.availableCredit | number:2}}</p>
+<p><strong>Outstanding Balance:</strong> ${{vm.selectedCard.outstandingBalance | number:2}}</p>
+<p><strong>Status:</strong> <span ng-class="{'text-success':vm.selectedCard.isActive,'text-danger':!vm.selectedCard.isActive}">{{vm.selectedCard.isActive?'Active':'Inactive'}}</span></p>
+</div>
+</div>
+<div class="panel panel-info" ng-if="vm.selectedCardAnalytics">
+<div class="panel-heading">Spend Analysis</div>
+<div class="panel-body">
+<div class="row">
+<div class="col-xs-6">
+<p><strong>Current Month:</strong> ${{vm.selectedCardAnalytics.currentMonthSpend | number:2}}</p>
+</div>
+<div class="col-xs-6">
+<p><strong>Last Month:</strong> ${{vm.selectedCardAnalytics.lastMonthSpend | number:2}}</p>
+</div>
+</div>
+<div class="row">
+<div class="col-xs-6">
+<p><strong>Year to Date:</strong> ${{vm.selectedCardAnalytics.yearToDateSpend | number:2}}</p>
+</div>
+<div class="col-xs-6">
+<p><strong>Top Category:</strong> {{vm.selectedCardAnalytics.topCategory}}</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

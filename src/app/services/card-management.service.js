@@ -1,0 +1,4 @@
+(function(){
+'use strict';
+angular.module('creditCardApp').service('CardManagementService',['CardDataService','$q','$cacheFactory',function(CardDataService,$q,$cacheFactory){var cache=$cacheFactory('cardCache');var cacheTTL=300000;var selectedCard=null;this.getAllCards=function(){var cachedData=cache.get('allCards');if(cachedData&&(new Date().getTime()-cachedData.timestamp<cacheTTL)){return $q.resolve(cachedData.cards);}return CardDataService.fetchCards().then(function(cards){cache.put('allCards',{cards:cards,timestamp:new Date().getTime()});return cards;}).catch(function(error){return $q.reject(error);});};this.selectCard=function(cardId){var self=this;return this.getAllCards().then(function(cards){var card=cards.find(function(c){return c.cardId===cardId;});if(card){selectedCard=card;return card;}return $q.reject({message:'Card not found'});});};this.getSelectedCard=function(){return selectedCard;};}]);
+})();

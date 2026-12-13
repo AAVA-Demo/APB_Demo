@@ -1,0 +1,4 @@
+(function(){
+'use strict';
+angular.module('creditCard.management').controller('CardManagementController',['CardManagementService','CardAnalyticsService','$scope',function(CardManagementService,CardAnalyticsService,$scope){var vm=this;vm.cards=[];vm.selectedCard=null;vm.selectedCardAnalytics=null;vm.loading=true;vm.error=null;function loadCards(){vm.loading=true;CardManagementService.getAllCards().then(function(cards){vm.cards=cards;vm.loading=false;vm.error=null;if(cards.length>0){vm.selectCard(cards[0]);}}).catch(function(error){vm.error='Failed to load credit cards. Please try again.';vm.loading=false;});}vm.selectCard=function(card){CardManagementService.selectCard(card.cardId).then(function(selectedCard){vm.selectedCard=selectedCard;return CardAnalyticsService.getCardSpendSummary(card.cardId);}).then(function(analytics){vm.selectedCardAnalytics=analytics;}).catch(function(error){vm.error='Failed to load card details.';});};loadCards();}]);
+})();
