@@ -1,0 +1,43 @@
+<div class="cards-container">
+  <div ng-if="vm.loading" class="text-center">
+    <h3>Loading Cards...</h3>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{ vm.error }}
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <h2>My Credit Cards</h2>
+    <div class="row filter-controls">
+      <div class="col-xs-12 col-sm-6">
+        <label>Filter by Type:</label>
+        <select ng-model="vm.filters.cardType" class="form-control">
+          <option value="">All Cards</option>
+          <option value="Visa">Visa</option>
+          <option value="MasterCard">MasterCard</option>
+          <option value="Amex">Amex</option>
+        </select>
+      </div>
+      <div class="col-xs-12 col-sm-6">
+        <label>Sort by:</label>
+        <select ng-model="vm.filters.sortBy" class="form-control">
+          <option value="cardNumber">Card Number</option>
+          <option value="cardType">Card Type</option>
+          <option value="outstandingBalance">Balance</option>
+        </select>
+      </div>
+    </div>
+    <div class="row card-list">
+      <div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.cards | filter:vm.filterCards | orderBy:vm.filters.sortBy">
+        <div class="card-item" ng-click="vm.selectCard(card.cardId)">
+          <h4>{{ card.cardType }}</h4>
+          <p><strong>Card:</strong> {{ vm.maskCardNumber(card.cardNumber) }}</p>
+          <p><strong>Bank:</strong> {{ card.bankName }}</p>
+          <p><strong>Limit:</strong> {{ vm.formatCurrency(card.creditLimit) }}</p>
+          <p><strong>Available:</strong> {{ vm.formatCurrency(card.availableCredit) }}</p>
+          <p><strong>Balance:</strong> {{ vm.formatCurrency(card.outstandingBalance) }}</p>
+          <a href="#!/cards/{{ card.cardId }}" class="btn btn-primary btn-sm">View Details</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

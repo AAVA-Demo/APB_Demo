@@ -1,0 +1,41 @@
+<div class="card-details-container">
+  <div ng-if="vm.loading" class="text-center">
+    <h3>Loading Card Details...</h3>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{ vm.error }}
+  </div>
+  <div ng-if="!vm.loading && !vm.error && vm.selectedCard">
+    <h2>Card Details</h2>
+    <div class="row">
+      <div class="col-xs-12 col-md-6">
+        <div class="card-info-panel">
+          <h3>{{ vm.selectedCard.cardType }}</h3>
+          <p><strong>Card Number:</strong> {{ vm.maskCardNumber(vm.selectedCard.cardNumber) }}</p>
+          <p><strong>Bank:</strong> {{ vm.selectedCard.bankName }}</p>
+          <p><strong>Credit Limit:</strong> {{ vm.formatCurrency(vm.selectedCard.creditLimit) }}</p>
+          <p><strong>Available Credit:</strong> {{ vm.formatCurrency(vm.selectedCard.availableCredit) }}</p>
+          <p><strong>Outstanding Balance:</strong> {{ vm.formatCurrency(vm.selectedCard.outstandingBalance) }}</p>
+        </div>
+      </div>
+      <div class="col-xs-12 col-md-6" ng-if="vm.selectedCardAnalysis">
+        <div class="spend-analysis-panel">
+          <h3>Spending Analysis</h3>
+          <p><strong>Total Spend:</strong> {{ vm.formatCurrency(vm.selectedCardAnalysis.totalSpend) }}</p>
+          <p><strong>Transaction Count:</strong> {{ vm.selectedCardAnalysis.transactionCount }}</p>
+          <h4>Category Breakdown</h4>
+          <ul>
+            <li ng-repeat="(category, amount) in vm.selectedCardAnalysis.categoryBreakdown">
+              {{ category }}: {{ vm.formatCurrency(amount) }}
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xs-12">
+        <a href="#!/cards" class="btn btn-default">Back to Cards</a>
+      </div>
+    </div>
+  </div>
+</div>

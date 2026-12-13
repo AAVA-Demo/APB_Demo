@@ -1,0 +1,51 @@
+<div class="analytics-container">
+  <div ng-if="vm.loading" class="text-center">
+    <h3>Loading Analytics...</h3>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{ vm.error }}
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <h2>Spending Analytics & Insights</h2>
+    <div class="row">
+      <div class="col-xs-12">
+        <div class="analytics-summary">
+          <h3>Total Spend: {{ vm.formatCurrency(vm.analyticsData.totalSpend) }}</h3>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xs-12 col-md-6">
+        <div class="chart-container">
+          <h3>Category-wise Spending</h3>
+          <canvas chart-directive chart-data="vm.categoryChartData" chart-id="categoryChart"></canvas>
+        </div>
+      </div>
+      <div class="col-xs-12 col-md-6">
+        <div class="chart-container">
+          <h3>Monthly Spend Trends</h3>
+          <canvas chart-directive chart-data="vm.monthlyChartData" chart-id="monthlyChart"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xs-12">
+        <h3>Category Breakdown</h3>
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="cat in vm.analyticsData.categorySpending">
+              <td>{{ cat.category }}</td>
+              <td>{{ vm.formatCurrency(cat.amount) }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

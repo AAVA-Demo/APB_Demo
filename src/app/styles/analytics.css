@@ -1,0 +1,8 @@
+.analytics-container { padding: 20px; }
+.analytics-summary { background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; padding: 20px; margin-bottom: 30px; text-align: center; }
+.analytics-summary h3 { margin: 0; color: #007bff; font-size: 24px; }
+.chart-container { background: #fff; border: 1px solid #dee2e6; border-radius: 8px; padding: 20px; margin-bottom: 20px; min-height: 400px; }
+.chart-container h3 { margin-top: 0; color: #343a40; text-align: center; }
+.chart-container canvas { max-height: 350px; }
+.table { margin-top: 20px; }
+@media (max-width: 768px) { .chart-container { min-height: 300px; } .chart-container canvas { max-height: 250px; } }
