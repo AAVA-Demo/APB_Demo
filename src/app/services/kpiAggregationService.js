@@ -1,1 +1,20 @@
-(function(){'use strict';angular.module('creditCardApp').service('KpiAggregationService',[function(){this.aggregateKPIs=function(cards,transactions){var totalCreditLimit=0;var availableCredit=0;var outstandingAmount=0;var monthlySpend=0;if(cards&&cards.length){cards.forEach(function(card){totalCreditLimit+=card.creditLimit||0;availableCredit+=card.availableCredit||0;outstandingAmount+=card.outstandingAmount||0;});}if(transactions&&transactions.length){transactions.forEach(function(txn){monthlySpend+=txn.amount||0;});}return{monthlySpend:monthlySpend,totalCreditLimit:totalCreditLimit,availableCredit:availableCredit,outstandingAmount:outstandingAmount};};}]);})();
+(function(){
+'use strict';
+angular.module('creditCardApp').service('KpiAggregationService',[function(){
+this.aggregateKPIs=function(cards,transactions){
+var totalCreditLimit=0,availableCredit=0,outstandingAmount=0,monthlySpend=0;
+cards.forEach(function(card){
+totalCreditLimit+=card.creditLimit;
+availableCredit+=card.availableCredit;
+outstandingAmount+=card.outstandingAmount;
+});
+transactions.forEach(function(txn){
+monthlySpend+=txn.amount;
+});
+return{monthlySpend:monthlySpend,totalCreditLimit:totalCreditLimit,availableCredit:availableCredit,outstandingAmount:outstandingAmount};
+};
+this.calculateKPIs=function(cards,transactions){
+return this.aggregateKPIs(cards,transactions);
+};
+}]);
+})();

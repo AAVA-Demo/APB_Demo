@@ -1,1 +1,4 @@
-(function(){'use strict';angular.module('cardManagementModule',['ui.router']);})();
+(function(){
+'use strict';
+angular.module('cardManagement',[]);
+})();

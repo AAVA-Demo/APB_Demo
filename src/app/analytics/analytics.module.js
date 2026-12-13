@@ -1,1 +1,4 @@
-(function(){'use strict';angular.module('analyticsModule',['ui.router']);})();
+(function(){
+'use strict';
+angular.module('analytics',[]);
+})();

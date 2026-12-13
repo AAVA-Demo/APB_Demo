@@ -1,1 +1,46 @@
-(function(){'use strict';angular.module('creditCardApp').service('AnalyticsEngineService',[function(){this.aggregateByCategory=function(transactions){var categoryMap={};var total=0;var categories=['Food & Dining','Fuel','Shopping','Travel','Entertainment','Utilities','Healthcare','Education','Miscellaneous'];categories.forEach(function(cat){categoryMap[cat]={category:cat,totalAmount:0,transactionCount:0,percentage:0};});if(transactions&&transactions.length){transactions.forEach(function(txn){var cat=txn.category||'Miscellaneous';if(!categoryMap[cat]){categoryMap[cat]={category:cat,totalAmount:0,transactionCount:0,percentage:0};}categoryMap[cat].totalAmount+=txn.amount||0;categoryMap[cat].transactionCount++;total+=txn.amount||0;});}var result=[];Object.keys(categoryMap).forEach(function(key){var item=categoryMap[key];item.percentage=total>0?(item.totalAmount/total*100):0;result.push(item);});return result;};this.computeMonthlyTrends=function(transactions){var monthMap={};if(transactions&&transactions.length){transactions.forEach(function(txn){var month=new Date(txn.date).toISOString().slice(0,7);if(!monthMap[month]){monthMap[month]={month:month,totalSpend:0,categoryBreakdown:[]};}monthMap[month].totalSpend+=txn.amount||0;});}var result=[];Object.keys(monthMap).sort().forEach(function(month){result.push(monthMap[month]);});return result;};}]);})();
+(function(){
+'use strict';
+angular.module('creditCardApp').service('AnalyticsEngineService',[function(){
+this.aggregateByCategory=function(transactions){
+var categoryMap={};
+var categories=['Food & Dining','Fuel','Shopping','Travel','Entertainment','Utilities','Healthcare','Education','Miscellaneous'];
+categories.forEach(function(cat){
+categoryMap[cat]={category:cat,totalAmount:0,transactionCount:0,percentage:0};
+});
+var totalAmount=0;
+transactions.forEach(function(txn){
+if(categoryMap[txn.category]){
+categoryMap[txn.category].totalAmount+=txn.amount;
+categoryMap[txn.category].transactionCount++;
+totalAmount+=txn.amount;
+}
+});
+var result=[];
+for(var cat in categoryMap){
+if(totalAmount>0){
+categoryMap[cat].percentage=(categoryMap[cat].totalAmount/totalAmount*100).toFixed(2);
+}
+result.push(categoryMap[cat]);
+}
+return result;
+};
+this.computeMonthlyTrends=function(transactions){
+var monthMap={};
+transactions.forEach(function(txn){
+var monthKey=txn.date.getFullYear()+'-'+(txn.date.getMonth()+1);
+if(!monthMap[monthKey]){
+monthMap[monthKey]={month:monthKey,totalSpend:0,categoryBreakdown:[]};
+}
+monthMap[monthKey].totalSpend+=txn.amount;
+});
+var trends=[];
+for(var month in monthMap){
+trends.push(monthMap[month]);
+}
+trends.sort(function(a,b){
+return a.month.localeCompare(b.month);
+});
+return trends;
+};
+}]);
+})();

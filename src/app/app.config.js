@@ -1,1 +1,14 @@
-(function(){'use strict';angular.module('creditCardApp').config(['$stateProvider','$urlRouterProvider',function($stateProvider,$urlRouterProvider){$urlRouterProvider.otherwise('/dashboard');$stateProvider.state('dashboard',{url:'/dashboard',templateUrl:'src/app/dashboard/views/dashboard.html',controller:'DashboardController',controllerAs:'vm'}).state('cardManagement',{url:'/card-management',templateUrl:'src/app/cardManagement/views/cardManagement.html',controller:'CardManagementController',controllerAs:'vm'}).state('multiCard',{url:'/multi-card',templateUrl:'src/app/multiCardManagement/views/multiCardManagement.html',controller:'MultiCardController',controllerAs:'vm'}).state('analytics',{url:'/analytics',templateUrl:'src/app/analytics/views/analytics.html',controller:'AnalyticsController',controllerAs:'vm'}).state('transactionAnalytics',{url:'/transaction-analytics',templateUrl:'src/app/transactionAnalytics/views/analytics.html',controller:'TransactionAnalyticsController',controllerAs:'vm'});}]).constant('API_ENDPOINTS',{baseUrl:'https://api.creditcard.demo',cards:'/api/cards',transactions:'/api/transactions',auth:'/api/auth/validate'});})();
+(function(){
+'use strict';
+angular.module('creditCardApp').constant('API_ENDPOINTS',{BASE_URL:'https://api.creditcard.demo',CARDS:'/api/cards',TRANSACTIONS:'/api/transactions',AUTH:'/api/auth/validate'}).config(['$stateProvider','$urlRouterProvider',function($stateProvider,$urlRouterProvider){
+$urlRouterProvider.otherwise('/dashboard');
+$stateProvider.state('dashboard',{url:'/dashboard',templateUrl:'src/app/dashboard/dashboard.html',controller:'DashboardController',controllerAs:'vm'}).state('cards',{url:'/cards',templateUrl:'src/app/cardManagement/cardManagement.html',controller:'CardManagementController',controllerAs:'vm'}).state('analytics',{url:'/analytics',templateUrl:'src/app/analytics/analytics.html',controller:'AnalyticsController',controllerAs:'vm'});
+}]).run(['$rootScope','AuthService',function($rootScope,AuthService){
+$rootScope.$on('$stateChangeStart',function(event,toState){
+if(!AuthService.isAuthenticated()&&toState.name!=='login'){
+event.preventDefault();
+AuthService.validateSession();
+}
+});
+}]);
+})();

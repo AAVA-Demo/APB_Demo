@@ -1,1 +1,28 @@
-(function(){'use strict';angular.module('creditCardApp').service('SpendAnalysisService',['$http','$q','API_ENDPOINTS',function($http,$q,API_ENDPOINTS){this.analyzeCardSpend=function(cardId){var deferred=$q.defer();$http.get(API_ENDPOINTS.baseUrl+API_ENDPOINTS.transactions,{params:{cardId:cardId}}).then(function(response){var transactions=response.data;var monthlySpend=0;var spendTrend=[];var monthMap={};transactions.forEach(function(txn){monthlySpend+=txn.amount||0;var month=new Date(txn.date).toISOString().slice(0,7);if(!monthMap[month]){monthMap[month]=0;}monthMap[month]+=txn.amount||0;});Object.keys(monthMap).sort().forEach(function(month){spendTrend.push({month:month,amount:monthMap[month]});});var utilizationPercentage=0;deferred.resolve({cardId:cardId,monthlySpend:monthlySpend,spendTrend:spendTrend,utilizationPercentage:utilizationPercentage});},function(error){deferred.reject(error);});return deferred.promise;};}]);})();
+(function(){
+'use strict';
+angular.module('creditCardApp').service('SpendAnalysisService',['TransactionDataService','$q',function(TransactionDataService,$q){
+this.analyzeCardSpend=function(cardId){
+return TransactionDataService.fetchTransactions(null,null,cardId).then(function(transactions){
+var monthlySpend=0;
+var monthMap={};
+transactions.forEach(function(txn){
+monthlySpend+=txn.amount;
+var monthKey=txn.date.getFullYear()+'-'+(txn.date.getMonth()+1);
+if(!monthMap[monthKey]){
+monthMap[monthKey]={month:monthKey,amount:0};
+}
+monthMap[monthKey].amount+=txn.amount;
+});
+var spendTrend=[];
+for(var month in monthMap){
+spendTrend.push(monthMap[month]);
+}
+spendTrend.sort(function(a,b){
+return a.month.localeCompare(b.month);
+});
+var utilizationPercentage=0;
+return{cardId:cardId,monthlySpend:monthlySpend,spendTrend:spendTrend,utilizationPercentage:utilizationPercentage};
+});
+};
+}]);
+})();

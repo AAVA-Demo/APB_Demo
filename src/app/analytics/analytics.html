@@ -1,0 +1,68 @@
+<div class="analytics-container">
+<h2>Transaction Analytics</h2>
+<div class="filter-panel">
+<div class="row">
+<div class="col-md-4">
+<label>Card:</label>
+<select ng-model="vm.selectedCard" class="form-control">
+<option value="">All Cards</option>
+<option ng-repeat="card in vm.cards" value="{{card.cardId}}">{{card.cardType}} - {{card.cardNumber}}</option>
+</select>
+</div>
+<div class="col-md-8">
+<button class="btn btn-primary" ng-click="vm.applyFilter()">Apply Filter</button>
+</div>
+</div>
+</div>
+<div ng-if="!vm.loading">
+<div class="row">
+<div class="col-md-6">
+<h3>Category-wise Spending</h3>
+<div class="chart-container">
+<canvas id="categoryChart" chart-directive chart-data="vm.categoryData" chart-type="pie"></canvas>
+</div>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Amount</th>
+<th>Transactions</th>
+<th>%</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.categoryData">
+<td>{{cat.category}}</td>
+<td>₹{{cat.totalAmount | number:0}}</td>
+<td>{{cat.transactionCount}}</td>
+<td>{{cat.percentage}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="col-md-6">
+<h3>Monthly Spend Trends</h3>
+<div class="chart-container">
+<canvas id="trendChart" chart-directive chart-data="vm.monthlyTrends" chart-type="line"></canvas>
+</div>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Month</th>
+<th>Total Spend</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="trend in vm.monthlyTrends">
+<td>{{trend.month}}</td>
+<td>₹{{trend.totalSpend | number:0}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading analytics...</p>
+</div>
+</div>
