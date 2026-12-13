@@ -1,0 +1,31 @@
+<div class="card-detail-view">
+<div class="panel panel-primary">
+<div class="panel-heading">
+<h3>{{card.cardType}} - {{card.cardNumber}}</h3>
+</div>
+<div class="panel-body">
+<div class="row">
+<div class="col-md-6">
+<h4>Card Information</h4>
+<table class="table">
+<tr><td><strong>Cardholder Name:</strong></td><td>{{card.cardHolderName}}</td></tr>
+<tr><td><strong>Expiry Date:</strong></td><td>{{card.expiryDate}}</td></tr>
+<tr><td><strong>Credit Limit:</strong></td><td>${{card.creditLimit|number:2}}</td></tr>
+<tr><td><strong>Current Balance:</strong></td><td>${{card.currentBalance|number:2}}</td></tr>
+<tr><td><strong>Available Credit:</strong></td><td>${{card.availableCredit|number:2}}</td></tr>
+<tr><td><strong>Outstanding Amount:</strong></td><td>${{card.outstandingAmount|number:2}}</td></tr>
+</table>
+</div>
+<div class="col-md-6">
+<h4>Spending Analysis</h4>
+<p><strong>Monthly Spend:</strong> ${{spendSummary.monthlySpend|number:2}}</p>
+<p><strong>Transactions:</strong> {{spendSummary.transactionCount}}</p>
+<h5>Category Breakdown:</h5>
+<ul>
+<li ng-repeat="cat in spendSummary.categoryBreakdown">{{cat.category}}: ${{cat.amount|number:2}}</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>

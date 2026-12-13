@@ -1,0 +1,17 @@
+<div class="card-management-container">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading cards...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+<p>{{vm.error}}</p>
+</div>
+<div ng-if="!vm.loading&&!vm.error" class="row">
+<div class="col-md-4 col-sm-6" ng-repeat="card in vm.cards track by card.cardId">
+<card-list-item card="card" on-select="vm.viewCardDetail(card.cardId)"></card-list-item>
+</div>
+</div>
+<div ng-if="!vm.loading&&!vm.error&&vm.cards.length===0" class="alert alert-info">
+<p>No credit cards found. Please add a card to get started.</p>
+</div>
+</div>

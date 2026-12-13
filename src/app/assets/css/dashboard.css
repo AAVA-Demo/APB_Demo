@@ -1,0 +1,8 @@
+.dashboard-container{padding:20px;}
+.kpi-row{margin-top:20px;}
+.kpi-card{margin-bottom:20px;min-height:150px;}
+.kpi-card .panel-body{display:flex;align-items:center;justify-content:space-around;}
+.kpi-icon{font-size:48px;color:#337ab7;}
+.kpi-content{text-align:center;}
+.kpi-label{margin:0;font-size:14px;color:#666;}
+.kpi-value{margin:10px 0 0 0;font-size:28px;font-weight:bold;color:#333;}

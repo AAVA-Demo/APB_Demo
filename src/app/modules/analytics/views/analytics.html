@@ -1,0 +1,55 @@
+<div class="analytics-container">
+<h2>Spending Analytics</h2>
+<analytics-filter filters="vm.filters"></analytics-filter>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading analytics...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+<p>{{vm.error}}</p>
+</div>
+<div ng-if="!vm.loading&&!vm.error" class="row">
+<div class="col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading">Category-Wise Spending</div>
+<div class="panel-body">
+<spending-chart chart-data="vm.categoryData" chart-type="pie" chart-title="Spending by Category"></spending-chart>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading">Monthly Spend Trend</div>
+<div class="panel-body">
+<spending-chart chart-data="vm.trendData" chart-type="line" chart-title="Monthly Spending Trend"></spending-chart>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="!vm.loading&&!vm.error" class="row">
+<div class="col-md-12">
+<div class="panel panel-default">
+<div class="panel-heading">Category Breakdown</div>
+<div class="panel-body">
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Total Spend</th>
+<th>Transactions</th>
+<th>Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.categoryData">
+<td>{{cat.category}}</td>
+<td>${{cat.totalSpend|number:2}}</td>
+<td>{{cat.transactionCount}}</td>
+<td>{{cat.percentage|number:1}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>

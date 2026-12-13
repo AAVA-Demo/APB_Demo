@@ -1,0 +1,15 @@
+<div class="card-item panel panel-default" ng-click="onSelect()" style="cursor:pointer;">
+<div class="panel-body">
+<div class="row">
+<div class="col-xs-3">
+<span class="glyphicon glyphicon-credit-card" style="font-size:48px;"></span>
+</div>
+<div class="col-xs-9">
+<h4>{{card.cardType}}</h4>
+<p><strong>{{card.cardNumber}}</strong></p>
+<p>Credit Limit: ${{card.creditLimit|number:2}}</p>
+<p>Current Balance: ${{card.currentBalance|number:2}}</p>
+</div>
+</div>
+</div>
+</div>
