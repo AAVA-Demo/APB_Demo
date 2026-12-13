@@ -1,0 +1,49 @@
+<div class="card-management-container">
+<div ng-if="vm.loading" class="text-center">
+<h3>Loading Cards...</h3>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+<strong>Error:</strong> {{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row">
+<div class="col-md-12">
+<h2>My Credit Cards</h2>
+<button class="btn btn-info" ng-click="vm.toggleCompareMode()">{{vm.compareMode ? 'Exit Compare Mode' : 'Compare Cards'}}</button>
+</div>
+</div>
+<div class="row" style="margin-top: 20px;">
+<div class="col-md-4" ng-repeat="card in vm.cards">
+<div class="panel panel-default card-panel" ng-click="vm.selectCard(card)" ng-class="{'selected': vm.selectedCard.cardId === card.cardId}">
+<div class="panel-heading">
+<h4>{{card.cardType}} - {{card.cardNumber}}</h4>
+<input type="checkbox" ng-if="vm.compareMode" ng-click="vm.addToCompare(card); $event.stopPropagation()" ng-checked="vm.selectedCardsForCompare.indexOf(card) > -1">
+</div>
+<div class="panel-body">
+<p><strong>Issuer:</strong> {{card.issuer}}</p>
+<p><strong>Credit Limit:</strong> ₹{{card.creditLimit | number:0}}</p>
+<p><strong>Current Balance:</strong> ₹{{card.currentBalance | number:0}}</p>
+<p><strong>Available Credit:</strong> ₹{{card.availableCredit | number:0}}</p>
+<p><strong>Utilization:</strong> {{card.utilizationRate}}%</p>
+<p><strong>Expiry:</strong> {{card.expiryDate}}</p>
+</div>
+</div>
+</div>
+</div>
+<div class="row" ng-if="vm.selectedCard && !vm.compareMode" style="margin-top: 20px;">
+<div class="col-md-12">
+<h3>Card Details: {{vm.selectedCard.cardType}} - {{vm.selectedCard.cardNumber}}</h3>
+<div ng-if="vm.cardSpending">
+<h4>Spending Analysis</h4>
+<p><strong>Monthly Spend:</strong> ₹{{vm.cardSpending.monthlySpend | number:0}}</p>
+<p><strong>Transaction Count:</strong> {{vm.cardSpending.transactionCount}}</p>
+<h5>Category Breakdown:</h5>
+<ul>
+<li ng-repeat="cat in vm.cardSpending.categoryBreakdown">{{cat.category}}: ₹{{cat.amount | number:0}}</li>
+</ul>
+</div>
+</div>
+</div>
+<div ng-if="vm.compareMode && vm.selectedCardsForCompare.length > 0" card-compare cards="vm.selectedCardsForCompare"></div>
+</div>
+</div>
