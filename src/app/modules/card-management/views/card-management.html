@@ -1,0 +1,52 @@
+<div>
+  <h2>My Credit Cards</h2>
+  <div ng-if="vm.loading" class="loading">
+    <p>Loading credit cards...</p>
+  </div>
+  <div ng-if="vm.error" class="error-message">
+    {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && vm.cardList.length > 0">
+    <div class="row">
+      <div class="col-lg-3 col-md-4 col-sm-6 col-xs-12" ng-repeat="card in vm.cardList">
+        <credit-card-tile card="card" is-active="vm.isActiveCard(card.cardId)" on-select="vm.selectCard(cardId)"></credit-card-tile>
+      </div>
+    </div>
+    <div class="row" ng-if="vm.selectedCard">
+      <div class="col-md-12">
+        <div class="chart-container">
+          <h3>Card-Wise Spend Analysis: {{vm.selectedCard.cardNumber}}</h3>
+          <div class="row">
+            <div class="col-md-3 col-sm-6">
+              <div class="kpi-card">
+                <h3>Current Month Spend</h3>
+                <div class="value">{{vm.selectedCard.currentMonthSpend | currency:"₹":0}}</div>
+              </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+              <div class="kpi-card">
+                <h3>Credit Utilization</h3>
+                <div class="value">{{(vm.selectedCard.outstandingBalance / vm.selectedCard.creditLimit * 100) | number:1}}%</div>
+              </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+              <div class="kpi-card">
+                <h3>Available Credit</h3>
+                <div class="value">{{vm.selectedCard.availableCredit | currency:"₹":0}}</div>
+              </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+              <div class="kpi-card">
+                <h3>Outstanding Balance</h3>
+                <div class="value">{{vm.selectedCard.outstandingBalance | currency:"₹":0}}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div ng-if="!vm.loading && vm.cardList.length === 0">
+    <p>No credit cards found.</p>
+  </div>
+</div>
