@@ -1,0 +1,6 @@
+(function(){
+'use strict';
+angular.module('cardManagement').directive('cardItem',[function(){
+return{restrict:'E',scope:{card:'=',onSelect:'&'},template:'<div class="card-item" ng-click="onSelect({card:card})"><div class="card-header"><span class="card-type">{{card.cardType}}</span><span class="card-status" ng-class="{\'text-success\':card.status===\'Active\',\'text-danger\':card.status!==\'Active\'}">{{card.status}}</span></div><div class="card-body"><h4>{{card.cardNumber}}</h4><p>{{card.cardholderName}}</p><p>Expires: {{card.expiryDate}}</p></div><div class="card-footer"><div class="row"><div class="col-xs-6"><small>Credit Limit</small><p><strong>₹{{card.creditLimit | number:0}}</strong></p></div><div class="col-xs-6"><small>Available</small><p><strong>₹{{card.availableCredit | number:0}}</strong></p></div></div><div class="progress"><div class="progress-bar" ng-class="{\'progress-bar-success\':card.utilizationPercentage<30,\'progress-bar-warning\':card.utilizationPercentage>=30&&card.utilizationPercentage<70,\'progress-bar-danger\':card.utilizationPercentage>=70}" role="progressbar" ng-style="{width:card.utilizationPercentage+\'%\'}">{{card.utilizationPercentage}}%</div></div></div></div>'};
+}]);
+})();

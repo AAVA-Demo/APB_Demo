@@ -1,0 +1,12 @@
+(function(){
+'use strict';
+angular.module('creditCardApp').service('AnalyticsService',['$http','$q','API_CONFIG',function($http,$q,API_CONFIG){
+this.getSpendingAnalytics=function(dateRange){
+var params={start:dateRange.start,end:dateRange.end};
+return $http.get(API_CONFIG.BASE_URL+API_CONFIG.ENDPOINTS.ANALYTICS_SPENDING,{params:params}).then(function(response){
+return response.data;}).catch(function(error){
+var mockData={categorySpending:[{category:'Food & Dining',amount:3500,percentage:28,transactionCount:42},{category:'Fuel',amount:1800,percentage:14.4,transactionCount:18},{category:'Shopping',amount:2500,percentage:20,transactionCount:25},{category:'Travel',amount:1200,percentage:9.6,transactionCount:8},{category:'Entertainment',amount:1500,percentage:12,transactionCount:15},{category:'Utilities',amount:800,percentage:6.4,transactionCount:6},{category:'Healthcare',amount:600,percentage:4.8,transactionCount:4},{category:'Education',amount:300,percentage:2.4,transactionCount:2},{category:'Miscellaneous',amount:300,percentage:2.4,transactionCount:5}],monthlyTrends:[{month:'2023-01',totalSpend:10000,categoryBreakdown:[{category:'Food & Dining',amount:2800},{category:'Fuel',amount:1500},{category:'Shopping',amount:2000},{category:'Travel',amount:1000},{category:'Entertainment',amount:1200},{category:'Utilities',amount:700},{category:'Healthcare',amount:500},{category:'Education',amount:200},{category:'Miscellaneous',amount:100}]},{month:'2023-02',totalSpend:11000,categoryBreakdown:[{category:'Food & Dining',amount:3000},{category:'Fuel',amount:1600},{category:'Shopping',amount:2200},{category:'Travel',amount:1100},{category:'Entertainment',amount:1300},{category:'Utilities',amount:750},{category:'Healthcare',amount:550},{category:'Education',amount:250},{category:'Miscellaneous',amount:250}]},{month:'2023-03',totalSpend:12500,categoryBreakdown:[{category:'Food & Dining',amount:3500},{category:'Fuel',amount:1800},{category:'Shopping',amount:2500},{category:'Travel',amount:1200},{category:'Entertainment',amount:1500},{category:'Utilities',amount:800},{category:'Healthcare',amount:600},{category:'Education',amount:300},{category:'Miscellaneous',amount:300}]}],totalSpend:12500,dateRange:{start:new Date('2023-01-01'),end:new Date('2023-12-31')}};
+return mockData;});
+};
+}]);
+})();

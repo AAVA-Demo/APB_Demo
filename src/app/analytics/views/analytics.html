@@ -1,0 +1,80 @@
+<div class="analytics-container">
+<h2>Spending Analytics</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading analytics...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="vm.analyticsData">
+<div class="row" style="margin-bottom:20px;">
+<div class="col-xs-12 col-md-4">
+<label>Start Date:</label>
+<input type="date" class="form-control" ng-model="vm.dateRange.start">
+</div>
+<div class="col-xs-12 col-md-4">
+<label>End Date:</label>
+<input type="date" class="form-control" ng-model="vm.dateRange.end">
+</div>
+<div class="col-xs-12 col-md-4">
+<button class="btn btn-primary" ng-click="vm.applyFilter()" style="margin-top:25px;">Apply Filter</button>
+</div>
+</div>
+<div class="row">
+<div class="col-xs-12 col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading"><h4>Category-wise Spending</h4></div>
+<div class="panel-body">
+<spending-chart data="vm.analyticsData" chart-type="category"></spending-chart>
+</div>
+</div>
+</div>
+<div class="col-xs-12 col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading"><h4>Monthly Spend Trends</h4></div>
+<div class="panel-body">
+<spending-chart data="vm.analyticsData" chart-type="monthly"></spending-chart>
+</div>
+</div>
+</div>
+</div>
+<div class="row" style="margin-top:20px;">
+<div class="col-xs-12">
+<h3>Category Breakdown</h3>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Amount</th>
+<th>Percentage</th>
+<th>Transactions</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.analyticsData.categorySpending | categoryFilter:vm.selectedCategories">
+<td>{{cat.category}}</td>
+<td>₹{{cat.amount | number:0}}</td>
+<td>{{cat.percentage | number:1}}%</td>
+<td>{{cat.transactionCount}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="row" style="margin-top:20px;">
+<div class="col-xs-12">
+<h3>Monthly Trends</h3>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Month</th>
+<th>Total Spend</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="trend in vm.analyticsData.monthlyTrends | dateRangeFilter:vm.dateRange">
+<td>{{trend.month}}</td>
+<td>₹{{trend.totalSpend | number:0}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>

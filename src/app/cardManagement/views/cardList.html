@@ -1,0 +1,60 @@
+<div class="card-management-container">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading cards...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading&&vm.cards.length>0">
+<div class="row" style="margin-bottom:20px;">
+<div class="col-xs-12 col-md-6">
+<label>Filter by Type:</label>
+<select class="form-control" ng-model="vm.filterType">
+<option value="">All Cards</option>
+<option value="Visa">Visa</option>
+<option value="MasterCard">MasterCard</option>
+<option value="Amex">Amex</option>
+<option value="Active">Active Only</option>
+</select>
+</div>
+<div class="col-xs-12 col-md-6">
+<button class="btn btn-primary" ng-click="vm.comparisonMode=!vm.comparisonMode" style="margin-top:25px;">{{vm.comparisonMode?'Exit Comparison':'Compare Cards'}}</button>
+</div>
+</div>
+<div class="row">
+<div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.cards | cardFilter:vm.filterType track by card.cardId">
+<div ng-if="vm.comparisonMode">
+<input type="checkbox" ng-checked="vm.isSelectedForComparison(card)" ng-click="vm.toggleComparison(card)"> Select for comparison
+</div>
+<card-item card="card" on-select="vm.selectCard(card)"></card-item>
+</div>
+</div>
+<div ng-if="vm.comparisonMode&&vm.selectedCardsForComparison.length>0" class="comparison-panel" style="margin-top:30px;">
+<h3>Card Comparison</h3>
+<table class="table table-bordered">
+<thead>
+<tr>
+<th>Metric</th>
+<th ng-repeat="card in vm.selectedCardsForComparison">{{card.cardType}} {{card.cardNumber}}</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Credit Limit</td>
+<td ng-repeat="card in vm.selectedCardsForComparison">₹{{card.creditLimit | number:0}}</td>
+</tr>
+<tr>
+<td>Available Credit</td>
+<td ng-repeat="card in vm.selectedCardsForComparison">₹{{card.availableCredit | number:0}}</td>
+</tr>
+<tr>
+<td>Utilization</td>
+<td ng-repeat="card in vm.selectedCardsForComparison">{{card.utilizationPercentage}}%</td>
+</tr>
+<tr>
+<td>Status</td>
+<td ng-repeat="card in vm.selectedCardsForComparison">{{card.status}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div ng-if="!vm.loading&&vm.cards.length===0" class="alert alert-info">No cards found.</div>
+</div>
