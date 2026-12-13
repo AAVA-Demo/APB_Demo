@@ -1,0 +1,48 @@
+<div ng-if="vm.cardDetails">
+<div class="row">
+<div class="col-md-12">
+<h2>Card Details</h2>
+<a href="#!/cards" class="btn btn-default">Back to Cards</a>
+</div>
+</div>
+<div class="row" ng-if="vm.cardDetails.card">
+<div class="col-md-6">
+<div class="kpi-card">
+<h3>{{vm.cardDetails.card.bankName}} {{vm.cardDetails.card.cardType}}</h3>
+<p><strong>Card Number:</strong> {{vm.cardDetails.card.cardNumber}}</p>
+<p><strong>Holder:</strong> {{vm.cardDetails.card.cardHolderName}}</p>
+<p><strong>Credit Limit:</strong> ${{vm.cardDetails.card.creditLimit | number:0}}</p>
+<p><strong>Available Credit:</strong> ${{vm.cardDetails.card.availableCredit | number:0}}</p>
+<p><strong>Current Balance:</strong> ${{vm.cardDetails.card.currentBalance | number:2}}</p>
+<p><strong>Expiry Date:</strong> {{vm.cardDetails.card.expiryDate | date:'MM/yyyy'}}</p>
+</div>
+</div>
+<div class="col-md-6">
+<div class="kpi-card">
+<h3>Spend Summary</h3>
+<p><strong>Monthly Spend:</strong> ${{vm.cardDetails.monthlySpend | number:2}}</p>
+<p><strong>Yearly Spend:</strong> ${{vm.cardDetails.yearlySpend | number:2}}</p>
+<p><strong>Last Transaction:</strong> {{vm.cardDetails.lastTransactionDate | date:'short'}}</p>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<h3>Category Breakdown</h3>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.cardDetails.categoryBreakdown">
+<td>{{cat.category}}</td>
+<td>${{cat.amount | number:2}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>

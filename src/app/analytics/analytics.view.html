@@ -1,0 +1,91 @@
+<div ng-if="vm.error" class="alert alert-danger error-banner">
+{{vm.error}}
+</div>
+<div ng-if="vm.loading" class="text-center">
+<h3>Loading Analytics...</h3>
+</div>
+<div ng-if="!vm.loading">
+<div class="row">
+<div class="col-md-12">
+<h2>Spending Analytics & Insights</h2>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<div class="filter-panel">
+<h4>Filters</h4>
+<form class="form-inline">
+<div class="form-group">
+<label>Start Date:</label>
+<input type="date" class="form-control" ng-model="vm.filters.startDate">
+</div>
+<div class="form-group">
+<label>End Date:</label>
+<input type="date" class="form-control" ng-model="vm.filters.endDate">
+</div>
+<div class="form-group">
+<label>Card:</label>
+<select class="form-control" ng-model="vm.filters.cardId">
+<option value="">All Cards</option>
+<option ng-repeat="card in vm.cards" value="{{card.cardId}}">{{card.bankName}} {{card.cardNumber}}</option>
+</select>
+</div>
+<div class="form-group">
+<label>Category:</label>
+<select class="form-control" ng-model="vm.filters.category">
+<option value="">All Categories</option>
+<option ng-repeat="cat in vm.categories" value="{{cat}}">{{cat}}</option>
+</select>
+</div>
+<button type="button" class="btn btn-primary" ng-click="vm.applyFilters()">Apply</button>
+<button type="button" class="btn btn-default" ng-click="vm.resetFilters()">Reset</button>
+</form>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-6">
+<div class="chart-container">
+<h3>Category-wise Spending</h3>
+<canvas id="categoryChart" width="400" height="300"></canvas>
+</div>
+</div>
+<div class="col-md-6">
+<div class="chart-container">
+<h3>Monthly Spend Trends</h3>
+<canvas id="trendChart" width="400" height="300"></canvas>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<div class="chart-container">
+<h3>Card-wise Spend Analysis</h3>
+<canvas id="cardChart" width="800" height="300"></canvas>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<h3>Category Breakdown</h3>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Total Spend</th>
+<th>Percentage</th>
+<th>Transactions</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.analytics.categoryBreakdown">
+<td>{{cat.category}}</td>
+<td>${{cat.totalSpend | number:2}}</td>
+<td>{{cat.percentage | number:1}}%</td>
+<td>{{cat.transactionCount}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>

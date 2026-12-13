@@ -1,0 +1,53 @@
+<div ng-if="vm.error" class="alert alert-danger error-banner">
+{{vm.error}}
+</div>
+<div ng-if="vm.loading" class="text-center">
+<h3>Loading Cards...</h3>
+</div>
+<div ng-if="!vm.loading">
+<div class="row">
+<div class="col-md-12">
+<h2>My Credit Cards</h2>
+<button class="btn btn-primary" ng-click="vm.compareCards()">Compare Cards</button>
+</div>
+</div>
+<div class="row" ng-if="vm.cardComparison">
+<div class="col-md-12">
+<h3>Card Comparison</h3>
+<table class="table table-bordered">
+<thead>
+<tr>
+<th>Card</th>
+<th>Credit Limit</th>
+<th>Available Credit</th>
+<th>Balance</th>
+<th>Monthly Spend</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="comp in vm.cardComparison">
+<td>{{comp.cardName}}</td>
+<td>${{comp.creditLimit | number:0}}</td>
+<td>${{comp.availableCredit | number:0}}</td>
+<td>${{comp.currentBalance | number:2}}</td>
+<td>${{comp.monthlySpend | number:2}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="row">
+<div class="col-md-4 col-sm-6" ng-repeat="card in vm.cards track by card.cardId">
+<div class="card-item" ng-click="vm.selectCard(card.cardId)">
+<h4>{{card.bankName}} {{card.cardType}}</h4>
+<p><strong>Card Number:</strong> {{card.cardNumber}}</p>
+<p><strong>Holder:</strong> {{card.cardHolderName}}</p>
+<p><strong>Credit Limit:</strong> ${{card.creditLimit | number:0}}</p>
+<p><strong>Available:</strong> ${{card.availableCredit | number:0}}</p>
+<p><strong>Balance:</strong> ${{card.currentBalance | number:2}}</p>
+<p><strong>Expiry:</strong> {{card.expiryDate | date:'MM/yyyy'}}</p>
+<p><strong>Status:</strong> <span class="label label-success">{{card.status}}</span></p>
+</div>
+</div>
+</div>
+</div>
