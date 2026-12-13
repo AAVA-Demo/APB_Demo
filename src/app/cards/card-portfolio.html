@@ -1,0 +1,39 @@
+<div class="row">
+<div class="col-xs-12">
+<h2>Credit Card Portfolio</h2>
+</div>
+</div>
+<div class="row">
+<div class="col-xs-12 col-md-4">
+<div class="kpi-card">
+<h4>Filter Cards</h4>
+<div class="form-group">
+<label>Status:</label>
+<select class="form-control" ng-model="vm.filterCriteria.status" ng-change="vm.applyFilter(vm.filterCriteria)">
+<option value="">All</option>
+<option value="Active">Active</option>
+<option value="Blocked">Blocked</option>
+<option value="Expired">Expired</option>
+</select>
+</div>
+<div class="form-group">
+<label>Search:</label>
+<input type="text" class="form-control" ng-model="vm.filterCriteria.search" placeholder="Card number or name">
+</div>
+</div>
+</div>
+<div class="col-xs-12 col-md-8">
+<div ng-if="vm.isLoading" class="text-center">
+<p>Loading cards...</p>
+</div>
+<div ng-if="!vm.isLoading">
+<card-portfolio cards="vm.cards | cardFilter:vm.filterCriteria" on-card-select="vm.selectCard(card)"></card-portfolio>
+</div>
+<div ng-if="vm.selectedCardSpend" class="kpi-card">
+<h4>Card Spend Summary</h4>
+<p><strong>Card ID:</strong> {{vm.selectedCardSpend.cardId}}</p>
+<p><strong>Monthly Total:</strong> ${{vm.selectedCardSpend.monthlyTotal | number:2}}</p>
+<p><strong>Transaction Count:</strong> {{vm.selectedCardSpend.transactionCount}}</p>
+</div>
+</div>
+</div>

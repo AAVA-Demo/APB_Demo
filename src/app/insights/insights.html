@@ -1,0 +1,46 @@
+<div class="row">
+<div class="col-xs-12">
+<h2>Spending Insights</h2>
+</div>
+</div>
+<div ng-if="vm.isLoading" class="row">
+<div class="col-xs-12 text-center">
+<p>Loading insights...</p>
+</div>
+</div>
+<div ng-if="!vm.isLoading" class="row">
+<div class="col-xs-12">
+<div class="kpi-card">
+<h3>Total Spend</h3>
+<div class="value">${{vm.insights.totalSpend | number:2}}</div>
+</div>
+</div>
+</div>
+<div ng-if="!vm.isLoading" class="row">
+<div class="col-xs-12 col-md-6">
+<h3>Category Breakdown</h3>
+<insights-chart type="category" data="vm.insights.categoryInsights"></insights-chart>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Amount</th>
+<th>%</th>
+<th>Transactions</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.insights.categoryInsights track by cat.category">
+<td>{{cat.category}}</td>
+<td>${{cat.totalSpend | number:2}}</td>
+<td>{{cat.percentage}}%</td>
+<td>{{cat.transactionCount}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="col-xs-12 col-md-6">
+<h3>Monthly Trends</h3>
+<insights-chart type="trend" data="vm.insights.monthlyTrends"></insights-chart>
+</div>
+</div>
