@@ -1,0 +1,17 @@
+<div class="card-portfolio-container">
+<div class="page-header">
+<h1>My Credit Cards <button class="btn btn-info pull-right" ng-click="vm.toggleComparison()">{{vm.comparisonMode?'Exit Comparison':'Compare Cards'}}</button></h1>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<i class="glyphicon glyphicon-refresh spinning"></i> Loading cards...
+</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading&&vm.cards.length>0">
+<card-list cards="vm.cards" summaries="vm.summaries" comparison-mode="vm.comparisonMode" on-toggle-selection="vm.toggleCardSelection(card)" is-selected="vm.isSelected(card)"></card-list>
+</div>
+<div ng-if="vm.comparisonMode&&vm.selectedCards.length>0" class="comparison-section">
+<h3>Card Comparison ({{vm.selectedCards.length}}/3 selected)</h3>
+<card-comparison selected-cards="vm.selectedCards"></card-comparison>
+</div>
+<div ng-if="!vm.loading&&vm.cards.length===0" class="alert alert-info">No credit cards found. Please add a card to get started.</div>
+</div>

@@ -1,0 +1,78 @@
+<div class="analytics-container">
+<div class="page-header">
+<h1>Spending Analytics</h1>
+</div>
+<div class="filter-section">
+<form class="form-inline" ng-submit="vm.applyDateFilter()">
+<div class="form-group">
+<label>From:</label>
+<input type="date" class="form-control" ng-model="vm.dateRange.from" required>
+</div>
+<div class="form-group">
+<label>To:</label>
+<input type="date" class="form-control" ng-model="vm.dateRange.to" required>
+</div>
+<button type="submit" class="btn btn-primary">Apply Filter</button>
+</form>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<i class="glyphicon glyphicon-refresh spinning"></i> Loading analytics...
+</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading&&vm.analyticsSummary" class="analytics-content">
+<div class="row summary-row">
+<div class="col-md-6">
+<div class="panel panel-info">
+<div class="panel-heading"><h4>Total Spend</h4></div>
+<div class="panel-body text-center">
+<h2>{{vm.analyticsSummary.totalSpend|currency}}</h2>
+<p>{{vm.analyticsSummary.transactionCount}} transactions</p>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="panel panel-info">
+<div class="panel-heading"><h4>Category Breakdown</h4></div>
+<div class="panel-body">
+<category-chart data="vm.analyticsSummary"></category-chart>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<div class="panel panel-success">
+<div class="panel-heading"><h4>Monthly Spend Trends</h4></div>
+<div class="panel-body">
+<trend-chart data="vm.analyticsSummary"></trend-chart>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<div class="panel panel-default">
+<div class="panel-heading"><h4>Category Details</h4></div>
+<div class="panel-body">
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Total Spend</th>
+<th>Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="item in vm.analyticsSummary.categoryBreakdown track by item.category">
+<td>{{item.category}}</td>
+<td>{{item.total|currency}}</td>
+<td>{{item.percentage}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

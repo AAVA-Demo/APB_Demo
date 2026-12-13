@@ -1,0 +1,23 @@
+<div class="row">
+<div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in cards track by card.id">
+<div class="card-tile" ng-class="{'selected':isSelected({card:card})}" ng-click="comparisonMode&&onToggleSelection({card:card})">
+<div class="card-header">
+<h4>{{card.cardName}}</h4>
+<span class="card-type">{{card.cardType}}</span>
+</div>
+<div class="card-body">
+<p><strong>**** {{card.cardNumber}}</strong></p>
+<p>Credit Limit: {{card.creditLimit|currency}}</p>
+<p>Available: {{card.availableCredit|currency}}</p>
+<p>Outstanding: {{card.outstandingAmount|currency}}</p>
+<p>Monthly Spend: {{card.monthlySpend|currency}}</p>
+</div>
+<div class="card-footer" ng-if="!comparisonMode">
+<a href="#/cards/{{card.id}}" class="btn btn-sm btn-primary">View Details</a>
+</div>
+<div class="card-footer" ng-if="comparisonMode">
+<span class="label label-info" ng-if="isSelected({card:card})">Selected</span>
+</div>
+</div>
+</div>
+</div>
