@@ -1,0 +1,84 @@
+<div class="card-management-container">
+  <div class="page-header">
+    <h2>My Credit Cards</h2>
+    <button class="btn btn-sm btn-primary" ng-click="vm.refreshCards()">Sync Cards</button>
+    <button class="btn btn-sm btn-info" ng-click="vm.enableComparisonMode()" ng-if="!vm.comparisonMode">Compare Cards</button>
+    <button class="btn btn-sm btn-warning" ng-click="vm.clearComparison()" ng-if="vm.comparisonMode">Exit Comparison</button>
+  </div>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading cards...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    <strong>Error:</strong> {{vm.error}}
+    <button class="btn btn-sm btn-primary" ng-click="vm.loadCards()">Retry</button>
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row" style="margin-bottom: 15px;">
+      <div class="col-md-6">
+        <input type="text" class="form-control" placeholder="Filter cards..." ng-model="vm.filterText">
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12" ng-if="!vm.selectedCard && !vm.comparisonMode">
+        <div class="row">
+          <div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.cards | filter:vm.filterText track by card.cardId">
+            <card-details card="card" on-select="vm.selectCard(card)"></card-details>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-12" ng-if="vm.selectedCard">
+        <button class="btn btn-sm btn-default" ng-click="vm.clearSelection()">Back to All Cards</button>
+        <div class="panel panel-info" style="margin-top: 15px;">
+          <div class="panel-heading">
+            <h4>{{vm.selectedCard.cardType}} - {{vm.selectedCard.cardNumber}}</h4>
+          </div>
+          <div class="panel-body">
+            <div class="row">
+              <div class="col-md-6">
+                <p><strong>Card Holder:</strong> {{vm.selectedCard.cardHolderName}}</p>
+                <p><strong>Credit Limit:</strong> {{vm.selectedCard.creditLimit | currency}}</p>
+                <p><strong>Available Credit:</strong> {{vm.selectedCard.availableCredit | currency}}</p>
+                <p><strong>Outstanding:</strong> {{vm.selectedCard.outstandingAmount | currency}}</p>
+                <p><strong>Expiry:</strong> {{vm.selectedCard.expiryDate}}</p>
+              </div>
+              <div class="col-md-6">
+                <h5>Monthly Spend Trends</h5>
+                <table class="table table-striped table-sm">
+                  <thead>
+                    <tr>
+                      <th>Month</th>
+                      <th>Spend</th>
+                      <th>Transactions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr ng-repeat="trend in vm.selectedCard.monthlyTrends">
+                      <td>{{trend.month}}</td>
+                      <td>{{trend.totalSpend | currency}}</td>
+                      <td>{{trend.transactionCount}}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-12" ng-if="vm.comparisonMode">
+        <div class="row">
+          <div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.cards | filter:vm.filterText track by card.cardId">
+            <div class="card-select-wrapper" ng-click="vm.toggleComparison(card)" ng-class="{'selected': vm.isInComparison(card)}">
+              <card-details card="card"></card-details>
+              <div class="comparison-badge" ng-if="vm.isInComparison(card)">
+                <span class="glyphicon glyphicon-ok"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div ng-if="vm.comparisonCards.length > 0" style="margin-top: 20px;">
+          <card-comparison cards="vm.comparisonCards"></card-comparison>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

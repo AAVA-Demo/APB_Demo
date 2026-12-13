@@ -1,0 +1,81 @@
+<div class="analytics-container">
+  <div class="page-header">
+    <h2>Spending Analytics</h2>
+  </div>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading analytics...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    <strong>Error:</strong> {{vm.error}}
+    <button class="btn btn-sm btn-primary" ng-click="vm.loadAnalytics()">Retry</button>
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <category-filter date-range="vm.dateRange" on-apply="vm.applyFilter()"></category-filter>
+    <div class="row" style="margin-top: 20px;">
+      <div class="col-md-6">
+        <div class="panel panel-default">
+          <div class="panel-heading"><h4>Category-wise Spending</h4></div>
+          <div class="panel-body">
+            <spending-chart data="vm.categorySpending" on-category-click="vm.onCategoryClick(category)"></spending-chart>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="panel panel-default">
+          <div class="panel-heading"><h4>Spending Breakdown</h4></div>
+          <div class="panel-body">
+            <table class="table table-striped">
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Total Spend</th>
+                  <th>Transactions</th>
+                  <th>% of Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr ng-repeat="cat in vm.categorySpending" ng-click="vm.onCategoryClick(cat)" style="cursor: pointer;">
+                  <td>{{cat.category}}</td>
+                  <td>{{cat.totalSpend | currency}}</td>
+                  <td>{{cat.transactionCount}}</td>
+                  <td>{{cat.percentage}}%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row" ng-if="vm.selectedCategory" style="margin-top: 20px;">
+      <div class="col-md-12">
+        <div class="panel panel-info">
+          <div class="panel-heading">
+            <h4>{{vm.selectedCategory.category}} - Detailed Transactions
+              <button class="btn btn-xs btn-default pull-right" ng-click="vm.clearCategorySelection()">Close</button>
+            </h4>
+          </div>
+          <div class="panel-body">
+            <table class="table table-bordered">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Merchant</th>
+                  <th>Description</th>
+                  <th>Amount</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr ng-repeat="txn in vm.categoryTransactions">
+                  <td>{{txn.transactionDate | date:'short'}}</td>
+                  <td>{{txn.merchant}}</td>
+                  <td>{{txn.description}}</td>
+                  <td>{{txn.amount | currency}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
