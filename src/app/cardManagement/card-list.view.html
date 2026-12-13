@@ -1,0 +1,17 @@
+<div class="card-management-container">
+<div class="row">
+<div class="col-md-12">
+<h2>My Credit Cards</h2>
+<p>Manage and view all your registered credit cards</p>
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading cards...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading&&!vm.error">
+<card-grid cards="vm.cards" on-select="vm.selectCard(cardId)"></card-grid>
+</div>
+</div>

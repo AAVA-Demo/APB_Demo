@@ -1,4 +1,4 @@
-(function() {
-  'use strict';
-  angular.module('analyticsModule', ['ngRoute']);
+(function(){
+'use strict';
+angular.module('analyticsModule',['ngRoute','ngResource']);
 })();

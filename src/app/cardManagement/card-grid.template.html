@@ -1,0 +1,16 @@
+<div class="row">
+<div class="col-md-4 col-sm-6 col-xs-12" ng-repeat="card in cards">
+<div class="panel panel-default" ng-click="selectCard(card.cardId)" style="cursor:pointer;">
+<div class="panel-heading">
+<strong>{{card.cardType}}</strong> - {{card.cardNumber}}
+</div>
+<div class="panel-body">
+<p><strong>Issuer:</strong> {{card.issuer}}</p>
+<p><strong>Credit Limit:</strong> {{card.creditLimit|currencyFormat}}</p>
+<p><strong>Available:</strong> {{card.availableCredit|currencyFormat}}</p>
+<p><strong>Outstanding:</strong> {{card.outstandingAmount|currencyFormat}}</p>
+<p ng-if="!card.isActive" class="text-danger">Inactive</p>
+</div>
+</div>
+</div>
+</div>
