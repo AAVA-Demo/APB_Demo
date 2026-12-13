@@ -1,0 +1,21 @@
+<div class="card-management-container">
+<div class="page-header">
+<h1>My Credit Cards <small>Manage your portfolio</small></h1>
+</div>
+<div ng-if="vm.isLoading" class="text-center">
+<div class="spinner"><i class="glyphicon glyphicon-refresh spinning"></i> Loading cards...</div>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+<strong>Error:</strong> {{vm.error}}
+</div>
+<div ng-if="!vm.isLoading && vm.cards.length>0" class="card-grid">
+<div class="row">
+<div class="col-md-4 col-sm-6 col-xs-12" ng-repeat="card in vm.cards">
+<card-item card="card" on-select="vm.selectCard(card)"></card-item>
+</div>
+</div>
+</div>
+<div ng-if="!vm.isLoading && vm.cards.length===0" class="alert alert-info">
+<strong>No cards found.</strong> You don't have any credit cards registered.
+</div>
+</div>

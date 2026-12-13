@@ -1,0 +1,45 @@
+<div class="card-detail-container">
+<div class="page-header">
+<h1>Card Details</h1>
+<a href="#/cards" class="btn btn-default">Back to All Cards</a>
+</div>
+<div ng-if="vm.isLoading" class="text-center">
+<div class="spinner"><i class="glyphicon glyphicon-refresh spinning"></i> Loading...</div>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+<strong>Error:</strong> {{vm.error}}
+</div>
+<div ng-if="!vm.isLoading && vm.selectedCard" class="card-detail">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h3 class="panel-title">{{vm.selectedCard.cardName}} <span class="label" ng-class="vm.getStatusClass()">{{vm.selectedCard.status}}</span></h3>
+</div>
+<div class="panel-body">
+<div class="row">
+<div class="col-md-6">
+<dl class="dl-horizontal">
+<dt>Card Number:</dt>
+<dd>{{vm.selectedCard.cardNumber}}</dd>
+<dt>Card Type:</dt>
+<dd>{{vm.selectedCard.cardType}}</dd>
+<dt>Expiry Date:</dt>
+<dd>{{vm.selectedCard.expiryDate}}</dd>
+<dt>Last Transaction:</dt>
+<dd>{{vm.selectedCard.lastTransactionDate | date:'short'}}</dd>
+</dl>
+</div>
+<div class="col-md-6">
+<dl class="dl-horizontal">
+<dt>Credit Limit:</dt>
+<dd>{{vm.selectedCard.creditLimit | currency:'$'}}</dd>
+<dt>Current Balance:</dt>
+<dd>{{vm.selectedCard.currentBalance | currency:'$'}}</dd>
+<dt>Available Credit:</dt>
+<dd class="text-success"><strong>{{vm.selectedCard.availableCredit | currency:'$'}}</strong></dd>
+</dl>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

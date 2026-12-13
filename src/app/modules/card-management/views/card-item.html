@@ -1,0 +1,28 @@
+<div class="card-item" ng-click="selectCard()" ng-class="{'selected':card.isSelected}">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h4 class="panel-title">{{card.cardName}} <span class="label" ng-class="getStatusClass()">{{card.status}}</span></h4>
+</div>
+<div class="panel-body">
+<p><strong>{{card.cardNumber}}</strong></p>
+<p class="text-muted">{{card.cardType}}</p>
+<hr>
+<div class="row">
+<div class="col-xs-6">
+<small class="text-muted">Credit Limit</small>
+<p><strong>{{card.creditLimit | currency:'$'}}</strong></p>
+</div>
+<div class="col-xs-6">
+<small class="text-muted">Available</small>
+<p class="text-success"><strong>{{card.availableCredit | currency:'$'}}</strong></p>
+</div>
+</div>
+<div class="row">
+<div class="col-xs-12">
+<small class="text-muted">Current Balance</small>
+<p><strong>{{card.currentBalance | currency:'$'}}</strong></p>
+</div>
+</div>
+</div>
+</div>
+</div>
