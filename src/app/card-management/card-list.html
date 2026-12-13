@@ -1,0 +1,49 @@
+<div class="row" ng-if="vm.loading">
+  <div class="col-xs-12 text-center">
+    <h3>Loading cards...</h3>
+  </div>
+</div>
+<div class="row" ng-if="vm.error">
+  <div class="col-xs-12">
+    <div class="alert alert-danger">{{ vm.error }}</div>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading && !vm.error">
+  <div class="col-xs-12 col-md-4">
+    <h3>My Cards</h3>
+    <div ng-repeat="card in vm.cards" class="card-item" ng-class="{selected: vm.selectedCard.cardId === card.cardId}" ng-click="vm.selectCard(card)">
+      <div class="card-number">{{ card.cardNumber }}</div>
+      <div>{{ card.cardHolderName }}</div>
+      <div><strong>{{ card.cardType }}</strong></div>
+      <div><span class="card-status" ng-class="{'status-active': card.status === 'Active', 'status-blocked': card.status === 'Blocked', 'status-expired': card.status === 'Expired'}">{{ card.status }}</span></div>
+      <div class="text-muted">Limit: ₹{{ card.creditLimit | number:2 }}</div>
+      <div class="text-muted">Available: ₹{{ card.availableCredit | number:2 }}</div>
+    </div>
+  </div>
+  <div class="col-xs-12 col-md-8" ng-if="vm.selectedCard">
+    <h3>Card Details</h3>
+    <div class="kpi-card">
+      <h4>{{ vm.selectedCard.cardNumber }}</h4>
+      <p><strong>Card Holder:</strong> {{ vm.selectedCard.cardHolderName }}</p>
+      <p><strong>Type:</strong> {{ vm.selectedCard.cardType }}</p>
+      <p><strong>Status:</strong> <span class="card-status" ng-class="{'status-active': vm.selectedCard.status === 'Active', 'status-blocked': vm.selectedCard.status === 'Blocked', 'status-expired': vm.selectedCard.status === 'Expired'}">{{ vm.selectedCard.status }}</span></p>
+      <p><strong>Credit Limit:</strong> ₹{{ vm.selectedCard.creditLimit | number:2 }}</p>
+      <p><strong>Available Credit:</strong> ₹{{ vm.selectedCard.availableCredit | number:2 }}</p>
+      <p><strong>Outstanding Amount:</strong> ₹{{ vm.selectedCard.outstandingAmount | number:2 }}</p>
+      <p><strong>Expiry Date:</strong> {{ vm.selectedCard.expiryDate | date:'MM/yyyy' }}</p>
+      <p><strong>Issuer:</strong> {{ vm.selectedCard.issuer }}</p>
+    </div>
+    <h4>Spend Breakdown</h4>
+    <div class="kpi-card" ng-if="vm.spendBreakdown && vm.spendBreakdown.length > 0">
+      <div ng-repeat="item in vm.spendBreakdown" class="category-item">
+        <div class="row">
+          <div class="col-xs-6">{{ item.category }}</div>
+          <div class="col-xs-6 text-right"><strong>₹{{ item.amount | number:2 }}</strong></div>
+        </div>
+      </div>
+    </div>
+    <div ng-if="!vm.spendBreakdown || vm.spendBreakdown.length === 0">
+      <p class="text-muted">No transactions found for this card.</p>
+    </div>
+  </div>
+</div>
