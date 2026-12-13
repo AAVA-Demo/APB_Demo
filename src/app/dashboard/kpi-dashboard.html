@@ -1,0 +1,30 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>KPI Dashboard</h2>
+    <refresh-indicator active="vm.refreshing"></refresh-indicator>
+    <div ng-if="vm.error" class="error-message">
+      {{ vm.error }}
+      <button class="btn btn-sm btn-default pull-right" ng-click="vm.loadKpis()">Retry</button>
+    </div>
+    <div ng-if="vm.loading" class="loading-spinner">
+      <i class="fa fa-spinner fa-spin fa-3x"></i>
+      <p>Loading KPIs...</p>
+    </div>
+    <div ng-if="!vm.loading && vm.kpis">
+      <div class="row">
+        <div class="col-md-3 col-sm-6 col-xs-12">
+          <kpi-card icon="fa-dollar" label="Monthly Spend" value="{{ vm.kpis.monthlySpend | currency }}" color="#9b59b6"></kpi-card>
+        </div>
+        <div class="col-md-3 col-sm-6 col-xs-12">
+          <kpi-card icon="fa-line-chart" label="Total Credit Limit" value="{{ vm.kpis.totalCreditLimit | currency }}" color="#1abc9c"></kpi-card>
+        </div>
+        <div class="col-md-3 col-sm-6 col-xs-12">
+          <kpi-card icon="fa-money" label="Available Credit" value="{{ vm.kpis.availableCredit | currency }}" color="#f1c40f"></kpi-card>
+        </div>
+        <div class="col-md-3 col-sm-6 col-xs-12">
+          <kpi-card icon="fa-warning" label="Outstanding" value="{{ vm.kpis.outstandingAmount | currency }}" color="#e67e22"></kpi-card>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,43 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>Dashboard Overview</h2>
+    <div ng-if="vm.error" class="error-message">{{ vm.error }}</div>
+    <div ng-if="vm.loading" class="loading-spinner">
+      <i class="fa fa-spinner fa-spin fa-3x"></i>
+      <p>Loading dashboard...</p>
+    </div>
+    <div ng-if="!vm.loading && vm.kpis">
+      <div class="row">
+        <div class="col-md-3 col-sm-6 col-xs-12">
+          <kpi-card icon="fa-calendar" label="Monthly Spend" value="{{ vm.kpis.monthlySpend | currency }}" color="#3498db"></kpi-card>
+        </div>
+        <div class="col-md-3 col-sm-6 col-xs-12">
+          <kpi-card icon="fa-credit-card" label="Total Credit Limit" value="{{ vm.kpis.totalCreditLimit | currency }}" color="#2ecc71"></kpi-card>
+        </div>
+        <div class="col-md-3 col-sm-6 col-xs-12">
+          <kpi-card icon="fa-check-circle" label="Available Credit" value="{{ vm.kpis.availableCredit | currency }}" color="#f39c12"></kpi-card>
+        </div>
+        <div class="col-md-3 col-sm-6 col-xs-12">
+          <kpi-card icon="fa-exclamation-circle" label="Outstanding Amount" value="{{ vm.kpis.outstandingAmount | currency }}" color="#e74c3c"></kpi-card>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-12">
+          <div class="kpi-card">
+            <p class="kpi-label">Credit Utilization Rate</p>
+            <div class="progress" style="height: 30px; margin-top: 10px;">
+              <div class="progress-bar" ng-class="{'progress-bar-success': vm.kpis.utilizationRate < 30, 'progress-bar-warning': vm.kpis.utilizationRate >= 30 && vm.kpis.utilizationRate < 70, 'progress-bar-danger': vm.kpis.utilizationRate >= 70}" role="progressbar" ng-style="{width: vm.kpis.utilizationRate + '%'}">
+                {{ vm.kpis.utilizationRate | number:1 }}%
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-12">
+          <p class="text-muted text-center"><small>Last updated: {{ vm.kpis.lastRefreshed | date:'medium' }}</small></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

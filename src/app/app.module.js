@@ -1,1 +1,11 @@
-(function(){'use strict';angular.module('creditCardApp',['ngRoute']).config(['$routeProvider','$locationProvider',function($routeProvider,$locationProvider){$routeProvider.when('/dashboard',{templateUrl:'src/app/dashboard/dashboard.html',controller:'DashboardController',controllerAs:'vm'}).when('/cards',{templateUrl:'src/app/creditCard/card-selector.html',controller:'CardSelectorController',controllerAs:'vm'}).when('/cards/:cardId',{templateUrl:'src/app/creditCard/card-details.html',controller:'CardDetailsController',controllerAs:'vm'}).when('/analytics',{templateUrl:'src/app/analytics/spending-analytics.html',controller:'SpendingAnalyticsController',controllerAs:'vm'}).otherwise({redirectTo:'/dashboard'});$locationProvider.hashPrefix('');}]);})();
+(function() {
+  'use strict';
+  angular.module('creditCardApp', [
+    'ngRoute',
+    'ngAnimate',
+    'chart.js',
+    'app.dashboard',
+    'app.cards',
+    'app.analytics'
+  ]);
+})();

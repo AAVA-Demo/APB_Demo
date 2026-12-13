@@ -1,46 +1,28 @@
-<div ng-controller="SpendingAnalyticsController as vm">
-<h2>Spending Analytics</h2>
-<div ng-if="vm.loading" class="text-center"><h3>Loading analytics...</h3></div>
-<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
-<div ng-if="!vm.loading&&!vm.error">
 <div class="row">
-<div class="col-md-6">
-<div class="chart-container">
-<h3>Category-Wise Spending</h3>
-<spending-chart chart-data="vm.chartData" chart-type="pie"></spending-chart>
-</div>
-</div>
-<div class="col-md-6">
-<div class="chart-container">
-<h3>Monthly Spend Trends</h3>
-<spending-chart chart-data="vm.chartData" chart-type="line"></spending-chart>
-</div>
-</div>
-</div>
-<div class="row">
-<div class="col-md-12">
-<div class="kpi-card">
-<h3>Category Breakdown</h3>
-<table class="table table-striped">
-<thead>
-<tr>
-<th>Category</th>
-<th>Total Spend</th>
-<th>Transactions</th>
-<th>Percentage</th>
-</tr>
-</thead>
-<tbody>
-<tr ng-repeat="cat in vm.categorySpend">
-<td>{{cat.category}}</td>
-<td>${{cat.totalSpend|number:2}}</td>
-<td>{{cat.transactionCount}}</td>
-<td>{{cat.percentage}}%</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</div>
-</div>
+  <div class="col-md-12">
+    <h2>Spending Analytics</h2>
+    <div ng-if="vm.error" class="error-message">{{ vm.error }}</div>
+    <div ng-if="vm.loading" class="loading-spinner">
+      <i class="fa fa-spinner fa-spin fa-3x"></i>
+      <p>Loading analytics...</p>
+    </div>
+    <div ng-if="!vm.loading && vm.analytics">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="chart-container">
+            <h4>Category Distribution</h4>
+            <category-chart data="vm.analytics.categorySpending" on-select="vm.filterByCategory(category)"></category-chart>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-12">
+          <div class="chart-container">
+            <h4>Monthly Trends</h4>
+            <trend-chart data="vm.analytics.monthlyTrends"></trend-chart>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>

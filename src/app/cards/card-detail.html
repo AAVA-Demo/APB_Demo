@@ -1,0 +1,42 @@
+<div class="row">
+  <div class="col-md-12">
+    <button class="btn btn-default" ng-click="vm.goBack()"><i class="fa fa-arrow-left"></i> Back to Cards</button>
+    <h2>Card Details</h2>
+    <div ng-if="vm.error" class="error-message">{{ vm.error }}</div>
+    <div ng-if="vm.loading" class="loading-spinner">
+      <i class="fa fa-spinner fa-spin fa-3x"></i>
+      <p>Loading card details...</p>
+    </div>
+    <div ng-if="!vm.loading && vm.card">
+      <card-detail-view card="vm.card"></card-detail-view>
+      <div class="row" style="margin-top: 20px;">
+        <div class="col-md-6">
+          <div class="kpi-card">
+            <h4>Card-wise Spending Analysis</h4>
+            <div ng-if="vm.analytics">
+              <p><strong>Total Spend:</strong> {{ vm.analytics.totalSpend | currency }}</p>
+              <div ng-repeat="cat in vm.analytics.categorySpending">
+                <span class="category-badge" style="background: #3498db; color: white;">{{ cat.category }}: {{ cat.totalAmount | currency }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="kpi-card">
+            <h4>Recent Transactions</h4>
+            <div ng-if="vm.transactions.length > 0">
+              <div ng-repeat="txn in vm.transactions | limitTo:5" style="border-bottom: 1px solid #eee; padding: 8px 0;">
+                <strong>{{ txn.merchantName }}</strong><br>
+                <small>{{ txn.category }} - {{ txn.transactionDate | date:'short' }}</small><br>
+                <span style="color: #e74c3c; font-weight: bold;">{{ txn.amount | currency }}</span>
+              </div>
+            </div>
+            <div ng-if="vm.transactions.length === 0">
+              <p class="text-muted">No transactions found</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
