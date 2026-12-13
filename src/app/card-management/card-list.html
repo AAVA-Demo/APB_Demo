@@ -1,0 +1,53 @@
+<div class="row">
+  <div class="col-xs-12">
+    <h2>My Credit Cards</h2>
+    <p class="text-muted">Manage and monitor all your registered credit cards</p>
+  </div>
+</div>
+<div ng-if="vm.loading" class="row">
+  <div class="col-xs-12 text-center">
+    <p>Loading cards...</p>
+  </div>
+</div>
+<div ng-if="vm.error" class="row">
+  <div class="col-xs-12">
+    <div class="alert alert-danger">{{vm.error}}</div>
+  </div>
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+  <div class="col-xs-12" ng-repeat="card in vm.cards | orderBy:'cardId' track by card.cardId">
+    <div class="card-item" ng-click="window.location.href='#/cards/' + card.cardId">
+      <div class="row">
+        <div class="col-sm-8 col-xs-12">
+          <h4>{{card.issuer}} - {{card.cardType}}</h4>
+          <p><strong>Card Number:</strong> {{card.cardNumber}}</p>
+          <p><strong>Last Transaction:</strong> {{card.lastTransactionDate | date:'mediumDate'}}</p>
+        </div>
+        <div class="col-sm-4 col-xs-12 text-right">
+          <p><strong>Monthly Spend:</strong> ₹{{card.monthlySpend | number:0}}</p>
+          <p><strong>Outstanding:</strong> ₹{{card.outstandingBalance | number:0}}</p>
+          <p><strong>Available:</strong> ₹{{card.availableCredit | number:0}}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div ng-if="!vm.loading && !vm.error && vm.comparisonMetrics" class="row" style="margin-top: 30px;">
+  <div class="col-xs-12">
+    <h3>Card Comparison Insights</h3>
+  </div>
+  <div class="col-md-6 col-xs-12">
+    <div class="kpi-card">
+      <h4>Highest Monthly Spend</h4>
+      <p>Card ID: {{vm.comparisonMetrics.highestSpend.cardId}}</p>
+      <p>Amount: ₹{{vm.comparisonMetrics.highestSpend.amount | number:0}}</p>
+    </div>
+  </div>
+  <div class="col-md-6 col-xs-12">
+    <div class="kpi-card">
+      <h4>Lowest Credit Utilization</h4>
+      <p>Card ID: {{vm.comparisonMetrics.lowestUtilization.cardId}}</p>
+      <p>Utilization: {{vm.comparisonMetrics.lowestUtilization.percentage | number:1}}%</p>
+    </div>
+  </div>
+</div>
