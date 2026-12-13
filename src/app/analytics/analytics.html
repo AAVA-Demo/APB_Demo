@@ -1,0 +1,51 @@
+<div class="analytics-container">
+<h2>Credit Card Analytics</h2>
+<div ng-if="vm.loading" class="alert alert-info">Loading analytics...</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading">
+<ul class="nav nav-tabs">
+<li ng-class="{active:vm.activeTab==='category'}"><a href="" ng-click="vm.setActiveTab('category')">Category Spending</a></li>
+<li ng-class="{active:vm.activeTab==='monthly'}"><a href="" ng-click="vm.setActiveTab('monthly')">Monthly Trends</a></li>
+</ul>
+<div class="tab-content">
+<div ng-show="vm.activeTab==='category'" class="tab-pane active">
+<h3>Category-Wise Spending</h3>
+<spending-chart chart-data="vm.categoryData" chart-type="pie"></spending-chart>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Total Amount</th>
+<th>Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="item in vm.categoryData track by item.category">
+<td>{{item.category}}</td>
+<td>${{item.totalAmount | number:2}}</td>
+<td>{{item.percentage}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div ng-show="vm.activeTab==='monthly'" class="tab-pane">
+<h3>Monthly Spend Trends</h3>
+<spending-chart chart-data="vm.monthlyData" chart-type="bar"></spending-chart>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Month</th>
+<th>Total Spend</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="item in vm.monthlyData track by item.month">
+<td>{{item.month}}</td>
+<td>${{item.totalSpend | number:2}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
