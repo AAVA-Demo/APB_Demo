@@ -1,0 +1,5 @@
+.dashboard-kpi-container { padding: 20px; }
+.kpi-card { margin-bottom: 20px; cursor: pointer; transition: transform 0.2s; }
+.kpi-card:hover { transform: translateY(-5px); box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+.kpi-card .panel-body h2 { margin: 10px 0; font-size: 2.5em; color: #333; }
+.kpi-card .panel-body p { margin: 5px 0; }

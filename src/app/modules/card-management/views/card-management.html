@@ -1,0 +1,64 @@
+<div class="card-management-container">
+  <h2>My Credit Cards</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading your credit cards...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{ vm.error }}
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row portfolio-summary">
+      <div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h4>Portfolio Summary</h4>
+          </div>
+          <div class="panel-body">
+            <div class="row">
+              <div class="col-sm-3">
+                <strong>Total Cards:</strong> {{ vm.portfolio.totalCards }}
+              </div>
+              <div class="col-sm-3">
+                <strong>Total Limit:</strong> ${{ vm.portfolio.aggregatedLimit | number:2 }}
+              </div>
+              <div class="col-sm-3">
+                <strong>Total Balance:</strong> ${{ vm.portfolio.aggregatedBalance | number:2 }}
+              </div>
+              <div class="col-sm-3">
+                <strong>Available Credit:</strong> ${{ vm.portfolio.aggregatedAvailable | number:2 }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row filter-controls">
+      <div class="col-md-6">
+        <label>Filter by Type:</label>
+        <select ng-model="vm.filterType" ng-change="vm.applyFilter()" class="form-control">
+          <option value="">All Types</option>
+          <option value="Visa">Visa</option>
+          <option value="MasterCard">MasterCard</option>
+          <option value="Amex">Amex</option>
+          <option value="Discover">Discover</option>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label>Filter by Issuer:</label>
+        <select ng-model="vm.filterIssuer" ng-change="vm.applyFilter()" class="form-control">
+          <option value="">All Issuers</option>
+          <option value="Chase">Chase</option>
+          <option value="Citi">Citi</option>
+          <option value="American Express">American Express</option>
+          <option value="Bank of America">Bank of America</option>
+          <option value="Discover">Discover</option>
+        </select>
+      </div>
+    </div>
+    <div class="row card-grid">
+      <div class="col-md-4 col-sm-6" ng-repeat="card in vm.cards track by card.cardId">
+        <credit-card card="card" on-select="vm.selectCard(card)"></credit-card>
+      </div>
+    </div>
+  </div>
+</div>

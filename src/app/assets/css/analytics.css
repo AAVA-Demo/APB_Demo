@@ -1,0 +1,4 @@
+.analytics-container { padding: 20px; }
+.filter-controls { margin-bottom: 20px; }
+.chart-section { margin-top: 30px; }
+.panel-body canvas { max-width: 100%; }

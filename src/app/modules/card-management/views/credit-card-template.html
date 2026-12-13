@@ -1,0 +1,19 @@
+<div class="panel panel-default credit-card-item" ng-click="selectCard()">
+  <div class="panel-heading">
+    <h4>{{ card.cardType }} - {{ card.issuer }}</h4>
+  </div>
+  <div class="panel-body">
+    <p><strong>Card Number:</strong> {{ card.cardNumber }}</p>
+    <p><strong>Credit Limit:</strong> ${{ card.creditLimit | number:2 }}</p>
+    <p><strong>Available Credit:</strong> ${{ card.availableCredit | number:2 }}</p>
+    <p><strong>Outstanding:</strong> ${{ card.outstandingAmount | number:2 }}</p>
+    <div ng-if="card.spendSummary">
+      <hr>
+      <p><strong>Monthly Spend:</strong> ${{ card.spendSummary.monthlySpend | number:2 }}</p>
+      <p><strong>Top Category:</strong> {{ card.spendSummary.topCategory }}</p>
+    </div>
+  </div>
+  <div class="panel-footer text-right">
+    <small>Status: {{ card.status }}</small>
+  </div>
+</div>

@@ -1,0 +1,49 @@
+<div class="card-detail-container">
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading card details...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{ vm.error }}
+  </div>
+  <div ng-if="!vm.loading && !vm.error && vm.selectedCard">
+    <h2>Card Details: {{ vm.selectedCard.cardNumber }}</h2>
+    <div class="row">
+      <div class="col-md-6">
+        <div class="panel panel-info">
+          <div class="panel-heading">
+            <h4>Card Information</h4>
+          </div>
+          <div class="panel-body">
+            <p><strong>Card Type:</strong> {{ vm.selectedCard.cardType }}</p>
+            <p><strong>Issuer:</strong> {{ vm.selectedCard.issuer }}</p>
+            <p><strong>Expiry Date:</strong> {{ vm.selectedCard.expiryDate | date:'MM/yyyy' }}</p>
+            <p><strong>Status:</strong> {{ vm.selectedCard.status }}</p>
+            <p><strong>Credit Limit:</strong> ${{ vm.selectedCard.creditLimit | number:2 }}</p>
+            <p><strong>Current Balance:</strong> ${{ vm.selectedCard.currentBalance | number:2 }}</p>
+            <p><strong>Available Credit:</strong> ${{ vm.selectedCard.availableCredit | number:2 }}</p>
+            <p><strong>Outstanding Amount:</strong> ${{ vm.selectedCard.outstandingAmount | number:2 }}</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="panel panel-success" ng-if="vm.selectedCard.spendSummary">
+          <div class="panel-heading">
+            <h4>Spend Analysis</h4>
+          </div>
+          <div class="panel-body">
+            <p><strong>Monthly Spend:</strong> ${{ vm.selectedCard.spendSummary.monthlySpend | number:2 }}</p>
+            <p><strong>Yearly Spend:</strong> ${{ vm.selectedCard.spendSummary.yearlySpend | number:2 }}</p>
+            <p><strong>Transaction Count:</strong> {{ vm.selectedCard.spendSummary.transactionCount }}</p>
+            <p><strong>Top Category:</strong> {{ vm.selectedCard.spendSummary.topCategory }}</p>
+            <p class="text-muted"><small>Last Updated: {{ vm.selectedCard.spendSummary.lastUpdated | date:'short' }}</small></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <a href="#!/cards" class="btn btn-primary">Back to All Cards</a>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,7 @@
+.card-management-container { padding: 20px; }
+.portfolio-summary { margin-bottom: 30px; }
+.filter-controls { margin-bottom: 20px; }
+.card-grid { margin-top: 20px; }
+.credit-card-item { cursor: pointer; transition: transform 0.2s; }
+.credit-card-item:hover { transform: translateY(-5px); box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+.card-detail-container { padding: 20px; }
