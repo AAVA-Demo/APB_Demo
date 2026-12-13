@@ -1,0 +1,10 @@
+body{font-family:Arial,sans-serif;background-color:#f4f4f4;}
+.navbar{margin-bottom:20px;}
+.panel{box-shadow:0 2px 4px rgba(0,0,0,0.1);}
+.panel-heading{font-weight:bold;}
+.dashboard-container,.transactions-container,.analytics-container{padding:20px;}
+.progress{margin-top:10px;}
+canvas{max-width:100%;height:auto!important;}
+.pagination{margin-top:20px;}
+.label{font-size:12px;padding:4px 8px;}
+.alert{margin-top:20px;}
