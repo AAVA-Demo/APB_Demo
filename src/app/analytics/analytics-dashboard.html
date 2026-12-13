@@ -1,0 +1,47 @@
+<div ng-controller="AnalyticsController as vm">
+<h2>Spending Analytics</h2>
+<div ng-if="vm.loading" class="text-center"><h3>Loading...</h3></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error">
+<div class="filter-section">
+<button class="btn btn-sm" ng-class="{'btn-primary':vm.selectedView==='category','btn-default':vm.selectedView!=='category'}" ng-click="vm.changeView('category')">Category View</button>
+<button class="btn btn-sm" ng-class="{'btn-primary':vm.selectedView==='monthly','btn-default':vm.selectedView!=='monthly'}" ng-click="vm.changeView('monthly')">Monthly Trends</button>
+<button class="btn btn-sm" ng-class="{'btn-primary':vm.selectedView==='card','btn-default':vm.selectedView!=='card'}" ng-click="vm.changeView('card')">Card-wise</button>
+</div>
+<div ng-if="vm.selectedView==='category'">
+<spending-chart chart-data="vm.analytics.categorySpending" chart-type="category" chart-title="Category-wise Spending"></spending-chart>
+<div class="row">
+<div class="col-md-4" ng-repeat="cat in vm.analytics.categorySpending">
+<div class="card-item">
+<h4>{{cat.category}}</h4>
+<div class="card-detail"><span>Total Spend:</span><span>₹{{cat.amount|number:0}}</span></div>
+<div class="card-detail"><span>Percentage:</span><span>{{cat.percentage}}%</span></div>
+<div class="card-detail"><span>Transactions:</span><span>{{cat.transactionCount}}</span></div>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="vm.selectedView==='monthly'">
+<spending-chart chart-data="vm.analytics.monthlyTrends" chart-type="monthly" chart-title="Monthly Spend Trends"></spending-chart>
+<div class="row">
+<div class="col-md-3" ng-repeat="month in vm.analytics.monthlyTrends">
+<div class="card-item">
+<h4>{{month.month}}</h4>
+<div class="card-detail"><span>Total Spend:</span><span>₹{{month.totalSpend|number:0}}</span></div>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="vm.selectedView==='card'">
+<spending-chart chart-data="vm.analytics.cardWiseSpending" chart-type="card" chart-title="Card-wise Spending"></spending-chart>
+<div class="row">
+<div class="col-md-4" ng-repeat="card in vm.analytics.cardWiseSpending">
+<div class="card-item">
+<h4>{{card.cardName}}</h4>
+<div class="card-detail"><span>Total Spend:</span><span>₹{{card.totalSpend|number:0}}</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

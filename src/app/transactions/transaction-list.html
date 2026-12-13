@@ -1,0 +1,19 @@
+<div ng-controller="TransactionController as vm">
+<h2>Transactions</h2>
+<div ng-if="vm.loading" class="text-center"><h3>Loading...</h3></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error">
+<div class="transaction-row" ng-repeat="transaction in vm.transactions" ng-click="vm.selectTransaction(transaction.transactionId)">
+<div class="row">
+<div class="col-md-3"><strong>{{transaction.date|date:'dd MMM yyyy'}}</strong></div>
+<div class="col-md-3">{{transaction.merchant}}</div>
+<div class="col-md-2">{{transaction.category}}</div>
+<div class="col-md-2">{{transaction.cardName}}</div>
+<div class="col-md-2 text-right"><strong>₹{{transaction.amount|number:0}}</strong></div>
+</div>
+</div>
+<div ng-if="vm.hasMore" class="text-center" style="margin-top:20px">
+<button class="btn btn-primary" ng-click="vm.loadMore()">Load More</button>
+</div>
+</div>
+</div>

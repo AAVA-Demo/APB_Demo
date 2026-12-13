@@ -1,0 +1,16 @@
+<div ng-controller="TransactionDetailController as vm">
+<button class="btn btn-default" ng-click="vm.goBack()">← Back to Transactions</button>
+<h2>Transaction Details</h2>
+<div ng-if="vm.loading" class="text-center"><h3>Loading...</h3></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error" class="card-item">
+<div class="card-detail"><span>Transaction ID:</span><span>{{vm.transaction.transactionId}}</span></div>
+<div class="card-detail"><span>Date:</span><span>{{vm.transaction.date|date:'dd MMM yyyy'}}</span></div>
+<div class="card-detail"><span>Merchant:</span><span>{{vm.transaction.merchant}}</span></div>
+<div class="card-detail"><span>Amount:</span><span>₹{{vm.transaction.amount|number:0}}</span></div>
+<div class="card-detail"><span>Category:</span><span>{{vm.transaction.category}}</span></div>
+<div class="card-detail"><span>Card Used:</span><span>{{vm.transaction.cardName}}</span></div>
+<div class="card-detail"><span>Description:</span><span>{{vm.transaction.description}}</span></div>
+<div class="card-detail"><span>Status:</span><span>{{vm.transaction.status}}</span></div>
+</div>
+</div>
