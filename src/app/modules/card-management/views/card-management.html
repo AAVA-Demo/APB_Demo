@@ -1,0 +1,32 @@
+<div ng-controller="CardManagementController as vm">
+  <h1>My Credit Cards</h1>
+  <div ng-if="vm.loading" class="text-center"><p>Loading cards...</p></div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error" class="row">
+    <div class="col-md-4">
+      <card-selector cards="vm.cards" on-select="vm.selectCard(card)"></card-selector>
+    </div>
+    <div class="col-md-8" ng-if="vm.selectedCard">
+      <div class="panel panel-default">
+        <div class="panel-heading"><h3>{{vm.selectedCard.cardType}} - {{vm.selectedCard.cardNumber}}</h3></div>
+        <div class="panel-body">
+          <p><strong>Credit Limit:</strong> {{vm.selectedCard.creditLimit | currency}}</p>
+          <p><strong>Available Credit:</strong> {{vm.selectedCard.availableCredit | currency}}</p>
+          <p><strong>Outstanding:</strong> {{vm.selectedCard.outstandingAmount | currency}}</p>
+          <p><strong>Status:</strong> {{vm.selectedCard.status}}</p>
+          <div ng-if="vm.selectedCard.spendSummary">
+            <h4>Monthly Spend Summary</h4>
+            <p><strong>Monthly Spend:</strong> {{vm.selectedCard.spendSummary.monthlySpend | currency}}</p>
+            <p><strong>Total Transactions:</strong> {{vm.selectedCard.spendSummary.totalTransactions}}</p>
+          </div>
+          <div ng-if="vm.spendTrends.length > 0">
+            <h4>12-Month Spend Trends</h4>
+            <ul>
+              <li ng-repeat="trend in vm.spendTrends">{{trend.month}}: {{trend.amount | currency}}</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

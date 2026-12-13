@@ -1,0 +1,96 @@
+<div ng-controller="AnalyticsController as vm">
+  <h1>Transaction Analytics</h1>
+  <div ng-if="vm.loading" class="text-center"><p>Loading analytics...</p></div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading"><h3>Filters</h3></div>
+          <div class="panel-body">
+            <form class="form-inline">
+              <div class="form-group">
+                <label>Start Date:</label>
+                <input type="date" class="form-control" ng-model="vm.filter.startDate">
+              </div>
+              <div class="form-group">
+                <label>End Date:</label>
+                <input type="date" class="form-control" ng-model="vm.filter.endDate">
+              </div>
+              <div class="form-group">
+                <label>Category:</label>
+                <select class="form-control" ng-model="vm.filter.categories" multiple>
+                  <option ng-repeat="cat in vm.categories" value="{{cat}}">{{cat}}</option>
+                </select>
+              </div>
+              <button type="button" class="btn btn-primary" ng-click="vm.applyFilter()">Apply</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-6">
+        <div class="panel panel-default">
+          <div class="panel-heading"><h3>Category-wise Spending</h3></div>
+          <div class="panel-body">
+            <spending-chart chart-data="vm.chartData"></spending-chart>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="panel panel-default">
+          <div class="panel-heading"><h3>Spending Breakdown</h3></div>
+          <div class="panel-body">
+            <table class="table table-striped">
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Amount</th>
+                  <th>Transactions</th>
+                  <th>%</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr ng-repeat="cs in vm.categorySpending">
+                  <td>{{cs.category}}</td>
+                  <td>{{cs.totalAmount | currency}}</td>
+                  <td>{{cs.transactionCount}}</td>
+                  <td>{{cs.percentage}}%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading"><h3>Transactions</h3></div>
+          <div class="panel-body">
+            <input type="text" class="form-control" placeholder="Search transactions..." ng-model="vm.searchText">
+            <table class="table table-striped">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Merchant</th>
+                  <th>Category</th>
+                  <th>Amount</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr ng-repeat="txn in vm.transactions | filter:vm.searchText">
+                  <td>{{txn.transactionDate | date:'short'}}</td>
+                  <td>{{txn.merchantName}}</td>
+                  <td>{{txn.category}}</td>
+                  <td>{{txn.amount | currency}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
