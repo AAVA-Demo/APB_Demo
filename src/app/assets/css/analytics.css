@@ -1,0 +1,5 @@
+.analytics-container{padding:20px;}
+.category-breakdown{margin-top:20px;}
+.category-breakdown table th{cursor:pointer;}
+.category-breakdown table th:hover{background:#f5f5f5;}
+canvas{max-width:100%;height:auto;}

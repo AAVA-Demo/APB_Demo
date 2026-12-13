@@ -1,0 +1,51 @@
+<div class="analytics-container">
+<h2>Spending Analytics</h2>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading analytics...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row">
+<div class="col-md-6">
+<label>Start Date:</label>
+<input type="date" ng-model="vm.dateRange.start" class="form-control">
+</div>
+<div class="col-md-6">
+<label>End Date:</label>
+<input type="date" ng-model="vm.dateRange.end" class="form-control">
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<button ng-click="vm.applyFilter()" class="btn btn-primary">Apply Filter</button>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<div class="panel panel-info">
+<div class="panel-body">
+<strong>Top Category:</strong> {{vm.analyticsData.topCategory}} | 
+<strong>Average Monthly Spend:</strong> {{vm.analyticsData.averageMonthlySpend | currency}}
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-6">
+<h4>Category Breakdown</h4>
+<spending-chart chart-data="vm.analyticsData.categories" chart-type="pie" on-click="vm.onCategoryClick(category)"></spending-chart>
+</div>
+<div class="col-md-6">
+<h4>Monthly Trends</h4>
+<spending-chart chart-data="vm.analyticsData.monthlyTrends" chart-type="line"></spending-chart>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<category-breakdown categories="vm.analyticsData.categories" selected="vm.selectedCategory"></category-breakdown>
+</div>
+</div>
+</div>
+</div>
