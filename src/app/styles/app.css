@@ -1,0 +1,15 @@
+body { font-family: Arial, sans-serif; background-color: #f5f5f5; padding-top: 70px; }
+.navbar { margin-bottom: 20px; }
+.dashboard-container, .card-management-container, .analytics-container { padding: 20px; }
+.kpi-widget { margin-bottom: 20px; text-align: center; }
+.kpi-widget .panel-body { padding: 30px 15px; }
+.kpi-label { font-size: 14px; color: #666; margin-bottom: 10px; text-transform: uppercase; }
+.kpi-value { font-size: 32px; font-weight: bold; color: #333; margin: 0; }
+.card-tile { cursor: pointer; transition: all 0.3s ease; margin-bottom: 20px; }
+.card-tile:hover { transform: translateY(-5px); box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+.card-tile.panel-primary { border-width: 2px; }
+.spinner { font-size: 18px; color: #666; padding: 40px; }
+.panel { border-radius: 4px; }
+.form-inline .form-group { margin-right: 15px; margin-bottom: 10px; }
+@media (max-width: 768px) { .kpi-widget { margin-bottom: 15px; } .kpi-value { font-size: 24px; } .card-tile { margin-bottom: 15px; } }
+@media (max-width: 480px) { .kpi-label { font-size: 12px; } .kpi-value { font-size: 20px; } }

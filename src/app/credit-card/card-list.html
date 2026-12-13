@@ -1,0 +1,41 @@
+<div class="card-management-container">
+  <h2>My Credit Cards</h2>
+  <div ng-show="vm.loading" class="text-center">
+    <div class="spinner">Loading...</div>
+  </div>
+  <div ng-hide="vm.loading">
+    <div class="row">
+      <div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.cards">
+        <card-tile card="card" on-select="vm.selectCard" selected-id="vm.selectedCardId"></card-tile>
+      </div>
+    </div>
+    <div class="row" ng-if="vm.selectedCard">
+      <div class="col-xs-12">
+        <div class="panel panel-info">
+          <div class="panel-heading"><h3>Card Details</h3></div>
+          <div class="panel-body">
+            <div class="row">
+              <div class="col-sm-6"><strong>Card Number:</strong> {{vm.selectedCard.cardNumber}}</div>
+              <div class="col-sm-6"><strong>Card Type:</strong> {{vm.selectedCard.cardType}}</div>
+            </div>
+            <div class="row">
+              <div class="col-sm-6"><strong>Issuer:</strong> {{vm.selectedCard.issuer}}</div>
+              <div class="col-sm-6"><strong>Cardholder:</strong> {{vm.selectedCard.cardholderName}}</div>
+            </div>
+            <div class="row">
+              <div class="col-sm-6"><strong>Credit Limit:</strong> {{vm.selectedCard.creditLimit | currency}}</div>
+              <div class="col-sm-6"><strong>Available Credit:</strong> {{vm.selectedCard.availableCredit | currency}}</div>
+            </div>
+            <div class="row">
+              <div class="col-sm-6"><strong>Outstanding:</strong> {{vm.selectedCard.outstandingAmount | currency}}</div>
+              <div class="col-sm-6"><strong>Monthly Spend:</strong> {{vm.selectedCard.monthlySpend | currency}}</div>
+            </div>
+            <div class="row">
+              <div class="col-sm-6"><strong>Expiry Date:</strong> {{vm.selectedCard.expiryDate}}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
