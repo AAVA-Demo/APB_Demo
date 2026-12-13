@@ -1,0 +1,31 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>My Credit Cards</h2>
+    <div ng-if="vm.isLoading" class="alert alert-info">Loading cards...</div>
+    <div ng-if="vm.error" class="alert alert-danger">{{ vm.error }}</div>
+  </div>
+</div>
+<div class="row" ng-if="!vm.isLoading">
+  <div class="col-md-4">
+    <h4>Card List</h4>
+    <div class="card-tile" ng-repeat="card in vm.cardList track by card.cardId" ng-click="vm.selectCard(card)" ng-class="{selected: vm.selectedCard.cardId === card.cardId}">
+      <div><strong>{{ card.cardType }}</strong> - {{ card.cardNumber }}</div>
+      <div><span class="status-badge" ng-class="vm.getStatusClass(card.status)">{{ card.status }}</span></div>
+    </div>
+  </div>
+  <div class="col-md-8">
+    <h4>Card Details</h4>
+    <div ng-if="vm.selectedCard" class="panel panel-default">
+      <div class="panel-body">
+        <h3>{{ vm.selectedCard.cardType }}</h3>
+        <p><strong>Card Number:</strong> {{ vm.selectedCard.cardNumber }}</p>
+        <p><strong>Cardholder:</strong> {{ vm.selectedCard.cardHolderName }}</p>
+        <p><strong>Expiry Date:</strong> {{ vm.selectedCard.expiryDate }}</p>
+        <p><strong>Credit Limit:</strong> {{ vm.selectedCard.creditLimit | currency }}</p>
+        <p><strong>Available Credit:</strong> {{ vm.selectedCard.availableCredit | currency }}</p>
+        <p><strong>Current Balance:</strong> {{ vm.selectedCard.currentBalance | currency }}</p>
+        <p><strong>Status:</strong> <span class="status-badge" ng-class="vm.getStatusClass(vm.selectedCard.status)">{{ vm.selectedCard.status }}</span></p>
+      </div>
+    </div>
+  </div>
+</div>
