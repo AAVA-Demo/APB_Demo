@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').factory('KpiDataFactory',['$cacheFactory',function($cacheFactory){const cache=$cacheFactory('kpiDataCache');return{getCache:function(){return cache;},setKpiData:function(key,data){cache.put(key,data);},getKpiData:function(key){return cache.get(key);},clearCache:function(){cache.removeAll();}};}]);})();
