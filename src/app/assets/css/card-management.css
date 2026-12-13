@@ -1,0 +1,11 @@
+.card-management-container { padding: 20px; }
+.filter-section { background: #f9f9f9; border: 1px solid #ddd; border-radius: 4px; padding: 20px; margin-bottom: 30px; }
+.filter-section h3 { margin-top: 0; }
+.cards-list { margin-top: 20px; }
+.card-item-directive { background: #fff; border: 1px solid #ddd; border-radius: 4px; padding: 15px; margin-bottom: 15px; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+.card-item-directive:hover { box-shadow: 0 4px 8px rgba(0,0,0,0.2); transform: translateY(-2px); }
+.card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.card-header h4 { margin: 0; color: #337ab7; }
+.card-body p { margin: 5px 0; }
+.badge-success { background-color: #5cb85c; }
+.badge-danger { background-color: #d9534f; }

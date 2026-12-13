@@ -1,0 +1,42 @@
+<div class="dashboard-container" responsive-card>
+  <div class="page-header">
+    <h1>Credit Card Dashboard</h1>
+    <p class="text-muted">Consolidated view of your credit card portfolio</p>
+  </div>
+  <div ng-if="vm.dashboardData.isLoading" class="text-center">
+    <div class="spinner"><i class="glyphicon glyphicon-refresh spinning"></i> Loading...</div>
+  </div>
+  <div ng-if="vm.dashboardData.error" class="alert alert-danger">
+    {{vm.dashboardData.error}}
+  </div>
+  <div ng-if="!vm.dashboardData.isLoading && vm.dashboardData.kpiSummary" class="kpi-section">
+    <div class="row">
+      <div class="col-xs-12 col-sm-6 col-md-3">
+        <kpi-card title="Monthly Spend" value="vm.dashboardData.kpiSummary.totalMonthlySpend" icon="glyphicon-shopping-cart"></kpi-card>
+      </div>
+      <div class="col-xs-12 col-sm-6 col-md-3">
+        <kpi-card title="Total Credit Limit" value="vm.dashboardData.kpiSummary.totalCreditLimit" icon="glyphicon-credit-card"></kpi-card>
+      </div>
+      <div class="col-xs-12 col-sm-6 col-md-3">
+        <kpi-card title="Available Credit" value="vm.dashboardData.kpiSummary.totalAvailableCredit" icon="glyphicon-ok-circle"></kpi-card>
+      </div>
+      <div class="col-xs-12 col-sm-6 col-md-3">
+        <kpi-card title="Outstanding Amount" value="vm.dashboardData.kpiSummary.totalOutstandingAmount" icon="glyphicon-exclamation-sign"></kpi-card>
+      </div>
+    </div>
+  </div>
+  <div ng-if="!vm.dashboardData.isLoading && vm.dashboardData.creditCards.length" class="cards-summary">
+    <h3>Your Credit Cards ({{vm.dashboardData.kpiSummary.cardCount}})</h3>
+    <div class="row">
+      <div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.dashboardData.creditCards track by card.cardId">
+        <div class="card-summary-item">
+          <h4>{{card.cardType}} - {{card.cardNumber}}</h4>
+          <p><strong>Issuer:</strong> {{card.issuer}}</p>
+          <p><strong>Limit:</strong> {{card.totalCreditLimit | currency}}</p>
+          <p><strong>Available:</strong> {{card.availableCredit | currency}}</p>
+          <p><strong>Outstanding:</strong> {{card.outstandingBalance | currency}}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

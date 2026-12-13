@@ -1,0 +1,10 @@
+.analytics-container { padding: 20px; }
+.period-selector { margin-bottom: 20px; }
+.period-selector label { display: inline-block; margin-right: 10px; font-weight: bold; }
+.period-selector select { display: inline-block; width: auto; }
+.analytics-content { margin-top: 20px; }
+.chart-container { position: relative; height: 300px; margin-bottom: 20px; }
+.category-table, .trend-table { max-height: 300px; overflow-y: auto; }
+.panel { box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+.panel-heading { background-color: #337ab7; color: #fff; }
+.panel-title { font-weight: bold; }

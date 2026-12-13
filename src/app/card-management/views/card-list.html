@@ -1,0 +1,63 @@
+<div class="card-management-container">
+  <div class="page-header">
+    <h1>My Credit Cards</h1>
+    <p class="text-muted">Manage and track your credit card portfolio</p>
+  </div>
+  <div ng-if="vm.cardManagementState.isLoading" class="text-center">
+    <div class="spinner"><i class="glyphicon glyphicon-refresh spinning"></i> Loading cards...</div>
+  </div>
+  <div ng-if="vm.cardManagementState.error" class="alert alert-danger">
+    {{vm.cardManagementState.error}}
+  </div>
+  <div ng-if="!vm.cardManagementState.isLoading" class="filter-section">
+    <h3>Filter Cards</h3>
+    <div class="row">
+      <div class="col-xs-12 col-sm-4">
+        <label>Card Type</label>
+        <select class="form-control" ng-model="vm.cardManagementState.filters.cardType" ng-change="vm.onFilterChange()">
+          <option value="">All Types</option>
+          <option value="Visa">Visa</option>
+          <option value="MasterCard">MasterCard</option>
+          <option value="Amex">Amex</option>
+          <option value="Discover">Discover</option>
+        </select>
+      </div>
+      <div class="col-xs-12 col-sm-4">
+        <label>Issuer</label>
+        <select class="form-control" ng-model="vm.cardManagementState.filters.issuer" ng-change="vm.onFilterChange()">
+          <option value="">All Issuers</option>
+          <option value="Chase">Chase</option>
+          <option value="Citi">Citi</option>
+          <option value="American Express">American Express</option>
+          <option value="Bank of America">Bank of America</option>
+          <option value="Discover">Discover</option>
+        </select>
+      </div>
+      <div class="col-xs-12 col-sm-4">
+        <label>Status</label>
+        <select class="form-control" ng-model="vm.cardManagementState.filters.status" ng-change="vm.onFilterChange()">
+          <option value="">All Status</option>
+          <option value="Active">Active</option>
+          <option value="Inactive">Inactive</option>
+          <option value="Blocked">Blocked</option>
+        </select>
+      </div>
+    </div>
+    <div class="row" style="margin-top: 10px;">
+      <div class="col-xs-12">
+        <button class="btn btn-default" ng-click="vm.clearFilters()">Clear Filters</button>
+      </div>
+    </div>
+  </div>
+  <div ng-if="!vm.cardManagementState.isLoading && vm.cardManagementState.filteredCards.length" class="cards-list">
+    <h3>Cards ({{vm.cardManagementState.filteredCards.length}})</h3>
+    <div class="row">
+      <div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.cardManagementState.filteredCards track by card.cardId">
+        <card-item card="card" on-select="vm.selectCard(card)" spend-details="vm.cardSpendDetails[card.cardId]"></card-item>
+      </div>
+    </div>
+  </div>
+  <div ng-if="!vm.cardManagementState.isLoading && !vm.cardManagementState.filteredCards.length" class="alert alert-info">
+    No cards match the selected filters.
+  </div>
+</div>
