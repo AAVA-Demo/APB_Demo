@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html ng-app="creditCardApp">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Credit Card Management Dashboard</title>
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+<style>
+.kpi-card{border:1px solid #ddd;border-radius:4px;padding:20px;margin-bottom:20px;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,0.1)}
+.kpi-card h3{margin-top:0;color:#337ab7}
+.kpi-card .kpi-value{font-size:28px;font-weight:bold;color:#333}
+.card-tile{border:1px solid #ddd;border-radius:4px;padding:15px;margin-bottom:15px;cursor:pointer;transition:all 0.3s}
+.card-tile:hover{box-shadow:0 4px 8px rgba(0,0,0,0.15);transform:translateY(-2px)}
+.card-tile.selected{border-color:#337ab7;border-width:2px;background:#f0f8ff}
+.status-badge{display:inline-block;padding:4px 8px;border-radius:3px;font-size:12px;font-weight:bold}
+.status-active{background:#5cb85c;color:#fff}
+.status-blocked{background:#d9534f;color:#fff}
+.status-expired{background:#f0ad4e;color:#fff}
+.chart-container{position:relative;height:300px;margin-bottom:20px}
+</style>
+</head>
+<body>
+<nav class="navbar navbar-default">
+<div class="container-fluid">
+<div class="navbar-header">
+<a class="navbar-brand" href="#">Credit Card Dashboard</a>
+</div>
+<ul class="nav navbar-nav">
+<li><a href="#!/dashboard">Dashboard</a></li>
+<li><a href="#!/cards">My Cards</a></li>
+<li><a href="#!/analytics">Analytics</a></li>
+<li><a href="#!/monitoring">Monitoring</a></li>
+</ul>
+</div>
+</nav>
+<div class="container-fluid">
+<div ng-view></div>
+</div>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular-route.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@2.9.4/dist/Chart.min.js"></script>
+<script src="src/app/app.module.js"></script>
+<script src="src/app/services/auth.service.js"></script>
+<script src="src/app/services/kpi-calculation.service.js"></script>
+<script src="src/app/services/dashboard.service.js"></script>
+<script src="src/app/services/card-management.service.js"></script>
+<script src="src/app/services/user-profile.service.js"></script>
+<script src="src/app/services/category.service.js"></script>
+<script src="src/app/services/aggregation.service.js"></script>
+<script src="src/app/services/analytics.service.js"></script>
+<script src="src/app/services/visualization.service.js"></script>
+<script src="src/app/services/kpi-data.factory.js"></script>
+<script src="src/app/services/credit-card.factory.js"></script>
+<script src="src/app/services/card-data.factory.js"></script>
+<script src="src/app/services/card-repository.factory.js"></script>
+<script src="src/app/services/transaction-processing.factory.js"></script>
+<script src="src/app/services/transaction.factory.js"></script>
+<script src="src/app/dashboard/dashboard.module.js"></script>
+<script src="src/app/dashboard/dashboard.controller.js"></script>
+<script src="src/app/ccDashboard/ccDashboard.module.js"></script>
+<script src="src/app/ccDashboard/ccDashboard.controller.js"></script>
+<script src="src/app/cardManagement/cardManagement.module.js"></script>
+<script src="src/app/cardManagement/cardManagement.controller.js"></script>
+<script src="src/app/cardMonitoring/cardMonitoring.module.js"></script>
+<script src="src/app/cardMonitoring/cardMonitoring.controller.js"></script>
+<script src="src/app/analytics/analytics.module.js"></script>
+<script src="src/app/analytics/analytics.controller.js"></script>
+<script src="src/app/transactionAnalytics/transactionAnalytics.module.js"></script>
+<script src="src/app/transactionAnalytics/transactionAnalytics.controller.js"></script>
+<script src="src/app/directives/spending-chart.directive.js"></script>
+<script src="src/app/directives/category-breakdown.directive.js"></script>
+<script src="src/app/directives/category-chart.directive.js"></script>
+<script src="src/app/directives/trend-chart.directive.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Credit Card Management and Monitoring</h2>
+<div ng-if="vm.isLoading" class="alert alert-info">Loading card monitoring data...</div>
+<div ng-if="vm.errorMessage" class="alert alert-danger">{{vm.errorMessage}}</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.isLoading&&vm.cardList.length>0">
+<div class="col-md-12">
+<h3>Card Portfolio ({{vm.cardList.length}} cards)</h3>
+</div>
+</div>
+<div class="row" ng-if="!vm.isLoading&&vm.cardList.length>0">
+<div class="col-md-4" ng-repeat="card in vm.cardList">
+<div class="card-tile">
+<h4>{{card.cardType}} - {{card.cardNumber}}</h4>
+<p><strong>Credit Limit:</strong> {{card.creditLimit | currency}}</p>
+<p><strong>Available:</strong> {{card.availableCredit | currency}}</p>
+<p><strong>Monthly Spend:</strong> {{card.monthlySpend | currency}}</p>
+</div>
+</div>
+</div>
+<div class="row" ng-if="vm.comparison">
+<div class="col-md-12">
+<h3>Card Comparison</h3>
+<div class="panel panel-default">
+<div class="panel-body">
+<p><strong>Most Used Card:</strong> {{vm.comparison.mostUsedCard}}</p>
+<p><strong>Least Used Card:</strong> {{vm.comparison.leastUsedCard}}</p>
+<p><strong>Recommendations:</strong></p>
+<ul>
+<li ng-repeat="rec in vm.comparison.recommendations">{{rec}}</li>
+</ul>
+</div>
+</div>
+</div>
+</div>

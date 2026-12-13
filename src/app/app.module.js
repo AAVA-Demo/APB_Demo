@@ -1,0 +1,6 @@
+(function(){
+'use strict';
+angular.module('creditCardApp',['ngRoute','dashboard.module','ccDashboard.module','cardManagement.module','cardMonitoring.module','analytics.module','transactionAnalytics.module']).config(['$routeProvider',function($routeProvider){
+$routeProvider.when('/dashboard',{templateUrl:'src/app/dashboard/dashboard.view.html',controller:'DashboardController',controllerAs:'vm'}).when('/kpi-dashboard',{templateUrl:'src/app/ccDashboard/ccDashboard.view.html',controller:'CCDashboardController',controllerAs:'vm'}).when('/cards',{templateUrl:'src/app/cardManagement/cardManagement.view.html',controller:'CardManagementController',controllerAs:'vm'}).when('/monitoring',{templateUrl:'src/app/cardMonitoring/cardMonitoring.view.html',controller:'CardMonitoringController',controllerAs:'vm'}).when('/analytics',{templateUrl:'src/app/analytics/analytics.view.html',controller:'AnalyticsDashboardController',controllerAs:'vm'}).when('/transaction-analytics',{templateUrl:'src/app/transactionAnalytics/transactionAnalytics.view.html',controller:'TransactionAnalyticsController',controllerAs:'vm'}).otherwise({redirectTo:'/dashboard'});
+}]);
+})();

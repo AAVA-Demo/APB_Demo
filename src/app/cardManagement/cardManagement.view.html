@@ -1,0 +1,37 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Credit Card Management and Visualization</h2>
+<div ng-if="vm.isLoading" class="alert alert-info">Loading cards...</div>
+<div ng-if="vm.errorMessage" class="alert alert-danger">{{vm.errorMessage}}</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.isLoading&&vm.cardList.length>0">
+<div class="col-md-4">
+<h3>My Cards</h3>
+<div class="list-group">
+<a href="javascript:void(0)" class="list-group-item" ng-repeat="card in vm.cardList" ng-click="vm.selectCard(card)" ng-class="{'active':vm.selectedCard.cardId===card.cardId}">
+<h4 class="list-group-item-heading">{{card.cardType}} - {{card.cardNumber}}</h4>
+<p class="list-group-item-text">
+<span class="status-badge" ng-class="{'status-active':card.status==='Active','status-blocked':card.status==='Blocked','status-expired':card.status==='Expired'}">{{card.status}}</span>
+</p>
+</a>
+</div>
+</div>
+<div class="col-md-8" ng-if="vm.selectedCard">
+<h3>Card Details</h3>
+<div class="panel panel-default">
+<div class="panel-body">
+<dl class="dl-horizontal">
+<dt>Card Type:</dt><dd>{{vm.selectedCard.cardType}}</dd>
+<dt>Card Number:</dt><dd>{{vm.selectedCard.cardNumber}}</dd>
+<dt>Card Holder:</dt><dd>{{vm.selectedCard.cardHolderName}}</dd>
+<dt>Expiry Date:</dt><dd>{{vm.selectedCard.expiryDate}}</dd>
+<dt>Credit Limit:</dt><dd>{{vm.selectedCard.creditLimit | currency}}</dd>
+<dt>Available Credit:</dt><dd>{{vm.selectedCard.availableCredit | currency}}</dd>
+<dt>Current Balance:</dt><dd>{{vm.selectedCard.currentBalance | currency}}</dd>
+<dt>Status:</dt><dd><span class="status-badge" ng-class="{'status-active':vm.selectedCard.status==='Active','status-blocked':vm.selectedCard.status==='Blocked','status-expired':vm.selectedCard.status==='Expired'}">{{vm.selectedCard.status}}</span></dd>
+</dl>
+</div>
+</div>
+</div>
+</div>
