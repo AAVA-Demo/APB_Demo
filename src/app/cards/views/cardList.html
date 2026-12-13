@@ -1,0 +1,30 @@
+<div class="cards-container">
+<h2>My Credit Cards</h2>
+<button class="btn btn-primary" ng-click="vm.refreshCards()" ng-disabled="vm.loading"><i class="fa fa-refresh" ng-class="{'fa-spin':vm.loading}"></i> Refresh</button>
+<div ng-if="vm.loading" class="text-center" style="margin-top:20px;"><i class="fa fa-spinner fa-spin fa-3x"></i></div>
+<div ng-if="vm.error" class="alert alert-danger" style="margin-top:20px;">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error" class="row" style="margin-top:20px;">
+<div class="col-md-4" ng-repeat="card in vm.cards track by card.cardId">
+<card-item card="card" on-select="vm.selectCard(card)"></card-item>
+</div>
+</div>
+<div ng-if="vm.selectedCard" class="row" style="margin-top:30px;">
+<div class="col-md-12">
+<div class="panel panel-info">
+<div class="panel-heading"><strong>Card Details - {{vm.selectedCard.cardType}} {{vm.selectedCard.cardNumber}}</strong></div>
+<div class="panel-body">
+<table class="table table-bordered">
+<tr><th>Card Holder</th><td>{{vm.selectedCard.cardHolderName}}</td></tr>
+<tr><th>Card Type</th><td>{{vm.selectedCard.cardType}}</td></tr>
+<tr><th>Credit Limit</th><td>{{vm.selectedCard.creditLimit|currency:'₹':0}}</td></tr>
+<tr><th>Available Credit</th><td>{{vm.selectedCard.availableCredit|currency:'₹':0}}</td></tr>
+<tr><th>Outstanding Amount</th><td>{{vm.selectedCard.outstandingAmount|currency:'₹':0}}</td></tr>
+<tr><th>Monthly Spend</th><td>{{vm.selectedCard.monthlySpend|currency:'₹':0}}</td></tr>
+<tr><th>Expiry Date</th><td>{{vm.selectedCard.expiryDate}}</td></tr>
+<tr><th>Status</th><td><span class="label" ng-class="vm.selectedCard.isActive?'label-success':'label-danger'">{{vm.selectedCard.isActive?'Active':'Inactive'}}</span></td></tr>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
