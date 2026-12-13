@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('multiCardModule').filter('cardBalance',cardBalance);cardBalance.$inject=['$filter'];function cardBalance($filter){return function(amount){return $filter('currency')(amount,'$',2);};}})();

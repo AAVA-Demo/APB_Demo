@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('cardManagementModule').filter('cardComparison',cardComparison);function cardComparison(){return function(cards,metric){if(!cards||!metric)return cards;return cards.sort(function(a,b){return b[metric]-a[metric];});};}})();

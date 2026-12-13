@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').factory('SpendingModel',SpendingModel);function SpendingModel(){return function(data){this.categorySpending=data.categorySpending||{};this.totalSpend=data.totalSpend||0;this.month=data.month||'';this.transactionCount=data.transactionCount||0;};}})();

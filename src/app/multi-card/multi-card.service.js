@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('multiCardModule').service('MultiCardService',MultiCardService);MultiCardService.$inject=['CardService','$q'];function MultiCardService(CardService,$q){var vm=this;vm.getUserCards=getUserCards;function getUserCards(){return CardService.getUserCards();}}})();

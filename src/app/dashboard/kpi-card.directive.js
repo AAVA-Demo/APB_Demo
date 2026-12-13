@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('dashboardModule').directive('kpiCard',kpiCard);function kpiCard(){return{restrict:'E',scope:{metricTitle:'@',metricValue:'@',metricIcon:'@'},template:'<div class="kpi-card"><h3><span class="glyphicon {{metricIcon}}"></span> {{metricTitle}}</h3><div class="value">{{metricValue}}</div></div>'};}})();
