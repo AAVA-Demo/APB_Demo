@@ -1,0 +1,59 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Financial Overview</h2>
+<div ng-if="vm.loading" class="loading">
+<i class="glyphicon glyphicon-refresh spinning"></i> Loading dashboard...
+</div>
+<div ng-if="vm.error" class="error-msg">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row">
+<div class="col-md-3 col-sm-6 col-xs-12">
+<div class="kpi-card">
+<div class="kpi-label">Monthly Spend</div>
+<div class="kpi-value">₹{{vm.kpiData.monthlySpend | number:0}}</div>
+</div>
+</div>
+<div class="col-md-3 col-sm-6 col-xs-12">
+<div class="kpi-card">
+<div class="kpi-label">Total Credit Limit</div>
+<div class="kpi-value">₹{{vm.kpiData.totalCreditLimit | number:0}}</div>
+</div>
+</div>
+<div class="col-md-3 col-sm-6 col-xs-12">
+<div class="kpi-card">
+<div class="kpi-label">Available Credit</div>
+<div class="kpi-value">₹{{vm.kpiData.availableCredit | number:0}}</div>
+</div>
+</div>
+<div class="col-md-3 col-sm-6 col-xs-12">
+<div class="kpi-card">
+<div class="kpi-label">Outstanding Amount</div>
+<div class="kpi-value">₹{{vm.kpiData.outstandingAmount | number:0}}</div>
+</div>
+</div>
+</div>
+<div class="row" style="margin-top:20px">
+<div class="col-md-6">
+<div class="kpi-card">
+<div class="kpi-label">Credit Utilization</div>
+<div class="kpi-value">{{vm.kpiData.creditUtilization}}%</div>
+<div style="margin-top:10px;font-size:12px;color:#95a5a6">
+Last updated: {{vm.kpiData.lastUpdated | date:'short'}}
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="kpi-card">
+<div class="kpi-label">Quick Actions</div>
+<div style="margin-top:15px">
+<a href="#/cards" class="btn btn-primary btn-sm">View All Cards</a>
+<a href="#/analytics" class="btn btn-info btn-sm" style="margin-left:10px">View Analytics</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

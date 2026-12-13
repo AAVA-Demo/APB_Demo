@@ -1,0 +1,60 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Spending Analytics</h2>
+<div ng-if="vm.loading" class="loading">
+<i class="glyphicon glyphicon-refresh spinning"></i> Loading analytics...
+</div>
+<div ng-if="vm.error" class="error-msg">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error && vm.analyticsData">
+<div class="row">
+<div class="col-md-6">
+<div class="chart-container">
+<spending-chart chart-data="vm.analyticsData.categorySpending" chart-type="pie" chart-title="Category-wise Spending"></spending-chart>
+</div>
+</div>
+<div class="col-md-6">
+<div class="chart-container">
+<spending-chart chart-data="vm.analyticsData.monthlyTrends" chart-type="line" chart-title="Monthly Spend Trends (Last 12 Months)"></spending-chart>
+</div>
+</div>
+</div>
+<div class="row" style="margin-top:20px">
+<div class="col-md-12">
+<div class="kpi-card">
+<h4>Category Summary</h4>
+<div class="table-responsive" style="margin-top:15px">
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th class="text-right">Amount</th>
+<th class="text-right">Transactions</th>
+<th class="text-right">% of Total</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.analyticsData.categorySpending | orderBy:'-totalAmount'">
+<td><span class="category-badge">{{cat.category}}</span></td>
+<td class="text-right">₹{{cat.totalAmount | number:0}}</td>
+<td class="text-right">{{cat.transactionCount}}</td>
+<td class="text-right">{{cat.percentage}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="row" style="margin-top:10px">
+<div class="col-md-12">
+<div style="font-size:12px;color:#95a5a6;text-align:center">
+Showing data from {{vm.analyticsData.dateRange.startDate | date:'mediumDate'}} to {{vm.analyticsData.dateRange.endDate | date:'mediumDate'}}
+<br>Total Transactions: {{vm.analyticsData.totalTransactions}}
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
