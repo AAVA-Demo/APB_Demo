@@ -1,1 +1,1 @@
-angular.module('creditCardApp',[]);
+(function(){'use strict';angular.module('creditCardApp',['ngRoute']);})();
