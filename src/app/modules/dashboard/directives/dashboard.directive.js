@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('app.dashboard').directive('dashboardKpi',[function(){return{restrict:'E',scope:{kpi:'='},template:'<div class="kpi-card"><h4>{{kpi.label}}</h4><p class="kpi-value">{{kpi.value | currency}}</p></div>'};}]);})();

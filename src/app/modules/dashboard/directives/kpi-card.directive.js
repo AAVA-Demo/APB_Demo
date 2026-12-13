@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('app.dashboard').directive('kpiCard',[function(){return{restrict:'E',scope:{title:'@',value:'=',icon:'@'},template:'<div class="panel panel-primary"><div class="panel-heading"><i class="{{icon}}"></i> {{title}}</div><div class="panel-body"><h3>{{value | currency}}</h3></div></div>'};}]);})();

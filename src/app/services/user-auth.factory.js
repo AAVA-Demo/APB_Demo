@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').factory('UserAuthFactory',['$http','$window','$q',function($http,$window,$q){return{authenticateUser:function(){var deferred=$q.defer();var userId=$window.localStorage.getItem('userId')||'user123';$window.localStorage.setItem('userId',userId);deferred.resolve(userId);return deferred.promise;}};}]);})();

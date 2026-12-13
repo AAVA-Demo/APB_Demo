@@ -1,0 +1,1 @@
+.card-selector{display:flex;flex-wrap:wrap;}.card-thumbnail{padding:10px;margin:5px;border:1px solid #ddd;border-radius:4px;cursor:pointer;}.card-thumbnail.active{border-color:#337ab7;background-color:#e7f3ff;}.panel-info{transition:all 0.2s;}.panel-info:hover{box-shadow:0 4px 8px rgba(0,0,0,0.2);}
