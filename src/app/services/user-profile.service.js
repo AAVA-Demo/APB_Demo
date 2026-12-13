@@ -1,14 +1,1 @@
-(function(){
-'use strict';
-angular.module('creditCardApp').service('UserProfileService',['$http','$q','API_ENDPOINTS',function($http,$q,API_ENDPOINTS){
-var self=this;
-var mockProfile={userId:'user-001',userName:'John Doe',email:'john.doe@example.com',cardIds:['card-001','card-002','card-003']};
-self.getUserProfile=function(){
-var deferred=$q.defer();
-setTimeout(function(){
-deferred.resolve(angular.copy(mockProfile));
-},200);
-return deferred.promise;
-};
-}]);
-})();
+angular.module('creditCardApp').service('UserProfileService',['$http','API_ENDPOINTS',function($http,API_ENDPOINTS){this.getUserProfile=function(){return $http.get(API_ENDPOINTS.userProfile).then(function(response){return response.data})};}]);

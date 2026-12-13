@@ -1,0 +1,1 @@
+angular.module('creditCardApp').constant('API_ENDPOINTS',{cards:'/api/cards',transactions:'/api/transactions',userProfile:'/api/user/profile',auth:'/api/auth'});

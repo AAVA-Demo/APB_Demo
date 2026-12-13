@@ -1,1 +1,1 @@
-(function(){'use strict';angular.module('spendingAnalytics',[]);})();
+angular.module('creditCard.analytics',['ngRoute']);

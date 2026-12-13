@@ -1,0 +1,1 @@
+angular.module('creditCardApp').service('TransactionRepositoryService',['$http','API_ENDPOINTS',function($http,API_ENDPOINTS){this.getTransactions=function(dateRange){return $http.get(API_ENDPOINTS.transactions,{params:{start:dateRange.start.toISOString(),end:dateRange.end.toISOString()}}).then(function(response){return response.data})};}]);
