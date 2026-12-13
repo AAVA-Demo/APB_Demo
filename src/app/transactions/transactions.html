@@ -1,0 +1,33 @@
+<div class="transactions-container">
+<h2>Transaction Management</h2>
+<div class="panel panel-default">
+<div class="panel-heading"><strong>Filter Transactions</strong></div>
+<div class="panel-body">
+<form class="form-inline">
+<div class="form-group">
+<label>Search:</label>
+<input type="text" class="form-control" ng-model="vm.filter.searchText" ng-model-options="{debounce:500}" placeholder="Merchant or description">
+</div>
+<div class="form-group">
+<label>Category:</label>
+<input type="text" class="form-control" ng-model="vm.filter.category" placeholder="Category">
+</div>
+<div class="form-group">
+<label>Start Date:</label>
+<input type="date" class="form-control" ng-model="vm.filter.startDate">
+</div>
+<div class="form-group">
+<label>End Date:</label>
+<input type="date" class="form-control" ng-model="vm.filter.endDate">
+</div>
+<button type="button" class="btn btn-primary" ng-click="vm.applyFilter()">Apply</button>
+<button type="button" class="btn btn-default" ng-click="vm.resetFilter()">Reset</button>
+</form>
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center"><p>Loading transactions...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error">
+<transaction-list transactions="vm.transactions" table-params="vm.tableParams" on-detail="vm.showDetail(transaction)"></transaction-list>
+</div>
+</div>

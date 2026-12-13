@@ -1,0 +1,51 @@
+<div class="dashboard-container">
+<h2>Credit Card Dashboard</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading dashboard...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row">
+<div class="col-md-3 col-sm-6 col-xs-12">
+<kpi-card label="Monthly Spend" value="{{vm.kpis.totalMonthlySpend | currency}}" icon="glyphicon-credit-card"></kpi-card>
+</div>
+<div class="col-md-3 col-sm-6 col-xs-12">
+<kpi-card label="Total Credit Limit" value="{{vm.kpis.totalCreditLimit | currency}}" icon="glyphicon-stats"></kpi-card>
+</div>
+<div class="col-md-3 col-sm-6 col-xs-12">
+<kpi-card label="Available Credit" value="{{vm.kpis.totalAvailableCredit | currency}}" icon="glyphicon-ok-circle"></kpi-card>
+</div>
+<div class="col-md-3 col-sm-6 col-xs-12">
+<kpi-card label="Outstanding Amount" value="{{vm.kpis.totalOutstanding | currency}}" icon="glyphicon-exclamation-sign"></kpi-card>
+</div>
+</div>
+<div class="row" style="margin-top:30px;">
+<div class="col-md-12">
+<h3>Credit Card Portfolio</h3>
+<div class="row">
+<div class="col-md-6 col-sm-12" ng-repeat="card in vm.kpis.cards">
+<div class="panel panel-default">
+<div class="panel-heading"><strong>{{card.cardType}} {{card.cardNumber}}</strong></div>
+<div class="panel-body">
+<div class="row">
+<div class="col-xs-6">
+<credit-limit-gauge card="card"></credit-limit-gauge>
+</div>
+<div class="col-xs-6">
+<spend-meter card="card"></spend-meter>
+</div>
+</div>
+<div class="row" style="margin-top:15px;">
+<div class="col-xs-6"><strong>Credit Limit:</strong> {{card.totalLimit | currency}}</div>
+<div class="col-xs-6"><strong>Available:</strong> {{card.availableCredit | currency}}</div>
+</div>
+<div class="row">
+<div class="col-xs-6"><strong>Outstanding:</strong> {{card.outstandingAmount | currency}}</div>
+<div class="col-xs-6"><strong>Monthly Spend:</strong> {{card.monthlySpend | currency}}</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
