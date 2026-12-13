@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').factory('SpendingAnalytics',[function(){function SpendingAnalytics(data){this.monthlyTrends=data.monthlyTrends||[];this.cardWiseSpend=data.cardWiseSpend||[];this.categoryWiseSpend=data.categoryWiseSpend||[];}return SpendingAnalytics;}]);})();

@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').factory('Transaction',[function(){function Transaction(data){this.id=data.id;this.cardId=data.cardId;this.merchantName=data.merchantName;this.amount=data.amount;this.transactionDate=data.transactionDate;this.category=data.category;this.status=data.status;}return Transaction;}]);})();
