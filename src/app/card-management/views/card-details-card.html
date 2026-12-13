@@ -1,0 +1,25 @@
+<div class="card-item panel" ng-class="{'panel-primary': selected, 'panel-default': !selected}" ng-click="handleClick()" style="cursor: pointer;">
+  <div class="panel-heading">
+    <h4 class="panel-title">{{card.cardType}}</h4>
+  </div>
+  <div class="panel-body">
+    <p class="card-number"><strong>{{card.cardNumber}}</strong></p>
+    <p class="card-holder">{{card.cardHolderName}}</p>
+    <hr>
+    <div class="card-stats">
+      <div class="stat-item">
+        <small class="text-muted">Limit</small>
+        <p><strong>₹{{card.totalLimit | number:0}}</strong></p>
+      </div>
+      <div class="stat-item">
+        <small class="text-muted">Available</small>
+        <p><strong>₹{{card.availableCredit | number:0}}</strong></p>
+      </div>
+      <div class="stat-item">
+        <small class="text-muted">Outstanding</small>
+        <p><strong>₹{{card.outstandingAmount | number:0}}</strong></p>
+      </div>
+    </div>
+    <p class="text-center"><span class="label" ng-class="{'label-success': card.status === 'Active', 'label-danger': card.status === 'Blocked'}">{{card.status}}</span></p>
+  </div>
+</div>
