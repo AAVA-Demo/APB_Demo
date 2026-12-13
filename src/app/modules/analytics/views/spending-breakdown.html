@@ -1,0 +1,45 @@
+<div class="panel panel-default">
+<div class="panel-heading"><h4>Spending Breakdown</h4></div>
+<div class="panel-body">
+<div ng-if="!selectedCategory">
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Amount</th>
+<th>Transactions</th>
+<th>% of Total</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in categorySpending track by cat.category">
+<td>{{cat.category}}</td>
+<td>${{cat.totalAmount|number:2}}</td>
+<td>{{cat.transactionCount}}</td>
+<td>{{cat.percentageOfTotal|number:1}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div ng-if="selectedCategory">
+<h5>Transactions in {{selectedCategory}}</h5>
+<button class="btn btn-sm btn-default" ng-click="selectedCategory=null;filteredTransactions=[]">Back to All Categories</button>
+<table class="table table-condensed" style="margin-top:10px;">
+<thead>
+<tr>
+<th>Date</th>
+<th>Merchant</th>
+<th>Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="txn in filteredTransactions track by txn.transactionId">
+<td>{{txn.transactionDate|date:'short'}}</td>
+<td>{{txn.merchantName}}</td>
+<td>${{txn.amount|number:2}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>

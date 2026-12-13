@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCard.analytics').directive('spendingBreakdown',[function(){return{restrict:'E',scope:{categorySpending:'=',filteredTransactions:'=',selectedCategory:'='},templateUrl:'src/app/modules/analytics/views/spending-breakdown.html',link:function(scope,element,attrs){}};}]);})();

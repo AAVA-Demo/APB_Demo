@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCard.dashboard').directive('dashboardLayout',[function(){return{restrict:'E',transclude:true,template:'<div class="row dashboard-layout" ng-transclude></div>',link:function(scope,element,attrs){}};}]);})();

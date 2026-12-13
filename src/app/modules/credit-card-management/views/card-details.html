@@ -1,0 +1,22 @@
+<div class="card-details panel panel-info">
+<div class="panel-heading"><h4>Card Details & Monthly Trends</h4></div>
+<div class="panel-body">
+<div ng-if="trends.length===0" class="text-muted">No trend data available</div>
+<table ng-if="trends.length>0" class="table table-striped">
+<thead>
+<tr>
+<th>Month</th>
+<th>Total Spend</th>
+<th>Transactions</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="trend in trends track by trend.month">
+<td>{{trend.month}}</td>
+<td>${{trend.totalSpend|number:2}}</td>
+<td>{{trend.transactionCount}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>

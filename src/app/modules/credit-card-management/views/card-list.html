@@ -1,0 +1,13 @@
+<div class="card-list">
+<div ng-repeat="card in cards track by card.cardId" class="card-item panel panel-default" ng-click="selectCard(card)">
+<div class="panel-body">
+<h4>{{card.bankName}} - {{card.cardType}}</h4>
+<p><strong>Card Number:</strong> {{card.cardNumber}}</p>
+<p><strong>Credit Limit:</strong> ${{card.creditLimit|number:2}}</p>
+<p><strong>Available Credit:</strong> ${{card.availableCredit|number:2}}</p>
+<p><strong>Outstanding:</strong> ${{card.outstandingAmount|number:2}}</p>
+<span ng-if="card.isActive" class="label label-success">Active</span>
+<span ng-if="!card.isActive" class="label label-default">Inactive</span>
+</div>
+</div>
+</div>

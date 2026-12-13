@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCard.management').directive('cardListView',[function(){return{restrict:'E',scope:{cards:'=',onSelect:'&'},templateUrl:'src/app/modules/credit-card-management/views/card-list.html',link:function(scope,element,attrs){scope.selectCard=function(card){scope.onSelect({cardId:card.cardId});};}};}]);})();
