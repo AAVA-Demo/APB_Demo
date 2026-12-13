@@ -1,0 +1,54 @@
+<div ng-controller="analyticsController as vm">
+  <div ng-if="vm.loading" class="text-center"><h3>Loading Analytics...</h3></div>
+  <div ng-if="!vm.loading">
+    <h2>Spending Analytics</h2>
+    <div class="filter-panel" ng-controller="categoryFilterController as filterVm">
+      <h4>Filter by Category</h4>
+      <div class="btn-group" role="group">
+        <button type="button" class="btn btn-sm btn-default" ng-class="{active: !filterVm.selectedCategory}" ng-click="filterVm.clearSelection()">All</button>
+        <button type="button" class="btn btn-sm btn-default" ng-repeat="cat in filterVm.categories" ng-class="{active: filterVm.selectedCategory === cat}" ng-click="filterVm.selectCategory(cat)">{{cat}}</button>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-6">
+        <div class="chart-container">
+          <h4>Category-Wise Spending</h4>
+          <category-chart data="vm.categoryData"></category-chart>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="chart-container">
+          <h4>Monthly Spend Trend</h4>
+          <trend-chart data="vm.trendData"></trend-chart>
+        </div>
+      </div>
+    </div>
+    <div class="row" style="margin-top:20px;">
+      <div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading"><strong>Category Breakdown</strong></div>
+          <div class="panel-body">
+            <table class="table table-striped">
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Total Amount</th>
+                  <th>Transactions</th>
+                  <th>Percentage</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr ng-repeat="cat in vm.categoryData">
+                  <td>{{cat.category}}</td>
+                  <td>₹{{cat.totalAmount | number:0}}</td>
+                  <td>{{cat.transactionCount}}</td>
+                  <td>{{cat.percentage | number:1}}%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

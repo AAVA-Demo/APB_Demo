@@ -1,0 +1,40 @@
+<div ng-controller="cardListController as vm">
+  <div ng-if="vm.loading" class="text-center"><h3>Loading Cards...</h3></div>
+  <div ng-if="!vm.loading">
+    <h2>My Credit Cards</h2>
+    <div class="filter-panel">
+      <h4>Filters</h4>
+      <div class="btn-group" role="group">
+        <button type="button" class="btn btn-default" ng-class="{active: vm.filterStatus === 'All'}" ng-click="vm.filterCards('All')">All</button>
+        <button type="button" class="btn btn-default" ng-class="{active: vm.filterStatus === 'Active'}" ng-click="vm.filterCards('Active')">Active</button>
+        <button type="button" class="btn btn-default" ng-class="{active: vm.filterStatus === 'Inactive'}" ng-click="vm.filterCards('Inactive')">Inactive</button>
+      </div>
+      <div style="margin-top:10px;">
+        <label>Show cards with available credit above:</label>
+        <input type="number" class="form-control" style="width:200px;display:inline-block;margin-left:10px;" ng-model="vm.filterCreditThreshold" ng-change="vm.filterByCredit(vm.filterCreditThreshold)" placeholder="Enter amount">
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-lg-4 col-md-6 col-sm-12" ng-repeat="card in vm.filteredCards">
+        <credit-card card="card"></credit-card>
+      </div>
+    </div>
+    <div ng-if="vm.filteredCards.length === 0" class="alert alert-info">
+      No cards match the selected filters.
+    </div>
+    <div class="row" style="margin-top:20px;">
+      <div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading"><strong>Portfolio Summary</strong></div>
+          <div class="panel-body">
+            <div class="row">
+              <div class="col-md-4"><strong>Total Credit Limit:</strong> ₹{{vm.portfolio.totalCreditLimit | number:0}}</div>
+              <div class="col-md-4"><strong>Total Available Credit:</strong> ₹{{vm.portfolio.totalAvailableCredit | number:0}}</div>
+              <div class="col-md-4"><strong>Total Outstanding:</strong> ₹{{vm.portfolio.totalOutstanding | number:0}}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
