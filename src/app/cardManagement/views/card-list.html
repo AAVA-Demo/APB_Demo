@@ -1,0 +1,18 @@
+<div class="card-management-container">
+  <h2>My Credit Cards</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <span class="glyphicon glyphicon-refresh spinning"></span> Loading cards...
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading">
+    <card-filter filter-criteria="vm.filterCriteria" on-apply="vm.applyFilter()" on-clear="vm.clearFilter()"></card-filter>
+    <div class="row" style="margin-top: 20px;">
+      <div class="col-md-4 col-sm-6 col-xs-12" ng-repeat="card in vm.filteredCards">
+        <card-summary card="card" on-select="vm.selectCard(cardId)"></card-summary>
+      </div>
+    </div>
+    <div ng-if="vm.filteredCards.length === 0" class="alert alert-info">
+      No cards found matching the filter criteria.
+    </div>
+  </div>
+</div>

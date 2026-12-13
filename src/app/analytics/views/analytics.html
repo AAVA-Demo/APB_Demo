@@ -1,0 +1,66 @@
+<div class="analytics-container">
+  <h2>Spending Analytics</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <span class="glyphicon glyphicon-refresh spinning"></span> Loading analytics...
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && vm.analyticsData">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h4>Date Range Filter</h4>
+          </div>
+          <div class="panel-body">
+            <form class="form-inline">
+              <div class="form-group">
+                <label>Start Date:</label>
+                <input type="date" class="form-control" ng-model="vm.dateRange.startDate">
+              </div>
+              <div class="form-group">
+                <label>End Date:</label>
+                <input type="date" class="form-control" ng-model="vm.dateRange.endDate">
+              </div>
+              <button class="btn btn-primary" ng-click="vm.applyDateFilter()">Apply</button>
+              <button class="btn btn-default" ng-click="vm.clearCategoryFilter()" ng-if="vm.selectedCategory">Clear Category Filter</button>
+            </form>
+            <p ng-if="vm.selectedCategory" class="text-info" style="margin-top: 10px;">Filtered by: <strong>{{vm.selectedCategory}}</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-6">
+        <div class="panel panel-primary">
+          <div class="panel-heading">Category-wise Spending</div>
+          <div class="panel-body" style="height: 400px;">
+            <spending-chart data="vm.analyticsData"></spending-chart>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="panel panel-success">
+          <div class="panel-heading">Monthly Spend Trends</div>
+          <div class="panel-body" style="height: 400px;">
+            <trend-graph data="vm.analyticsData"></trend-graph>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <div class="panel panel-info">
+          <div class="panel-heading">Detailed Breakdown</div>
+          <div class="panel-body">
+            <category-breakdown data="vm.analyticsData" on-filter="vm.filterByCategory(category)"></category-breakdown>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <p class="text-muted text-right"><small>Last updated: {{vm.analyticsData.lastUpdated | date:'medium'}}</small></p>
+      </div>
+    </div>
+  </div>
+</div>

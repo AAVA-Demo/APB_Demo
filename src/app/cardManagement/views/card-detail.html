@@ -1,0 +1,9 @@
+<div class="card-detail-container">
+  <a href="#!/cards" class="btn btn-default">&larr; Back to Cards</a>
+  <div ng-if="!vm.selectedCard" class="alert alert-warning" style="margin-top: 20px;">
+    Card not found.
+  </div>
+  <div ng-if="vm.selectedCard" style="margin-top: 20px;">
+    <card-detail card="vm.selectedCard"></card-detail>
+  </div>
+</div>

@@ -1,0 +1,20 @@
+.card-management-container { padding: 20px; }
+.card-summary-tile { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 15px; margin-bottom: 20px; cursor: pointer; transition: all 0.3s; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+.card-summary-tile:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.2); transform: translateY(-3px); }
+.card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+.card-header h4 { margin: 0; color: #333; }
+.card-body p { margin: 5px 0; color: #666; }
+.card-metrics { display: flex; justify-content: space-between; margin: 15px 0; }
+.card-metrics .metric { text-align: center; flex: 1; }
+.card-metrics .metric .label { display: block; font-size: 12px; color: #999; margin-bottom: 5px; }
+.card-metrics .metric .value { display: block; font-size: 16px; font-weight: bold; color: #333; }
+.utilization-bar { margin-top: 15px; }
+.utilization-bar .progress { height: 20px; margin: 0; }
+.card-filter-panel { background: #f5f5f5; border: 1px solid #ddd; border-radius: 8px; padding: 15px; margin-bottom: 20px; }
+.card-filter-panel h4 { margin-top: 0; }
+.card-filter-panel .form-group { margin-right: 15px; }
+.card-detail-container { padding: 20px; }
+.card-detail-panel { margin-top: 20px; }
+.badge-success { background-color: #5cb85c; }
+.badge-danger { background-color: #d9534f; }
+.badge-default { background-color: #777; }
