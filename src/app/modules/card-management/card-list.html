@@ -1,0 +1,62 @@
+<div class="card-management-container">
+  <h2>My Credit Cards</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading cards...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{ vm.error }}
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <card-filter on-filter="vm.applyFilter(filterText)"></card-filter>
+    <div class="row">
+      <div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.filteredCards track by card.cardId">
+        <div class="panel panel-default" ng-class="{'panel-primary': vm.selectedCard.cardId === card.cardId}" ng-click="vm.selectCard(card)" style="cursor: pointer;">
+          <div class="panel-heading">
+            <h3 class="panel-title">{{ card.cardName }}</h3>
+          </div>
+          <div class="panel-body">
+            <p><strong>Card Number:</strong> {{ card.cardNumber }}</p>
+            <p><strong>Type:</strong> {{ card.cardType }}</p>
+            <p><strong>Credit Limit:</strong> ${{ card.creditLimit | number:2 }}</p>
+            <p><strong>Available Credit:</strong> ${{ card.availableCredit | number:2 }}</p>
+            <p><strong>Outstanding:</strong> ${{ card.outstandingAmount | number:2 }}</p>
+            <p><strong>Monthly Spend:</strong> ${{ card.monthlySpend | number:2 }}</p>
+            <p class="text-muted"><small>Last Transaction: {{ card.lastTransactionDate | date:'shortDate' }}</small></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div ng-if="vm.filteredCards.length === 0" class="alert alert-info">
+      No cards match your filter criteria.
+    </div>
+    <div ng-if="vm.selectedCard" class="row">
+      <div class="col-xs-12">
+        <div class="panel panel-info">
+          <div class="panel-heading">
+            <h3 class="panel-title">Card-wise Spend Analysis: {{ vm.selectedCard.cardName }}</h3>
+          </div>
+          <div class="panel-body">
+            <div class="row">
+              <div class="col-xs-6 col-md-3">
+                <p><strong>Monthly Spend:</strong></p>
+                <h4>${{ vm.selectedCard.monthlySpend | number:2 }}</h4>
+              </div>
+              <div class="col-xs-6 col-md-3">
+                <p><strong>Credit Utilization:</strong></p>
+                <h4>{{ (vm.selectedCard.outstandingAmount / vm.selectedCard.creditLimit * 100) | number:1 }}%</h4>
+              </div>
+              <div class="col-xs-6 col-md-3">
+                <p><strong>Available Credit:</strong></p>
+                <h4>${{ vm.selectedCard.availableCredit | number:2 }}</h4>
+              </div>
+              <div class="col-xs-6 col-md-3">
+                <p><strong>Outstanding:</strong></p>
+                <h4>${{ vm.selectedCard.outstandingAmount | number:2 }}</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
