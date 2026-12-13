@@ -1,0 +1,6 @@
+.analytics-container { padding: 20px; }
+.view-switcher { margin-bottom: 20px; }
+.view-switcher .btn { margin-right: 10px; }
+.chart-wrapper { padding: 20px; background: #fff; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+.table { background: #fff; }
+@media (max-width: 768px) { .chart-wrapper { padding: 10px; } }
