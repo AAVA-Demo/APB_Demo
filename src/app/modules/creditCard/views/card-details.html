@@ -1,0 +1,56 @@
+<div class="card-details-container">
+<h2>Card Details</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading card details...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading&&vm.selectedCard">
+<div class="panel panel-info">
+<div class="panel-heading">
+<h3>{{vm.selectedCard.cardType}} - {{vm.selectedCard.cardNumber}}</h3>
+</div>
+<div class="panel-body">
+<div class="row">
+<div class="col-xs-12 col-md-6">
+<p><strong>Card Holder:</strong> {{vm.selectedCard.cardHolderName}}</p>
+<p><strong>Credit Limit:</strong> {{vm.selectedCard.creditLimit|currency:"₹":0}}</p>
+<p><strong>Available Credit:</strong> {{vm.selectedCard.availableCredit|currency:"₹":0}}</p>
+<p><strong>Outstanding Amount:</strong> {{vm.selectedCard.outstandingAmount|currency:"₹":0}}</p>
+<p><strong>Due Date:</strong> {{vm.selectedCard.dueDate|date:'mediumDate'}}</p>
+<p><strong>Status:</strong> <span class="label" ng-class="{'label-success':vm.selectedCard.status==='Active','label-danger':vm.selectedCard.status!=='Active'}">{{vm.selectedCard.status}}</span></p>
+</div>
+<div class="col-xs-12 col-md-6">
+<h4>Utilization</h4>
+<div class="progress">
+<div class="progress-bar" role="progressbar" ng-style="{width:(vm.selectedCard.outstandingAmount/vm.selectedCard.creditLimit*100)+'%'}">
+{{(vm.selectedCard.outstandingAmount/vm.selectedCard.creditLimit*100)|number:1}}%
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="panel panel-default" style="margin-top:20px;">
+<div class="panel-heading">
+<h4>Monthly Spend Trends</h4>
+</div>
+<div class="panel-body">
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Month</th>
+<th>Total Spend</th>
+<th>Transactions</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="trend in vm.selectedCardTrends">
+<td>{{trend.month}}</td>
+<td>{{trend.totalSpend|currency:"₹":0}}</td>
+<td>{{trend.transactionCount}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<a href="#/cards" class="btn btn-default">Back to Cards</a>
+</div>
+</div>
