@@ -1,0 +1,65 @@
+<div>
+  <div ng-if="vm.error" class="error-banner">
+    <strong>Error:</strong> {{vm.error}}
+  </div>
+  <div ng-if="vm.loading && !vm.error" class="text-center">
+    <h3>Loading your credit cards...</h3>
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <h2>My Credit Cards</h2>
+    <div class="row">
+      <div class="col-md-12">
+        <div class="form-group">
+          <input type="text" class="form-control" placeholder="Search cards..." ng-model="vm.filterText">
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-6">
+        <h4>Card List ({{vm.getFilteredCards().length}} cards)</h4>
+        <div ng-if="vm.getFilteredCards().length === 0" class="alert alert-info">
+          No cards found matching your search.
+        </div>
+        <div ng-repeat="card in vm.getFilteredCards() track by card.cardId">
+          <card-list-item card="card" on-select="vm.selectCard(card)"></card-list-item>
+        </div>
+      </div>
+      <div class="col-md-6" ng-if="vm.selectedCard">
+        <h4>Card Details</h4>
+        <div class="kpi-card">
+          <button class="btn btn-sm btn-default pull-right" ng-click="vm.clearSelection()">Close</button>
+          <h5>{{vm.selectedCard.cardType}} - {{vm.selectedCard.cardNumber}}</h5>
+          <hr>
+          <div class="row">
+            <div class="col-xs-6">
+              <p><strong>Credit Limit:</strong></p>
+              <p class="kpi-value" style="font-size: 1.5em;">{{vm.selectedCard.creditLimit | currency}}</p>
+            </div>
+            <div class="col-xs-6">
+              <p><strong>Available Credit:</strong></p>
+              <p class="kpi-value" style="font-size: 1.5em;">{{vm.selectedCard.availableCredit | currency}}</p>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-xs-6">
+              <p><strong>Outstanding:</strong></p>
+              <p class="kpi-value" style="font-size: 1.5em;">{{vm.selectedCard.outstandingAmount | currency}}</p>
+            </div>
+            <div class="col-xs-6">
+              <p><strong>Monthly Spend:</strong></p>
+              <p class="kpi-value" style="font-size: 1.5em;">{{vm.selectedCard.monthlySpend | currency}}</p>
+            </div>
+          </div>
+          <hr>
+          <h5>Spend Analysis</h5>
+          <div class="progress">
+            <div class="progress-bar progress-bar-info" role="progressbar" 
+                 ng-style="{width: (vm.selectedCard.outstandingAmount / vm.selectedCard.creditLimit * 100) + '%'}">
+              {{(vm.selectedCard.outstandingAmount / vm.selectedCard.creditLimit * 100) | number:1}}% Utilized
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

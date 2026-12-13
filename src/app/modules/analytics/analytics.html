@@ -1,0 +1,49 @@
+<div>
+  <div ng-if="vm.error" class="error-banner">
+    <strong>Error:</strong> {{vm.error}}
+  </div>
+  <div ng-if="vm.loading && !vm.error" class="text-center">
+    <h3>Loading analytics...</h3>
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <h2>Spending Analytics & Insights</h2>
+    <div class="row">
+      <div class="col-md-12">
+        <button class="btn btn-primary" ng-click="vm.refreshAnalytics()">Refresh Data</button>
+        <p class="text-muted">Showing data from {{vm.dateRange.start | date:'MMM yyyy'}} to {{vm.dateRange.end | date:'MMM yyyy'}}</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <div class="chart-container">
+          <h4>Monthly Spend Trends</h4>
+          <spending-chart chart-data="vm.analyticsSummary.monthlyTrends" chart-type="line"></spending-chart>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-6">
+        <div class="chart-container">
+          <h4>Category-Wise Spending</h4>
+          <spending-chart chart-data="vm.analyticsSummary.categoryBreakdown" chart-type="pie"></spending-chart>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="chart-container">
+          <h4>Spending Breakdown</h4>
+          <div ng-repeat="cat in vm.analyticsSummary.categoryBreakdown track by cat.category" class="category-item">
+            <div class="row">
+              <div class="col-xs-6">
+                <strong>{{cat.category}}</strong>
+              </div>
+              <div class="col-xs-6 text-right">
+                {{cat.amount | currency}} ({{cat.percentage | number:1}}%)
+              </div>
+            </div>
+            <div class="category-bar" ng-style="{width: cat.percentage + '%'}"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
