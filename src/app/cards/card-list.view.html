@@ -1,0 +1,15 @@
+<div class="card-list-container">
+  <div class="row">
+    <div class="col-md-12">
+      <h2>My Credit Cards</h2>
+    </div>
+  </div>
+  <div ng-if="vm.loading" class="text-center">
+    <i class="glyphicon glyphicon-refresh spinning"></i> Loading cards...
+  </div>
+  <div ng-if="!vm.loading">
+    <card-grid cards="vm.cards" on-select="vm.selectCard(card)"></card-grid>
+    <h3>Card Comparison</h3>
+    <card-comparison cards="vm.cards"></card-comparison>
+  </div>
+</div>
