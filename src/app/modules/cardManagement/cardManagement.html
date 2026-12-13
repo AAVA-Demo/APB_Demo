@@ -1,0 +1,48 @@
+<div class="card-management-container">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading cards...</p>
+</div>
+<div ng-if="!vm.loading">
+<div class="row">
+<div class="col-xs-12">
+<button class="btn btn-primary" ng-click="vm.compareCards()" ng-if="!vm.showComparison">Compare Cards</button>
+<button class="btn btn-default" ng-click="vm.hideComparison()" ng-if="vm.showComparison">Hide Comparison</button>
+</div>
+</div>
+<div class="row" ng-if="!vm.showComparison">
+<div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.cards">
+<card-detail card="card"></card-detail>
+</div>
+</div>
+<div class="row" ng-if="vm.showComparison">
+<div class="col-xs-12">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h4>Card Comparison</h4>
+</div>
+<div class="panel-body">
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Rank</th>
+<th>Card Type</th>
+<th>Utilization Rate</th>
+<th>Monthly Spend</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="comp in vm.comparisonData">
+<td>{{comp.rank}}</td>
+<td>{{comp.cardType}}</td>
+<td>{{comp.utilizationRate}}%</td>
+<td>₹{{comp.monthlySpend|number:2}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
