@@ -1,12 +1,20 @@
+<div class="dashboard-view">
+<div ng-if="vm.loading" class="text-center"><h3>Loading...</h3></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row">
+<div class="col-md-3 col-sm-6" ng-repeat="kpi in vm.kpis">
+<kpi-display kpi="kpi"></kpi-display>
+</div>
+</div>
 <div class="row">
 <div class="col-md-12">
-<h2>Credit Card Dashboard</h2>
-<div ng-if="vm.loading" class="alert alert-info">Loading dashboard...</div>
-<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div class="well">
+<h4>Quick Actions</h4>
+<a href="#/analytics" class="btn btn-primary">View Analytics</a>
+<a href="#/cards" class="btn btn-default">Manage Cards</a>
 </div>
 </div>
-<div class="row" ng-if="!vm.loading&&!vm.error">
-<div class="col-md-3" ng-repeat="kpi in vm.kpis">
-<kpi-card label="{{kpi.name}}" value="kpi.value" icon="{{kpi.icon}}" unit="{{kpi.unit}}"></kpi-card>
+</div>
 </div>
 </div>

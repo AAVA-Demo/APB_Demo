@@ -1,0 +1,55 @@
+<div class="management-view">
+<div ng-if="vm.loading" class="text-center"><h3>Loading Cards...</h3></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row">
+<div class="col-md-12">
+<h3>My Credit Cards ({{vm.cards.length}})</h3>
+<button ng-if="vm.selectedCards.length>=2" ng-click="vm.startComparison()" class="btn btn-primary">Compare Selected Cards</button>
+<button ng-if="vm.comparisonMode" ng-click="vm.exitComparison()" class="btn btn-default">Exit Comparison</button>
+</div>
+</div>
+<div ng-if="!vm.comparisonMode" class="row">
+<div class="col-md-4" ng-repeat="card in vm.cards track by card.cardId">
+<card-tile card="card" on-select="vm.toggleCardSelection(card)" is-selected="vm.isSelected(card)"></card-tile>
+</div>
+</div>
+<div ng-if="vm.comparisonMode" class="comparison-view">
+<h3>Card Comparison</h3>
+<table class="table table-bordered">
+<thead>
+<tr>
+<th>Metric</th>
+<th ng-repeat="card in vm.selectedCards">{{card.cardNumber}}</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Card Type</td>
+<td ng-repeat="card in vm.selectedCards">{{card.cardType}}</td>
+</tr>
+<tr>
+<td>Credit Limit</td>
+<td ng-repeat="card in vm.selectedCards">${{card.creditLimit | number:0}}</td>
+</tr>
+<tr>
+<td>Current Balance</td>
+<td ng-repeat="card in vm.selectedCards">${{card.currentBalance | number:0}}</td>
+</tr>
+<tr>
+<td>Available Credit</td>
+<td ng-repeat="card in vm.selectedCards">${{card.availableCredit | number:0}}</td>
+</tr>
+<tr>
+<td>Utilization Rate</td>
+<td ng-repeat="card in vm.selectedCards">{{card.utilizationRate}}%</td>
+</tr>
+<tr>
+<td>Monthly Spend</td>
+<td ng-repeat="card in vm.selectedCards">${{card.monthlySpend | number:0}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>

@@ -1,37 +1,60 @@
+<div class="analytics-view">
+<div ng-if="vm.loading" class="text-center"><h3>Loading Analytics...</h3></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="filter-bar">
+<h4>Filter Transactions</h4>
+<select ng-model="vm.selectedCategory" ng-change="vm.filterByCategory(vm.selectedCategory)" class="form-control">
+<option value="">All Categories</option>
+<option value="Food & Dining">Food & Dining</option>
+<option value="Fuel">Fuel</option>
+<option value="Shopping">Shopping</option>
+<option value="Travel">Travel</option>
+<option value="Entertainment">Entertainment</option>
+<option value="Utilities">Utilities</option>
+<option value="Healthcare">Healthcare</option>
+<option value="Education">Education</option>
+<option value="Miscellaneous">Miscellaneous</option>
+</select>
+</div>
+<div class="row">
+<div class="col-md-6">
+<div class="chart-container">
+<h4>Category-Wise Spending</h4>
+<analytics-chart chart-type="pie" chart-data="vm.categoryData" chart-id="categoryChart"></analytics-chart>
+</div>
+</div>
+<div class="col-md-6">
+<div class="chart-container">
+<h4>Monthly Spend Trends</h4>
+<analytics-chart chart-type="bar" chart-data="vm.monthlyData" chart-id="monthlyChart"></analytics-chart>
+</div>
+</div>
+</div>
 <div class="row">
 <div class="col-md-12">
-<h2>Spending Analytics</h2>
-<div ng-if="vm.loading" class="alert alert-info">Loading analytics...</div>
-<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
-</div>
-</div>
-<div class="row" ng-if="!vm.loading&&!vm.error">
-<div class="col-md-6">
 <div class="chart-container">
-<h3>Category-Wise Spending</h3>
-<spending-chart data="vm.categorySpending" type="pie"></spending-chart>
-</div>
-</div>
-<div class="col-md-6">
-<div class="chart-container">
-<h3>Monthly Trends</h3>
-<spending-chart data="vm.monthlyTrends" type="line"></spending-chart>
-</div>
-</div>
-</div>
-<div class="row" ng-if="!vm.loading&&!vm.error">
-<div class="col-md-12">
-<h3>Category Breakdown</h3>
+<h4>Transaction List ({{vm.filteredTransactions.length}} transactions)</h4>
 <table class="table table-striped">
-<thead><tr><th>Category</th><th>Amount</th><th>Transactions</th><th>Percentage</th></tr></thead>
+<thead>
+<tr>
+<th>Date</th>
+<th>Merchant</th>
+<th>Category</th>
+<th>Amount</th>
+</tr>
+</thead>
 <tbody>
-<tr ng-repeat="cat in vm.categorySpending" ng-click="vm.drillDown(cat.category)" style="cursor:pointer">
-<td>{{cat.category}}</td>
-<td>${{cat.totalAmount | number:2}}</td>
-<td>{{cat.transactionCount}}</td>
-<td>{{cat.percentage}}%</td>
+<tr ng-repeat="txn in vm.filteredTransactions | orderBy:'-date'">
+<td>{{txn.date | date:'yyyy-MM-dd'}}</td>
+<td>{{txn.merchant}}</td>
+<td>{{txn.category}}</td>
+<td>${{txn.amount | number:2}}</td>
 </tr>
 </tbody>
 </table>
+</div>
+</div>
+</div>
 </div>
 </div>
