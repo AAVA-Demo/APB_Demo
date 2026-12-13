@@ -1,0 +1,88 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>Analytics & Spending Insights</h2>
+    <p class="text-muted">Understand your spending patterns and trends</p>
+  </div>
+</div>
+<div ng-if="vm.loading" class="loading-spinner">
+  <i class="glyphicon glyphicon-refresh spinning"></i> Loading analytics...
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+  <strong>Error:</strong> {{vm.error}}
+  <button class="btn btn-sm btn-default" ng-click="vm.retry()">Retry</button>
+</div>
+<div ng-if="!vm.loading && !vm.error">
+  <div class="row filter-controls">
+    <div class="col-md-12">
+      <label>Time Period:</label>
+      <select class="form-control" ng-model="vm.dateRange.months" ng-change="vm.updateDateRange()" style="width: 200px; display: inline-block; margin-left: 10px;">
+        <option value="3">Last 3 Months</option>
+        <option value="6">Last 6 Months</option>
+        <option value="12" selected>Last 12 Months</option>
+      </select>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-6">
+      <div class="analytics-container">
+        <h4>Category-Wise Spending</h4>
+        <div class="chart-container">
+          <spending-chart chart-data="{
+            labels: vm.categoryData.map(function(c) { return c.category; }),
+            datasets: [{
+              data: vm.categoryData.map(function(c) { return c.totalSpend; }),
+              backgroundColor: ['#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF', '#FF9F40', '#FF6384', '#C9CBCF', '#4BC0C0']
+            }]
+          }" chart-type="pie"></spending-chart>
+        </div>
+        <table class="table table-striped" style="margin-top: 20px;">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Amount</th>
+              <th>Percentage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="cat in vm.categoryData">
+              <td>{{cat.category}}</td>
+              <td>₹{{cat.totalSpend | number:0}}</td>
+              <td>{{cat.percentage}}%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="analytics-container">
+        <h4>Monthly Spending Trend</h4>
+        <div class="chart-container">
+          <spending-chart chart-data="{
+            labels: vm.trendData.map(function(t) { return t.month; }),
+            datasets: [{
+              label: 'Monthly Spend',
+              data: vm.trendData.map(function(t) { return t.totalSpend; }),
+              borderColor: '#36A2EB',
+              backgroundColor: 'rgba(54, 162, 235, 0.2)',
+              fill: true
+            }]
+          }" chart-type="line"></spending-chart>
+        </div>
+        <table class="table table-striped" style="margin-top: 20px;">
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th>Total Spend</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="trend in vm.trendData">
+              <td>{{trend.month}}</td>
+              <td>₹{{trend.totalSpend | number:0}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
