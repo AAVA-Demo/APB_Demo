@@ -1,0 +1,65 @@
+<div class="analytics-container">
+<h2>Spending Analytics</h2>
+<div class="filter-panel panel panel-default">
+<div class="panel-body">
+<form class="form-inline">
+<div class="form-group">
+<label>Category:</label>
+<select class="form-control" ng-model="vm.selectedCategory" ng-options="cat as cat for cat in vm.categories">
+<option value="">All Categories</option>
+</select>
+</div>
+<button type="button" class="btn btn-primary" ng-click="vm.applyFilter()">Apply Filter</button>
+</form>
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center"><p>Loading analytics...</p></div>
+<div ng-if="vm.error" class="alert alert-danger"><strong>Error:</strong> {{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error&&vm.chartData">
+<div class="row">
+<div class="col-md-6">
+<div class="panel panel-info">
+<div class="panel-heading"><h4>Category-Wise Spending</h4></div>
+<div class="panel-body">
+<spending-chart chart-data="vm.chartData" chart-type="pie"></spending-chart>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="panel panel-info">
+<div class="panel-heading"><h4>Monthly Spend Trends</h4></div>
+<div class="panel-body">
+<spending-chart chart-data="vm.chartData" chart-type="line"></spending-chart>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<div class="panel panel-default">
+<div class="panel-heading"><h4>Category Breakdown</h4></div>
+<div class="panel-body">
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Total Spend</th>
+<th>Transactions</th>
+<th>Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.analyticsData.categorySpending track by cat.category">
+<td>{{cat.category}}</td>
+<td>${{cat.totalSpend|number:2}}</td>
+<td>{{cat.transactionCount}}</td>
+<td>{{cat.percentage}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

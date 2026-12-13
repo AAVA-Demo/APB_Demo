@@ -1,0 +1,10 @@
+<div class="dashboard-container">
+<h2>Credit Card Dashboard</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading dashboard...</p></div>
+<div ng-if="vm.error" class="alert alert-danger"><strong>Error:</strong> {{vm.error}}<button class="btn btn-sm btn-primary" ng-click="vm.refresh()" style="margin-left:10px">Retry</button></div>
+<div ng-if="!vm.loading&&!vm.error" class="row">
+<div class="col-lg-3 col-md-6 col-sm-6 col-xs-12" ng-repeat="metric in vm.kpiMetrics track by metric.label">
+<kpi-widget metric="metric"></kpi-widget>
+</div>
+</div>
+</div>

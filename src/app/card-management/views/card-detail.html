@@ -1,0 +1,20 @@
+<div class="card-detail-container">
+<button class="btn btn-default" ng-click="vm.goBack()"><span class="glyphicon glyphicon-arrow-left"></span> Back to Cards</button>
+<h2>Card Details</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading card details...</p></div>
+<div ng-if="vm.error" class="alert alert-danger"><strong>Error:</strong> {{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error&&vm.card" class="panel panel-primary">
+<div class="panel-heading"><h3>{{vm.card.cardType}} - {{vm.card.cardNumber}}</h3></div>
+<div class="panel-body">
+<div class="row">
+<div class="col-sm-6"><p><strong>Card Holder:</strong> {{vm.card.cardHolderName}}</p><p><strong>Card Type:</strong> {{vm.card.cardType}}</p><p><strong>Expiry Date:</strong> {{vm.card.expiryDate|date:'MM/yyyy'}}</p><p><strong>Status:</strong> <span class="label" ng-class="{\"label-success\":vm.card.status===\"Active\",\"label-warning\":vm.card.status===\"Blocked\",\"label-danger\":vm.card.status===\"Expired\"}">{{vm.card.status}}</span></p></div>
+<div class="col-sm-6"><p><strong>Credit Limit:</strong> ${{vm.card.creditLimit|number:2}}</p><p><strong>Available Credit:</strong> ${{vm.card.availableCredit|number:2}}</p><p><strong>Current Balance:</strong> ${{vm.card.currentBalance|number:2}}</p><p><strong>Outstanding Amount:</strong> ${{vm.card.outstandingAmount|number:2}}</p></div>
+</div>
+<hr>
+<div class="row">
+<div class="col-sm-6"><p><strong>Monthly Spend:</strong> ${{vm.card.monthlySpend|number:2}}</p></div>
+<div class="col-sm-6"><p><strong>Transaction Count:</strong> {{vm.card.transactionCount}}</p></div>
+</div>
+</div>
+</div>
+</div>
