@@ -1,0 +1,29 @@
+<div ng-if="vm.loading" class="text-center"><h3>Loading Dashboard...</h3></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}} <button class="btn btn-sm btn-warning" ng-click="vm.refresh()">Retry</button></div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="page-header">
+<h2>Credit Card Dashboard <small>Welcome, {{vm.userName}}</small></h2>
+<button class="btn btn-success" ng-click="vm.refresh()">Refresh</button>
+<label class="checkbox-inline" style="margin-left:15px;"><input type="checkbox" ng-model="vm.autoRefreshEnabled" ng-change="vm.toggleAutoRefresh()"> Auto-refresh (5 min)</label>
+</div>
+<div class="row">
+<div class="col-xs-12 col-sm-6 col-md-3">
+<kpi-card title="Monthly Spend" value="vm.dashboardKPI.monthlySpend" icon="glyphicon-shopping-cart" color-class="panel-primary"></kpi-card>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<kpi-card title="Total Credit Limit" value="vm.dashboardKPI.totalCreditLimit" icon="glyphicon-credit-card" color-class="panel-success"></kpi-card>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<kpi-card title="Available Credit" value="vm.dashboardKPI.availableCredit" icon="glyphicon-ok-circle" color-class="panel-info"></kpi-card>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<kpi-card title="Outstanding Amount" value="vm.dashboardKPI.outstandingAmount" icon="glyphicon-exclamation-sign" color-class="panel-warning"></kpi-card>
+</div>
+</div>
+<div class="row" style="margin-top:30px;">
+<div class="col-xs-12">
+<h3>Your Credit Cards ({{vm.dashboardKPI.cardCount}})</h3>
+<card-summary cards="vm.cards"></card-summary>
+</div>
+</div>
+</div>

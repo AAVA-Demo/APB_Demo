@@ -1,0 +1,55 @@
+<div ng-if="vm.loading" class="text-center"><h3>Loading Analytics...</h3></div>
+<div ng-if="!vm.loading">
+<div class="page-header">
+<h2>Transaction Analytics & Spending Insights</h2>
+</div>
+<div class="row">
+<div class="col-xs-12 col-md-6">
+<div class="panel panel-primary">
+<div class="panel-heading"><strong>Spending Summary</strong></div>
+<div class="panel-body">
+<p><strong>Total Spend:</strong> {{vm.analyticsSummary.totalSpend|currency:"₹":0}}</p>
+<p><strong>Total Transactions:</strong> {{vm.analyticsSummary.transactionCount}}</p>
+<p><strong>Top Category:</strong> {{vm.analyticsSummary.topCategory}}</p>
+<p><strong>Date Range:</strong> {{vm.analyticsSummary.dateRange.startDate|date:'short'}} - {{vm.analyticsSummary.dateRange.endDate|date:'short'}}</p>
+</div>
+</div>
+</div>
+<div class="col-xs-12 col-md-6">
+<div class="panel panel-info">
+<div class="panel-heading"><strong>Category-wise Spending</strong></div>
+<div class="panel-body">
+<category-spending-chart category-data="vm.analyticsSummary.categoryBreakdown" on-category-click="vm.filterByCategory(category)"></category-spending-chart>
+</div>
+</div>
+</div>
+</div>
+<div class="row" ng-if="vm.selectedCategory">
+<div class="col-xs-12">
+<div class="panel panel-success">
+<div class="panel-heading"><strong>Filtered Transactions</strong> <button class="btn btn-xs btn-warning" ng-click="vm.clearFilter()">Clear Filter</button></div>
+<div class="panel-body">
+<transaction-list transactions="vm.filteredTransactions" category="vm.selectedCategory"></transaction-list>
+</div>
+</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.selectedCategory">
+<div class="col-xs-12">
+<h3>Category Breakdown</h3>
+<table class="table table-bordered">
+<thead><tr><th>Category</th><th>Total Spend</th><th>Transactions</th><th>Percentage</th><th>Trend</th><th>Action</th></tr></thead>
+<tbody>
+<tr ng-repeat="cat in vm.analyticsSummary.categoryBreakdown">
+<td>{{cat.category}}</td>
+<td>{{cat.totalSpend|currency:"₹":0}}</td>
+<td>{{cat.transactionCount}}</td>
+<td>{{cat.percentage}}%</td>
+<td><span class="label" ng-class="{'label-success':cat.trend==='up','label-danger':cat.trend==='down','label-default':cat.trend==='stable'}">{{cat.trend}}</span></td>
+<td><button class="btn btn-xs btn-primary" ng-click="vm.filterByCategory(cat.category)">View Transactions</button></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>

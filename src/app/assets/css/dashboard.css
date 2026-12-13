@@ -1,0 +1,14 @@
+body{font-family:Arial,sans-serif;background-color:#f5f5f5;}
+.page-header{border-bottom:2px solid #337ab7;margin-bottom:20px;}
+.kpi-card{margin-bottom:20px;box-shadow:0 2px 4px rgba(0,0,0,0.1);}
+.kpi-card .panel-body{padding:20px;}
+.kpi-value{font-size:28px;font-weight:bold;}
+.kpi-title{font-size:14px;color:#777;}
+.kpi-card i{font-size:48px;color:#337ab7;}
+.panel-primary .kpi-card i{color:#337ab7;}
+.panel-success .kpi-card i{color:#5cb85c;}
+.panel-info .kpi-card i{color:#5bc0de;}
+.panel-warning .kpi-card i{color:#f0ad4e;}
+.navbar{margin-bottom:0;}
+.table{background-color:#fff;}
+canvas{max-width:100%;height:auto;}

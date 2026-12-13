@@ -1,0 +1,31 @@
+(function(){
+'use strict';
+angular.module('analyticsModule')
+.controller('AnalyticsController',['$scope','AnalyticsService','$routeParams','$filter',function($scope,AnalyticsService,$routeParams,$filter){
+var vm=this;
+vm.loading=true;
+vm.analyticsSummary=null;
+vm.filteredTransactions=[];
+vm.selectedCategory=null;
+vm.dateRange=null;
+vm.init=function(){
+vm.selectedCategory=$routeParams.category||null;
+AnalyticsService.getAnalyticsSummary(vm.dateRange).then(function(summary){
+vm.analyticsSummary=summary;
+if(vm.selectedCategory){
+vm.filterByCategory(vm.selectedCategory);
+}
+vm.loading=false;
+});
+};
+vm.filterByCategory=function(category){
+vm.selectedCategory=category;
+vm.filteredTransactions=AnalyticsService.filterTransactionsByCategory(category);
+};
+vm.clearFilter=function(){
+vm.selectedCategory=null;
+vm.filteredTransactions=[];
+};
+vm.init();
+}]);
+})();
