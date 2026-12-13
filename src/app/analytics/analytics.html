@@ -1,0 +1,32 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Spending Analytics</h2>
+<p class="text-muted">Analyze your spending patterns and trends</p>
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading analytics...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading&&!vm.error">
+<div class="filter-section">
+<h4>Filters</h4>
+<button class="btn btn-sm btn-default" ng-click="vm.clearFilter()">Clear Filters</button>
+<span ng-if="vm.selectedCategory" class="label label-info" style="margin-left:10px">Category: {{vm.selectedCategory}}</span>
+</div>
+<div class="row">
+<div class="col-md-6">
+<category-chart data="vm.categoryData" on-select="vm.updateFilter(category)"></category-chart>
+</div>
+<div class="col-md-6">
+<trend-chart data="vm.trendData"></trend-chart>
+</div>
+</div>
+<div class="row" style="margin-top:20px">
+<div class="col-md-12">
+<transaction-list transactions="vm.filteredTransactions"></transaction-list>
+</div>
+</div>
+</div>

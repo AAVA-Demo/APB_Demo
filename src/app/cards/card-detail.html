@@ -1,0 +1,40 @@
+<div class="row">
+<div class="col-md-12">
+<a href="#/cards" class="btn btn-default">← Back to Cards</a>
+<h2 style="margin-top:20px">Card Details</h2>
+</div>
+</div>
+<div ng-if="vm.selectedCard" class="row" style="margin-top:20px">
+<div class="col-md-6">
+<div class="kpi-card">
+<h4>{{vm.selectedCard.cardType}} - {{vm.selectedCard.cardNumber}}</h4>
+<p><strong>Card Holder:</strong> {{vm.selectedCard.cardHolderName}}</p>
+<p><strong>Expiry:</strong> {{vm.selectedCard.expiryDate}}</p>
+<p><strong>Status:</strong> <span class="label label-success">{{vm.selectedCard.status}}</span></p>
+</div>
+</div>
+<div class="col-md-6">
+<div class="kpi-card">
+<h4>Financial Summary</h4>
+<div class="metric">
+<div class="metric-label">Credit Limit</div>
+<div class="metric-value">₹{{vm.selectedCard.creditLimit|number:0}}</div>
+</div>
+<div class="metric">
+<div class="metric-label">Outstanding Balance</div>
+<div class="metric-value" style="color:#e74c3c">₹{{vm.selectedCard.outstandingBalance|number:0}}</div>
+</div>
+<div class="metric">
+<div class="metric-label">Available Credit</div>
+<div class="metric-value">₹{{vm.selectedCard.availableCredit|number:0}}</div>
+</div>
+<div class="metric">
+<div class="metric-label">Monthly Spend</div>
+<div class="metric-value" style="color:#3498db">₹{{vm.selectedCard.monthlySpend|number:0}}</div>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="!vm.selectedCard" class="alert alert-info">
+Select a card to view details
+</div>
