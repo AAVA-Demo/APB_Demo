@@ -1,0 +1,34 @@
+<div>
+  <h2>Transaction Analytics</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading analytics...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row">
+      <div class="col-md-6">
+        <div class="chart-container">
+          <h4>Category-wise Spending</h4>
+          <category-filter categories="vm.categorySpend" on-select="vm.updateFilter(category)"></category-filter>
+          <chart-directive chart-data="vm.chartData" chart-type="pie"></chart-directive>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="chart-container">
+          <h4>Monthly Spend Trends</h4>
+          <chart-directive chart-data="vm.trendChartData" chart-type="line"></chart-directive>
+        </div>
+      </div>
+    </div>
+    <div class="row" style="margin-top: 20px;">
+      <div class="col-md-12">
+        <div class="chart-container">
+          <h4>Category Breakdown</h4>
+          <div ng-repeat="cat in vm.categorySpend" class="category-item">
+            <strong>{{cat.category}}</strong>: ₹{{cat.totalSpend | number:0}} ({{cat.percentage}}%) - {{cat.transactionCount}} transactions
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

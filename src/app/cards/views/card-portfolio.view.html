@@ -1,0 +1,33 @@
+<div>
+  <h2>My Credit Cards</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading cards...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error" class="row">
+    <div class="col-md-4">
+      <h4>Card Portfolio</h4>
+      <div ng-repeat="card in vm.cards" class="card-item" ng-class="{active: card.isActive}" ng-click="vm.selectCard(card.cardId)">
+        <h5><strong>{{card.cardType}}</strong> {{card.cardNumber}}</h5>
+        <p>Balance: ₹{{card.outstandingAmount | number:0}}</p>
+        <p>Limit: ₹{{card.totalLimit | number:0}}</p>
+      </div>
+    </div>
+    <div class="col-md-8">
+      <div ng-if="vm.selectedCard" class="card-details">
+        <h4>Card Details</h4>
+        <table class="table table-bordered">
+          <tr><th>Card Holder</th><td>{{vm.selectedCard.cardHolder}}</td></tr>
+          <tr><th>Card Number</th><td>{{vm.selectedCard.cardNumber}}</td></tr>
+          <tr><th>Card Type</th><td>{{vm.selectedCard.cardType}}</td></tr>
+          <tr><th>Status</th><td><span class="label label-success">{{vm.selectedCard.status}}</span></td></tr>
+          <tr><th>Expiry Date</th><td>{{vm.selectedCard.expiryDate}}</td></tr>
+          <tr><th>Total Limit</th><td>₹{{vm.selectedCard.totalLimit | number:0}}</td></tr>
+          <tr><th>Available Credit</th><td>₹{{vm.selectedCard.availableCredit | number:0}}</td></tr>
+          <tr><th>Outstanding Amount</th><td>₹{{vm.selectedCard.outstandingAmount | number:0}}</td></tr>
+          <tr><th>Monthly Spend</th><td>₹{{vm.selectedCard.monthlySpend | number:0}}</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

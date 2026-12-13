@@ -1,0 +1,33 @@
+<div responsive-layout>
+  <h2>Dashboard Overview</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading dashboard...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error" class="row">
+    <div class="col-xs-12 col-sm-6 col-md-3">
+      <kpi-card kpi-name="Monthly Spend" kpi-value="₹{{vm.kpis.monthlySpend | number:0}}" kpi-icon="glyphicon-credit-card"></kpi-card>
+    </div>
+    <div class="col-xs-12 col-sm-6 col-md-3">
+      <kpi-card kpi-name="Total Credit Limit" kpi-value="₹{{vm.kpis.totalCreditLimit | number:0}}" kpi-icon="glyphicon-stats"></kpi-card>
+    </div>
+    <div class="col-xs-12 col-sm-6 col-md-3">
+      <kpi-card kpi-name="Available Credit" kpi-value="₹{{vm.kpis.availableCredit | number:0}}" kpi-icon="glyphicon-ok-circle"></kpi-card>
+    </div>
+    <div class="col-xs-12 col-sm-6 col-md-3">
+      <kpi-card kpi-name="Outstanding Amount" kpi-value="₹{{vm.kpis.outstandingAmount | number:0}}" kpi-icon="glyphicon-exclamation-sign"></kpi-card>
+    </div>
+  </div>
+  <div ng-if="!vm.loading && !vm.error" class="row" style="margin-top: 20px;">
+    <div class="col-md-12">
+      <div class="kpi-card">
+        <h4>Credit Utilization Rate</h4>
+        <div class="progress">
+          <div class="progress-bar" role="progressbar" ng-style="{width: vm.kpis.utilizationRate + '%'}" aria-valuenow="{{vm.kpis.utilizationRate}}" aria-valuemin="0" aria-valuemax="100">
+            {{vm.kpis.utilizationRate}}%
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
