@@ -1,0 +1,48 @@
+<div class="row">
+  <div class="col-md-12">
+    <a href="#!/cards" class="btn btn-default"><i class="fa fa-arrow-left"></i> Back to Cards</a>
+    <h2>Card Details</h2>
+  </div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+  <i class="fa fa-spinner fa-spin fa-3x"></i>
+  <p>Loading card details...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+  <i class="fa fa-exclamation-triangle"></i> {{vm.error}}
+</div>
+<div ng-if="!vm.loading && !vm.error && vm.card" class="row">
+  <div class="col-md-8">
+    <div class="kpi-card">
+      <h3>{{vm.card.cardName}}</h3>
+      <p><strong>Card Type:</strong> {{vm.card.cardType}}</p>
+      <p><strong>Card Number:</strong> <span class="masked-number">{{vm.card.maskedCardNumber}}</span></p>
+      <p><strong>Expiry Date:</strong> {{vm.card.expiryDate}}</p>
+      <p><strong>Status:</strong> <span class="label label-success">{{vm.card.status}}</span></p>
+      <hr>
+      <h4>Financial Details</h4>
+      <div class="row">
+        <div class="col-sm-6">
+          <p><strong>Credit Limit:</strong> ₹{{vm.card.creditLimit | number}}</p>
+          <p><strong>Available Credit:</strong> ₹{{vm.card.availableCredit | number}}</p>
+        </div>
+        <div class="col-sm-6">
+          <p><strong>Current Balance:</strong> ₹{{vm.card.currentBalance | number}}</p>
+          <p><strong>Outstanding Amount:</strong> ₹{{vm.card.outstandingAmount | number}}</p>
+        </div>
+      </div>
+      <hr>
+      <h4>Usage Metrics</h4>
+      <div class="row" ng-if="vm.card.metrics">
+        <div class="col-sm-6">
+          <p><strong>Monthly Spend:</strong> ₹{{vm.card.metrics.monthlySpend | number}}</p>
+          <p><strong>Utilization Rate:</strong> {{vm.card.metrics.utilizationRate}}%</p>
+        </div>
+        <div class="col-sm-6">
+          <p><strong>Transaction Count:</strong> {{vm.card.metrics.transactionCount}}</p>
+          <p><strong>Avg Transaction:</strong> ₹{{vm.card.metrics.averageTransactionAmount | number}}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
