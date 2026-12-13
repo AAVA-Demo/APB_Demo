@@ -1,0 +1,64 @@
+<div class="card-details-container">
+<div ng-if="vm.loading" class="text-center"><p>Loading card details...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error && vm.selectedCard">
+<button class="btn btn-default" ng-click="vm.backToList()">← Back to Cards</button>
+<h2>Card Details</h2>
+<div class="card-detail-panel">
+<div class="row">
+<div class="col-xs-12 col-md-6">
+<h4>{{vm.selectedCard.cardType}} - {{vm.selectedCard.cardNumber}}</h4>
+<p><strong>Cardholder:</strong> {{vm.selectedCard.cardHolderName}}</p>
+<p><strong>Issuer:</strong> {{vm.selectedCard.issuer}}</p>
+<p><strong>Expiry Date:</strong> {{vm.selectedCard.expiryDate}}</p>
+</div>
+<div class="col-xs-12 col-md-6">
+<div class="card-financial-summary">
+<div class="financial-item">
+<span class="label">Credit Limit:</span>
+<span class="value">{{vm.selectedCard.creditLimit | currency:'₹'}}</span>
+</div>
+<div class="financial-item">
+<span class="label">Available Credit:</span>
+<span class="value">{{vm.selectedCard.availableCredit | currency:'₹'}}</span>
+</div>
+<div class="financial-item">
+<span class="label">Outstanding Amount:</span>
+<span class="value">{{vm.selectedCard.outstandingAmount | currency:'₹'}}</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="vm.spendAnalysis" class="spend-analysis-panel">
+<h3>Spend Analysis</h3>
+<div class="row">
+<div class="col-xs-12 col-md-4">
+<div class="analysis-metric">
+<h5>Monthly Spend</h5>
+<p class="metric-value">{{vm.spendAnalysis.monthlySpend | currency:'₹'}}</p>
+</div>
+</div>
+<div class="col-xs-12 col-md-4">
+<div class="analysis-metric">
+<h5>Transaction Count</h5>
+<p class="metric-value">{{vm.spendAnalysis.transactionCount}}</p>
+</div>
+</div>
+<div class="col-xs-12 col-md-4">
+<div class="analysis-metric">
+<h5>Avg Transaction</h5>
+<p class="metric-value">{{(vm.spendAnalysis.monthlySpend/vm.spendAnalysis.transactionCount) | currency:'₹'}}</p>
+</div>
+</div>
+</div>
+<h4>Category Breakdown</h4>
+<div class="category-list">
+<div class="category-item" ng-repeat="cat in vm.spendAnalysis.categoryBreakdown">
+<span class="category-name">{{cat.category}}</span>
+<span class="category-amount">{{cat.amount | currency:'₹'}}</span>
+</div>
+</div>
+</div>
+</div>
+</div>
