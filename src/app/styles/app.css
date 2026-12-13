@@ -1,0 +1,28 @@
+body { padding-top: 70px; background-color: #f5f5f5; }
+.navbar { margin-bottom: 20px; }
+.kpi-card { background: #fff; border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); transition: transform 0.2s; }
+.kpi-card:hover { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.15); }
+.kpi-card h3 { margin-top: 0; color: #333; font-size: 16px; font-weight: 600; }
+.kpi-card .kpi-value { font-size: 32px; font-weight: bold; color: #007bff; margin: 10px 0; }
+.kpi-card .kpi-label { color: #666; font-size: 14px; }
+.credit-summary { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; border-radius: 8px; padding: 30px; margin-bottom: 20px; }
+.credit-summary h2 { margin-top: 0; }
+.card-item { background: #fff; border-radius: 8px; padding: 20px; margin-bottom: 15px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); cursor: pointer; transition: all 0.2s; }
+.card-item:hover { box-shadow: 0 4px 8px rgba(0,0,0,0.15); }
+.card-item.selected { border: 2px solid #007bff; }
+.card-number { font-family: 'Courier New', monospace; font-size: 18px; letter-spacing: 2px; }
+.card-status { display: inline-block; padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+.card-status.active { background-color: #28a745; color: #fff; }
+.card-status.inactive { background-color: #dc3545; color: #fff; }
+.comparison-table { background: #fff; border-radius: 8px; padding: 20px; margin-top: 20px; }
+.chart-container { background: #fff; border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+.transaction-item { background: #fff; border-left: 4px solid #007bff; padding: 15px; margin-bottom: 10px; border-radius: 4px; }
+.transaction-item .amount { font-size: 18px; font-weight: bold; color: #333; }
+.transaction-item .merchant { color: #666; font-size: 14px; }
+.transaction-item .category { display: inline-block; padding: 4px 8px; background-color: #e9ecef; border-radius: 4px; font-size: 12px; margin-top: 5px; }
+.filter-section { background: #fff; padding: 15px; border-radius: 8px; margin-bottom: 20px; }
+@media (max-width: 768px) {
+  .kpi-card .kpi-value { font-size: 24px; }
+  .card-item { padding: 15px; }
+  .chart-container { padding: 15px; }
+}

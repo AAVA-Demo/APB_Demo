@@ -1,0 +1,55 @@
+<div class="analytics-container">
+  <div class="row">
+    <div class="col-xs-12">
+      <h2>Spending Analytics</h2>
+    </div>
+  </div>
+  <div class="row" ng-if="vm.loading">
+    <div class="col-xs-12 text-center">
+      <h3>Loading analytics...</h3>
+    </div>
+  </div>
+  <div class="row" ng-if="vm.error">
+    <div class="col-xs-12">
+      <div class="alert alert-danger" role="alert">
+        <strong>Error:</strong> {{vm.error}}
+      </div>
+    </div>
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row">
+      <div class="col-xs-12 col-md-6">
+        <div class="chart-container">
+          <h3>Category-Wise Spending</h3>
+          <category-chart chart-data="vm.categoryData"></category-chart>
+        </div>
+      </div>
+      <div class="col-xs-12 col-md-6">
+        <div class="chart-container">
+          <h3>Monthly Spend Trends</h3>
+          <trend-chart chart-data="vm.monthlyTrendData"></trend-chart>
+        </div>
+      </div>
+    </div>
+    <div class="row" style="margin-top: 20px;">
+      <div class="col-xs-12">
+        <div class="filter-section">
+          <div class="row">
+            <div class="col-xs-12 col-sm-4">
+              <label>Filter by Category:</label>
+              <select class="form-control" ng-model="vm.selectedCategory" ng-change="vm.filterByCategory()">
+                <option ng-repeat="category in vm.categories" value="{{category}}">{{category}}</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row" style="margin-top: 20px;">
+      <div class="col-xs-12">
+        <h3>Transaction History</h3>
+        <transaction-list transactions="vm.filteredTransactions"></transaction-list>
+      </div>
+    </div>
+  </div>
+</div>

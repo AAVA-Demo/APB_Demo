@@ -1,0 +1,49 @@
+<div class="card-management-container">
+  <div class="row">
+    <div class="col-xs-12">
+      <h2>My Credit Cards</h2>
+    </div>
+  </div>
+  <div class="row" ng-if="vm.loading">
+    <div class="col-xs-12 text-center">
+      <h3>Loading cards...</h3>
+    </div>
+  </div>
+  <div class="row" ng-if="vm.error">
+    <div class="col-xs-12">
+      <div class="alert alert-danger" role="alert">
+        <strong>Error:</strong> {{vm.error}}
+      </div>
+    </div>
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row">
+      <div class="col-xs-12">
+        <div class="filter-section">
+          <div class="row">
+            <div class="col-xs-12 col-sm-6">
+              <input type="text" class="form-control" placeholder="Search cards..." ng-model="vm.searchQuery">
+            </div>
+            <div class="col-xs-12 col-sm-3">
+              <select class="form-control" ng-model="vm.sortBy">
+                <option value="cardType">Sort by Type</option>
+                <option value="creditLimit">Sort by Limit</option>
+                <option value="monthlySpend">Sort by Spend</option>
+              </select>
+            </div>
+            <div class="col-xs-12 col-sm-3">
+              <button class="btn btn-primary btn-block" ng-click="vm.compareSelectedCards()" ng-disabled="vm.selectedCards.length < 2">
+                Compare ({{vm.selectedCards.length}})
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xs-12">
+        <card-list cards="vm.cards" selected-cards="vm.selectedCards" on-select="vm.toggleCardSelection(card)" is-selected="vm.isCardSelected(card)" sort-by="vm.sortBy" search-query="vm.searchQuery"></card-list>
+      </div>
+    </div>
+  </div>
+</div>

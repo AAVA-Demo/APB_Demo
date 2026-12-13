@@ -1,0 +1,92 @@
+<div class="card-comparison-container">
+  <div class="row">
+    <div class="col-xs-12">
+      <h2>Card Comparison</h2>
+      <button class="btn btn-default" ng-click="vm.goBack()">Back to Cards</button>
+    </div>
+  </div>
+  <div class="row" ng-if="vm.loading">
+    <div class="col-xs-12 text-center">
+      <h3>Loading comparison...</h3>
+    </div>
+  </div>
+  <div class="row" ng-if="vm.error">
+    <div class="col-xs-12">
+      <div class="alert alert-danger" role="act">
+        <strong>Error:</strong> {{vm.error}}
+      </div>
+    </div>
+  </div>
+  <div ng-if="!vm.loading && !vm.error && vm.comparisonData">
+    <div class="row">
+      <div class="col-xs-12">
+        <div class="comparison-table">
+          <h3>Comparison Summary</h3>
+          <table class="table table-bordered table-striped">
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th ng-repeat="card in vm.comparisonData.cards">{{card.cardType}}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Card Number</strong></td>
+                <td ng-repeat="card in vm.comparisonData.cards">**** **** **** {{card.cardNumber.slice(-4)}}</td>
+              </tr>
+              <tr>
+                <td><strong>Credit Limit</strong></td>
+                <td ng-repeat="card in vm.comparisonData.cards">{{card.creditLimit | currency}}</td>
+              </tr>
+              <tr>
+                <td><strong>Available Credit</strong></td>
+                <td ng-repeat="card in vm.comparisonData.cards">{{card.availableCredit | currency}}</td>
+              </tr>
+              <tr>
+                <td><strong>Outstanding Amount</strong></td>
+                <td ng-repeat="card in vm.comparisonData.cards">{{card.outstandingAmount | currency}}</td>
+              </tr>
+              <tr>
+                <td><strong>Monthly Spend</strong></td>
+                <td ng-repeat="card in vm.comparisonData.cards">{{card.monthlySpend | currency}}</td>
+              </tr>
+              <tr>
+                <td><strong>Utilization Rate</strong></td>
+                <td ng-repeat="card in vm.comparisonData.cards">{{card.utilizationRate}}%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="row" style="margin-top: 20px;">
+      <div class="col-xs-12 col-md-4">
+        <div class="panel panel-success">
+          <div class="panel-heading"><strong>Highest Credit Limit</strong></div>
+          <div class="panel-body">
+            <p>{{vm.comparisonData.comparisonResults.highestCreditLimit.cardType}}</p>
+            <h4>{{vm.comparisonData.comparisonResults.highestCreditLimit.creditLimit | currency}}</h4>
+          </div>
+        </div>
+      </div>
+      <div class="col-xs-12 col-md-4">
+        <div class="panel panel-info">
+          <div class="panel-heading"><strong>Lowest Utilization</strong></div>
+          <div class="panel-body">
+            <p>{{vm.comparisonData.comparisonResults.lowestUtilization.cardType}}</p>
+            <h4>{{vm.comparisonData.comparisonResults.lowestUtilization.utilizationRate}}%</h4>
+          </div>
+        </div>
+      </div>
+      <div class="col-xs-12 col-md-4">
+        <div class="panel panel-warning">
+          <div class="panel-heading"><strong>Highest Monthly Spend</strong></div>
+          <div class="panel-body">
+            <p>{{vm.comparisonData.comparisonResults.highestSpend.cardType}}</p>
+            <h4>{{vm.comparisonData.comparisonResults.highestSpend.monthlySpend | currency}}</h4>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
