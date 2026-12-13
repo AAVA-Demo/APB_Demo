@@ -1,0 +1,74 @@
+<div class="analytics-container">
+<div class="row mb-3">
+<div class="col-12">
+<h2>Transaction Analytics</h2>
+<p class="text-muted">Understand your spending patterns across categories</p>
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<div class="spinner-border" role="status"><span class="sr-only">Loading...</span></div>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error" class="row">
+<div class="col-12 col-md-6 mb-3">
+<div class="card">
+<div class="card-header">
+<h5>Category-wise Spending Breakdown</h5>
+</div>
+<div class="card-body">
+<category-chart chart-config="vm.chartConfig" chart-type="pie"></category-chart>
+</div>
+</div>
+</div>
+<div class="col-12 col-md-6 mb-3">
+<div class="card">
+<div class="card-header">
+<h5>Spending Comparison</h5>
+</div>
+<div class="card-body">
+<category-chart chart-config="vm.chartConfig" chart-type="bar"></category-chart>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="!vm.loading&&!vm.error" class="row mt-4">
+<div class="col-12">
+<div class="card">
+<div class="card-header">
+<h5>Category Details</h5>
+</div>
+<div class="card-body">
+<div class="table-responsive">
+<table class="table table-hover">
+<thead>
+<tr>
+<th>Category</th>
+<th>Total Spend</th>
+<th>Transactions</th>
+<th>Percentage</th>
+<th>Trend</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.analyticsSummary.categoryBreakdown track by cat.category" ng-click="vm.selectCategory(cat.category)" style="cursor:pointer;">
+<td><strong>{{cat.category}}</strong></td>
+<td>{{cat.totalSpend | currency}}</td>
+<td>{{cat.transactionCount}}</td>
+<td>{{cat.percentage}}%</td>
+<td><span class="badge badge-secondary">{{cat.trend}}</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="!vm.loading&&!vm.error" class="row mt-3">
+<div class="col-12">
+<div class="alert alert-info">
+<strong>Summary:</strong> Total Spend: {{vm.analyticsSummary.totalSpend | currency}} | Transactions: {{vm.analyticsSummary.transactionCount}} | Top Category: {{vm.analyticsSummary.topCategory}}
+</div>
+</div>
+</div>
+</div>

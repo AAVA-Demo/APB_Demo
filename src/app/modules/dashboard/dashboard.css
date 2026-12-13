@@ -1,0 +1,13 @@
+.dashboard-container{padding:20px;}
+.kpi-widget{border-radius:8px;box-shadow:0 2px 4px rgba(0,0,0,0.1);transition:transform 0.2s;}
+.kpi-widget:hover{transform:translateY(-5px);box-shadow:0 4px 8px rgba(0,0,0,0.15);}
+.kpi-widget .card-body{padding:20px;}
+.kpi-widget h3{font-size:2rem;font-weight:bold;}
+.kpi-widget h6{font-size:0.875rem;text-transform:uppercase;}
+.kpi-icon{font-size:3rem;opacity:0.3;}
+.bg-primary{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:white;}
+.bg-success{background:linear-gradient(135deg,#f093fb 0%,#f5576c 100%);color:white;}
+.bg-info{background:linear-gradient(135deg,#4facfe 0%,#00f2fe 100%);color:white;}
+.bg-warning{background:linear-gradient(135deg,#fa709a 0%,#fee140 100%);color:white;}
+@media(max-width:768px){.kpi-widget h3{font-size:1.5rem;}
+.kpi-icon{font-size:2rem;}}
