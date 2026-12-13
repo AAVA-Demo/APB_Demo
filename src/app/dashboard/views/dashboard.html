@@ -1,0 +1,30 @@
+<div class="row">
+<div class="col-xs-12">
+<h2>Dashboard Overview</h2>
+<p ng-if="vm.lastUpdated" class="text-muted">Last updated: {{vm.lastUpdated|date:'short'}}</p>
+<div ng-if="vm.loading" class="text-center"><p>Loading dashboard...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading&&!vm.error">
+<div class="col-xs-12 col-sm-6 col-md-3">
+<kpi-card title="Total Credit Limit" value="vm.kpis.totalCreditLimit" prefix="₹"></kpi-card>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<kpi-card title="Available Credit" value="vm.kpis.totalAvailableCredit" prefix="₹"></kpi-card>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<kpi-card title="Total Outstanding" value="vm.kpis.totalOutstanding" prefix="₹"></kpi-card>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-3">
+<kpi-card title="Monthly Spend" value="vm.kpis.totalMonthlySpend" prefix="₹"></kpi-card>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading&&!vm.error">
+<div class="col-xs-12">
+<div style="margin-top:20px">
+<a ui-sref="cards" class="btn btn-primary">View All Cards</a>
+<a ui-sref="analytics" class="btn btn-info">View Analytics</a>
+</div>
+</div>
+</div>

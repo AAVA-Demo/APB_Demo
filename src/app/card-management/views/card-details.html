@@ -1,0 +1,45 @@
+<div class="row">
+<div class="col-xs-12">
+<h2>Card Details</h2>
+<a ui-sref="cards" class="btn btn-default">← Back to Cards</a>
+<div ng-if="vm.loading" class="text-center"><p>Loading card details...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading&&!vm.error&&vm.card">
+<div class="col-xs-12 col-md-6">
+<div class="kpi-card">
+<h3>{{vm.card.cardName}}</h3>
+<p><strong>Card Number:</strong> {{vm.card.cardNumber}}</p>
+<p><strong>Card Type:</strong> {{vm.card.cardType}}</p>
+<p><strong>Total Limit:</strong> ₹{{vm.card.totalLimit|number:0}}</p>
+<p><strong>Available Credit:</strong> ₹{{vm.card.availableCredit|number:0}}</p>
+<p><strong>Outstanding Amount:</strong> ₹{{vm.card.outstandingAmount|number:0}}</p>
+<p><strong>Monthly Spend:</strong> ₹{{vm.card.monthlySpend|number:0}}</p>
+<p><strong>Status:</strong> <span ng-if="vm.card.isActive" class="text-success">Active</span><span ng-if="!vm.card.isActive" class="text-danger">Inactive</span></p>
+</div>
+</div>
+<div class="col-xs-12 col-md-6">
+<div class="kpi-card">
+<h3>Card Comparison</h3>
+<div ng-if="vm.comparisonData">
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Card Name</th>
+<th>Monthly Spend</th>
+<th>Utilization %</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="comp in vm.comparisonData" ng-class="{success:comp.isSelected}">
+<td>{{comp.cardName}}</td>
+<td>₹{{comp.monthlySpend|number:0}}</td>
+<td>{{comp.utilizationRate}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>

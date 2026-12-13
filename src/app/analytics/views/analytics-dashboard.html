@@ -1,0 +1,38 @@
+<div class="row">
+<div class="col-xs-12">
+<h2>Transaction Analytics</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading analytics...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading&&!vm.error">
+<div class="col-xs-12">
+<div class="chart-container">
+<h3>Monthly Spend Trends</h3>
+<canvas id="trendChart" class="chart chart-line" chart-data="vm.chartData" chart-labels="vm.chartLabels" chart-options="vm.chartOptions"></canvas>
+</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading&&!vm.error">
+<div class="col-xs-12 col-md-6">
+<div class="chart-container">
+<h3>Category-wise Spending</h3>
+<canvas id="categoryChart" class="chart chart-bar" chart-data="vm.categoryChartData" chart-labels="vm.categoryChartLabels" chart-options="vm.chartOptions"></canvas>
+</div>
+</div>
+<div class="col-xs-12 col-md-6">
+<div class="chart-container">
+<h3>Category Breakdown</h3>
+<div ng-repeat="cat in vm.analyticsData.categoryBreakdown">
+<div class="category-item">
+<div>
+<div class="category-name">{{cat.category}}</div>
+<div style="font-size:12px;color:#999">{{cat.percentage}}% of total</div>
+</div>
+<div class="category-amount">₹{{cat.amount|number:0}}</div>
+</div>
+<div class="category-bar" ng-style="{width:cat.percentage+'%'}"></div>
+</div>
+</div>
+</div>
+</div>
