@@ -1,0 +1,59 @@
+<div class="card-details-container">
+  <a href="#/cards" class="btn btn-default">&larr; Back to Cards</a>
+  <div ng-if="vm.loading" class="text-center" style="margin-top: 20px;">
+    <i class="glyphicon glyphicon-refresh"></i> Loading card details...
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger" style="margin-top: 20px;">{{ vm.error }}</div>
+  <div ng-if="!vm.loading && !vm.error && vm.card">
+    <div class="card-item" style="margin-top: 20px;">
+      <h3>{{ vm.card.cardType }} - {{ vm.card.issuingBank }}</h3>
+      <p class="card-number">{{ vm.card.cardNumber }}</p>
+      <p><strong>{{ vm.card.cardholderName }}</strong></p>
+      <span class="card-status" ng-class="{'status-active': vm.card.status === 'Active'}">{{ vm.card.status }}</span>
+      <hr>
+      <div class="row">
+        <div class="col-sm-6">
+          <p><strong>Credit Limit:</strong> {{ vm.card.creditLimit | currency:'₹' }}</p>
+          <p><strong>Available Credit:</strong> {{ vm.card.availableCredit | currency:'₹' }}</p>
+          <p><strong>Current Balance:</strong> {{ vm.card.currentBalance | currency:'₹' }}</p>
+        </div>
+        <div class="col-sm-6">
+          <p><strong>Outstanding Amount:</strong> {{ vm.card.outstandingAmount | currency:'₹' }}</p>
+          <p><strong>Minimum Due:</strong> {{ vm.card.minimumDue | currency:'₹' }}</p>
+          <p><strong>Due Date:</strong> {{ vm.card.dueDate | date:'mediumDate' }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="card-item" ng-if="vm.spendingSummary">
+      <h4>Card-Wise Spending Analysis</h4>
+      <div class="row">
+        <div class="col-sm-4">
+          <p><strong>Current Month Spend:</strong><br>{{ vm.spendingSummary.currentMonthSpend | currency:'₹' }}</p>
+        </div>
+        <div class="col-sm-4">
+          <p><strong>Last Month Spend:</strong><br>{{ vm.spendingSummary.lastMonthSpend | currency:'₹' }}</p>
+        </div>
+        <div class="col-sm-4">
+          <p><strong>Year-to-Date Spend:</strong><br>{{ vm.spendingSummary.yearToDateSpend | currency:'₹' }}</p>
+        </div>
+      </div>
+      <hr>
+      <div class="row">
+        <div class="col-sm-6">
+          <p><strong>Transaction Count:</strong> {{ vm.spendingSummary.transactionCount }}</p>
+          <p><strong>Average Transaction:</strong> {{ vm.spendingSummary.averageTransactionAmount | currency:'₹' }}</p>
+        </div>
+        <div class="col-sm-6">
+          <p><strong>Top Spending Category:</strong> {{ vm.spendingSummary.topSpendingCategory }}</p>
+        </div>
+      </div>
+      <hr>
+      <h5>Category Breakdown</h5>
+      <ul>
+        <li ng-repeat="(category, amount) in vm.spendingSummary.categoryBreakdown">
+          <strong>{{ category }}:</strong> {{ amount | currency:'₹' }}
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
