@@ -1,0 +1,52 @@
+<div ng-controller="AnalyticsController as vm">
+  <h2>Spending Analytics</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading analytics...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="chart-container">
+          <h4>Monthly Spend Trend</h4>
+          <canvas id="monthlyChart" class="chart chart-line" chart-data="[vm.monthlyData]" chart-labels="vm.monthlyLabels" chart-options="{responsive: true, maintainAspectRatio: true}"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-6">
+        <div class="chart-container">
+          <h4>Category-Wise Spending</h4>
+          <canvas id="categoryChart" class="chart chart-pie" chart-data="vm.categoryData" chart-labels="vm.categoryLabels" chart-options="{responsive: true, maintainAspectRatio: true}"></canvas>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="chart-container">
+          <h4>Card-Wise Spending</h4>
+          <canvas id="cardChart" class="chart chart-bar" chart-data="[vm.cardData]" chart-labels="vm.cardLabels" chart-options="{responsive: true, maintainAspectRatio: true}"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <div class="chart-container">
+          <h4>Category Breakdown Details</h4>
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Total Spend</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="cat in vm.categoryWiseSpend track by cat.category">
+                <td>{{cat.category}}</td>
+                <td>{{cat.totalSpend | currency}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
