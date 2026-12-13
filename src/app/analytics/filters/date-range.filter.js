@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('analytics').filter('dateRange',[function(){return function(items,startDate,endDate){if(!items||!startDate||!endDate)return items;return items.filter(function(item){var itemDate=new Date(item.date||item.transactionDate);return itemDate>=startDate&&itemDate<=endDate;});};}]);})();

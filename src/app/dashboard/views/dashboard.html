@@ -1,0 +1,1 @@
+<div class="dashboard"><h2>Credit Card Dashboard</h2><div ng-if="vm.isLoading" class="loading">Loading dashboard...</div><div ng-if="!vm.isLoading" class="kpi-container"><div class="row"><div class="col-xs-12 col-sm-6 col-md-3" ng-repeat="widget in vm.kpiWidgets"><kpi-widget kpi-data="widget"></kpi-widget></div></div></div></div>

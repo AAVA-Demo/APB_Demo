@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('dashboard').component('kpiCard',{bindings:{kpiData:'<'},template:'<div class="kpi-card"><div class="kpi-icon"><span class="glyphicon" ng-class="$ctrl.kpiData.icon"></span></div><div class="kpi-content"><h4>{{$ctrl.kpiData.label}}</h4><p class="kpi-value">{{$ctrl.kpiData.unit}}{{$ctrl.kpiData.value | number:2}}</p></div></div>'});})();

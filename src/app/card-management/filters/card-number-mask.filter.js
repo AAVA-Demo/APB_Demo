@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('cardManagement').filter('cardNumberMask',[function(){return function(cardNumber){if(!cardNumber||cardNumber.length<4)return'****';return'**** **** **** '+cardNumber.slice(-4);};}]);})();

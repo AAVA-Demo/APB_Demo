@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('dashboard').service('CreditCardAPIService',['$http','$q','API_CONFIG',function($http,$q,API_CONFIG){this.getCards=function(){return $http.get(API_CONFIG.baseUrl+'/cards',{timeout:API_CONFIG.timeout}).then(function(response){return response.data||[];}).catch(function(error){return $q.reject(error);});};}]);})();

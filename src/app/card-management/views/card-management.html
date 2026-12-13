@@ -1,0 +1,1 @@
+<div class="card-management"><h2>My Credit Cards</h2><div ng-if="vm.isLoading" class="loading">Loading cards...</div><div ng-if="!vm.isLoading" class="card-list"><div class="row"><div class="col-md-4" ng-repeat="card in vm.cards"><card-list-item card="card" on-select="vm.selectCard(cardId)"></card-list-item></div></div></div></div>

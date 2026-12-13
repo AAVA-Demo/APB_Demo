@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('cardManagement').service('CardCacheService',['$cacheFactory',function($cacheFactory){var cache=$cacheFactory('cardCache');this.checkCache=function(key){return cache.get(key);};this.cacheCards=function(key,cards){cache.put(key,cards);};}]);})();
