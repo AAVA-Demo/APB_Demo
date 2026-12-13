@@ -1,0 +1,31 @@
+<div>
+  <div class="row">
+    <div class="col-md-12">
+      <h2>My Credit Cards</h2>
+      <div class="alert alert-danger" ng-if="vm.error">{{vm.error}}</div>
+    </div>
+  </div>
+  <div class="row" ng-if="vm.loading">
+    <div class="col-md-12 text-center">
+      <p>Loading cards...</p>
+    </div>
+  </div>
+  <div class="row" ng-if="!vm.loading && vm.cards.length > 0">
+    <div class="col-md-6" ng-repeat="card in vm.cards">
+      <div class="card-item" ng-click="vm.viewCardDetails(card.cardId)">
+        <h4>{{card.cardName}}</h4>
+        <p><strong>Card Number:</strong> {{card.cardNumber}}</p>
+        <p><strong>Type:</strong> {{card.cardType}}</p>
+        <p><strong>Credit Limit:</strong> ${{card.creditLimit | number:2}}</p>
+        <p><strong>Available Credit:</strong> ${{card.availableCredit | number:2}}</p>
+        <p><strong>Outstanding Balance:</strong> ${{card.outstandingBalance | number:2}}</p>
+        <span class="label" ng-class="{'label-success': card.status === 'Active', 'label-danger': card.status !== 'Active'}">{{card.status}}</span>
+      </div>
+    </div>
+  </div>
+  <div class="row" ng-if="!vm.loading && vm.cards.length === 0">
+    <div class="col-md-12">
+      <p class="text-center">No credit cards found.</p>
+    </div>
+  </div>
+</div>

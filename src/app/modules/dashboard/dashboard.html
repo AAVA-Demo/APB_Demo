@@ -1,0 +1,44 @@
+<div>
+  <div class="row">
+    <div class="col-md-12">
+      <h2>Credit Card Dashboard
+        <button class="btn btn-sm btn-primary pull-right" ng-click="vm.refreshKPIs()" ng-disabled="vm.loading">
+          <span ng-if="!vm.loading">Refresh</span>
+          <span ng-if="vm.loading">Loading...</span>
+        </button>
+      </h2>
+      <div class="alert alert-danger" ng-if="vm.error">{{vm.error}}</div>
+    </div>
+  </div>
+  <div class="row" ng-if="!vm.loading && vm.kpis.monthlySpend !== undefined">
+    <div class="col-md-3 col-sm-6">
+      <div class="kpi-card">
+        <div class="kpi-value">${{vm.kpis.monthlySpend | number:2}}</div>
+        <div class="kpi-label">Monthly Spend</div>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+      <div class="kpi-card">
+        <div class="kpi-value">${{vm.kpis.totalCreditLimit | number:2}}</div>
+        <div class="kpi-label">Total Credit Limit</div>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+      <div class="kpi-card">
+        <div class="kpi-value">${{vm.kpis.availableCredit | number:2}}</div>
+        <div class="kpi-label">Available Credit</div>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+      <div class="kpi-card">
+        <div class="kpi-value">${{vm.kpis.outstandingAmount | number:2}}</div>
+        <div class="kpi-label">Outstanding Amount</div>
+      </div>
+    </div>
+  </div>
+  <div class="row" ng-if="vm.kpis.lastUpdated">
+    <div class="col-md-12">
+      <div class="last-updated">Last updated: {{vm.kpis.lastUpdated | date:'medium'}}</div>
+    </div>
+  </div>
+</div>
