@@ -1,0 +1,30 @@
+<div class="modal-header">
+<h3 class="modal-title">Card Details - {{modal.card.cardNumber}}</h3>
+<button type="button" class="close" ng-click="modal.close()">&times;</button>
+</div>
+<div class="modal-body">
+<h4>Card Information</h4>
+<p><strong>Type:</strong> {{modal.card.cardType}}</p>
+<p><strong>Cardholder:</strong> {{modal.card.cardHolderName}}</p>
+<p><strong>Credit Limit:</strong> ${{modal.card.creditLimit|number:2}}</p>
+<p><strong>Available Credit:</strong> ${{modal.card.availableCredit|number:2}}</p>
+<p><strong>Outstanding:</strong> ${{modal.card.outstandingAmount|number:2}}</p>
+<p><strong>Utilization:</strong> {{modal.card.utilization}}%</p>
+<hr>
+<h4>Spending Analysis</h4>
+<p><strong>Monthly Spend:</strong> ${{modal.analytics.monthlySpend|number:2}}</p>
+<h5>Category Breakdown</h5>
+<ul>
+<li ng-repeat="(category,amount) in modal.analytics.categoryBreakdown">{{category}}: ${{amount|number:2}}</li>
+</ul>
+<h5>Monthly Trends</h5>
+<table class="table table-sm">
+<thead><tr><th>Month</th><th>Spend</th></tr></thead>
+<tbody>
+<tr ng-repeat="trend in modal.analytics.monthlyTrend"><td>{{trend.month}}</td><td>${{trend.spend|number:2}}</td></tr>
+</tbody>
+</table>
+</div>
+<div class="modal-footer">
+<button class="btn btn-default" ng-click="modal.close()">Close</button>
+</div>

@@ -1,0 +1,28 @@
+<div class="transaction-list-container">
+<h3>All Transactions</h3>
+<div class="form-group">
+<input type="text" class="form-control" placeholder="Search transactions..." ng-model="searchText">
+</div>
+<table class="table table-bordered table-hover">
+<thead>
+<tr>
+<th ng-click="sortBy='transactionDate';reverse=!reverse">Date</th>
+<th ng-click="sortBy='merchant';reverse=!reverse">Merchant</th>
+<th ng-click="sortBy='category';reverse=!reverse">Category</th>
+<th ng-click="sortBy='amount';reverse=!reverse">Amount</th>
+<th>Description</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="txn in vm.transactions|filter:searchText|orderBy:sortBy:reverse track by txn.transactionId">
+<td>{{txn.transactionDate|date:'short'}}</td>
+<td>{{txn.merchant}}</td>
+<td>{{txn.category}}</td>
+<td>${{txn.amount|number:2}}</td>
+<td>{{txn.description}}</td>
+<td><span class="label" ng-class="{'label-success':txn.status==='Posted','label-warning':txn.status==='Pending'}">{{txn.status}}</span></td>
+</tr>
+</tbody>
+</table>
+</div>
