@@ -1,0 +1,52 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Monthly Spend Trends and Card-wise Analysis</h2>
+<div ng-if="vm.isLoading" class="loading-spinner">
+<i class="glyphicon glyphicon-refresh spinning"></i> Loading trends...
+</div>
+<div ng-if="vm.errorMessage" class="error-banner">
+{{vm.errorMessage}}
+</div>
+<div ng-if="!vm.isLoading && !vm.errorMessage && vm.trendData">
+<div class="row">
+<div class="col-md-12">
+<div class="chart-container">
+<h3>12-Month Spending Trend</h3>
+<monthly-trend-chart data="vm.trendData"></monthly-trend-chart>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<div class="chart-container">
+<h3>Card-wise Spend Comparison</h3>
+<card-comparison-chart data="vm.trendData"></card-comparison-chart>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<div class="chart-container">
+<h3>Card-wise Breakdown</h3>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Card</th>
+<th>Total Spend</th>
+<th>Average Monthly Spend</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="card in vm.trendData.cardWiseSpends">
+<td>{{card.cardName}}</td>
+<td>{{card.totalSpend | currency}}</td>
+<td>{{card.averageMonthlySpend | currency}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

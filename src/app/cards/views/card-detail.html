@@ -1,0 +1,37 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Card Details</h2>
+<div ng-if="vm.isLoading" class="loading-spinner">
+<i class="glyphicon glyphicon-refresh spinning"></i> Loading card details...
+</div>
+<div ng-if="vm.errorMessage" class="error-banner">
+{{vm.errorMessage}}
+</div>
+<div ng-if="!vm.isLoading && !vm.errorMessage && vm.card">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h3 class="panel-title">{{vm.card.cardNumber}} - {{vm.card.cardType}}</h3>
+</div>
+<div class="panel-body">
+<div class="row">
+<div class="col-md-6">
+<p><strong>Cardholder Name:</strong> {{vm.card.cardHolderName}}</p>
+<p><strong>Card Type:</strong> {{vm.card.cardType}}</p>
+<p><strong>Issuer:</strong> {{vm.card.issuer}}</p>
+<p><strong>Expiry Date:</strong> {{vm.card.expiryDate}}</p>
+<p><strong>Status:</strong> <span class="card-status" ng-class="{'active':vm.card.status==='Active','blocked':vm.card.status==='Blocked'}">{{vm.card.status}}</span></p>
+</div>
+<div class="col-md-6">
+<p><strong>Credit Limit:</strong> {{vm.card.creditLimit | currency}}</p>
+<p><strong>Available Credit:</strong> {{vm.card.availableCredit | currency}}</p>
+<p><strong>Outstanding Amount:</strong> {{vm.card.outstandingAmount | currency}}</p>
+<p><strong>Monthly Spend:</strong> {{vm.card.monthlySpend | currency}}</p>
+<p><strong>Utilization:</strong> {{((vm.card.outstandingAmount/vm.card.creditLimit)*100).toFixed(2)}}%</p>
+</div>
+</div>
+</div>
+</div>
+<a ui-sref="cards" class="btn btn-primary">Back to Card List</a>
+</div>
+</div>
+</div>

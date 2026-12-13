@@ -1,0 +1,80 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Category-wise Spending Analytics</h2>
+<div ng-if="vm.isLoading" class="loading-spinner">
+<i class="glyphicon glyphicon-refresh spinning"></i> Loading category analytics...
+</div>
+<div ng-if="vm.errorMessage" class="error-banner">
+{{vm.errorMessage}}
+</div>
+<div ng-if="!vm.isLoading && !vm.errorMessage && vm.categoryData">
+<div class="row">
+<div class="col-md-6">
+<div class="chart-container">
+<h3>Category Distribution (Pie Chart)</h3>
+<category-pie-chart data="vm.categoryData" on-select="vm.selectCategory(category)"></category-pie-chart>
+</div>
+</div>
+<div class="col-md-6">
+<div class="chart-container">
+<h3>Category Comparison (Bar Chart)</h3>
+<category-bar-chart data="vm.categoryData" on-select="vm.selectCategory(category)"></category-bar-chart>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<div class="chart-container">
+<h3>Category Breakdown</h3>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Total Amount</th>
+<th>Percentage</th>
+<th>Transactions</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.categoryData.categorySpends">
+<td>{{cat.category}}</td>
+<td>{{cat.totalAmount | currency}}</td>
+<td>{{cat.percentage.toFixed(2)}}%</td>
+<td>{{cat.transactionCount}}</td>
+<td><button class="btn btn-xs btn-info" ng-click="vm.selectCategory(cat)">View Details</button></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="row" ng-if="vm.selectedCategory">
+<div class="col-md-12">
+<div class="chart-container">
+<h3>Transactions for {{vm.selectedCategory.category}}</h3>
+<button class="btn btn-sm btn-default" ng-click="vm.clearSelection()">Close</button>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Date</th>
+<th>Merchant</th>
+<th>Amount</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="txn in vm.selectedCategory.transactions">
+<td>{{txn.date | date:'short'}}</td>
+<td>{{txn.merchant}}</td>
+<td>{{txn.amount | currency}}</td>
+<td>{{txn.description}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
