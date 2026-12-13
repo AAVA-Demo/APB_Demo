@@ -1,0 +1,43 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>Spending Analytics</h2>
+    <p class="text-muted">Visualize your spending patterns and trends</p>
+  </div>
+</div>
+<div class="row">
+  <div class="col-md-6">
+    <div class="chart-container">
+      <h3>Category-wise Spending</h3>
+      <canvas id="categoryChart" chart-directive chart-data="vm.categoryChartData" chart-type="pie"></canvas>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="chart-container">
+      <h3>Monthly Spend Trends</h3>
+      <canvas id="trendChart" chart-directive chart-data="vm.trendChartData" chart-type="line"></canvas>
+    </div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-md-12">
+    <h3>Category Breakdown</h3>
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>Total Spend</th>
+          <th>Transaction Count</th>
+          <th>Percentage</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="cat in vm.categorySpend">
+          <td><span class="label label-primary">{{cat.category}}</span></td>
+          <td>₹{{cat.totalSpend | number:2}}</td>
+          <td>{{cat.transactionCount}}</td>
+          <td>{{cat.percentage | number:1}}%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,57 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>Credit Card Dashboard</h2>
+    <p class="text-muted">Consolidated view of all your credit cards</p>
+  </div>
+</div>
+<div class="row" ng-if="vm.kpiSummary">
+  <div class="col-md-3 col-sm-6">
+    <div class="kpi-card">
+      <div class="kpi-value">₹{{vm.kpiSummary.totalMonthlySpend | number:0}}</div>
+      <div class="kpi-label">Monthly Spend</div>
+    </div>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <div class="kpi-card">
+      <div class="kpi-value">₹{{vm.kpiSummary.totalCreditLimit | number:0}}</div>
+      <div class="kpi-label">Total Credit Limit</div>
+    </div>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <div class="kpi-card">
+      <div class="kpi-value">₹{{vm.kpiSummary.totalAvailableCredit | number:0}}</div>
+      <div class="kpi-label">Available Credit</div>
+    </div>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <div class="kpi-card">
+      <div class="kpi-value">₹{{vm.kpiSummary.totalOutstanding | number:0}}</div>
+      <div class="kpi-label">Outstanding Amount</div>
+    </div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-md-12">
+    <h3>Your Credit Cards ({{vm.cards.length}})</h3>
+  </div>
+</div>
+<div class="row">
+  <div class="col-md-4" ng-repeat="card in vm.cards">
+    <div class="card-item">
+      <h4>{{card.cardName}}</h4>
+      <p><strong>Card Number:</strong> {{card.cardNumber}}</p>
+      <p><strong>Credit Limit:</strong> ₹{{card.creditLimit | number:0}}</p>
+      <p><strong>Available Credit:</strong> ₹{{card.availableCredit | number:0}}</p>
+      <p><strong>Outstanding:</strong> ₹{{card.outstandingAmount | number:0}}</p>
+      <p><strong>Monthly Spend:</strong> ₹{{card.monthlySpend | number:0}}</p>
+      <div class="progress">
+        <div class="progress-bar" role="progressbar" 
+             ng-style="{width: ((card.outstandingAmount / card.creditLimit) * 100) + '%'}" 
+             aria-valuenow="{{(card.outstandingAmount / card.creditLimit) * 100}}" 
+             aria-valuemin="0" aria-valuemax="100">
+          {{((card.outstandingAmount / card.creditLimit) * 100) | number:0}}%
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
