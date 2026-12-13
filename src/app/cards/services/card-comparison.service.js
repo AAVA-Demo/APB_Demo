@@ -1,0 +1,4 @@
+(function(){
+'use strict';
+angular.module('creditCardApp.cards').service('CardComparisonService',['CardService','$q',function(CardService,$q){const self=this;self.compareCards=function(cardIds){const promises=cardIds.map(function(cardId){return CardService.getCardDetail(cardId).then(function(card){return CardService.getCardSpending(cardId).then(function(spending){return{cardId:card.cardId,cardNumber:card.cardNumber,bankName:card.bankName,monthlySpend:spending.monthlySpend,utilizationRate:card.creditLimit>0?((card.creditLimit-card.availableCredit)/card.creditLimit*100).toFixed(2):0,availableCredit:card.availableCredit};});});});return $q.all(promises).then(function(comparisons){comparisons.sort(function(a,b){return b.monthlySpend-a.monthlySpend;});comparisons.forEach(function(comp,index){comp.rank=index+1;});return comparisons;});};}]);
+})();

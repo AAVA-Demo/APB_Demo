@@ -1,0 +1,27 @@
+<div class="row">
+<div class="col-md-12">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading cards...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row" style="margin-bottom:20px;">
+<div class="col-md-6">
+<input type="text" class="form-control" placeholder="Search by card number or bank name" ng-model="vm.searchText">
+</div>
+<div class="col-md-6">
+<div class="btn-group pull-right">
+<button class="btn btn-default" ng-click="vm.setSortBy('cardNumber')">Sort by Card Number</button>
+<button class="btn btn-default" ng-click="vm.setSortBy('monthlySpend')">Sort by Spend</button>
+<button class="btn btn-default" ng-click="vm.setSortBy('utilizationPercentage')">Sort by Utilization</button>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-4 col-sm-6" ng-repeat="card in vm.filteredCards | orderBy:vm.sortBy:vm.sortReverse">
+<card-tile card="card"></card-tile>
+</div>
+</div>
+<div ng-if="vm.filteredCards.length===0" class="alert alert-info">No cards found matching your search.</div>
+</div>
+</div>
+</div>

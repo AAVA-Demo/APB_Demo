@@ -1,0 +1,36 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Card Details</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading card details...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="panel panel-primary">
+<div class="panel-heading"><h3 class="panel-title">{{vm.card.bankName}} - {{vm.card.cardNumber}}</h3></div>
+<div class="panel-body">
+<div class="row">
+<div class="col-md-6">
+<p><strong>Card Type:</strong> {{vm.card.cardType}}</p>
+<p><strong>Expiry Date:</strong> {{vm.card.expiryDate | date:'MM/yyyy'}}</p>
+<p><strong>Status:</strong> <span ng-class="{'text-success':vm.card.isActive,'text-danger':!vm.card.isActive}">{{vm.card.isActive?'Active':'Inactive'}}</span></p>
+</div>
+<div class="col-md-6">
+<p><strong>Credit Limit:</strong> {{vm.card.creditLimit | currency}}</p>
+<p><strong>Available Credit:</strong> {{vm.card.availableCredit | currency}}</p>
+<p><strong>Outstanding Amount:</strong> {{vm.card.outstandingAmount | currency}}</p>
+<p><strong>Monthly Spend:</strong> {{vm.card.monthlySpend | currency}}</p>
+</div>
+</div>
+<div class="row" style="margin-top:20px;">
+<div class="col-md-12">
+<h4>Credit Utilization</h4>
+<div class="progress">
+<div class="progress-bar" role="progressbar" style="width:{{vm.card.utilizationPercentage}}%;">{{vm.card.utilizationPercentage}}%</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<a href="#!/cards" class="btn btn-default">Back to Cards</a>
+</div>
+</div>
+</div>

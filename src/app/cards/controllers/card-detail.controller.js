@@ -1,0 +1,4 @@
+(function(){
+'use strict';
+angular.module('creditCardApp.cards').controller('CardDetailController',['CardService','CardComparisonService','$routeParams','$scope',function(CardService,CardComparisonService,$routeParams,$scope){const vm=this;vm.card={};vm.loading=true;vm.error=null;vm.cardId=$routeParams.cardId;vm.loadCardDetail=function(){vm.loading=true;CardService.getCardDetail(vm.cardId).then(function(card){vm.card=card;return CardService.getCardSpending(vm.cardId);}).then(function(spending){vm.card.monthlySpend=spending.monthlySpend;vm.card.utilizationPercentage=vm.card.creditLimit>0?((vm.card.creditLimit-vm.card.availableCredit)/vm.card.creditLimit*100).toFixed(2):0;vm.loading=false;vm.error=null;}).catch(function(error){vm.error='Failed to load card details. Please try again.';vm.loading=false;});};vm.loadCardDetail();}]);
+})();

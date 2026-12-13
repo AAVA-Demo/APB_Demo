@@ -1,0 +1,4 @@
+(function(){
+'use strict';
+angular.module('creditCardApp.dashboard').controller('DashboardController',['DashboardService','$scope','$interval',function(DashboardService,$scope,$interval){const vm=this;vm.kpis={};vm.loading=true;vm.error=null;vm.loadKPIs=function(){vm.loading=true;DashboardService.getKPIs().then(function(data){vm.kpis=data;vm.loading=false;vm.error=null;}).catch(function(error){vm.error='Failed to load dashboard data. Please try again.';vm.loading=false;});};vm.loadKPIs();const refreshInterval=$interval(function(){DashboardService.getKPIs().then(function(data){vm.kpis=data;});},30000);$scope.$on('$destroy',function(){if(refreshInterval){$interval.cancel(refreshInterval);}});}]);
+})();

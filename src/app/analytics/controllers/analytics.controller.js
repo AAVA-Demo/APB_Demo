@@ -1,0 +1,4 @@
+(function(){
+'use strict';
+angular.module('creditCardApp.analytics').controller('AnalyticsController',['AnalyticsService','$scope','$filter',function(AnalyticsService,$scope,$filter){const vm=this;vm.analytics={};vm.loading=true;vm.error=null;vm.dateRange={startDate:null,endDate:null};vm.userId='default';vm.loadAnalytics=function(){vm.loading=true;AnalyticsService.getAnalytics(vm.userId,vm.dateRange).then(function(data){vm.analytics=data;vm.loading=false;vm.error=null;}).catch(function(error){vm.error='Failed to load analytics data. Please try again.';vm.loading=false;});};vm.applyDateFilter=function(){vm.loadAnalytics();};vm.loadAnalytics();}]);
+})();

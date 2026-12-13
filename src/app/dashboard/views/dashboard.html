@@ -1,0 +1,34 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Dashboard Overview</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading dashboard data...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+<div class="col-md-3 col-sm-6">
+<kpi-card title="Monthly Spend" value="{{vm.kpis.monthlySpend | currency}}" icon="credit-card" color="primary"></kpi-card>
+</div>
+<div class="col-md-3 col-sm-6">
+<kpi-card title="Total Credit Limit" value="{{vm.kpis.totalCreditLimit | currency}}" icon="list-alt" color="success"></kpi-card>
+</div>
+<div class="col-md-3 col-sm-6">
+<kpi-card title="Available Credit" value="{{vm.kpis.availableCredit | currency}}" icon="ok-circle" color="info"></kpi-card>
+</div>
+<div class="col-md-3 col-sm-6">
+<kpi-card title="Outstanding Amount" value="{{vm.kpis.outstandingAmount | currency}}" icon="exclamation-sign" color="warning"></kpi-card>
+</div>
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row" style="margin-top:20px;">
+<div class="col-md-12">
+<div class="panel panel-default">
+<div class="panel-heading">Credit Utilization</div>
+<div class="panel-body">
+<div class="progress">
+<div class="progress-bar" role="progressbar" style="width:{{vm.kpis.utilizationPercentage}}%;">{{vm.kpis.utilizationPercentage}}%</div>
+</div>
+<p class="text-muted">Last updated: {{vm.kpis.lastUpdated | date:'medium'}}</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

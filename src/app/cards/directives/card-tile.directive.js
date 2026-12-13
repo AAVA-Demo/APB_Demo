@@ -1,0 +1,4 @@
+(function(){
+'use strict';
+angular.module('creditCardApp.cards').directive('cardTile',function(){return{restrict:'E',scope:{card:'='},template:'<div class="panel panel-default" style="margin:10px;"><div class="panel-body"><h4>{{card.bankName}}</h4><p><strong>Card Number:</strong> {{card.cardNumber}}</p><p><strong>Credit Limit:</strong> {{card.creditLimit | currency}}</p><p><strong>Available Credit:</strong> {{card.availableCredit | currency}}</p><p><strong>Outstanding:</strong> {{card.outstandingAmount | currency}}</p><p><strong>Monthly Spend:</strong> {{card.monthlySpend | currency}}</p><div class="progress"><div class="progress-bar" role="progressbar" style="width:{{card.utilizationPercentage}}%;">{{card.utilizationPercentage}}%</div></div><a href="#!/cards/{{card.cardId}}" class="btn btn-primary btn-sm">View Details</a></div></div>'};});
+})();

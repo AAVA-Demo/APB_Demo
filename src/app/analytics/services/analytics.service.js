@@ -1,0 +1,4 @@
+(function(){
+'use strict';
+angular.module('creditCardApp.analytics').service('AnalyticsService',['$http','$q','API_CONFIG',function($http,$q,API_CONFIG){const self=this;self.getAnalytics=function(userId,dateRange){const params={userId:userId||'default'};if(dateRange){params.startDate=dateRange.startDate;params.endDate=dateRange.endDate;}return $http.get(API_CONFIG.baseUrl+'/api/analytics/spending',{params:params,timeout:API_CONFIG.timeout}).then(function(response){const data=response.data||{};return{categorySpending:data.categorySpending||[],monthlyTrends:data.monthlyTrends||[],totalSpend:data.totalSpend||0,averageMonthlySpend:data.averageMonthlySpend||0};}).catch(function(error){console.error('Error fetching analytics:',error);return $q.reject(error);});};}]);
+})();
