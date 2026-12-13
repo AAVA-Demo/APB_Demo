@@ -1,0 +1,61 @@
+<div class="analytics-container">
+  <div class="page-header">
+    <h2>Spending Analytics</h2>
+    <div class="period-selector">
+      <button class="btn btn-sm" ng-class="{'btn-primary': vm.selectedPeriod === '1M', 'btn-default': vm.selectedPeriod !== '1M'}" ng-click="vm.changePeriod('1M')">1 Month</button>
+      <button class="btn btn-sm" ng-class="{'btn-primary': vm.selectedPeriod === '3M', 'btn-default': vm.selectedPeriod !== '3M'}" ng-click="vm.changePeriod('3M')">3 Months</button>
+      <button class="btn btn-sm" ng-class="{'btn-primary': vm.selectedPeriod === '6M', 'btn-default': vm.selectedPeriod !== '6M'}" ng-click="vm.changePeriod('6M')">6 Months</button>
+      <button class="btn btn-sm" ng-class="{'btn-primary': vm.selectedPeriod === '12M', 'btn-default': vm.selectedPeriod !== '12M'}" ng-click="vm.changePeriod('12M')">12 Months</button>
+    </div>
+  </div>
+  <div class="alert alert-danger" ng-if="vm.errorMessage">{{vm.errorMessage}}</div>
+  <div class="loading-spinner" ng-if="vm.isLoading">
+    <i class="glyphicon glyphicon-refresh spinning"></i> Loading analytics...
+  </div>
+  <div class="analytics-content" ng-if="!vm.isLoading">
+    <div class="chart-section">
+      <h3>Category-Wise Spending</h3>
+      <spending-chart data="vm.categorySpending" type="category"></spending-chart>
+      <div class="category-table">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Amount</th>
+              <th>Transactions</th>
+              <th>Percentage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="cat in vm.categorySpending | orderBy:'-totalAmount'">
+              <td>{{cat.category}}</td>
+              <td>₹{{cat.totalAmount | number:0}}</td>
+              <td>{{cat.transactionCount}}</td>
+              <td>{{cat.percentage | number:1}}%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="chart-section">
+      <h3>Monthly Spend Trends</h3>
+      <spending-chart data="vm.monthlyTrends" type="trend"></spending-chart>
+      <div class="trend-table">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th>Total Spend</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="trend in vm.monthlyTrends | orderBy:'-month'">
+              <td>{{trend.month}}</td>
+              <td>₹{{trend.totalSpend | number:0}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,60 @@
+<div class="card-detail-container">
+  <div class="page-header">
+    <button class="btn btn-default" ng-click="vm.backToList()">
+      <i class="glyphicon glyphicon-arrow-left"></i> Back to Cards
+    </button>
+    <h2>Card Details</h2>
+  </div>
+  <div class="card-info-section" ng-if="vm.selectedCard">
+    <div class="card-visual">
+      <div class="card-type-badge">{{vm.selectedCard.cardType}}</div>
+      <div class="card-number-display">{{vm.selectedCard.cardNumber}}</div>
+      <div class="card-holder">{{vm.selectedCard.cardholderName}}</div>
+      <div class="card-expiry">Expires: {{vm.selectedCard.expiryDate}}</div>
+      <div class="card-issuer-name">{{vm.selectedCard.issuerName}}</div>
+    </div>
+    <div class="card-metrics-detail">
+      <div class="metric-row">
+        <span class="metric-label">Credit Limit:</span>
+        <span class="metric-value">₹{{vm.selectedCard.creditLimit | number:0}}</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-label">Available Credit:</span>
+        <span class="metric-value">₹{{vm.selectedCard.availableCredit | number:0}}</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-label">Outstanding Amount:</span>
+        <span class="metric-value">₹{{vm.selectedCard.outstandingAmount | number:0}}</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-label">Status:</span>
+        <span class="metric-value status" ng-class="{active: vm.selectedCard.status === 'Active'}">{{vm.selectedCard.status}}</span>
+      </div>
+    </div>
+  </div>
+  <div class="card-analytics-section" ng-if="vm.cardAnalytics.cardId">
+    <h3>Spending Analysis</h3>
+    <div class="analytics-grid">
+      <div class="analytics-item">
+        <div class="analytics-label">Current Month Spend</div>
+        <div class="analytics-value">₹{{vm.cardAnalytics.currentMonthSpend | number:0}}</div>
+      </div>
+      <div class="analytics-item">
+        <div class="analytics-label">Last Month Spend</div>
+        <div class="analytics-value">₹{{vm.cardAnalytics.lastMonthSpend | number:0}}</div>
+      </div>
+      <div class="analytics-item">
+        <div class="analytics-label">Year to Date Spend</div>
+        <div class="analytics-value">₹{{vm.cardAnalytics.yearToDateSpend | number:0}}</div>
+      </div>
+      <div class="analytics-item">
+        <div class="analytics-label">Top Category</div>
+        <div class="analytics-value">{{vm.cardAnalytics.topCategory}}</div>
+      </div>
+      <div class="analytics-item">
+        <div class="analytics-label">Transaction Count</div>
+        <div class="analytics-value">{{vm.cardAnalytics.transactionCount}}</div>
+      </div>
+    </div>
+  </div>
+</div>

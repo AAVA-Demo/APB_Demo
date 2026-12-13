@@ -1,0 +1,18 @@
+<div class="card-management-container">
+  <div class="page-header">
+    <h2>My Credit Cards</h2>
+    <div class="portfolio-summary">
+      <div class="summary-item"><span class="label">Total Cards:</span> <span class="value">{{vm.cards.length}}</span></div>
+      <div class="summary-item"><span class="label">Total Credit Limit:</span> <span class="value">₹{{vm.totalCreditLimit | number:0}}</span></div>
+      <div class="summary-item"><span class="label">Total Available:</span> <span class="value">₹{{vm.totalAvailableCredit | number:0}}</span></div>
+      <div class="summary-item"><span class="label">Total Outstanding:</span> <span class="value">₹{{vm.totalOutstanding | number:0}}</span></div>
+    </div>
+  </div>
+  <div class="alert alert-danger" ng-if="vm.errorMessage">{{vm.errorMessage}}</div>
+  <div class="loading-spinner" ng-if="vm.isLoading">
+    <i class="glyphicon glyphicon-refresh spinning"></i> Loading cards...
+  </div>
+  <div class="card-grid" ng-if="!vm.isLoading">
+    <card-tile ng-repeat="card in vm.cards" card="card" on-select="vm.selectCard(cardId)"></card-tile>
+  </div>
+</div>

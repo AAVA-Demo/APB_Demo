@@ -1,0 +1,24 @@
+<div class="dashboard-container">
+  <div class="page-header">
+    <h2>Credit Card Dashboard</h2>
+    <div class="refresh-controls">
+      <button class="btn btn-sm btn-primary" ng-click="vm.manualRefresh()" ng-disabled="vm.isLoading">
+        <i class="glyphicon glyphicon-refresh" ng-class="{'spinning': vm.isLoading}"></i> Refresh
+      </button>
+      <label class="auto-refresh-toggle">
+        <input type="checkbox" ng-model="vm.autoRefreshEnabled" ng-change="vm.toggleAutoRefresh()"> Auto-refresh
+      </label>
+      <span class="last-updated" ng-if="vm.lastRefreshTime">Last updated: {{vm.lastRefreshTime | date:'short'}}</span>
+    </div>
+  </div>
+  <div class="alert alert-danger" ng-if="vm.errorMessage">{{vm.errorMessage}}</div>
+  <div class="loading-spinner" ng-if="vm.isLoading">
+    <i class="glyphicon glyphicon-refresh spinning"></i> Loading dashboard data...
+  </div>
+  <div class="kpi-grid" ng-if="!vm.isLoading">
+    <kpi-widget label="Monthly Spend" value="vm.kpiData.monthlySpend" currency="₹" icon="glyphicon-shopping-cart"></kpi-widget>
+    <kpi-widget label="Total Credit Limit" value="vm.kpiData.totalCreditLimit" currency="₹" icon="glyphicon-credit-card"></kpi-widget>
+    <kpi-widget label="Available Credit" value="vm.kpiData.availableCredit" currency="₹" icon="glyphicon-ok-circle"></kpi-widget>
+    <kpi-widget label="Outstanding Amount" value="vm.kpiData.outstandingAmount" currency="₹" icon="glyphicon-exclamation-sign"></kpi-widget>
+  </div>
+</div>
