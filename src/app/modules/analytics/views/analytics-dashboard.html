@@ -1,0 +1,44 @@
+<div ng-if="vm.loading" class="text-center"><h3>Loading analytics...</h3></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error">
+<h2>Spending Analytics & Insights</h2>
+<div class="row">
+<div class="col-md-12">
+<div class="chart-container">
+<h4>Monthly Spend Trends</h4>
+<canvas id="monthlyTrendsChart" width="400" height="150"></canvas>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-6">
+<div class="chart-container">
+<h4>Card-wise Spend Analysis</h4>
+<canvas id="cardWiseChart" width="400" height="200"></canvas>
+</div>
+</div>
+<div class="col-md-6">
+<div class="chart-container">
+<h4>Category-wise Spending</h4>
+<canvas id="categoryWiseChart" width="400" height="200"></canvas>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<h4>Category Breakdown</h4>
+<div ng-repeat="cat in vm.analytics.categoryWiseSpend" class="category-item">
+<div style="display:flex;align-items:center;">
+<div class="category-icon" ng-style="{backgroundColor:cat.color||'#6c757d'}">{{cat.category.substring(0,1)}}</div>
+<div style="margin-left:15px;">
+<strong>{{cat.category}}</strong>
+</div>
+</div>
+<div>
+<span style="font-size:18px;font-weight:bold;">₹{{cat.amount|number:0}}</span>
+<span style="color:#666;margin-left:10px;">({{cat.percentage}}%)</span>
+</div>
+</div>
+</div>
+</div>
+</div>

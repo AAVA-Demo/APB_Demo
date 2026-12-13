@@ -1,0 +1,34 @@
+<div ng-if="vm.loading" class="text-center"><h3>Loading dashboard...</h3></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error">
+<h2>Dashboard Overview</h2>
+<div class="row">
+<div class="col-md-3 col-sm-6">
+<dashboard-kpi label="Monthly Spend" value="₹{{vm.kpis.totalMonthlySpend|number:0}}"></dashboard-kpi>
+</div>
+<div class="col-md-3 col-sm-6">
+<dashboard-kpi label="Total Credit Limit" value="₹{{vm.kpis.totalCreditLimit|number:0}}"></dashboard-kpi>
+</div>
+<div class="col-md-3 col-sm-6">
+<dashboard-kpi label="Available Credit" value="₹{{vm.kpis.totalAvailableCredit|number:0}}"></dashboard-kpi>
+</div>
+<div class="col-md-3 col-sm-6">
+<dashboard-kpi label="Outstanding Amount" value="₹{{vm.kpis.totalOutstandingAmount|number:0}}"></dashboard-kpi>
+</div>
+</div>
+<h3>Your Credit Cards</h3>
+<div class="row">
+<div class="col-md-4 col-sm-6" ng-repeat="card in vm.cards">
+<div class="card-item">
+<h4>{{card.cardName}}</h4>
+<p><strong>Card Number:</strong> {{card.cardNumber}}</p>
+<p><strong>Type:</strong> {{card.cardType}}</p>
+<p><strong>Credit Limit:</strong> ₹{{card.creditLimit|number:0}}</p>
+<p><strong>Available Credit:</strong> ₹{{card.availableCredit|number:0}}</p>
+<p><strong>Outstanding:</strong> ₹{{card.outstandingAmount|number:0}}</p>
+<p><strong>Monthly Spend:</strong> ₹{{card.monthlySpend|number:0}}</p>
+<p><strong>Due Date:</strong> {{card.dueDate|date:'MMM dd, yyyy'}}</p>
+</div>
+</div>
+</div>
+</div>

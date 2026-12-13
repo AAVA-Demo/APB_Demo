@@ -1,0 +1,40 @@
+<div ng-if="vm.loading" class="text-center"><h3>Loading transactions...</h3></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error">
+<h2>Transactions</h2>
+<div class="filter-panel">
+<h4>Filter Transactions</h4>
+<div class="row">
+<div class="col-md-3">
+<label>Card</label>
+<select class="form-control" ng-model="vm.selectedCard" ng-change="vm.applyFilter()">
+<option value="">All Cards</option>
+<option ng-repeat="card in vm.cards" value="{{card.cardId}}">{{card.cardName}}</option>
+</select>
+</div>
+<div class="col-md-3">
+<label>Category</label>
+<select class="form-control" ng-model="vm.filter.category" ng-change="vm.applyFilter()">
+<option value="">All Categories</option>
+<option ng-repeat="cat in vm.categories" value="{{cat}}">{{cat}}</option>
+</select>
+</div>
+<div class="col-md-2">
+<label>Start Date</label>
+<input type="date" class="form-control" ng-model="vm.filter.startDate" ng-change="vm.applyFilter()">
+</div>
+<div class="col-md-2">
+<label>End Date</label>
+<input type="date" class="form-control" ng-model="vm.filter.endDate" ng-change="vm.applyFilter()">
+</div>
+<div class="col-md-2">
+<label>&nbsp;</label>
+<button class="btn btn-default btn-block" ng-click="vm.clearFilter()">Clear</button>
+</div>
+</div>
+</div>
+<div class="transaction-table">
+<h4>Transaction List ({{vm.filteredTransactions.length}} transactions)</h4>
+<transaction-list transactions="vm.filteredTransactions"></transaction-list>
+</div>
+</div>
