@@ -1,0 +1,55 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>Card Monitoring</h2>
+    <div ng-if="vm.isLoading" class="alert alert-info">Loading card monitoring data...</div>
+    <div ng-if="vm.error" class="alert alert-danger">{{ vm.error }}</div>
+  </div>
+</div>
+<div class="row" ng-if="!vm.isLoading">
+  <div class="col-md-12">
+    <h4>Card List</h4>
+    <div class="row">
+      <div class="col-md-4" ng-repeat="card in vm.cards track by card.cardId">
+        <div class="card-tile">
+          <h5>{{ card.cardType }}</h5>
+          <p>{{ card.cardNumber }}</p>
+          <p><strong>Credit Limit:</strong> {{ card.creditLimit | currency }}</p>
+          <p><strong>Available:</strong> {{ card.availableCredit | currency }}</p>
+          <p><strong>Monthly Spend:</strong> {{ card.monthlySpend | currency }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row" ng-if="!vm.isLoading && vm.cardComparison">
+  <div class="col-md-12">
+    <h4>Card Comparison</h4>
+    <p><strong>Most Used Card:</strong> {{ vm.cardComparison.mostUsedCard }}</p>
+    <p><strong>Least Used Card:</strong> {{ vm.cardComparison.leastUsedCard }}</p>
+    <h5>Recommendations:</h5>
+    <ul>
+      <li ng-repeat="rec in vm.cardComparison.recommendations">{{ rec }}</li>
+    </ul>
+  </div>
+</div>
+<div class="row" ng-if="!vm.isLoading">
+  <div class="col-md-12">
+    <h4>Card-wise Spending Analysis</h4>
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Card ID</th>
+          <th>Monthly Trend</th>
+          <th>Top Category</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="analysis in vm.cardAnalyses">
+          <td>{{ analysis.cardId }}</td>
+          <td>{{ analysis.monthlyTrend.length }} months</td>
+          <td>{{ analysis.categoryBreakdown[0].category }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
