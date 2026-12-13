@@ -1,0 +1,20 @@
+<div class="analytics-container">
+  <h2>Spending Analytics</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading analytics...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div ng-if="vm.topCategory" class="alert alert-info">
+      <strong>Top Spending Category:</strong> {{vm.topCategory.category}} - ${{vm.topCategory.totalAmount | number:0}} ({{vm.topCategory.percentage}}% of total spend)
+    </div>
+    <div class="row">
+      <div class="col-md-6">
+        <category-chart data="vm.categorySpending"></category-chart>
+      </div>
+      <div class="col-md-6">
+        <trend-chart data="vm.monthlyTrend"></trend-chart>
+      </div>
+    </div>
+  </div>
+</div>

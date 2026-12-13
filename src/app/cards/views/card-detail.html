@@ -1,0 +1,10 @@
+<div class="card-detail-container">
+  <a href="#!/cards" class="btn btn-default">&larr; Back to Cards</a>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading card details...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && !vm.error && vm.card">
+    <card-detail-panel card="vm.card"></card-detail-panel>
+  </div>
+</div>
