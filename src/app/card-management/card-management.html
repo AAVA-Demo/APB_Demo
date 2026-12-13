@@ -1,0 +1,36 @@
+<div ng-controller="CardManagementController as vm">
+  <h2>My Credit Cards</h2>
+  <div ng-if="vm.loading" class="alert alert-info">Loading cards...</div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div class="row" ng-if="!vm.loading">
+    <div class="col-md-4">
+      <h3>Card List</h3>
+      <card-display ng-repeat="card in vm.cards track by card.id" card="card" selected="card.id === vm.selectedCard.id" on-select="vm.selectCard(card)"></card-display>
+    </div>
+    <div class="col-md-8" ng-if="vm.selectedCard">
+      <h3>Card Details</h3>
+      <div class="panel panel-default">
+        <div class="panel-heading">
+          <h4>{{vm.selectedCard.cardType}} - {{vm.selectedCard.cardNumber}}</h4>
+        </div>
+        <div class="panel-body">
+          <table class="table table-striped">
+            <tr><th>Card Holder</th><td>{{vm.selectedCard.cardHolderName}}</td></tr>
+            <tr><th>Card Type</th><td>{{vm.selectedCard.cardType}}</td></tr>
+            <tr><th>Credit Limit</th><td>${{vm.selectedCard.creditLimit | number:2}}</td></tr>
+            <tr><th>Available Credit</th><td>${{vm.selectedCard.availableCredit | number:2}}</td></tr>
+            <tr><th>Outstanding Amount</th><td>${{vm.selectedCard.outstandingAmount | number:2}}</td></tr>
+            <tr><th>Status</th><td><span ng-class="{'status-active': vm.selectedCard.status === 'Active', 'status-blocked': vm.selectedCard.status === 'Blocked', 'status-expired': vm.selectedCard.status === 'Expired'}">{{vm.selectedCard.status}}</span></td></tr>
+            <tr><th>Expiry Date</th><td>{{vm.selectedCard.expiryDate | date:'MM/yyyy'}}</td></tr>
+          </table>
+          <div ng-if="vm.cardSpend">
+            <h4>Spending Summary</h4>
+            <p><strong>Monthly Spend:</strong> ${{vm.cardSpend.monthlySpend | number:2}}</p>
+            <p><strong>Transaction Count:</strong> {{vm.cardSpend.transactionCount}}</p>
+            <p><strong>Last Transaction:</strong> {{vm.cardSpend.lastTransactionDate | date:'medium'}}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
