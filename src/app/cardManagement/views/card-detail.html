@@ -1,0 +1,26 @@
+<div class="row" ng-if="vm.selectedCard">
+<div class="col-md-12">
+<h2>Card Details <a href="#!/cards" class="btn btn-sm btn-default pull-right">Back to Cards</a></h2>
+</div>
+</div>
+<div class="row" ng-if="vm.selectedCard">
+<div class="col-md-6">
+<div class="kpi-card">
+<h3>{{vm.selectedCard.cardType}} - {{vm.selectedCard.issuer}}</h3>
+<p><strong>Card Number:</strong> {{vm.selectedCard.cardNumber}}</p>
+<p><strong>Card Holder:</strong> {{vm.selectedCard.cardHolderName}}</p>
+<p><strong>Expiry Date:</strong> {{vm.selectedCard.expiryDate}}</p>
+<p><strong>Status:</strong> {{vm.selectedCard.status}}</p>
+</div>
+</div>
+<div class="col-md-6">
+<div class="kpi-card">
+<h4>Financial Details</h4>
+<p><strong>Credit Limit:</strong> ₹{{vm.selectedCard.creditLimit | number:0}}</p>
+<p><strong>Current Balance:</strong> ₹{{vm.selectedCard.currentBalance | number:0}}</p>
+<p><strong>Available Credit:</strong> ₹{{vm.selectedCard.availableCredit | number:0}}</p>
+<p><strong>Monthly Spend:</strong> ₹{{vm.selectedCard.monthlySpend | number:0}}</p>
+<p><strong>Utilization Rate:</strong> {{vm.selectedCard.utilizationRate}}%</p>
+</div>
+</div>
+</div>

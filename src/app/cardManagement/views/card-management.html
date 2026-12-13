@@ -1,0 +1,72 @@
+<div class="row">
+<div class="col-md-12">
+<h2>My Credit Cards <button class="btn btn-sm btn-info pull-right" ng-click="vm.toggleCompareMode()">{{vm.compareMode?'Exit Compare':'Compare Cards'}}</button></h2>
+</div>
+</div>
+<div class="row filter-section">
+<div class="col-md-3">
+<label>Filter by Type:</label>
+<select class="form-control" ng-model="vm.filterType" ng-change="vm.applyFilters()">
+<option value="">All Types</option>
+<option value="Visa">Visa</option>
+<option value="MasterCard">MasterCard</option>
+<option value="Amex">Amex</option>
+</select>
+</div>
+<div class="col-md-3">
+<label>Filter by Issuer:</label>
+<select class="form-control" ng-model="vm.filterIssuer" ng-change="vm.applyFilters()">
+<option value="">All Issuers</option>
+<option value="HDFC">HDFC</option>
+<option value="ICICI">ICICI</option>
+<option value="Amex">Amex</option>
+</select>
+</div>
+<div class="col-md-3">
+<label>Sort by:</label>
+<select class="form-control" ng-model="vm.sortBy" ng-change="vm.applyFilters()">
+<option value="monthlySpend">Monthly Spend</option>
+<option value="utilizationRate">Utilization Rate</option>
+<option value="creditLimit">Credit Limit</option>
+</select>
+</div>
+</div>
+<div class="row">
+<div class="col-md-4" ng-repeat="card in vm.filteredCards track by card.cardId">
+<div class="card-item" ng-click="!vm.compareMode&&vm.viewCardDetail(card.cardId)">
+<div ng-if="vm.compareMode">
+<input type="checkbox" ng-checked="vm.selectedForComparison.indexOf(card)>-1" ng-click="vm.toggleCardSelection(card)">
+</div>
+<h4>{{card.cardType}} - {{card.issuer}}</h4>
+<p><strong>{{card.cardNumber}}</strong></p>
+<p>Credit Limit: ₹{{card.creditLimit | number:0}}</p>
+<p>Available: ₹{{card.availableCredit | number:0}}</p>
+<p>Monthly Spend: ₹{{card.monthlySpend | number:0}}</p>
+<p>Utilization: {{card.utilizationRate}}%</p>
+</div>
+</div>
+</div>
+<div class="row" ng-if="vm.compareMode&&vm.selectedForComparison.length>0">
+<div class="col-md-12">
+<button class="btn btn-primary" ng-click="vm.compareCards()">Compare Selected Cards</button>
+</div>
+</div>
+<div class="row" ng-if="vm.comparisonData">
+<div class="col-md-12">
+<h3>Card Comparison</h3>
+<table class="table table-bordered">
+<thead>
+<tr>
+<th>Metric</th>
+<th ng-repeat="card in vm.comparisonData.cards">{{card.cardType}} - {{card.issuer}}</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="metric in vm.comparisonData.metrics">
+<td>{{metric}}</td>
+<td ng-repeat="card in vm.comparisonData.cards">{{card[metric]}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
