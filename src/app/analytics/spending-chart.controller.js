@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('analyticsModule').controller('spendingChartController',['$scope','analyticsService',function($scope,analyticsService){const vm=this;vm.drillDown=function(category){$scope.$parent.vm.filterByCategory(category);};}]);})();
