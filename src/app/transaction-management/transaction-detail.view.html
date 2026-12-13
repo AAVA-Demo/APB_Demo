@@ -1,0 +1,28 @@
+<div class="row" ng-if="vm.selectedTransaction">
+<div class="col-md-12">
+<h2>Transaction Details</h2>
+<a href="#/transactions/{{vm.selectedTransaction.cardId}}" class="btn btn-default">Back to Transactions</a>
+</div>
+</div>
+<div class="row" ng-if="vm.selectedTransaction" style="margin-top:20px">
+<div class="col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading"><h4>Transaction Information</h4></div>
+<div class="panel-body">
+<p><strong>Transaction ID:</strong> {{vm.selectedTransaction.transactionId}}</p>
+<p><strong>Date:</strong> {{vm.selectedTransaction.transactionDate | date:'medium'}}</p>
+<p><strong>Merchant:</strong> {{vm.selectedTransaction.merchant}}</p>
+<p><strong>Amount:</strong> {{vm.selectedTransaction.amount | currency}}</p>
+<p><strong>Category:</strong> <span class="label label-info">{{vm.selectedTransaction.category}}</span></p>
+<p><strong>Type:</strong> {{vm.selectedTransaction.transactionType}}</p>
+<p><strong>Status:</strong> <span class="label" ng-class="{'label-success':vm.selectedTransaction.status==='Posted','label-warning':vm.selectedTransaction.status==='Pending'}">{{vm.selectedTransaction.status}}</span></p>
+<p><strong>Description:</strong> {{vm.selectedTransaction.description}}</p>
+</div>
+</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.selectedTransaction">
+<div class="col-md-12">
+<p>Loading transaction details...</p>
+</div>
+</div>

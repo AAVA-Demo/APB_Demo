@@ -1,0 +1,55 @@
+<div class="row">
+<div class="col-md-12">
+<h2>KPI Overview</h2>
+<p class="text-muted">Consolidated view of key performance indicators</p>
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center"><p>Loading KPI metrics...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div class="row" ng-if="!vm.loading && vm.kpiMetrics">
+<div class="col-md-3 col-sm-6">
+<div class="kpi-card">
+<div class="kpi-value">{{vm.kpiMetrics.totalMonthlySpend | currency}}</div>
+<div class="kpi-label">Total Monthly Spend</div>
+</div>
+</div>
+<div class="col-md-3 col-sm-6">
+<div class="kpi-card">
+<div class="kpi-value">{{vm.kpiMetrics.totalCreditLimit | currency}}</div>
+<div class="kpi-label">Total Credit Limit</div>
+</div>
+</div>
+<div class="col-md-3 col-sm-6">
+<div class="kpi-card">
+<div class="kpi-value">{{vm.kpiMetrics.totalAvailableCredit | currency}}</div>
+<div class="kpi-label">Total Available Credit</div>
+</div>
+</div>
+<div class="col-md-3 col-sm-6">
+<div class="kpi-card">
+<div class="kpi-value">{{vm.kpiMetrics.totalOutstanding | currency}}</div>
+<div class="kpi-label">Total Outstanding</div>
+</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading && vm.kpiMetrics" style="margin-top:20px">
+<div class="col-md-6">
+<div class="panel panel-primary">
+<div class="panel-heading"><h4>Portfolio Summary</h4></div>
+<div class="panel-body">
+<p><strong>Number of Cards:</strong> {{vm.kpiMetrics.cardCount}}</p>
+<p><strong>Average Utilization:</strong> {{vm.kpiMetrics.averageUtilization}}%</p>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="panel panel-default">
+<div class="panel-heading"><h4>Utilization Meter</h4></div>
+<div class="panel-body">
+<div class="progress" style="height:30px">
+<div class="progress-bar" ng-class="{'progress-bar-success':vm.kpiMetrics.averageUtilization<30,'progress-bar-warning':vm.kpiMetrics.averageUtilization>=30&&vm.kpiMetrics.averageUtilization<70,'progress-bar-danger':vm.kpiMetrics.averageUtilization>=70}" role="progressbar" ng-style="{width:vm.kpiMetrics.averageUtilization+'%'}">{{vm.kpiMetrics.averageUtilization}}%</div>
+</div>
+</div>
+</div>
+</div>
+</div>
