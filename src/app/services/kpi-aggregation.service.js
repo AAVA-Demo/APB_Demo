@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').service('KPIAggregationService',['$http','$q',function($http,$q){const API_BASE='/api/kpis';this.getKPIs=function(){return $http.get(API_BASE).then(res=>res.data).catch(err=>{console.error('Error fetching KPIs:',err);return $q.reject(err);});};}]);})();

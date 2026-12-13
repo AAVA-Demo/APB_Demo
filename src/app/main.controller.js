@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').controller('MainController',['$scope','$location',function($scope,$location){$scope.isActive=function(route){return $location.path()===route;};}]);})();
