@@ -1,1 +1,4 @@
-(function(){'use strict';angular.module('transactionModule',['ngRoute','ui.bootstrap']);})();
+(function(){
+'use strict';
+angular.module('transactionModule',['ngRoute']);
+})();

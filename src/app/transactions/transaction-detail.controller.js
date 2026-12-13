@@ -1,1 +1,26 @@
-(function(){'use strict';angular.module('transactionModule').controller('TransactionDetailController',['$scope','$routeParams','TransactionService',function($scope,$routeParams,TransactionService){var vm=this;vm.transaction=null;vm.loading=true;vm.error=null;vm.init=function(){var transactionId=$routeParams.transactionId;TransactionService.getTransactionById(transactionId).then(function(transaction){vm.transaction=transaction;vm.loading=false;},function(error){vm.error='Failed to load transaction details';vm.loading=false;});};vm.init();}]);})();
+(function(){
+'use strict';
+angular.module('transactionModule').controller('TransactionDetailController',['TransactionService','$scope','$routeParams','$location',function(TransactionService,$scope,$routeParams,$location){
+var vm=this;
+vm.transaction=null;
+vm.loading=true;
+vm.error=null;
+var transactionId=$routeParams.transactionId;
+if(!transactionId){
+$location.path('/transactions');
+return;
+}
+TransactionService.getTransactionById(transactionId).then(function(transaction){
+vm.transaction=transaction;
+vm.loading=false;
+$scope.$apply();
+}).catch(function(error){
+vm.error='Transaction not found';
+vm.loading=false;
+$scope.$apply();
+});
+vm.goBack=function(){
+$location.path('/transactions');
+};
+}]);
+})();

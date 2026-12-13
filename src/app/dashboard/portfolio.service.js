@@ -1,1 +1,38 @@
-(function(){'use strict';angular.module('dashboardModule').service('PortfolioService',['CreditCardAPIFactory','$q',function(CreditCardAPIFactory,$q){var vm=this;var cache={data:null,timestamp:null,ttl:60000};vm.getPortfolioKPIs=function(){var deferred=$q.defer();var now=Date.now();if(cache.data&&cache.timestamp&&(now-cache.timestamp)<cache.ttl){deferred.resolve(cache.data);return deferred.promise;}CreditCardAPIFactory.fetchAllCards().then(function(cards){var kpis={totalCreditLimit:0,totalAvailableCredit:0,totalOutstanding:0,totalMonthlySpend:0,cardCount:cards.length};cards.forEach(function(card){kpis.totalCreditLimit+=card.creditLimit||0;kpis.totalAvailableCredit+=card.availableCredit||0;kpis.totalOutstanding+=card.currentBalance||0;kpis.totalMonthlySpend+=card.monthlySpend||0;});var result={kpis:kpis,cards:cards};cache.data=result;cache.timestamp=now;deferred.resolve(result);},function(error){deferred.reject(error);});return deferred.promise;};}]);})();
+(function(){
+'use strict';
+angular.module('dashboardModule').service('PortfolioService',['CardAggregationFactory','$q',function(CardAggregationFactory,$q){
+var vm=this;
+var cache=null;
+var cacheTime=null;
+var TTL=60000;
+vm.getPortfolioKPIs=function(){
+var deferred=$q.defer();
+if(cache&&cacheTime&&(Date.now()-cacheTime<TTL)){
+deferred.resolve(cache);
+return deferred.promise;
+}
+CardAggregationFactory.fetchAllCards().then(function(cards){
+var kpis={
+totalCreditLimit:0,
+totalAvailableCredit:0,
+totalOutstanding:0,
+totalMonthlySpend:0,
+cardCount:cards.length
+};
+kpis=cards.reduce(function(acc,card){
+acc.totalCreditLimit+=card.creditLimit||0;
+acc.totalAvailableCredit+=card.availableCredit||0;
+acc.totalOutstanding+=card.outstandingAmount||0;
+acc.totalMonthlySpend+=card.monthlySpend||0;
+return acc;
+},kpis);
+cache={kpis:kpis,cards:cards};
+cacheTime=Date.now();
+deferred.resolve(cache);
+}).catch(function(error){
+deferred.reject(error);
+});
+return deferred.promise;
+};
+}]);
+})();

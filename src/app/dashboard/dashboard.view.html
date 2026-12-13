@@ -1,1 +1,39 @@
-<div class="dashboard-container"><div ng-if="vm.loading" class="text-center"><h3>Loading dashboard...</h3></div><div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div><div ng-if="!vm.loading && !vm.error"><div class="row"><div class="col-lg-3 col-md-6 col-sm-6 col-xs-12"><kpi-widget label="Monthly Spend" value="{{vm.kpis.totalMonthlySpend | currency}}" icon="💳"></kpi-widget></div><div class="col-lg-3 col-md-6 col-sm-6 col-xs-12"><kpi-widget label="Total Credit Limit" value="{{vm.kpis.totalCreditLimit | currency}}" icon="💰"></kpi-widget></div><div class="col-lg-3 col-md-6 col-sm-6 col-xs-12"><kpi-widget label="Available Credit" value="{{vm.kpis.totalAvailableCredit | currency}}" icon="✓"></kpi-widget></div><div class="col-lg-3 col-md-6 col-sm-6 col-xs-12"><kpi-widget label="Outstanding Amount" value="{{vm.kpis.totalOutstanding | currency}}" icon="⚠"></kpi-widget></div></div><div class="row"><div class="col-md-12"><h3>My Credit Cards ({{vm.cards.length}})</h3><div class="row"><div class="col-md-4 col-sm-6" ng-repeat="card in vm.cards"><div class="card-tile" ng-click="vm.selectCard(card.id)"><div class="card-number">{{card.cardNumber}}</div><div class="card-type">{{card.cardType}}</div><div><strong>Balance:</strong> {{card.currentBalance | currency}}</div><div><strong>Available:</strong> {{card.availableCredit | currency}}</div></div></div></div></div></div></div></div>
+<div class="row">
+<div class="col-md-12">
+<h2>Credit Card Portfolio Dashboard</h2>
+<div ng-if="vm.loading" class="text-center"><p>Loading...</p></div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading&&!vm.error">
+<div class="row">
+<div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+<kpi-card label="Monthly Spend" value="{{vm.kpis.totalMonthlySpend|currency}}" icon="💳"></kpi-card>
+</div>
+<div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+<kpi-card label="Total Credit Limit" value="{{vm.kpis.totalCreditLimit|currency}}" icon="💰"></kpi-card>
+</div>
+<div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+<kpi-card label="Available Credit" value="{{vm.kpis.totalAvailableCredit|currency}}" icon="✅"></kpi-card>
+</div>
+<div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+<kpi-card label="Outstanding Amount" value="{{vm.kpis.totalOutstanding|currency}}" icon="⚠️"></kpi-card>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<h3>My Credit Cards ({{vm.kpis.cardCount}})</h3>
+<div class="row">
+<div class="col-md-4" ng-repeat="card in vm.cards">
+<div class="card-tile">
+<div class="card-number">{{card.cardNumber}}</div>
+<div class="card-type">{{card.cardType}}</div>
+<p><strong>Credit Limit:</strong> {{card.creditLimit|currency}}</p>
+<p><strong>Available:</strong> {{card.availableCredit|currency}}</p>
+<p><strong>Outstanding:</strong> {{card.outstandingAmount|currency}}</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

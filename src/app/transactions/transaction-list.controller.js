@@ -1,1 +1,46 @@
-(function(){'use strict';angular.module('transactionModule').controller('TransactionListController',['$scope','$location','TransactionService',function($scope,$location,TransactionService){var vm=this;vm.transactions=[];vm.pagination={currentPage:1,pageSize:20,totalRecords:0,totalPages:0};vm.filters={cardId:'',startDate:'',endDate:'',category:'',searchTerm:''};vm.loading=true;vm.error=null;vm.init=function(){vm.loadTransactions();};vm.loadTransactions=function(){vm.loading=true;TransactionService.getTransactions(vm.filters,vm.pagination.currentPage).then(function(result){vm.transactions=result.transactions;vm.pagination=result.pagination;vm.loading=false;},function(error){vm.error='Failed to load transactions';vm.loading=false;});};vm.applyFilters=function(){vm.pagination.currentPage=1;vm.loadTransactions();};vm.changePage=function(page){vm.pagination.currentPage=page;vm.loadTransactions();};vm.viewTransaction=function(transactionId){$location.path('/transactions/'+transactionId);};vm.init();}]);})();
+(function(){
+'use strict';
+angular.module('transactionModule').controller('TransactionListController',['TransactionService','$scope','$location',function(TransactionService,$scope,$location){
+var vm=this;
+vm.transactions=[];
+vm.pagination={};
+vm.filters={cardId:'',startDate:'',endDate:'',category:'',searchTerm:''};
+vm.loading=true;
+vm.error=null;
+vm.currentPage=1;
+vm.pageSize=50;
+vm.loadTransactions=function(){
+vm.loading=true;
+TransactionService.getTransactions(vm.filters,vm.currentPage,vm.pageSize).then(function(result){
+vm.transactions=result.transactions;
+vm.pagination=result.metadata;
+vm.loading=false;
+$scope.$apply();
+}).catch(function(error){
+vm.error='Failed to load transactions';
+vm.loading=false;
+$scope.$apply();
+});
+};
+vm.applyFilters=function(){
+vm.currentPage=1;
+vm.loadTransactions();
+};
+vm.nextPage=function(){
+if(vm.currentPage<vm.pagination.totalPages){
+vm.currentPage++;
+vm.loadTransactions();
+}
+};
+vm.prevPage=function(){
+if(vm.currentPage>1){
+vm.currentPage--;
+vm.loadTransactions();
+}
+};
+vm.viewTransaction=function(transactionId){
+$location.path('/transactions/'+transactionId);
+};
+vm.loadTransactions();
+}]);
+})();
