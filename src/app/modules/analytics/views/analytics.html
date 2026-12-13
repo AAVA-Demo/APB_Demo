@@ -1,0 +1,43 @@
+<div class="analytics-container">
+<h2>Spending Analytics & Insights</h2>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading analytics data...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{ vm.error }}
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+<div class="col-xs-12">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h4>Date Range</h4>
+</div>
+<div class="panel-body">
+<form class="form-inline">
+<div class="form-group">
+<label>Start Date:</label>
+<input type="date" class="form-control" ng-model="vm.dateRange.startDate">
+</div>
+<div class="form-group">
+<label>End Date:</label>
+<input type="date" class="form-control" ng-model="vm.dateRange.endDate">
+</div>
+<button type="button" class="btn btn-primary" ng-click="vm.refreshAnalytics()">Refresh</button>
+</form>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="vm.categoryChartData" class="row">
+<div class="col-xs-12 col-md-6">
+<div class="chart-container">
+<canvas id="categoryChart" class="chart chart-pie" chart-data="vm.categoryChartData.data" chart-labels="vm.categoryChartData.labels" chart-options="vm.categoryChartData.options" chart-colors="vm.categoryChartData.colors"></canvas>
+</div>
+</div>
+<div class="col-xs-12 col-md-6">
+<div class="chart-container">
+<canvas id="trendChart" class="chart chart-line" chart-data="vm.trendChartData.data" chart-labels="vm.trendChartData.labels" chart-series="vm.trendChartData.series" chart-options="vm.trendChartData.options"></canvas>
+</div>
+</div>
+</div>
+</div>

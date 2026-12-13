@@ -1,0 +1,6 @@
+.analytics-container { padding: 20px; }
+.chart-container { position: relative; height: 400px; margin-bottom: 30px; }
+.form-inline .form-group { margin-right: 15px; margin-bottom: 10px; }
+@media (max-width: 768px) {
+.chart-container { height: 300px; }
+}

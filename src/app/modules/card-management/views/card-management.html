@@ -1,0 +1,67 @@
+<div class="card-management-container">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading your credit cards...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{ vm.error }}
+</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row">
+<div class="col-xs-12">
+<div class="form-group">
+<input type="text" class="form-control" placeholder="Search cards by name, type, or number..." ng-model="vm.searchText">
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.cards | cardFilter:vm.searchText track by card.cardId">
+<div class="card-item panel panel-default" ng-click="vm.selectCard(card)">
+<div class="panel-heading">
+<h4>{{ card.cardName }}</h4>
+</div>
+<div class="panel-body">
+<p><strong>Type:</strong> {{ card.cardType }}</p>
+<p><strong>Card Number:</strong> {{ card.cardNumber }}</p>
+<p><strong>Credit Limit:</strong> ${{ card.creditLimit | number:2 }}</p>
+<p><strong>Current Balance:</strong> ${{ card.currentBalance | number:2 }}</p>
+<p><strong>Available Credit:</strong> ${{ card.availableCredit | number:2 }}</p>
+<p><strong>Monthly Spend:</strong> ${{ card.monthlySpend | number:2 }}</p>
+<div ng-if="vm.getMetricsForCard(card.cardId)" class="metrics-summary">
+<p><strong>Utilization:</strong> {{ vm.getMetricsForCard(card.cardId).utilizationRate | number:1 }}%</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="vm.selectedCard" class="modal" style="display:block; background:rgba(0,0,0,0.5);">
+<div class="modal-dialog">
+<div class="modal-content">
+<div class="modal-header">
+<button type="button" class="close" ng-click="vm.closeDetails()">&times;</button>
+<h4 class="modal-title">{{ vm.selectedCard.cardName }} Details</h4>
+</div>
+<div class="modal-body">
+<p><strong>Card Type:</strong> {{ vm.selectedCard.cardType }}</p>
+<p><strong>Card Number:</strong> {{ vm.selectedCard.cardNumber }}</p>
+<p><strong>Credit Limit:</strong> ${{ vm.selectedCard.creditLimit | number:2 }}</p>
+<p><strong>Current Balance:</strong> ${{ vm.selectedCard.currentBalance | number:2 }}</p>
+<p><strong>Available Credit:</strong> ${{ vm.selectedCard.availableCredit | number:2 }}</p>
+<p><strong>Monthly Spend:</strong> ${{ vm.selectedCard.monthlySpend | number:2 }}</p>
+<p><strong>Last Transaction:</strong> {{ vm.selectedCard.lastTransactionDate | date:'medium' }}</p>
+<div ng-if="vm.getMetricsForCard(vm.selectedCard.cardId)">
+<hr>
+<h5>Spending Metrics</h5>
+<p><strong>Utilization Rate:</strong> {{ vm.getMetricsForCard(vm.selectedCard.cardId).utilizationRate | number:1 }}%</p>
+<p><strong>Transaction Count:</strong> {{ vm.getMetricsForCard(vm.selectedCard.cardId).transactionCount }}</p>
+<p><strong>Top Category:</strong> {{ vm.getMetricsForCard(vm.selectedCard.cardId).topCategory }}</p>
+</div>
+</div>
+<div class="modal-footer">
+<button type="button" class="btn btn-default" ng-click="vm.closeDetails()">Close</button>
+</div>
+</div>
+</div>
+</div>
+</div>
