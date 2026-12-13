@@ -1,0 +1,41 @@
+<div ng-controller="dashboardController as vm">
+<div ng-if="vm.loading" class="loading-spinner">
+<p>Loading dashboard...</p>
+</div>
+<div ng-if="vm.error" class="error-message">
+<p>{{vm.error}}</p>
+</div>
+<div ng-if="!vm.loading && !vm.error">
+<h2>Credit Card Dashboard</h2>
+<div class="row">
+<div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+<div class="kpi-card">
+<h3>Monthly Spend</h3>
+<div class="kpi-value">₹{{vm.kpis.totalMonthlySpend | number:0}}</div>
+<p class="text-muted">Current month total</p>
+</div>
+</div>
+<div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+<div class="kpi-card">
+<h3>Total Credit Limit</h3>
+<div class="kpi-value">₹{{vm.kpis.totalCreditLimit | number:0}}</div>
+<p class="text-muted">Across {{vm.kpis.cardCount}} cards</p>
+</div>
+</div>
+<div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+<div class="kpi-card">
+<h3>Available Credit</h3>
+<div class="kpi-value">₹{{vm.kpis.totalAvailableCredit | number:0}}</div>
+<p class="text-muted">Ready to use</p>
+</div>
+</div>
+<div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+<div class="kpi-card">
+<h3>Outstanding Amount</h3>
+<div class="kpi-value">₹{{vm.kpis.totalOutstandingAmount | number:0}}</div>
+<p class="text-muted">Total due</p>
+</div>
+</div>
+</div>
+</div>
+</div>

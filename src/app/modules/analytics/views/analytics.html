@@ -1,0 +1,47 @@
+<div ng-controller="analyticsController as vm">
+<div ng-if="vm.loading" class="loading-spinner">
+<p>Loading analytics...</p>
+</div>
+<div ng-if="vm.error" class="error-message">
+<p>{{vm.error}}</p>
+</div>
+<div ng-if="!vm.loading && !vm.error">
+<h2>Transaction Analytics</h2>
+<div class="chart-container">
+<h3>Category-wise Spending Breakdown</h3>
+<category-chart chart-data="vm.categoryData" on-category-click="vm.drillDown(category)"></category-chart>
+</div>
+<div class="row">
+<div class="col-md-4" ng-repeat="category in vm.categoryData">
+<div class="kpi-card" ng-click="vm.drillDown(category)" style="cursor:pointer">
+<h4>{{category.categoryName}}</h4>
+<div class="kpi-value">₹{{category.totalAmount | number:0}}</div>
+<p>{{category.transactionCount}} transactions</p>
+<p>{{category.percentageOfTotal}}% of total</p>
+</div>
+</div>
+</div>
+<div ng-if="vm.selectedCategory" class="transaction-list">
+<button class="btn btn-default" ng-click="vm.clearDrillDown()">← Back to Overview</button>
+<h3>{{vm.selectedCategory.categoryName}} - Detailed Transactions</h3>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Date</th>
+<th>Merchant</th>
+<th>Description</th>
+<th>Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="txn in vm.selectedCategoryTransactions">
+<td>{{txn.transactionDate | date:'dd MMM yyyy'}}</td>
+<td>{{txn.merchantName}}</td>
+<td>{{txn.description}}</td>
+<td>₹{{txn.amount | number:0}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
