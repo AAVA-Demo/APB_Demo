@@ -1,0 +1,84 @@
+<div ng-controller="TransactionController as vm">
+  <div class="row">
+    <div class="col-md-12">
+      <h2>Transaction History</h2>
+      <hr>
+    </div>
+  </div>
+
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+
+  <div class="filter-panel">
+    <div class="row">
+      <div class="col-md-3">
+        <label>Search</label>
+        <input type="text" class="form-control" ng-model="vm.filters.searchTerm" placeholder="Merchant, amount, category...">
+      </div>
+      <div class="col-md-2">
+        <label>Start Date</label>
+        <input type="date" class="form-control" ng-model="vm.filters.startDate">
+      </div>
+      <div class="col-md-2">
+        <label>End Date</label>
+        <input type="date" class="form-control" ng-model="vm.filters.endDate">
+      </div>
+      <div class="col-md-2">
+        <label>Category</label>
+        <select class="form-control" ng-model="vm.filters.category">
+          <option value="">All Categories</option>
+          <option value="Food & Dining">Food & Dining</option>
+          <option value="Fuel">Fuel</option>
+          <option value="Shopping">Shopping</option>
+          <option value="Travel">Travel</option>
+          <option value="Entertainment">Entertainment</option>
+          <option value="Utilities">Utilities</option>
+          <option value="Healthcare">Healthcare</option>
+          <option value="Education">Education</option>
+          <option value="Miscellaneous">Miscellaneous</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label>&nbsp;</label><br>
+        <button class="btn btn-primary" ng-click="vm.applyFilter()" ng-disabled="vm.loading">Apply</button>
+        <button class="btn btn-default" ng-click="vm.clearFilters()">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading transactions...</p>
+  </div>
+
+  <div ng-if="!vm.loading && vm.filteredTransactions.length === 0" class="alert alert-info">
+    No transactions found matching your criteria.
+  </div>
+
+  <div ng-if="!vm.loading && vm.filteredTransactions.length > 0">
+    <div class="transaction-row" ng-repeat="txn in vm.filteredTransactions">
+      <div class="row">
+        <div class="col-md-3">
+          <strong>{{txn.merchantName}}</strong><br>
+          <small class="text-muted">{{txn.transactionDate | date:'MMM dd, yyyy'}}</small>
+        </div>
+        <div class="col-md-2">
+          <span class="label label-default">{{txn.category}}</span>
+        </div>
+        <div class="col-md-2">
+          <strong>${{txn.amount | number:2}}</strong>
+        </div>
+        <div class="col-md-2">
+          <span class="text-muted">Card {{txn.cardLast4}}</span>
+        </div>
+        <div class="col-md-2">
+          <span class="label label-success" ng-if="txn.status === 'Posted'">{{txn.status}}</span>
+          <span class="label label-warning" ng-if="txn.status === 'Pending'">{{txn.status}}</span>
+        </div>
+        <div class="col-md-1">
+          <small class="text-muted">{{txn.transactionId}}</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <pagination-controls pagination="vm.pagination" on-page-change="vm.pageChanged(newPage)"></pagination-controls>
+</div>
