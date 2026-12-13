@@ -1,0 +1,62 @@
+<div class="transaction-detail-container">
+<div ng-if="vm.loading" class="text-center">
+<div class="spinner-border text-primary" role="status"><span class="sr-only">Loading...</span></div>
+</div>
+<div ng-if="vm.error" class="alert alert-danger" role="alert">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error && vm.selectedTransaction">
+<div class="d-flex justify-content-between align-items-center mb-4">
+<h2>Transaction Details</h2>
+<button class="btn btn-secondary" ng-click="vm.backToList()">Back to List</button>
+</div>
+<div class="card">
+<div class="card-body">
+<div class="row">
+<div class="col-md-6 mb-3">
+<h5>Transaction ID</h5>
+<p>{{vm.selectedTransaction.transactionId}}</p>
+</div>
+<div class="col-md-6 mb-3">
+<h5>Status</h5>
+<p><span class="badge badge-lg" ng-class="{'badge-success':vm.selectedTransaction.status==='posted','badge-warning':vm.selectedTransaction.status==='pending'}">{{vm.selectedTransaction.status}}</span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-6 mb-3">
+<h5>Merchant Name</h5>
+<p>{{vm.selectedTransaction.merchant}}</p>
+</div>
+<div class="col-md-6 mb-3">
+<h5>Transaction Date</h5>
+<p>{{vm.selectedTransaction.date|date:'dd MMM yyyy, hh:mm a'}}</p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-6 mb-3">
+<h5>Amount</h5>
+<p class="h4 text-primary">₹{{vm.selectedTransaction.amount|number:2}}</p>
+</div>
+<div class="col-md-6 mb-3">
+<h5>Currency</h5>
+<p>{{vm.selectedTransaction.currency}}</p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-6 mb-3">
+<h5>Category</h5>
+<p>{{vm.selectedTransaction.category}}</p>
+</div>
+<div class="col-md-6 mb-3">
+<h5>Card Used</h5>
+<p>{{vm.selectedTransaction.cardName}} ({{vm.selectedTransaction.cardId}})</p>
+</div>
+</div>
+<div class="row">
+<div class="col-12 mb-3">
+<h5>Description</h5>
+<p>{{vm.selectedTransaction.description}}</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html ng-app="creditCardApp">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Credit Card Analysis Dashboard</title>
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+<link rel="stylesheet" href="src/app/assets/css/app.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+<a class="navbar-brand" href="#!/dashboard">Credit Card Dashboard</a>
+<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarNav">
+<ul class="navbar-nav">
+<li class="nav-item"><a class="nav-link" href="#!/dashboard">Dashboard</a></li>
+<li class="nav-item"><a class="nav-link" href="#!/transactions">Transactions</a></li>
+<li class="nav-item"><a class="nav-link" href="#!/analytics">Analytics</a></li>
+</ul>
+</div>
+</nav>
+<div class="container-fluid mt-3">
+<div ng-view></div>
+</div>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular-route.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@2.9.4/dist/Chart.min.js"></script>
+<script src="src/app/app.module.js"></script>
+<script src="src/app/modules/dashboard/dashboard.module.js"></script>
+<script src="src/app/modules/transaction/transaction.module.js"></script>
+<script src="src/app/modules/analytics/analytics.module.js"></script>
+<script src="src/app/shared/factories/authFactory.js"></script>
+<script src="src/app/modules/dashboard/factories/creditCardFactory.js"></script>
+<script src="src/app/modules/dashboard/services/kpiService.js"></script>
+<script src="src/app/modules/dashboard/controllers/dashboardController.js"></script>
+<script src="src/app/modules/transaction/factories/transactionDataFactory.js"></script>
+<script src="src/app/shared/services/kpiIntegrationService.js"></script>
+<script src="src/app/modules/transaction/services/transactionService.js"></script>
+<script src="src/app/modules/transaction/controllers/transactionController.js"></script>
+<script src="src/app/modules/analytics/factories/transactionFactory.js"></script>
+<script src="src/app/services/kpiService.js"></script>
+<script src="src/app/modules/analytics/services/analyticsService.js"></script>
+<script src="src/app/modules/analytics/directives/chartDirective.js"></script>
+<script src="src/app/modules/analytics/controllers/analyticsController.js"></script>
+</body>
+</html>
