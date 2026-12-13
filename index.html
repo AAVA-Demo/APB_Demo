@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html ng-app="creditCardApp">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Credit Card Management Dashboard</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+  <link rel="stylesheet" href="assets/css/analytics.css">
+</head>
+<body>
+  <nav class="navbar navbar-default">
+    <div class="container-fluid">
+      <div class="navbar-header">
+        <a class="navbar-brand" href="#!/dashboard">Credit Card Dashboard</a>
+      </div>
+      <ul class="nav navbar-nav">
+        <li><a href="#!/dashboard">Dashboard</a></li>
+        <li><a href="#!/portfolio">Card Portfolio</a></li>
+        <li><a href="#!/analytics">Analytics</a></li>
+      </ul>
+    </div>
+  </nav>
+  <div class="container-fluid">
+    <div ng-view></div>
+  </div>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular-route.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular-resource.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@2.9.4/dist/Chart.min.js"></script>
+  <script src="src/app/app.module.js"></script>
+  <script src="src/app/app.config.js"></script>
+  <script src="src/app/services/CreditCardDataFactory.js"></script>
+  <script src="src/app/services/TransactionFactory.js"></script>
+  <script src="src/app/services/UserProfileFactory.js"></script>
+  <script src="src/app/services/NotificationService.js"></script>
+  <script src="src/app/dashboard/dashboardModule.js"></script>
+  <script src="src/app/dashboard/services/DashboardService.js"></script>
+  <script src="src/app/dashboard/controllers/DashboardController.js"></script>
+  <script src="src/app/dashboard/directives/kpiCardDirective.js"></script>
+  <script src="src/app/creditCard/creditCardModule.js"></script>
+  <script src="src/app/creditCard/services/CardManagementService.js"></script>
+  <script src="src/app/creditCard/controllers/CardPortfolioController.js"></script>
+  <script src="src/app/creditCard/directives/cardFilterDirective.js"></script>
+  <script src="src/app/analytics/analyticsModule.js"></script>
+  <script src="src/app/analytics/services/AnalyticsService.js"></script>
+  <script src="src/app/analytics/services/TrendCalculationService.js"></script>
+  <script src="src/app/analytics/controllers/AnalyticsController.js"></script>
+  <script src="src/app/analytics/directives/chartDirective.js"></script>
+  <script src="src/app/analytics/directives/categoryFilterDirective.js"></script>
+</body>
+</html>
