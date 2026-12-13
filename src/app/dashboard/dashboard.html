@@ -1,0 +1,36 @@
+<div>
+<div ng-if="vm.loading" class="loading-spinner">
+<i class="glyphicon glyphicon-refresh glyphicon-spin" style="font-size:48px"></i>
+<p>Loading dashboard...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger error-alert">
+{{vm.error}}
+<button class="btn btn-sm btn-primary" ng-click="vm.refresh()">Retry</button>
+</div>
+<div ng-if="!vm.loading&&!vm.error">
+<div class="row">
+<div class="col-md-12">
+<h2>Credit Card Dashboard
+<button class="btn btn-default btn-sm pull-right" ng-click="vm.refresh()">
+<i class="glyphicon glyphicon-refresh"></i> Refresh
+</button>
+</h2>
+<p class="text-muted">Last updated: {{vm.dashboardKpi.lastUpdated|date:'medium'}}</p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-3 col-sm-6 col-xs-12">
+<kpi-widget label="'Monthly Spend'" value="vm.dashboardKpi.monthlySpend||vm.dashboardKpi.totalMonthlySpend" format="'currency'"></kpi-widget>
+</div>
+<div class="col-md-3 col-sm-6 col-xs-12">
+<kpi-widget label="'Total Credit Limit'" value="vm.dashboardKpi.totalCreditLimit" format="'currency'"></kpi-widget>
+</div>
+<div class="col-md-3 col-sm-6 col-xs-12">
+<kpi-widget label="'Available Credit'" value="vm.dashboardKpi.availableCredit||vm.dashboardKpi.totalAvailableCredit" format="'currency'"></kpi-widget>
+</div>
+<div class="col-md-3 col-sm-6 col-xs-12">
+<kpi-widget label="'Outstanding Amount'" value="vm.dashboardKpi.outstandingAmount||vm.dashboardKpi.totalOutstanding" format="'currency'"></kpi-widget>
+</div>
+</div>
+</div>
+</div>

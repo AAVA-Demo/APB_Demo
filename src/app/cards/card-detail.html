@@ -1,0 +1,72 @@
+<div>
+<div ng-if="vm.loading" class="loading-spinner">
+<i class="glyphicon glyphicon-refresh glyphicon-spin" style="font-size:48px"></i>
+<p>Loading card details...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger error-alert">
+{{vm.error}}
+<button class="btn btn-sm btn-primary" ng-click="vm.loadCardDetails()">Retry</button>
+</div>
+<div ng-if="!vm.loading&&!vm.error">
+<div class="row">
+<div class="col-md-12">
+<h2>Card Details: {{vm.card.cardNumber}}
+<a href="#/cards" class="btn btn-default btn-sm pull-right">Back to Cards</a>
+</h2>
+</div>
+</div>
+<div class="row">
+<div class="col-md-3 col-sm-6">
+<div class="kpi-card">
+<h3>Credit Limit</h3>
+<div class="value">{{vm.card.creditLimit|currency}}</div>
+</div>
+</div>
+<div class="col-md-3 col-sm-6">
+<div class="kpi-card">
+<h3>Available Credit</h3>
+<div class="value">{{vm.card.availableCredit|currency}}</div>
+</div>
+</div>
+<div class="col-md-3 col-sm-6">
+<div class="kpi-card">
+<h3>Outstanding</h3>
+<div class="value">{{vm.card.outstandingAmount|currency}}</div>
+</div>
+</div>
+<div class="col-md-3 col-sm-6">
+<div class="kpi-card">
+<h3>Monthly Spend</h3>
+<div class="value">{{vm.card.monthlySpend|currency}}</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-6">
+<div class="chart-container">
+<h3>Spending by Category</h3>
+<category-chart data="vm.categorySpending"></category-chart>
+</div>
+</div>
+<div class="col-md-6">
+<div class="transaction-list">
+<h3>Recent Transactions</h3>
+<div class="transaction-item" ng-repeat="txn in vm.transactions|limitTo:10">
+<div class="row">
+<div class="col-xs-6">
+<strong>{{txn.merchant}}</strong><br>
+<small>{{txn.date|date:'MMM d, yyyy'}}</small>
+</div>
+<div class="col-xs-3">
+<span class="label label-info">{{txn.category}}</span>
+</div>
+<div class="col-xs-3 text-right">
+<strong>{{txn.amount|currency}}</strong>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
