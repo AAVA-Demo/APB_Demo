@@ -1,0 +1,40 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>Credit Card Dashboard</h2>
+    <p class="text-muted">Consolidated view of your credit card portfolio</p>
+  </div>
+</div>
+<div ng-if="vm.loading" class="row">
+  <div class="col-md-12 text-center">
+    <p>Loading dashboard...</p>
+  </div>
+</div>
+<div ng-if="vm.error" class="row">
+  <div class="col-md-12">
+    <div class="alert alert-danger">{{vm.error}}</div>
+  </div>
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+  <div class="col-md-3">
+    <kpi-summary-card kpi="vm.kpis.monthlySpend" icon="glyphicon-credit-card" label="Monthly Spend"></kpi-summary-card>
+  </div>
+  <div class="col-md-3">
+    <kpi-summary-card kpi="vm.kpis.totalCreditLimit" icon="glyphicon-stats" label="Total Credit Limit"></kpi-summary-card>
+  </div>
+  <div class="col-md-3">
+    <kpi-summary-card kpi="vm.kpis.availableCredit" icon="glyphicon-ok-circle" label="Available Credit"></kpi-summary-card>
+  </div>
+  <div class="col-md-3">
+    <kpi-summary-card kpi="vm.kpis.outstandingAmount" icon="glyphicon-exclamation-sign" label="Outstanding Amount"></kpi-summary-card>
+  </div>
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+  <div class="col-md-12">
+    <div class="kpi-card">
+      <h4>Quick Stats</h4>
+      <p><strong>Number of Cards:</strong> {{vm.kpis.numberOfCards}}</p>
+      <p><strong>Last Updated:</strong> {{vm.kpis.lastUpdated | date:'medium'}}</p>
+      <p><strong>Credit Utilization:</strong> {{((vm.kpis.totalCreditLimit - vm.kpis.availableCredit) / vm.kpis.totalCreditLimit * 100).toFixed(1)}}%</p>
+    </div>
+  </div>
+</div>

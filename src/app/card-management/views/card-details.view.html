@@ -1,0 +1,64 @@
+<div class="row">
+  <div class="col-md-12">
+    <a href="#!/cards" class="btn btn-default"><i class="glyphicon glyphicon-arrow-left"></i> Back to Cards</a>
+    <h2>Card Details</h2>
+  </div>
+</div>
+<div ng-if="vm.loading" class="row">
+  <div class="col-md-12 text-center">
+    <p>Loading card details...</p>
+  </div>
+</div>
+<div ng-if="vm.error" class="row">
+  <div class="col-md-12">
+    <div class="alert alert-danger">{{vm.error}}</div>
+  </div>
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+  <div class="col-md-6">
+    <div class="kpi-card">
+      <h3>Card Information</h3>
+      <p><strong>Card Number:</strong> {{vm.card.cardNumber}}</p>
+      <p><strong>Card Holder:</strong> {{vm.card.cardHolderName}}</p>
+      <p><strong>Card Type:</strong> {{vm.card.cardType}}</p>
+      <p><strong>Expiry Date:</strong> {{vm.card.expiryDate}}</p>
+      <p><strong>Status:</strong> <span class="label label-success" ng-if="vm.card.isActive">Active</span></p>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="kpi-card">
+      <h3>Financial Summary</h3>
+      <p><strong>Credit Limit:</strong> {{vm.card.creditLimit | currency:'₹':0}}</p>
+      <p><strong>Available Credit:</strong> {{vm.card.availableCredit | currency:'₹':0}}</p>
+      <p><strong>Outstanding Amount:</strong> {{vm.card.outstandingAmount | currency:'₹':0}}</p>
+      <p><strong>Monthly Spend:</strong> {{vm.card.monthlySpend | currency:'₹':0}}</p>
+      <p><strong>Utilization:</strong> {{((vm.card.creditLimit - vm.card.availableCredit) / vm.card.creditLimit * 100).toFixed(1)}}%</p>
+    </div>
+  </div>
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+  <div class="col-md-12">
+    <div class="kpi-card">
+      <h3>Spending Analysis</h3>
+      <p><strong>Total Transactions:</strong> {{vm.spendSummary.transactionCount}}</p>
+      <p><strong>Total Spend:</strong> {{vm.spendSummary.totalSpend | currency:'₹':0}}</p>
+      <h4>Category Breakdown</h4>
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Percentage</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="cat in vm.spendSummary.categoryBreakdown">
+            <td>{{cat.category}}</td>
+            <td>{{cat.amount | currency:'₹':0}}</td>
+            <td>{{(cat.amount / vm.spendSummary.totalSpend * 100).toFixed(1)}}%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

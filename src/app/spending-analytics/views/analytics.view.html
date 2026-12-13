@@ -1,0 +1,63 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>Spending Analytics</h2>
+    <p class="text-muted">Analyze your spending patterns and trends</p>
+  </div>
+</div>
+<div class="row">
+  <div class="col-md-12">
+    <div class="filter-panel">
+      <label>Date Range:</label>
+      <button class="btn btn-sm btn-default" ng-class="{'btn-primary': vm.dateRange === 'all'}" ng-click="vm.updateDateRange('all')">All Time</button>
+      <button class="btn btn-sm btn-default" ng-class="{'btn-primary': vm.dateRange === '3months'}" ng-click="vm.updateDateRange('3months')">Last 3 Months</button>
+      <button class="btn btn-sm btn-default" ng-class="{'btn-primary': vm.dateRange === '6months'}" ng-click="vm.updateDateRange('6months')">Last 6 Months</button>
+    </div>
+  </div>
+</div>
+<div ng-if="vm.loading" class="row">
+  <div class="col-md-12 text-center">
+    <p>Loading analytics...</p>
+  </div>
+</div>
+<div ng-if="vm.error" class="row">
+  <div class="col-md-12">
+    <div class="alert alert-danger">{{vm.error}}</div>
+  </div>
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+  <div class="col-md-6">
+    <div class="chart-container">
+      <category-spending-chart data="vm.categoryData"></category-spending-chart>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="chart-container">
+      <h4>Category Summary</h4>
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Transactions</th>
+            <th>%</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="cat in vm.categoryData">
+            <td>{{cat.category}}</td>
+            <td>{{cat.totalAmount | currency:'₹':0}}</td>
+            <td>{{cat.transactionCount}}</td>
+            <td>{{cat.percentage}}%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<div ng-if="!vm.loading && !vm.error" class="row">
+  <div class="col-md-12">
+    <div class="chart-container">
+      <monthly-trend-chart data="vm.monthlyData"></monthly-trend-chart>
+    </div>
+  </div>
+</div>
