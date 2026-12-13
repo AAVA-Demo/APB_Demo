@@ -1,0 +1,50 @@
+<div ng-if="vm.isLoading" class="loading"><h3>Loading analytics...</h3></div>
+<div ng-if="vm.error" class="error-alert alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.isLoading&&!vm.error&&vm.analytics">
+<h2>Spending Analytics</h2>
+<div class="row">
+<div class="col-md-6">
+<div class="chart-container">
+<h4>Category-Wise Spending</h4>
+<category-chart data="vm.analytics.categorySpending"></category-chart>
+</div>
+</div>
+<div class="col-md-6">
+<div class="chart-container">
+<h4>Monthly Spend Trends</h4>
+<trend-chart data="vm.analytics.monthlyTrends"></trend-chart>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<div class="kpi-card">
+<h4>Total Spend: ${{vm.analytics.totalSpend|number:2}}</h4>
+<p>Period: {{vm.analytics.dateRange.startDate|date:'short'}} to {{vm.analytics.dateRange.endDate|date:'short'}}</p>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<h4>Category Breakdown</h4>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Amount</th>
+<th>Transactions</th>
+<th>Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.analytics.categorySpending">
+<td>{{cat.category}}</td>
+<td>${{cat.totalAmount|number:2}}</td>
+<td>{{cat.transactionCount}}</td>
+<td>{{cat.percentage|number:2}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>

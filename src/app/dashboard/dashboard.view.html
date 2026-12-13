@@ -1,0 +1,29 @@
+<div ng-if="vm.isLoading" class="loading"><h3>Loading dashboard...</h3></div>
+<div ng-if="vm.error" class="error-alert alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.isLoading&&!vm.error">
+<h2>Financial Overview</h2>
+<div class="row">
+<div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+<kpi-card label="Monthly Spend" value="${{vm.dashboardData.kpis.monthlySpend|number:2}}"></kpi-card>
+</div>
+<div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+<kpi-card label="Total Credit Limit" value="${{vm.dashboardData.kpis.totalCreditLimit|number:2}}"></kpi-card>
+</div>
+<div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+<kpi-card label="Available Credit" value="${{vm.dashboardData.kpis.availableCredit|number:2}}"></kpi-card>
+</div>
+<div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+<kpi-card label="Outstanding Amount" value="${{vm.dashboardData.kpis.outstandingAmount|number:2}}"></kpi-card>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<div class="kpi-card">
+<h4>Total Cards: {{vm.dashboardData.totalCards}}</h4>
+<p>Utilization: {{vm.dashboardData.kpis.utilizationPercentage}}%</p>
+<p><small>Last Updated: {{vm.dashboardData.kpis.lastUpdated|date:'short'}}</small></p>
+<button class="btn btn-primary" ng-click="vm.refreshDashboard()">Refresh</button>
+</div>
+</div>
+</div>
+</div>

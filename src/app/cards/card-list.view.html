@@ -1,0 +1,11 @@
+<div ng-if="vm.isLoading" class="loading"><h3>Loading cards...</h3></div>
+<div ng-if="vm.error" class="error-alert alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.isLoading&&!vm.error">
+<h2>My Credit Cards</h2>
+<p>Total Cards: {{vm.cardList.totalCards}}</p>
+<div class="row">
+<div class="col-lg-3 col-md-4 col-sm-6 col-xs-12" ng-repeat="card in vm.cardList.cards">
+<card-tile card="card" on-select="vm.selectCard(cardId)"></card-tile>
+</div>
+</div>
+</div>
