@@ -1,0 +1,51 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>Spending Analytics</h2>
+    <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading">
+  <div class="col-md-6">
+    <div class="chart-container">
+      <h4>Category-Wise Spending <span ng-if="vm.selectedCategory" class="label label-info">{{vm.selectedCategory}} <a href="" ng-click="vm.resetDrillDown()">×</a></span></h4>
+      <spending-chart data="vm.filteredCategorySpending" on-drill-down="vm.drillDown(category)"></spending-chart>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="chart-container">
+      <h4>Monthly Spend Trends</h4>
+      <trend-chart data="vm.monthlyTrends"></trend-chart>
+    </div>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading">
+  <div class="col-md-12">
+    <div class="chart-container">
+      <h4>Category Breakdown</h4>
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Total Amount</th>
+            <th>Transaction Count</th>
+            <th>Percentage</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="cat in vm.categorySpending">
+            <td>{{cat.category}}</td>
+            <td>{{cat.totalAmount | currency}}</td>
+            <td>{{cat.transactionCount}}</td>
+            <td>{{cat.percentage}}%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<div class="row" ng-if="vm.loading">
+  <div class="col-md-12 text-center">
+    <i class="fa fa-spinner fa-spin fa-3x"></i>
+    <p>Loading analytics...</p>
+  </div>
+</div>

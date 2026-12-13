@@ -1,0 +1,50 @@
+<div class="row">
+  <div class="col-md-12">
+    <h2>My Credit Cards</h2>
+    <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading">
+  <div class="col-md-12">
+    <card-filter on-filter="vm.applyFilter(issuer)" on-sort="vm.applySort(field, order)"></card-filter>
+  </div>
+</div>
+<div class="row" ng-if="!vm.loading">
+  <div class="col-md-4" ng-repeat="card in vm.filteredCards track by card.id">
+    <card-tile card="card" selected="vm.isSelected(card)" on-select="vm.selectCard(card)"></card-tile>
+  </div>
+</div>
+<div class="row" ng-if="vm.selectedCards.length > 0">
+  <div class="col-md-12">
+    <button class="btn btn-primary" ng-click="vm.compareSelectedCards()">Compare Selected Cards</button>
+  </div>
+</div>
+<div class="row" ng-if="vm.comparisonData.length > 0">
+  <div class="col-md-12">
+    <h3>Comparison Results</h3>
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Card ID</th>
+          <th>Utilization %</th>
+          <th>Spend Rank</th>
+          <th>Available Credit Rank</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="comp in vm.comparisonData">
+          <td>{{comp.cardId}}</td>
+          <td>{{comp.utilizationPercentage}}%</td>
+          <td>{{comp.spendRank}}</td>
+          <td>{{comp.availableCreditRank}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="row" ng-if="vm.loading">
+  <div class="col-md-12 text-center">
+    <i class="fa fa-spinner fa-spin fa-3x"></i>
+    <p>Loading cards...</p>
+  </div>
+</div>
