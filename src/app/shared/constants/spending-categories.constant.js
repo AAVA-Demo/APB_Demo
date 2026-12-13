@@ -1,0 +1,4 @@
+(function(){
+'use strict';
+angular.module('creditCardApp').constant('SPENDING_CATEGORIES',[{name:'Food & Dining',patterns:['restaurant','cafe','food','dining','pizza','burger']},{name:'Fuel',patterns:['fuel','gas','petrol','shell','bp']},{name:'Shopping',patterns:['amazon','walmart','shop','store','retail','mall']},{name:'Travel',patterns:['airline','hotel','uber','lyft','taxi','flight','booking']},{name:'Entertainment',patterns:['movie','cinema','netflix','spotify','game','concert']},{name:'Utilities',patterns:['electric','water','internet','phone','utility','bill']},{name:'Healthcare',patterns:['hospital','pharmacy','doctor','medical','health','clinic']},{name:'Education',patterns:['school','university','course','tuition','book','education']},{name:'Miscellaneous',patterns:[]}]);
+})();

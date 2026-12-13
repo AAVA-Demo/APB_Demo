@@ -1,0 +1,54 @@
+<div class="analytics-container">
+<h2>Spending Analytics & Insights</h2>
+<div class="row" ng-if="!vm.loading">
+<div class="col-xs-12">
+<p><strong>Total Spend:</strong> {{vm.analyticsData.totalSpend|currencyFormat}}</p>
+<p><strong>Analysis Period:</strong> {{vm.dateRange.startDate|date:'shortDate'}} to {{vm.dateRange.endDate|date:'shortDate'}}</p>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-xs-12 col-md-6">
+<h3>Category-Wise Spending</h3>
+<spending-chart data="vm.analyticsData.categorySpends" on-drill-down="vm.drillDownCategory(category)"></spending-chart>
+<div class="category-list" style="margin-top:20px;">
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Amount</th>
+<th>Transactions</th>
+<th>%</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.analyticsData.categorySpends">
+<td>{{cat.categoryName}}</td>
+<td>{{cat.totalAmount|currencyFormat}}</td>
+<td>{{cat.transactionCount}}</td>
+<td>{{cat.percentage}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="col-xs-12 col-md-6">
+<h3>Monthly Spending Trend</h3>
+<trend-chart data="vm.analyticsData.monthlyTrends"></trend-chart>
+</div>
+</div>
+<div class="row" ng-if="vm.selectedCategory">
+<div class="col-xs-12">
+<div class="alert alert-info">
+<button class="close" ng-click="vm.clearDrillDown()">&times;</button>
+<h4>Drill-Down: {{vm.selectedCategory.categoryName}}</h4>
+<p><strong>Total:</strong> {{vm.selectedCategory.totalAmount|currencyFormat}}</p>
+<p><strong>Transactions:</strong> {{vm.selectedCategory.transactionCount}}</p>
+</div>
+</div>
+</div>
+<div class="row" ng-if="vm.loading">
+<div class="col-xs-12 text-center">
+<p>Loading analytics...</p>
+</div>
+</div>
+</div>

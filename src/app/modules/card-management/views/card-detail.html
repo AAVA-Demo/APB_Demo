@@ -1,0 +1,31 @@
+<div class="card-detail-container">
+<h2>Card Details</h2>
+<div class="row" ng-if="!vm.loading">
+<div class="col-xs-12">
+<div class="card-detail-panel">
+<h3>{{vm.card.cardType}} - {{vm.card.bankName}}</h3>
+<p><strong>Card Number:</strong> {{vm.card.cardNumber}}</p>
+<p><strong>Card Holder:</strong> {{vm.card.cardHolderName}}</p>
+<p><strong>Status:</strong> <span class="badge" ng-class="{'badge-success':vm.card.status==='ACTIVE','badge-danger':vm.card.status!=='ACTIVE'}">{{vm.card.status}}</span></p>
+<p><strong>Expiry Date:</strong> {{vm.card.expiryDate|date:'MM/yyyy'}}</p>
+<hr>
+<h4>Financial Summary</h4>
+<p><strong>Credit Limit:</strong> {{vm.card.creditLimit|currencyFormat}}</p>
+<p><strong>Available Credit:</strong> {{vm.card.availableCredit|currencyFormat}}</p>
+<p><strong>Outstanding Balance:</strong> {{vm.card.outstandingBalance|currencyFormat}}</p>
+<p><strong>Monthly Spend:</strong> {{vm.card.monthlySpend|currencyFormat}}</p>
+<p><strong>Last Synced:</strong> {{vm.card.lastSyncDate|date:'short'}}</p>
+</div>
+</div>
+</div>
+<div class="row" ng-if="vm.loading">
+<div class="col-xs-12 text-center">
+<p>Loading card details...</p>
+</div>
+</div>
+<div class="row">
+<div class="col-xs-12">
+<a href="#!/cards" class="btn btn-default">Back to Cards</a>
+</div>
+</div>
+</div>

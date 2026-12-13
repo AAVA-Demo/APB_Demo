@@ -1,0 +1,30 @@
+<div class="card-management-container">
+<h2>My Credit Cards</h2>
+<div class="row" ng-if="!vm.loading">
+<div class="col-xs-12">
+<div class="card-summary">
+<p><strong>Total Cards:</strong> {{vm.cardList.totalCards}}</p>
+<p><strong>Total Credit Limit:</strong> {{vm.cardList.totalCreditLimit|currencyFormat}}</p>
+<p><strong>Total Outstanding:</strong> {{vm.cardList.totalOutstanding|currencyFormat}}</p>
+</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-xs-12">
+<div class="sort-controls">
+<label>Sort by:</label>
+<button class="btn btn-sm btn-default" ng-click="vm.sortCards('monthlySpend')">Monthly Spend</button>
+</div>
+</div>
+</div>
+<div class="row" ng-if="!vm.loading">
+<div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.cardList.cards">
+<card-item card="card" on-select="vm.viewCardDetail(cardId)"></card-item>
+</div>
+</div>
+<div class="row" ng-if="vm.loading">
+<div class="col-xs-12 text-center">
+<p>Loading cards...</p>
+</div>
+</div>
+</div>
