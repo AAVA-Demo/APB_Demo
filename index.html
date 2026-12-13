@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html ng-app="creditCardApp">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Credit Card Management</title>
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+<style>
+.kpi-card{background:#fff;border-radius:8px;padding:20px;margin:10px 0;box-shadow:0 2px 4px rgba(0,0,0,0.1)}
+.kpi-value{font-size:32px;font-weight:bold;color:#2c3e50}
+.kpi-label{font-size:14px;color:#7f8c8d;margin-top:5px}
+.card-tile{background:#fff;border-radius:8px;padding:15px;margin:10px 0;box-shadow:0 2px 4px rgba(0,0,0,0.1);cursor:pointer;transition:transform 0.2s}
+.card-tile:hover{transform:translateY(-5px);box-shadow:0 4px 8px rgba(0,0,0,0.15)}
+.card-number{font-size:18px;font-weight:600;letter-spacing:2px}
+.utilization-bar{height:8px;background:#ecf0f1;border-radius:4px;overflow:hidden;margin:10px 0}
+.utilization-fill{height:100%;background:#3498db;transition:width 0.3s}
+.utilization-high{background:#e74c3c}
+.chart-container{position:relative;height:300px;margin:20px 0}
+.nav-tabs{margin-bottom:20px}
+.filter-section{background:#f8f9fa;padding:15px;border-radius:8px;margin-bottom:20px}
+.last-updated{font-size:12px;color:#95a5a6;text-align:right}
+</style>
+</head>
+<body>
+<nav class="navbar navbar-inverse">
+<div class="container-fluid">
+<div class="navbar-header">
+<a class="navbar-brand" href="#!/dashboard">Credit Card Manager</a>
+</div>
+<ul class="nav navbar-nav">
+<li><a href="#!/dashboard">Dashboard</a></li>
+<li><a href="#!/cards">My Cards</a></li>
+<li><a href="#!/analytics">Analytics</a></li>
+</ul>
+</div>
+</nav>
+<div class="container-fluid">
+<div ng-view></div>
+</div>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular-route.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/angular-chart.js@1.1.1/dist/angular-chart.min.js"></script>
+<script src="src/app/app.module.js"></script>
+<script src="src/app/services/auth.service.js"></script>
+<script src="src/app/services/kpi-aggregation.service.js"></script>
+<script src="src/app/services/transaction.service.js"></script>
+<script src="src/app/services/data-aggregation.service.js"></script>
+<script src="src/app/services/category-classification.service.js"></script>
+<script src="src/app/services/card-issuer.service.js"></script>
+<script src="src/app/services/credit-card-data.factory.js"></script>
+<script src="src/app/services/transaction-data.factory.js"></script>
+<script src="src/app/services/card-repository.factory.js"></script>
+<script src="src/app/dashboard/dashboard.controller.js"></script>
+<script src="src/app/dashboard/kpi-widget.directive.js"></script>
+<script src="src/app/card-management/card-management.controller.js"></script>
+<script src="src/app/card-management/card-tile.directive.js"></script>
+<script src="src/app/analytics/analytics.controller.js"></script>
+<script src="src/app/analytics/spending-chart.directive.js"></script>
+</body>
+</html>

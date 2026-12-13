@@ -1,0 +1,42 @@
+<div class="row">
+<div class="col-md-12">
+<h2>Credit Card Dashboard</h2>
+<div class="last-updated" ng-if="vm.kpiData">Last updated: {{vm.kpiData.lastUpdated | date:'short'}}</div>
+</div>
+</div>
+<div ng-if="vm.loading" class="text-center">
+<p>Loading dashboard...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading && vm.kpiData" class="row">
+<div class="col-md-3 col-sm-6">
+<kpi-widget label="Monthly Spend" value="vm.kpiData.monthlySpend" format="currency"></kpi-widget>
+</div>
+<div class="col-md-3 col-sm-6">
+<kpi-widget label="Total Credit Limit" value="vm.kpiData.totalCreditLimit" format="currency"></kpi-widget>
+</div>
+<div class="col-md-3 col-sm-6">
+<kpi-widget label="Available Credit" value="vm.kpiData.availableCredit" format="currency"></kpi-widget>
+</div>
+<div class="col-md-3 col-sm-6">
+<kpi-widget label="Outstanding Amount" value="vm.kpiData.outstandingAmount" format="currency"></kpi-widget>
+</div>
+</div>
+<div ng-if="!vm.loading && vm.kpiData" class="row" style="margin-top:30px">
+<div class="col-md-12">
+<div class="panel panel-default">
+<div class="panel-heading">
+<h4>Credit Utilization Overview</h4>
+</div>
+<div class="panel-body">
+<p><strong>Utilization Rate:</strong> {{(vm.kpiData.outstandingAmount / vm.kpiData.totalCreditLimit * 100).toFixed(2)}}%</p>
+<div class="utilization-bar">
+<div class="utilization-fill" ng-class="{'utilization-high': (vm.kpiData.outstandingAmount / vm.kpiData.totalCreditLimit * 100) > 70}" ng-style="{width: (vm.kpiData.outstandingAmount / vm.kpiData.totalCreditLimit * 100) + '%'}"></div>
+</div>
+<p class="text-muted" style="margin-top:10px">Your credit utilization is {{(vm.kpiData.outstandingAmount / vm.kpiData.totalCreditLimit * 100) > 70 ? 'high' : 'healthy'}}. {{(vm.kpiData.outstandingAmount / vm.kpiData.totalCreditLimit * 100) > 70 ? 'Consider paying down balances.' : 'Keep up the good work!'}}</p>
+</div>
+</div>
+</div>
+</div>
