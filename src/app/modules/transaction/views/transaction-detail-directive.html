@@ -1,0 +1,14 @@
+<div class="transaction-detail-directive" ng-if="transaction">
+  <dl class="dl-horizontal">
+    <dt>Transaction ID:</dt>
+    <dd>{{transaction.transactionId}}</dd>
+    <dt>Date:</dt>
+    <dd>{{transaction.transactionDate | date:'medium'}}</dd>
+    <dt>Merchant:</dt>
+    <dd>{{transaction.merchant}}</dd>
+    <dt>Amount:</dt>
+    <dd>{{transaction.currency}}{{transaction.amount | number:2}}</dd>
+    <dt>Status:</dt>
+    <dd>{{transaction.status}}</dd>
+  </dl>
+</div>

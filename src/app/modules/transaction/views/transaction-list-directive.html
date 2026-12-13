@@ -1,0 +1,20 @@
+<div class="transaction-list-directive">
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Merchant</th>
+        <th>Amount</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr ng-repeat="txn in transactions track by txn.transactionId" ng-click="selectTransaction(txn)" style="cursor:pointer;">
+        <td>{{txn.transactionDate | date:'short'}}</td>
+        <td>{{txn.merchant}}</td>
+        <td>{{txn.currency}}{{txn.amount | number:2}}</td>
+        <td><button class="btn btn-xs btn-info">Select</button></td>
+      </tr>
+    </tbody>
+  </table>
+</div>

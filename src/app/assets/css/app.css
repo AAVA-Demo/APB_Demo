@@ -1,0 +1,9 @@
+body { padding-top: 20px; font-family: Arial, sans-serif; }
+.navbar { margin-bottom: 20px; }
+.panel { margin-bottom: 20px; }
+.spinning { animation: spin 1s linear infinite; }
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+.form-inline .form-group { margin-right: 10px; }
+.pagination { margin-top: 20px; }
+table.table { margin-top: 20px; }
+.panel-body canvas { max-width: 100%; height: auto; }

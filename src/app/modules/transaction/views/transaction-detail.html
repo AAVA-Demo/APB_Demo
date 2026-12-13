@@ -1,0 +1,57 @@
+<div ng-controller="TransactionDetailController as vm">
+  <div class="row">
+    <div class="col-md-12">
+      <h1>Transaction Details</h1>
+      <button class="btn btn-default" ng-click="vm.goBack()"><i class="glyphicon glyphicon-arrow-left"></i> Back to List</button>
+    </div>
+  </div>
+  <div ng-if="vm.loading" class="text-center">
+    <i class="glyphicon glyphicon-refresh spinning"></i> Loading transaction...
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && vm.transaction" class="row">
+    <div class="col-md-8 col-md-offset-2">
+      <div class="panel panel-default">
+        <div class="panel-heading">
+          <h3 class="panel-title">Transaction ID: {{vm.transaction.transactionId}}</h3>
+        </div>
+        <div class="panel-body">
+          <table class="table table-bordered">
+            <tr>
+              <td><strong>Date:</strong></td>
+              <td>{{vm.transaction.transactionDate | date:'full'}}</td>
+            </tr>
+            <tr>
+              <td><strong>Merchant:</strong></td>
+              <td>{{vm.transaction.merchant}}</td>
+            </tr>
+            <tr>
+              <td><strong>Category:</strong></td>
+              <td>{{vm.transaction.category}}</td>
+            </tr>
+            <tr>
+              <td><strong>Card:</strong></td>
+              <td>{{vm.transaction.cardName}} ({{vm.transaction.cardNumber}})</td>
+            </tr>
+            <tr>
+              <td><strong>Amount:</strong></td>
+              <td><h4>{{vm.transaction.currency}}{{vm.transaction.amount | number:2}}</h4></td>
+            </tr>
+            <tr>
+              <td><strong>Type:</strong></td>
+              <td>{{vm.transaction.transactionType}}</td>
+            </tr>
+            <tr>
+              <td><strong>Status:</strong></td>
+              <td><span class="label" ng-class="{'label-success': vm.transaction.status === 'posted', 'label-warning': vm.transaction.status === 'pending'}">{{vm.transaction.status}}</span></td>
+            </tr>
+            <tr>
+              <td><strong>Description:</strong></td>
+              <td>{{vm.transaction.description}}</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
