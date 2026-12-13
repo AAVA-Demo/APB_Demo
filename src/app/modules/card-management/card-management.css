@@ -1,0 +1,35 @@
+.card-management-container {
+  padding: 20px;
+}
+.card-item {
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 20px;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.card-item:hover {
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+.card-item.selected {
+  border-color: #337ab7;
+  background: #e7f3ff;
+}
+.card-item h4 {
+  margin-top: 0;
+  color: #333;
+}
+.card-item .card-number {
+  font-size: 18px;
+  font-weight: bold;
+  color: #666;
+}
+.card-item .card-details {
+  margin-top: 10px;
+  font-size: 14px;
+}
+.card-item .card-details p {
+  margin: 5px 0;
+}

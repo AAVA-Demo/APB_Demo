@@ -1,0 +1,16 @@
+.analytics-container {
+  padding: 20px;
+}
+.chart-container {
+  position: relative;
+  height: 300px;
+  margin-bottom: 30px;
+}
+canvas {
+  max-width: 100%;
+  height: auto;
+}
+.btn.active {
+  background-color: #337ab7;
+  color: #fff;
+}

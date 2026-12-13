@@ -1,0 +1,75 @@
+<div class="card-management-container">
+  <h2>My Credit Cards</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading credit cards...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading" class="row">
+    <div class="col-xs-12">
+      <input type="text" class="form-control" placeholder="Filter cards..." ng-model="vm.filterText" style="margin-bottom: 20px;">
+    </div>
+  </div>
+  <div ng-if="!vm.loading" class="row">
+    <div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.cards | filter:vm.filterText track by card.cardId">
+      <card-item card="card" selected="vm.isCardSelected(card)" on-toggle="vm.toggleCardSelection(card)"></card-item>
+    </div>
+  </div>
+  <div ng-if="!vm.loading && vm.cards.length > 0" class="row" style="margin-top: 20px;">
+    <div class="col-xs-12">
+      <button class="btn btn-primary" ng-click="vm.compareSelectedCards()" ng-disabled="vm.selectedCards.length === 0">Compare Selected Cards ({{vm.selectedCards.length}})</button>
+      <button class="btn btn-default" ng-click="vm.clearComparison()" ng-if="vm.comparison">Clear Comparison</button>
+    </div>
+  </div>
+  <div ng-if="vm.comparison" class="row" style="margin-top: 30px;">
+    <div class="col-xs-12">
+      <h3>Comparison Results</h3>
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Card Name</th>
+            <th>Monthly Spend</th>
+            <th>Credit Limit</th>
+            <th>Utilization</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="card in vm.comparison.cards">
+            <td>{{card.cardName}}</td>
+            <td>{{card.monthlySpend | currency}}</td>
+            <td>{{card.creditLimit | currency}}</td>
+            <td>{{(card.monthlySpend / card.creditLimit * 100).toFixed(2)}}%</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td><strong>Total</strong></td>
+            <td><strong>{{vm.comparison.totalSpend | currency}}</strong></td>
+            <td colspan="2"><strong>Avg Utilization: {{vm.comparison.averageUtilization}}%</strong></td>
+          </tr>
+        </tfoot>
+      </table>
+      <div class="row">
+        <div class="col-xs-12 col-sm-6">
+          <div class="panel panel-success">
+            <div class="panel-heading">Highest Spend Card</div>
+            <div class="panel-body">
+              <p><strong>{{vm.comparison.highestSpendCard.cardName}}</strong></p>
+              <p>Spend: {{vm.comparison.highestSpendCard.monthlySpend | currency}}</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-xs-12 col-sm-6">
+          <div class="panel panel-info">
+            <div class="panel-heading">Lowest Spend Card</div>
+            <div class="panel-body">
+              <p><strong>{{vm.comparison.lowestSpendCard.cardName}}</strong></p>
+              <p>Spend: {{vm.comparison.lowestSpendCard.monthlySpend | currency}}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

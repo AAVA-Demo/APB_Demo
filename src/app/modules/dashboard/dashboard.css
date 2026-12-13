@@ -1,0 +1,31 @@
+.dashboard-container {
+  padding: 20px;
+}
+.kpi-card {
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  padding: 20px;
+  margin-bottom: 20px;
+  text-align: center;
+  background: #fff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.kpi-card h4 {
+  margin-top: 0;
+  font-size: 14px;
+  color: #666;
+}
+.kpi-card .kpi-value {
+  font-size: 28px;
+  font-weight: bold;
+  margin: 10px 0;
+}
+.kpi-card .kpi-icon {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+.kpi-card.primary .kpi-value { color: #337ab7; }
+.kpi-card.success .kpi-value { color: #5cb85c; }
+.kpi-card.info .kpi-value { color: #5bc0de; }
+.kpi-card.warning .kpi-value { color: #f0ad4e; }
+.kpi-card.danger .kpi-value { color: #d9534f; }
