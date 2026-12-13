@@ -1,0 +1,29 @@
+<div>
+  <h2>Spending Analytics & Insights</h2>
+  <div ng-if="vm.loading" class="text-center"><p>Loading analytics...</p></div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.loading && vm.analyticsData">
+    <div class="row">
+      <div class="col-xs-12 col-md-6">
+        <div class="chart-container">
+          <h3>Category-wise Spending</h3>
+          <category-chart data="vm.categoryData"></category-chart>
+        </div>
+      </div>
+      <div class="col-xs-12 col-md-6">
+        <div class="chart-container">
+          <h3>Card-wise Spend Comparison</h3>
+          <card-comparison-chart data="vm.cardData"></card-comparison-chart>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xs-12">
+        <div class="chart-container">
+          <h3>Monthly Spend Trends</h3>
+          <trend-chart data="vm.trendData"></trend-chart>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
