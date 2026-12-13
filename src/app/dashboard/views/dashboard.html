@@ -1,0 +1,28 @@
+<div ng-controller="DashboardController as vm">
+<h2>Dashboard Overview</h2>
+<div ng-if="vm.loading" class="loading">Loading dashboard...</div>
+<div ng-if="vm.error" class="error-msg">{{vm.error}}<button ng-click="vm.refresh()" class="btn btn-sm btn-primary" style="margin-left:10px">Retry</button></div>
+<div ng-if="vm.kpis && !vm.loading">
+<div class="row">
+<div class="col-md-3 col-sm-6">
+<kpi-card title="Monthly Spend" value="₹{{vm.kpis.monthlySpend | number:2}}"></kpi-card>
+</div>
+<div class="col-md-3 col-sm-6">
+<kpi-card title="Total Credit Limit" value="₹{{vm.kpis.totalCreditLimit | number:0}}"></kpi-card>
+</div>
+<div class="col-md-3 col-sm-6">
+<kpi-card title="Available Credit" value="₹{{vm.kpis.availableCredit | number:2}}"></kpi-card>
+</div>
+<div class="col-md-3 col-sm-6">
+<kpi-card title="Outstanding Amount" value="₹{{vm.kpis.outstandingAmount | number:2}}"></kpi-card>
+</div>
+</div>
+<div class="row" style="margin-top:20px">
+<div class="col-md-12">
+<p style="color:#666;font-size:14px">Last Updated: {{vm.kpis.lastUpdated | date:'medium'}} | Total Cards: {{vm.kpis.cardCount}}</p>
+<a href="#/cards" class="btn btn-primary">View All Cards</a>
+<a href="#/analytics" class="btn btn-default" style="margin-left:10px">View Analytics</a>
+</div>
+</div>
+</div>
+</div>

@@ -1,0 +1,44 @@
+<div ng-controller="AnalyticsController as vm">
+<h2>Spending Analytics</h2>
+<div ng-if="vm.loading" class="loading">Loading analytics...</div>
+<div ng-if="vm.error" class="error-msg">{{vm.error}}<button ng-click="vm.refresh()" class="btn btn-sm btn-primary" style="margin-left:10px">Retry</button></div>
+<div ng-if="!vm.loading && vm.analytics">
+<div class="row">
+<div class="col-md-6">
+<category-chart data="vm.analytics"></category-chart>
+</div>
+<div class="col-md-6">
+<trend-chart data="vm.analytics"></trend-chart>
+</div>
+</div>
+<div class="row" style="margin-top:20px">
+<div class="col-md-12">
+<div class="chart-container">
+<h3>Summary</h3>
+<p><strong>Current Month:</strong> {{vm.analytics.month}}</p>
+<p><strong>Total Spend:</strong> ₹{{vm.analytics.totalSpend | number:2}}</p>
+<h4>Category Breakdown</h4>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Amount</th>
+<th>Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.analytics.categoryBreakdown">
+<td>{{cat.category}}</td>
+<td>₹{{cat.amount | number:2}}</td>
+<td>{{cat.percentage}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div style="margin-top:20px">
+<a href="#/dashboard" class="btn btn-default">Back to Dashboard</a>
+</div>
+</div>

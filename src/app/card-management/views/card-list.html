@@ -1,0 +1,18 @@
+<div ng-controller="CardManagementController as vm">
+<h2>My Credit Cards</h2>
+<div ng-if="vm.loading" class="loading">Loading cards...</div>
+<div ng-if="vm.error" class="error-msg">{{vm.error}}</div>
+<div ng-if="!vm.loading && vm.cards.length>0">
+<div class="row">
+<div class="col-md-4 col-sm-6" ng-repeat="card in vm.cards">
+<card-tile card="card" on-select="vm.selectCard(cardId)"></card-tile>
+</div>
+</div>
+</div>
+<div ng-if="!vm.loading && vm.cards.length===0">
+<p>No credit cards found.</p>
+</div>
+<div style="margin-top:20px">
+<a href="#/dashboard" class="btn btn-default">Back to Dashboard</a>
+</div>
+</div>
