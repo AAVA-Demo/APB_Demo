@@ -1,0 +1,5 @@
+(function(){
+'use strict';
+angular.module('creditCardApp.cards').directive('cardList',[function(){
+return{restrict:'E',scope:{cards:'='},template:'<div class="row"><div class="col-md-4 col-sm-6 col-xs-12" ng-repeat="card in cards"><div class="card-item"><div class="card-number">{{card.cardNumber}}</div><div class="card-details"><strong>{{card.cardName}}</strong> - {{card.cardType}}</div><div class="card-details">Status: <span ng-class="{\"text-success\":card.status===\"Active\",\"text-danger\":card.status!==\"Active\"}">{{card.status}}</span></div><div class="card-details">Expires: {{card.expiryDate}}</div><hr><div class="card-details">Credit Limit: <strong>{{card.creditLimit|currency}}</strong></div><div class="card-details">Available: <strong>{{card.availableCredit|currency}}</strong></div><div class="card-details">Outstanding: <strong>{{card.outstandingAmount|currency}}</strong></div><div class="card-balance">Monthly Spend: {{card.monthlySpend|currency}}</div></div></div></div>'};}]);
+})();
