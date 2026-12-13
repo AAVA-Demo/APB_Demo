@@ -1,1 +1,19 @@
-(function(){'use strict';angular.module('creditCardApp').factory('AuthFactory',['$window','$http',function($window,$http){var factory={};factory.getToken=function(){return $window.localStorage.getItem('authToken');};factory.setToken=function(token){$window.localStorage.setItem('authToken',token);};factory.clearToken=function(){$window.localStorage.removeItem('authToken');};factory.isAuthenticated=function(){return!!factory.getToken();};factory.getCurrentUser=function(){var userStr=$window.localStorage.getItem('currentUser');return userStr?JSON.parse(userStr):null;};factory.setCurrentUser=function(user){$window.localStorage.setItem('currentUser',JSON.stringify(user));};return factory;}]);})();
+(function(){
+'use strict';
+angular.module('creditCardApp').factory('AuthenticationFactory',['$window','$http',function($window,$http){
+var factory={};
+factory.getToken=function(){
+return $window.localStorage.getItem('authToken')||'mock-token-12345';
+};
+factory.setToken=function(token){
+$window.localStorage.setItem('authToken',token);
+};
+factory.isAuthenticated=function(){
+return !!factory.getToken();
+};
+factory.logout=function(){
+$window.localStorage.removeItem('authToken');
+};
+return factory;
+}]);
+})();

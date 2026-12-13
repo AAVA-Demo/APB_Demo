@@ -1,1 +1,37 @@
-(function(){'use strict';angular.module('cardManagementModule').controller('CardManagementController',CardManagementController);CardManagementController.$inject=['CardManagementService','$scope','$filter'];function CardManagementController(CardManagementService,$scope,$filter){var vm=this;vm.cards=[];vm.selectedCard=null;vm.isLoading=true;vm.error=null;vm.selectCard=selectCard;activate();function activate(){loadCards();}function loadCards(){vm.isLoading=true;CardManagementService.getAllCards().then(function(cards){vm.cards=cards;vm.isLoading=false;}).catch(function(error){vm.error='Failed to load cards';vm.isLoading=false;});}function selectCard(cardId){vm.isLoading=true;CardManagementService.getCardDetails(cardId).then(function(card){vm.selectedCard=card;vm.isLoading=false;}).catch(function(error){vm.error='Failed to load card details';vm.isLoading=false;});}}})();
+(function(){
+'use strict';
+angular.module('cardManagement').controller('CardManagementController',['CardRepositoryService','TransactionService','$routeParams','$scope',function(CardRepositoryService,TransactionService,$routeParams,$scope){
+var vm=this;
+vm.cards=[];
+vm.selectedCard=null;
+vm.spendAnalysis=null;
+vm.loading=true;
+vm.error=null;
+function loadCards(){
+CardRepositoryService.fetchUserCards('user123').then(function(response){
+vm.cards=response.data;
+vm.loading=false;
+if($routeParams.cardId){
+loadCardDetail($routeParams.cardId);
+}
+},function(error){
+vm.error='Failed to load cards';
+vm.loading=false;
+});
+}
+function loadCardDetail(cardId){
+CardRepositoryService.fetchCardById(cardId).then(function(response){
+vm.selectedCard=response.data;
+return TransactionService.fetchCardSpendAnalysis(cardId);
+}).then(function(analysis){
+vm.spendAnalysis=analysis;
+},function(error){
+vm.error='Failed to load card details';
+});
+}
+vm.selectCard=function(cardId){
+loadCardDetail(cardId);
+};
+loadCards();
+}]);
+})();

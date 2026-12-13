@@ -1,1 +1,25 @@
-(function(){'use strict';angular.module('creditCardApp').service('RealtimeRefreshService',['$interval','CreditCardDataService',function($interval,CreditCardDataService){var pollingInterval=null;var callbacks=[];this.startPolling=function(callback,intervalMs){intervalMs=intervalMs||30000;if(callback){callbacks.push(callback);}if(!pollingInterval){pollingInterval=$interval(function(){CreditCardDataService.fetchAllCardsAndComputeKpis().then(function(kpis){callbacks.forEach(function(cb){cb(kpis);});});},intervalMs);}};this.stopPolling=function(){if(pollingInterval){$interval.cancel(pollingInterval);pollingInterval=null;callbacks=[];}};}]);})();
+(function(){
+'use strict';
+angular.module('creditCardApp').service('RealtimeRefreshService',['$interval','CreditCardDataService',function($interval,CreditCardDataService){
+var intervalPromise=null;
+this.startPolling=function(callback,intervalMs){
+if(intervalPromise){
+$interval.cancel(intervalPromise);
+}
+intervalMs=intervalMs||30000;
+intervalPromise=$interval(function(){
+CreditCardDataService.fetchAllCardsAndComputeKpis().then(function(data){
+if(callback){
+callback(data);
+}
+});
+},intervalMs);
+};
+this.stopPolling=function(){
+if(intervalPromise){
+$interval.cancel(intervalPromise);
+intervalPromise=null;
+}
+};
+}]);
+})();

@@ -1,1 +1,4 @@
-(function(){'use strict';angular.module('creditCardApp',['ngRoute','creditCardApp.dashboard','creditCardApp.cards','creditCardApp.analytics']);})();
+(function(){
+'use strict';
+angular.module('creditCardApp',['ngRoute','creditCardDashboard','cardManagement','spendingInsights']);
+})();

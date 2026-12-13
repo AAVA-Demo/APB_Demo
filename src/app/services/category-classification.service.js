@@ -1,1 +1,17 @@
-(function(){'use strict';angular.module('creditCardApp').service('CategoryClassificationService',[function(){var categoryKeywords={'Food & Dining':['restaurant','cafe','food','dining','pizza','burger'],'Fuel':['gas','fuel','petrol','shell','bp'],'Shopping':['store','shop','mall','retail','amazon'],'Travel':['airline','hotel','travel','uber','lyft'],'Entertainment':['movie','cinema','netflix','spotify','game'],'Utilities':['electric','water','internet','phone','utility'],'Healthcare':['hospital','pharmacy','doctor','medical','health'],'Education':['school','university','course','book','education']};this.categorizeTransactions=function(transactions){return transactions.map(function(txn){if(!txn.category||txn.category===''){var merchant=(txn.merchant||'').toLowerCase();var desc=(txn.description||'').toLowerCase();var searchText=merchant+' '+desc;var foundCategory='Miscellaneous';Object.keys(categoryKeywords).forEach(function(cat){categoryKeywords[cat].forEach(function(keyword){if(searchText.indexOf(keyword)!==-1){foundCategory=cat;}});});txn.category=foundCategory;}return txn;});};}]);})();
+(function(){
+'use strict';
+angular.module('creditCardApp').service('CategoryClassificationService',[function(){
+var categories=['Food & Dining','Fuel','Shopping','Travel','Entertainment','Utilities','Healthcare','Education','Miscellaneous'];
+this.categorizeTransactions=function(transactions){
+return transactions.map(function(t){
+if(!t.category||categories.indexOf(t.category)===-1){
+t.category='Miscellaneous';
+}
+return t;
+});
+};
+this.getCategories=function(){
+return categories;
+};
+}]);
+})();

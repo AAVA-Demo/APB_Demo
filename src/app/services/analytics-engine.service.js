@@ -1,1 +1,22 @@
-(function(){'use strict';angular.module('creditCardApp').service('AnalyticsEngineService',[function(){this.analyzeTrends=function(categoryBreakdown){var trends=[];var total=0;categoryBreakdown.forEach(function(cat){total+=cat.totalAmount;});categoryBreakdown.forEach(function(cat){cat.percentage=total>0?(cat.totalAmount/total*100).toFixed(2):0;});return{categoryBreakdown:categoryBreakdown,totalSpend:total};};this.computeInsights=function(categorizedTransactions){var categoryMap={};var monthlyMap={};categorizedTransactions.forEach(function(txn){var cat=txn.category||'Miscellaneous';categoryMap[cat]=(categoryMap[cat]||0)+txn.amount;var month=new Date(txn.transactionDate).toISOString().substring(0,7);monthlyMap[month]=(monthlyMap[month]||0)+txn.amount;});var categoryBreakdown=[];var totalSpend=0;Object.keys(categoryMap).forEach(function(cat){var amount=categoryMap[cat];totalSpend+=amount;categoryBreakdown.push({category:cat,totalSpend:amount,transactionCount:0,percentage:0,monthlyTrend:[]});});categoryBreakdown.forEach(function(cat){cat.percentage=totalSpend>0?(cat.totalSpend/totalSpend*100).toFixed(2):0;});var monthlyTrends=[];Object.keys(monthlyMap).sort().forEach(function(month){monthlyTrends.push({month:month,spend:monthlyMap[month]});});return{categoryBreakdown:categoryBreakdown,monthlyTrends:monthlyTrends,totalSpend:totalSpend,transactionCount:categorizedTransactions.length};};}]);})();
+(function(){
+'use strict';
+angular.module('creditCardApp').service('AnalyticsEngineService',[function(){
+this.computeInsights=function(transactions){
+var insights={categoryBreakdown:[],monthlyTrends:[],totalSpend:0,transactionCount:transactions.length};
+var categoryMap={};
+transactions.forEach(function(t){
+insights.totalSpend+=t.amount;
+if(!categoryMap[t.category]){
+categoryMap[t.category]={category:t.category,totalAmount:0,transactionCount:0,percentage:0};
+}
+categoryMap[t.category].totalAmount+=t.amount;
+categoryMap[t.category].transactionCount++;
+});
+for(var cat in categoryMap){
+categoryMap[cat].percentage=(categoryMap[cat].totalAmount/insights.totalSpend)*100;
+insights.categoryBreakdown.push(categoryMap[cat]);
+}
+return insights;
+};
+}]);
+})();

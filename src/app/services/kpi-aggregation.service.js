@@ -1,1 +1,15 @@
-(function(){'use strict';angular.module('creditCardApp').service('KpiAggregationService',[function(){this.aggregateKpis=function(creditCards){var kpis={totalCreditLimit:0,totalAvailableCredit:0,totalOutstandingAmount:0,totalMonthlySpend:0,cardCount:creditCards.length,lastRefreshed:new Date()};creditCards.forEach(function(card){kpis.totalCreditLimit+=card.creditLimit||0;kpis.totalAvailableCredit+=card.availableCredit||0;kpis.totalOutstandingAmount+=card.outstandingAmount||0;kpis.totalMonthlySpend+=card.monthlySpend||0;});return kpis;};}]);})();
+(function(){
+'use strict';
+angular.module('creditCardApp').service('KpiAggregationService',[function(){
+this.aggregateKpis=function(cards){
+var kpis={totalCreditLimit:0,totalAvailableCredit:0,totalOutstandingAmount:0,totalMonthlySpend:0,cardCount:cards.length,lastRefreshed:new Date()};
+cards.forEach(function(card){
+kpis.totalCreditLimit+=card.creditLimit;
+kpis.totalAvailableCredit+=card.availableCredit;
+kpis.totalOutstandingAmount+=card.outstandingAmount;
+kpis.totalMonthlySpend+=card.monthlySpend;
+});
+return kpis;
+};
+}]);
+})();

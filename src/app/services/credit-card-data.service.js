@@ -1,1 +1,22 @@
-(function(){'use strict';angular.module('creditCardApp').service('CreditCardDataService',['ApiGatewayService','$q',function(ApiGatewayService,$q){var self=this;this.fetchAllCards=function(){return ApiGatewayService.get('/cards').then(function(cards){return cards;}).catch(function(error){console.error('Error fetching cards:',error);return $q.reject(error);});};this.fetchCardById=function(cardId){return ApiGatewayService.get('/cards/'+cardId).then(function(card){return card;}).catch(function(error){console.error('Error fetching card:',error);return $q.reject(error);});};this.fetchAllCardsAndComputeKpis=function(){return self.fetchAllCards().then(function(cards){var kpis={totalCreditLimit:0,totalAvailableCredit:0,totalOutstandingAmount:0,totalMonthlySpend:0,cardCount:cards.length,lastRefreshed:new Date()};cards.forEach(function(card){kpis.totalCreditLimit+=card.creditLimit||0;kpis.totalAvailableCredit+=card.availableCredit||0;kpis.totalOutstandingAmount+=card.outstandingAmount||0;kpis.totalMonthlySpend+=card.monthlySpend||0;});return kpis;});};}]);})();
+(function(){
+'use strict';
+angular.module('creditCardApp').service('CreditCardDataService',['ApiGatewayService','$q',function(ApiGatewayService,$q){
+this.fetchAllCardsAndComputeKpis=function(){
+var deferred=$q.defer();
+ApiGatewayService.getAllCards().then(function(response){
+var cards=response.data;
+var kpis={totalCreditLimit:0,totalAvailableCredit:0,totalOutstandingAmount:0,totalMonthlySpend:0,cardCount:cards.length,lastRefreshed:new Date()};
+cards.forEach(function(card){
+kpis.totalCreditLimit+=card.creditLimit;
+kpis.totalAvailableCredit+=card.availableCredit;
+kpis.totalOutstandingAmount+=card.outstandingAmount;
+kpis.totalMonthlySpend+=card.monthlySpend;
+});
+deferred.resolve({cards:cards,kpis:kpis});
+},function(error){
+deferred.reject(error);
+});
+return deferred.promise;
+};
+}]);
+})();

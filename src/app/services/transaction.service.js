@@ -1,1 +1,26 @@
-(function(){'use strict';angular.module('creditCardApp').service('TransactionService',['ApiGatewayService','$q',function(ApiGatewayService,$q){this.fetchTransactions=function(params){var queryString='';if(params){var queryParams=[];if(params.userId)queryParams.push('userId='+params.userId);if(params.cardId)queryParams.push('cardId='+params.cardId);if(params.period)queryParams.push('period='+params.period);if(queryParams.length>0){queryString='?'+queryParams.join('&');}}return ApiGatewayService.get('/transactions'+queryString).then(function(transactions){return transactions;}).catch(function(error){console.error('Error fetching transactions:',error);return $q.reject(error);});};this.fetchCardSpendAnalysis=function(cardId){return ApiGatewayService.get('/cards/'+cardId+'/transactions').then(function(transactions){var analysis={cardId:cardId,monthlySpend:0,categoryBreakdown:{},trendData:[],comparisonMetrics:{}};transactions.forEach(function(txn){analysis.monthlySpend+=txn.amount||0;var cat=txn.category||'Miscellaneous';analysis.categoryBreakdown[cat]=(analysis.categoryBreakdown[cat]||0)+txn.amount;});return analysis;}).catch(function(error){console.error('Error fetching spend analysis:',error);return $q.reject(error);});};this.fetchCardSpendMetrics=function(cardId){return ApiGatewayService.get('/cards/'+cardId+'/spend').then(function(metrics){return metrics;}).catch(function(error){console.error('Error fetching spend metrics:',error);return $q.reject(error);});};}]);})();
+(function(){
+'use strict';
+angular.module('creditCardApp').service('TransactionService',['ApiGatewayService','$q',function(ApiGatewayService,$q){
+this.fetchCardSpendAnalysis=function(cardId){
+var deferred=$q.defer();
+ApiGatewayService.getTransactions({cardId:cardId}).then(function(response){
+var transactions=response.data;
+var analysis={cardId:cardId,monthlySpend:0,categoryBreakdown:{},trendData:[],comparisonMetrics:{}};
+transactions.forEach(function(t){
+analysis.monthlySpend+=t.amount;
+if(!analysis.categoryBreakdown[t.category]){
+analysis.categoryBreakdown[t.category]=0;
+}
+analysis.categoryBreakdown[t.category]+=t.amount;
+});
+deferred.resolve(analysis);
+},function(error){
+deferred.reject(error);
+});
+return deferred.promise;
+};
+this.fetchAllTransactions=function(){
+return ApiGatewayService.getTransactions({});
+};
+}]);
+})();
