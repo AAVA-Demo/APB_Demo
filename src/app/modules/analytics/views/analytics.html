@@ -1,0 +1,91 @@
+<div class="row">
+<div class="col-12">
+<h2 class="mb-4"><i class="fas fa-chart-line"></i> Spending Analytics</h2>
+</div>
+</div>
+<div ng-if="vm.isLoading" class="text-center py-5">
+<div class="spinner-border text-primary" role="status"><span class="sr-only">Loading...</span></div>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.isLoading && vm.analyticsSummary">
+<div class="row mb-3">
+<div class="col-md-6">
+<div class="card">
+<div class="card-body">
+<h5 class="card-title">Filter by Date Range</h5>
+<div class="form-row">
+<div class="col">
+<label>Start Date</label>
+<input type="date" class="form-control" ng-model="vm.filters.startDate">
+</div>
+<div class="col">
+<label>End Date</label>
+<input type="date" class="form-control" ng-model="vm.filters.endDate">
+</div>
+<div class="col align-self-end">
+<button class="btn btn-primary" ng-click="vm.applyFilters()">Apply</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="card">
+<div class="card-body">
+<h6 class="text-muted">Total Spending</h6>
+<h3 class="text-primary">${{vm.analyticsSummary.totalSpend | number:2}}</h3>
+<small class="text-muted">{{vm.analyticsSummary.transactionCount}} Transactions</small>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-6 mb-3">
+<div class="card">
+<div class="card-header bg-primary text-white">
+<h5><i class="fas fa-chart-pie"></i> Category-Wise Spending</h5>
+</div>
+<div class="card-body">
+<canvas class="chart chart-pie" chart-data="vm.categoryChartData.data" chart-labels="vm.categoryChartData.labels" chart-options="vm.categoryChartData.options"></canvas>
+</div>
+</div>
+</div>
+<div class="col-md-6 mb-3">
+<div class="card">
+<div class="card-header bg-success text-white">
+<h5><i class="fas fa-chart-line"></i> Monthly Spending Trend</h5>
+</div>
+<div class="card-body">
+<canvas class="chart chart-line" chart-data="vm.monthlyTrendData.data" chart-labels="vm.monthlyTrendData.labels" chart-series="vm.monthlyTrendData.series" chart-options="vm.monthlyTrendData.options"></canvas>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-12">
+<div class="card">
+<div class="card-header bg-info text-white">
+<h5><i class="fas fa-list"></i> Category Breakdown</h5>
+</div>
+<div class="card-body">
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Amount</th>
+<th>Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="(category,amount) in vm.analyticsSummary.categorySpending">
+<td>{{category}}</td>
+<td>${{amount | number:2}}</td>
+<td>{{(amount/vm.analyticsSummary.totalSpend*100).toFixed(2)}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>

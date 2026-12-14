@@ -1,0 +1,74 @@
+<div class="row">
+<div class="col-12">
+<h2 class="mb-4"><i class="fas fa-credit-card"></i> My Credit Cards</h2>
+</div>
+</div>
+<div ng-if="vm.isLoading" class="text-center py-5">
+<div class="spinner-border text-primary" role="status"><span class="sr-only">Loading...</span></div>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.isLoading && vm.cards.length>0">
+<div class="row mb-3">
+<div class="col-12">
+<button class="btn btn-primary" ng-click="vm.compareCards()" ng-disabled="vm.selectedCards.length<2">Compare Selected ({{vm.selectedCards.length}})</button>
+<button class="btn btn-secondary ml-2" ng-click="vm.clearComparison()" ng-if="vm.comparisonData">Clear Comparison</button>
+</div>
+</div>
+<div class="row">
+<div class="col-md-4 col-sm-6 mb-3" ng-repeat="card in vm.cards">
+<div class="card card-item" ng-class="{'selected':vm.selectedCards.indexOf(card)>-1}" ng-click="vm.toggleCardSelection(card)">
+<div class="card-body">
+<h5 class="card-title">{{card.cardType}}</h5>
+<p class="card-text"><strong>{{card.cardNumber}}</strong></p>
+<p class="card-text">{{card.cardHolderName}}</p>
+<hr>
+<div class="row">
+<div class="col-6"><small class="text-muted">Credit Limit</small><br><strong>${{card.creditLimit | number:0}}</strong></div>
+<div class="col-6"><small class="text-muted">Available</small><br><strong class="text-success">${{card.availableCredit | number:0}}</strong></div>
+</div>
+<div class="row mt-2">
+<div class="col-6"><small class="text-muted">Outstanding</small><br><strong class="text-danger">${{card.outstandingBalance | number:0}}</strong></div>
+<div class="col-6"><small class="text-muted">Expires</small><br><strong>{{card.expiryDate}}</strong></div>
+</div>
+<span class="badge badge-success mt-2" ng-if="card.isActive">Active</span>
+</div>
+</div>
+</div>
+</div>
+<div ng-if="vm.comparisonData" class="row mt-4">
+<div class="col-12">
+<div class="card">
+<div class="card-header bg-info text-white">
+<h5><i class="fas fa-balance-scale"></i> Card Comparison</h5>
+</div>
+<div class="card-body">
+<div class="row mb-3">
+<div class="col-md-4"><strong>Total Credit Limit:</strong> ${{vm.comparisonData.comparisonMetrics.totalLimit | number:0}}</div>
+<div class="col-md-4"><strong>Total Outstanding:</strong> ${{vm.comparisonData.comparisonMetrics.totalOutstanding | number:0}}</div>
+<div class="col-md-4"><strong>Avg Utilization:</strong> {{vm.comparisonData.comparisonMetrics.avgUtilization}}%</div>
+</div>
+<table class="table table-bordered">
+<thead>
+<tr>
+<th>Card Type</th>
+<th>Card Number</th>
+<th>Credit Limit</th>
+<th>Available Credit</th>
+<th>Outstanding Balance</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="card in vm.comparisonData.cards">
+<td>{{card.cardType}}</td>
+<td>{{card.cardNumber}}</td>
+<td>${{card.creditLimit | number:0}}</td>
+<td>${{card.availableCredit | number:0}}</td>
+<td>${{card.outstandingBalance | number:0}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html ng-app="creditCardApp">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Credit Card Analysis Dashboard</title>
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<style>
+.kpi-card{border-left:4px solid #007bff;transition:transform .2s;}
+.kpi-card:hover{transform:translateY(-5px);box-shadow:0 4px 8px rgba(0,0,0,.1);}
+.card-item{cursor:pointer;transition:all .2s;}
+.card-item:hover{box-shadow:0 4px 12px rgba(0,0,0,.15);}
+.card-item.selected{border:2px solid #28a745;}
+.chart-container{position:relative;height:300px;}
+</style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+<a class="navbar-brand" href="#"><i class="fas fa-credit-card"></i> Credit Card Dashboard</a>
+<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarNav">
+<ul class="navbar-nav ml-auto">
+<li class="nav-item"><a class="nav-link" ui-sref="dashboard">Dashboard</a></li>
+<li class="nav-item"><a class="nav-link" ui-sref="cardManagement">My Cards</a></li>
+<li class="nav-item"><a class="nav-link" ui-sref="analytics">Analytics</a></li>
+</ul>
+</div>
+</nav>
+<div class="container-fluid mt-3">
+<div ui-view></div>
+</div>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/angular-ui-router/1.0.30/angular-ui-router.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.7.9/angular-animate.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@2.9.4/dist/Chart.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/angular-chart.js@1.1.1/dist/angular-chart.min.js"></script>
+<script src="src/app/app.module.js"></script>
+<script src="src/app/services/ApiService.js"></script>
+<script src="src/app/modules/dashboard/services/KPIAggregationService.js"></script>
+<script src="src/app/modules/dashboard/services/RealTimeRefreshService.js"></script>
+<script src="src/app/modules/dashboard/controllers/DashboardController.js"></script>
+<script src="src/app/modules/card-management/services/CardRepositoryService.js"></script>
+<script src="src/app/modules/card-management/services/DataMaskingService.js"></script>
+<script src="src/app/modules/card-management/filters/cardMaskFilter.js"></script>
+<script src="src/app/modules/card-management/factories/CardComparisonFactory.js"></script>
+<script src="src/app/modules/card-management/controllers/CardManagementController.js"></script>
+<script src="src/app/modules/analytics/services/TransactionDataService.js"></script>
+<script src="src/app/modules/analytics/factories/CategoryFactory.js"></script>
+<script src="src/app/modules/analytics/directives/chartVisualization.js"></script>
+<script src="src/app/modules/analytics/controllers/AnalyticsController.js"></script>
+</body>
+</html>
