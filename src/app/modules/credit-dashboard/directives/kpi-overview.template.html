@@ -1,0 +1,49 @@
+<div class="kpi-overview-panel">
+  <h3>Portfolio KPIs</h3>
+  <div class="row">
+    <div class="col-sm-6 col-md-3">
+      <div class="kpi-tile">
+        <div class="kpi-icon">
+          <span class="glyphicon glyphicon-shopping-cart"></span>
+        </div>
+        <div class="kpi-content">
+          <h4>Monthly Spend</h4>
+          <p class="kpi-value">₹ {{kpiSummary.monthlySpendTotal | number:2}}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-md-3">
+      <div class="kpi-tile">
+        <div class="kpi-icon">
+          <span class="glyphicon glyphicon-credit-card"></span>
+        </div>
+        <div class="kpi-content">
+          <h4>Total Credit Limit</h4>
+          <p class="kpi-value">₹ {{kpiSummary.totalLimit | number:2}}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-md-3">
+      <div class="kpi-tile">
+        <div class="kpi-icon">
+          <span class="glyphicon glyphicon-ok-circle"></span>
+        </div>
+        <div class="kpi-content">
+          <h4>Available Credit</h4>
+          <p class="kpi-value">₹ {{kpiSummary.totalAvailableCredit | number:2}}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-md-3">
+      <div class="kpi-tile">
+        <div class="kpi-icon">
+          <span class="glyphicon glyphicon-exclamation-sign"></span>
+        </div>
+        <div class="kpi-content">
+          <h4>Outstanding Amount</h4>
+          <p class="kpi-value">₹ {{kpiSummary.totalOutstandingAmount | number:2}}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
