@@ -1,0 +1,57 @@
+<div class="credit-dashboard" ng-controller="CardDashboardController as vm">
+  <div class="page-header">
+    <h1>Credit Card Dashboard</h1>
+  </div>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading dashboard...</p>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    {{vm.error}}
+  </div>
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="row kpi-panel">
+      <div class="col-xs-12 col-sm-6 col-md-3">
+        <cc-kpi-tile label="Monthly Spend" value="vm.kpiSummary.monthlySpend" currency="$"></cc-kpi-tile>
+      </div>
+      <div class="col-xs-12 col-sm-6 col-md-3">
+        <cc-kpi-tile label="Total Credit Limit" value="vm.kpiSummary.totalCreditLimit" currency="$"></cc-kpi-tile>
+      </div>
+      <div class="col-xs-12 col-sm-6 col-md-3">
+        <cc-kpi-tile label="Available Credit" value="vm.kpiSummary.totalAvailableCredit" currency="$"></cc-kpi-tile>
+      </div>
+      <div class="col-xs-12 col-sm-6 col-md-3">
+        <cc-kpi-tile label="Outstanding Amount" value="vm.kpiSummary.totalOutstanding" currency="$"></cc-kpi-tile>
+      </div>
+    </div>
+    <div class="row card-list-section">
+      <div class="col-xs-12">
+        <h3>Your Credit Cards</h3>
+        <div ng-if="vm.cards.length === 0" class="alert alert-info">
+          No credit cards found.
+        </div>
+        <div ng-if="vm.cards.length > 0" class="card-list">
+          <div class="card-item" ng-repeat="card in vm.cards">
+            <div class="card-header">
+              <strong>{{card.issuerName}}</strong>
+              <span class="card-number">{{card.maskedNumber}}</span>
+            </div>
+            <div class="card-details">
+              <div class="detail-row">
+                <span class="detail-label">Credit Limit:</span>
+                <span class="detail-value">${{card.creditLimit | number:2}}</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-label">Available Credit:</span>
+                <span class="detail-value">${{card.availableCredit | number:2}}</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-label">Outstanding:</span>
+                <span class="detail-value">${{card.currentOutstanding | number:2}}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
