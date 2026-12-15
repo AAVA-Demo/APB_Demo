@@ -1,0 +1,58 @@
+<div ng-controller="TransactionController as vm">
+<div ng-if="vm.loading" class="loading">
+<p>Loading transactions...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading&&!vm.error">
+<h2>Transaction History</h2>
+<div class="filter-bar">
+<div class="row">
+<div class="col-md-4">
+<label>Card ID:</label>
+<input type="text" class="form-control" ng-model="vm.filters.cardId" placeholder="Filter by card ID">
+</div>
+<div class="col-md-3">
+<label>Start Date:</label>
+<input type="date" class="form-control" ng-model="vm.filters.startDate">
+</div>
+<div class="col-md-3">
+<label>End Date:</label>
+<input type="date" class="form-control" ng-model="vm.filters.endDate">
+</div>
+<div class="col-md-2">
+<label>&nbsp;</label>
+<button class="btn btn-primary btn-block" ng-click="vm.applyFilters()">Apply</button>
+</div>
+</div>
+</div>
+<div ng-if="vm.transactions.length===0">
+<p>No transactions found.</p>
+</div>
+<div ng-repeat="transaction in vm.transactions" class="transaction-row" ng-click="vm.viewDetails(transaction.id)">
+<div class="row">
+<div class="col-md-3">
+<strong>{{transaction.date|date:'MMM dd, yyyy'}}</strong>
+</div>
+<div class="col-md-3">
+{{transaction.merchant||transaction.description}}
+</div>
+<div class="col-md-2">
+{{transaction.category}}
+</div>
+<div class="col-md-2">
+{{transaction.cardName}}
+</div>
+<div class="col-md-2 text-right">
+<strong>${{transaction.amount|number:2}}</strong>
+</div>
+</div>
+</div>
+<div class="pagination" ng-if="vm.totalCount>vm.pageSize">
+<button class="btn btn-default" ng-click="vm.prevPage()" ng-disabled="vm.currentPage===1">Previous</button>
+<span style="margin:0 15px">Page {{vm.currentPage}}</span>
+<button class="btn btn-default" ng-click="vm.nextPage()" ng-disabled="!vm.hasMore">Next</button>
+</div>
+</div>
+</div>

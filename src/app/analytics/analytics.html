@@ -1,0 +1,84 @@
+<div ng-controller="AnalyticsController as vm">
+<div ng-if="vm.loading" class="loading">
+<p>Loading analytics...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading&&!vm.error">
+<h2>Spending Analytics</h2>
+<div class="filter-bar">
+<div class="row">
+<div class="col-md-4">
+<label>Category:</label>
+<select class="form-control" ng-model="vm.selectedCategory" ng-change="vm.triggerFilter(vm.selectedCategory)">
+<option value="">All Categories</option>
+<option ng-repeat="cat in vm.predefinedCategories" value="{{cat}}">{{cat}}</option>
+</select>
+</div>
+<div class="col-md-3">
+<label>Start Date:</label>
+<input type="date" class="form-control" ng-model="vm.startDate">
+</div>
+<div class="col-md-3">
+<label>End Date:</label>
+<input type="date" class="form-control" ng-model="vm.endDate">
+</div>
+<div class="col-md-2">
+<label>&nbsp;</label>
+<button class="btn btn-primary btn-block" ng-click="vm.applyDateRange(vm.startDate,vm.endDate)">Apply</button>
+</div>
+</div>
+<div class="row" style="margin-top:10px">
+<div class="col-md-12">
+<button class="btn btn-default" ng-click="vm.clearFilters()">Clear Filters</button>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-6">
+<div class="chart-container">
+<h3>Category-Wise Spending</h3>
+<chart-visualization chart-type="pie" chart-data="vm.categoryData" chart-labels="category" chart-values="amount"></chart-visualization>
+</div>
+</div>
+<div class="col-md-6">
+<div class="chart-container">
+<h3>Monthly Spend Trends</h3>
+<chart-visualization chart-type="line" chart-data="vm.monthlyData" chart-labels="month" chart-values="totalSpend"></chart-visualization>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<div class="chart-container">
+<h3>Card-Wise Spending</h3>
+<chart-visualization chart-type="bar" chart-data="vm.cardWiseData" chart-labels="cardName" chart-values="totalSpend"></chart-visualization>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<h3>Category Breakdown</h3>
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Amount</th>
+<th>Percentage</th>
+<th>Transactions</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="item in vm.categoryData">
+<td>{{item.category}}</td>
+<td>${{item.amount|number:2}}</td>
+<td>{{item.percentage|number:1}}%</td>
+<td>{{item.transactionCount}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>

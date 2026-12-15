@@ -1,0 +1,62 @@
+<div ng-controller="TransactionController as vm">
+<div ng-if="vm.loading" class="loading">
+<p>Loading transaction details...</p>
+</div>
+<div ng-if="vm.error" class="alert alert-danger">
+{{vm.error}}
+</div>
+<div ng-if="!vm.loading&&!vm.error&&vm.transactionDetail" class="detail-view">
+<h2>Transaction Details</h2>
+<div class="detail-row">
+<div class="row">
+<div class="col-md-4 detail-label">Transaction ID:</div>
+<div class="col-md-8 detail-value">{{vm.transactionDetail.id}}</div>
+</div>
+</div>
+<div class="detail-row">
+<div class="row">
+<div class="col-md-4 detail-label">Date:</div>
+<div class="col-md-8 detail-value">{{vm.transactionDetail.date|date:'MMM dd, yyyy HH:mm'}}</div>
+</div>
+</div>
+<div class="detail-row">
+<div class="row">
+<div class="col-md-4 detail-label">Amount:</div>
+<div class="col-md-8 detail-value">${{vm.transactionDetail.amount|number:2}}</div>
+</div>
+</div>
+<div class="detail-row">
+<div class="row">
+<div class="col-md-4 detail-label">Merchant:</div>
+<div class="col-md-8 detail-value">{{vm.transactionDetail.merchant}}</div>
+</div>
+</div>
+<div class="detail-row">
+<div class="row">
+<div class="col-md-4 detail-label">Category:</div>
+<div class="col-md-8 detail-value">{{vm.transactionDetail.category}}</div>
+</div>
+</div>
+<div class="detail-row">
+<div class="row">
+<div class="col-md-4 detail-label">Card:</div>
+<div class="col-md-8 detail-value">{{vm.transactionDetail.cardName}} ({{vm.transactionDetail.cardId}})</div>
+</div>
+</div>
+<div class="detail-row">
+<div class="row">
+<div class="col-md-4 detail-label">Description:</div>
+<div class="col-md-8 detail-value">{{vm.transactionDetail.description}}</div>
+</div>
+</div>
+<div class="detail-row">
+<div class="row">
+<div class="col-md-4 detail-label">Status:</div>
+<div class="col-md-8 detail-value">{{vm.transactionDetail.status}}</div>
+</div>
+</div>
+<div style="margin-top:20px">
+<button class="btn btn-default" ng-click="vm.goBack()">Back to Transactions</button>
+</div>
+</div>
+</div>
