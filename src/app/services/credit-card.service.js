@@ -1,0 +1,1 @@
+(function(){'use strict';angular.module('creditCardApp').service('CreditCardService',['CardDataService','$q',function(CardDataService,$q){this.getAllCards=function(){return CardDataService.fetchCards();};}]);})();
