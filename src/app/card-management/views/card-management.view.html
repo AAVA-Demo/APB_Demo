@@ -1,0 +1,17 @@
+<div class="card-management-container">
+  <h2>My Credit Cards</h2>
+  <div ng-if="vm.isLoading" class="loader"><div class="spinner"></div><p>Loading cards...</p></div>
+  <div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+  <div ng-if="!vm.isLoading && !vm.error">
+    <div class="form-group">
+      <input type="text" class="form-control" placeholder="Search cards by type, bank, or status..." ng-model="vm.filterCriteria">
+    </div>
+    <div class="row">
+      <div class="col-xs-12 col-sm-6 col-md-4" ng-repeat="card in vm.cards | cardFilter:vm.filterCriteria track by card.cardId">
+        <card-list-item card="card" on-select="vm.showCardDetails(card)"></card-list-item>
+      </div>
+    </div>
+    <div ng-if="(vm.cards | cardFilter:vm.filterCriteria).length === 0" class="alert alert-info">No cards found matching your criteria.</div>
+  </div>
+  <card-details-modal card="vm.selectedCard" on-close="vm.closeModal()"></card-details-modal>
+</div>
