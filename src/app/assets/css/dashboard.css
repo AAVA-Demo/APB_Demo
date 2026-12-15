@@ -1,0 +1,1 @@
+.dashboard-container{padding:20px;}.kpi-card{border-radius:10px;box-shadow:0 4px 6px rgba(0,0,0,0.1);transition:transform 0.2s;}.kpi-card:hover{transform:translateY(-5px);}.kpi-card .card-title{font-size:1rem;font-weight:600;margin-bottom:10px;}.kpi-card .card-text{font-size:1.8rem;font-weight:bold;}@media(max-width:768px){.kpi-card .card-text{font-size:1.4rem;}}
