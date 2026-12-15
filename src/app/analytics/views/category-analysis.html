@@ -1,0 +1,57 @@
+<div class="analytics-container">
+<h2>Transaction Analytics</h2>
+<div ng-if="vm.loading" class="alert alert-info">Loading analytics...</div>
+<div ng-if="vm.error" class="alert alert-danger">{{vm.error}}</div>
+<div ng-if="!vm.loading && !vm.error">
+<div class="row">
+<div class="col-xs-12 col-md-6">
+<h3>Category-wise Spending</h3>
+<div class="chart-container">
+<chart-directive chart-data="vm.chartData" chart-labels="vm.chartLabels" chart-type="pie"></chart-directive>
+</div>
+<div class="table-responsive">
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Category</th>
+<th>Total Amount</th>
+<th>Transactions</th>
+<th>Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="cat in vm.categoryData">
+<td>{{cat.category}}</td>
+<td>${{cat.totalAmount | number:2}}</td>
+<td>{{cat.transactionCount}}</td>
+<td>{{cat.percentage}}%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="col-xs-12 col-md-6">
+<h3>Monthly Spend Trends</h3>
+<div class="chart-container">
+<chart-directive chart-data="vm.trendChartData" chart-labels="vm.trendLabels" chart-type="line"></chart-directive>
+</div>
+<div class="table-responsive">
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Month</th>
+<th>Total Spend</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="trend in vm.trendData">
+<td>{{trend.month}}</td>
+<td>${{trend.totalSpend | number:2}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
