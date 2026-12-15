@@ -1,0 +1,18 @@
+.card-management-container { padding: 20px; }
+.card-list { max-height: 600px; overflow-y: auto; }
+.card-item { cursor: pointer; transition: all 0.3s ease; padding: 15px; }
+.card-item:hover { background-color: #f5f5f5; }
+.card-item.active { background-color: #337ab7; color: white; }
+.card-display-mini { padding: 5px; }
+.card-type { font-size: 1.1em; margin-bottom: 5px; }
+.card-number { font-family: monospace; font-size: 0.9em; color: #666; }
+.card-item.active .card-number { color: #fff; }
+.card-status { margin-top: 5px; }
+.card-details { padding: 20px; }
+.detail-box { text-align: center; padding: 15px; background: #f9f9f9; border-radius: 5px; margin-bottom: 10px; }
+.detail-box label { display: block; font-size: 0.9em; color: #666; margin-bottom: 5px; }
+.detail-box h3 { margin: 0; font-size: 1.8em; }
+@media (max-width: 768px) {
+  .card-details { padding: 10px; }
+  .detail-box h3 { font-size: 1.4em; }
+}

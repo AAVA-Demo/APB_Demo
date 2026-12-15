@@ -1,0 +1,70 @@
+<div class="card-management-container">
+  <div class="page-header">
+    <h1>My Credit Cards <small>Manage your card portfolio</small></h1>
+  </div>
+  <div ng-if="vm.cardListState.isLoading" class="text-center">
+    <div class="spinner"><i class="glyphicon glyphicon-refresh spinning"></i> Loading your cards...</div>
+  </div>
+  <div ng-if="vm.error" class="alert alert-danger">
+    <strong>Error!</strong> {{vm.error}}
+  </div>
+  <div ng-if="!vm.cardListState.isLoading && vm.cardListState.cards.length > 0" class="row">
+    <div class="col-md-4">
+      <div class="panel panel-default">
+        <div class="panel-heading">
+          <h3 class="panel-title">Card List</h3>
+        </div>
+        <div class="list-group card-list">
+          <a ng-repeat="card in vm.cardListState.cards track by card.cardId" 
+             class="list-group-item card-item" 
+             ng-class="{'active': vm.isSelected(card.cardId)}" 
+             ng-click="vm.setSelectedCard(card.cardId)" 
+             credit-card-display 
+             card-data="card">
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-8">
+      <div class="panel panel-info" ng-if="vm.getSelectedCard()">
+        <div class="panel-heading">
+          <h3 class="panel-title">Card Details</h3>
+        </div>
+        <div class="panel-body card-details">
+          <div class="row">
+            <div class="col-sm-6">
+              <h4>{{vm.getSelectedCard().cardHolderName}}</h4>
+              <p class="card-number">{{vm.getSelectedCard().cardNumber}}</p>
+              <p><span class="label label-{{vm.getSelectedCard().status === 'active' ? 'success' : 'default'}}">{{vm.getSelectedCard().status | uppercase}}</span></p>
+            </div>
+            <div class="col-sm-6">
+              <p><strong>Card Type:</strong> {{vm.getSelectedCard().cardType}}</p>
+              <p><strong>Expiry:</strong> {{vm.getSelectedCard().expiryDate}}</p>
+            </div>
+          </div>
+          <hr>
+          <div class="row">
+            <div class="col-sm-4">
+              <div class="detail-box">
+                <label>Credit Limit</label>
+                <h3>${{vm.getSelectedCard().creditLimit | number:2}}</h3>
+              </div>
+            </div>
+            <div class="col-sm-4">
+              <div class="detail-box">
+                <label>Available Credit</label>
+                <h3 class="text-success">${{vm.getSelectedCard().availableCredit | number:2}}</h3>
+              </div>
+            </div>
+            <div class="col-sm-4">
+              <div class="detail-box">
+                <label>Current Balance</label>
+                <h3 class="text-warning">${{vm.getSelectedCard().balance | number:2}}</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
