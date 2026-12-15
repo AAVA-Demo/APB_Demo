@@ -1,0 +1,43 @@
+<div ng-controller="DashboardController as vm">
+  <h2>Credit Card Dashboard</h2>
+  <p class="text-muted">Last Updated: {{vm.dashboardData.lastUpdated | date:'medium'}}</p>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading dashboard...</p>
+  </div>
+  <div ng-if="!vm.loading && vm.dashboardData">
+    <div class="row">
+      <div class="col-md-3 col-sm-6">
+        <div class="card-summary kpi-box">
+          <div class="kpi-value">${{vm.dashboardData.aggregatedKpis.totalMonthlySpend | number:2}}</div>
+          <div class="kpi-label">Total Monthly Spend</div>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6">
+        <div class="card-summary kpi-box">
+          <div class="kpi-value">${{vm.dashboardData.aggregatedKpis.totalCreditLimit | number:2}}</div>
+          <div class="kpi-label">Total Credit Limit</div>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6">
+        <div class="card-summary kpi-box">
+          <div class="kpi-value">${{vm.dashboardData.aggregatedKpis.totalAvailableCredit | number:2}}</div>
+          <div class="kpi-label">Total Available Credit</div>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6">
+        <div class="card-summary kpi-box">
+          <div class="kpi-value">${{vm.dashboardData.aggregatedKpis.totalOutstanding | number:2}}</div>
+          <div class="kpi-label">Total Outstanding</div>
+        </div>
+      </div>
+    </div>
+    <div class="row" style="margin-top:30px;">
+      <div class="col-md-12">
+        <h3>Your Credit Cards</h3>
+        <div ng-repeat="card in vm.dashboardData.cards track by card.cardId">
+          <credit-card-summary card="card"></credit-card-summary>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,61 @@
+<div ng-controller="TrendsController as vm">
+  <h2>Monthly Spend Trends and Card-wise Analysis</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading trends...</p>
+  </div>
+  <div ng-if="!vm.loading && vm.trendsData">
+    <div class="filter-panel">
+      <h4>Filter by Card</h4>
+      <select class="form-control" ng-model="vm.selectedCardId" ng-change="vm.filterByCard(vm.selectedCardId)">
+        <option value="">All Cards</option>
+        <option ng-repeat="card in vm.trendsData.cards track by card.cardId" value="{{card.cardId}}">{{card.cardName}}</option>
+      </select>
+      <button class="btn btn-sm btn-default" ng-click="vm.clearFilter()" style="margin-top:10px;">Clear Filter</button>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <h4>Monthly Spend Trend (12 Months)</h4>
+        <monthly-trend-chart data="vm.filteredData"></monthly-trend-chart>
+      </div>
+    </div>
+    <div class="row" style="margin-top:30px;">
+      <div class="col-md-12">
+        <h4>Card-wise Spending Comparison</h4>
+        <card-comparison-chart data="vm.filteredData"></card-comparison-chart>
+      </div>
+    </div>
+    <div class="row" style="margin-top:30px;">
+      <div class="col-md-12">
+        <h4>Card Performance Metrics</h4>
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>Card</th>
+              <th>Total Spend (12 months)</th>
+              <th>Average Monthly Spend</th>
+              <th>Transaction Count</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="card in vm.filteredData.cards track by card.cardId">
+              <td>{{card.cardName}}</td>
+              <td>${{(card.monthlySpend | sumBy:'amount') | number:2}}</td>
+              <td>${{((card.monthlySpend | sumBy:'amount') / card.monthlySpend.length) | number:2}}</td>
+              <td>{{card.monthlySpend | sumBy:'transactionCount'}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+angular.module('creditCard.trends').filter('sumBy', function() {
+  return function(items, field) {
+    if (!items || !items.length) return 0;
+    return items.reduce(function(sum, item) {
+      return sum + (item[field] || 0);
+    }, 0);
+  };
+});
+</script>

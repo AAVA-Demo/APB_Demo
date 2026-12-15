@@ -1,0 +1,51 @@
+<div ng-controller="AnalyticsController as vm">
+  <h2>Category-wise Spending Analytics</h2>
+  <div ng-if="vm.loading" class="text-center">
+    <p>Loading analytics...</p>
+  </div>
+  <div ng-if="!vm.loading && vm.categoryData">
+    <div class="filter-panel">
+      <h4>Filters</h4>
+      <p>Date Range: {{vm.dateRange.startDate | date:'mediumDate'}} - {{vm.dateRange.endDate | date:'mediumDate'}}</p>
+      <p><strong>Total Spend:</strong> ${{vm.categoryData.totalSpend | number:2}}</p>
+    </div>
+    <div class="row">
+      <div class="col-md-6">
+        <h4>Category Distribution (Pie Chart)</h4>
+        <category-pie-chart data="vm.categoryData" on-category-click="vm.drilldownCategory(categoryId)"></category-pie-chart>
+      </div>
+      <div class="col-md-6">
+        <h4>Category Comparison (Bar Chart)</h4>
+        <category-bar-chart data="vm.categoryData"></category-bar-chart>
+      </div>
+    </div>
+    <div class="row" style="margin-top:30px;">
+      <div class="col-md-12">
+        <category-drilldown category="vm.selectedCategory" on-close="vm.clearDrilldown()"></category-drilldown>
+      </div>
+    </div>
+    <div class="row" style="margin-top:30px;">
+      <div class="col-md-12">
+        <h4>Category Breakdown</h4>
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Total Amount</th>
+              <th>Transaction Count</th>
+              <th>Percentage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="cat in vm.categoryData.categories track by cat.categoryId" ng-if="cat.totalAmount > 0">
+              <td>{{cat.categoryName}}</td>
+              <td>${{cat.totalAmount | number:2}}</td>
+              <td>{{cat.transactionCount}}</td>
+              <td>{{cat.percentageOfTotal}}%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
