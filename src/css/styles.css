@@ -1,1 +1,117 @@
-...
+/*
+File: styles.css
+Description: Custom styles for the Credit Card Expenditure Dashboard.
+Author: Senior UI Engineer
+Date: 2023-10-27
+*/
+
+body {
+    padding-top: 70px; /* For fixed navbar */
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.main-container {
+    padding-top: 20px;
+}
+
+.card {
+    border: none;
+    transition: all 0.3s ease-in-out;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1) !important;
+}
+
+.card-header {
+    border-bottom: 1px solid #eee;
+}
+
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(255, 255, 255, 0.7);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.table-hover tbody tr:hover {
+    cursor: pointer;
+}
+
+.table th {
+    cursor: pointer;
+}
+
+/* Dark Mode */
+body.dark-mode {
+    background-color: #121212;
+    color: #e0e0e0;
+}
+
+.dark-mode .card, 
+.dark-mode .modal-content {
+    background-color: #1e1e1e;
+    color: #e0e0e0;
+    border: 1px solid #2c2c2c;
+}
+
+.dark-mode .card-header, 
+.dark-mode .card-footer {
+    border-color: #2c2c2c !important;
+}
+
+.dark-mode .table {
+    color: #e0e0e0;
+}
+
+.dark-mode .table-hover tbody tr:hover {
+    background-color: #2a2a2a;
+}
+
+.dark-mode .table-light {
+    --bs-table-bg: #2c2c2c;
+    --bs-table-border-color: #383838;
+}
+
+.dark-mode .form-control {
+    background-color: #2c2c2c;
+    color: #e0e0e0;
+    border-color: #383838;
+}
+
+.dark-mode .form-control:focus {
+    background-color: #2c2c2c;
+    color: #e0e0e0;
+    border-color: #555;
+    box-shadow: none;
+}
+
+.dark-mode .loading-overlay {
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+.dark-mode .text-muted {
+    color: #aaa !important;
+}
+
+.dark-mode .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* Category Badges */
+.badge.bg-electronics { background-color: #0d6efd; }
+.badge.bg-food-delivery { background-color: #dc3545; }
+.badge.bg-transport { background-color: #ffc107; color: #000 !important; }
+.badge.bg-groceries { background-color: #20c997; }
+.badge.bg-entertainment { background-color: #6f42c1; }
+.badge.bg-health { background-color: #fd7e14; }
+.badge.bg-shopping { background-color: #d63384; }
+.badge.bg-travel { background-color: #0dcaf0; }
+.badge.bg-other { background-color: #6c757d; }

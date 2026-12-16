@@ -1,0 +1,33 @@
+## Screenshot Mockup Description
+
+Below is a description of what the key visual components of the application would look like in screenshots.
+
+### Screenshot 1: Main Dashboard View (Light Mode)
+
+*   **Header**: A light gray navigation bar at the top with the title "Credit Card Dashboard" and a credit card icon. On the far right, there's a toggle switch for Dark Mode, currently showing a moon icon.
+*   **Credit Card Summaries**: A row of three responsive Bootstrap cards, each representing a credit card. Each card has a header with the card name (e.g., "Credit Card 1") and a bank name badge ("Europe Bank"). The body shows the masked card number, credit limit, and available credit. A prominent section displays the "Outstanding Balance" in red, with a red progress bar underneath visualizing the used credit against the limit.
+*   **Charts**: Below the cards, two charts are displayed side-by-side.
+    *   On the left, a **Line Chart** titled "Monthly Expenditure" shows the spending trend over the last 12 months.
+    *   On the right, a **Doughnut Chart** titled "Top Spending Categories" shows the breakdown of spending by categories like 'Food Delivery', 'Electronics', 'Transport', etc., with a legend at the bottom.
+*   **Transactions Table**: A full-width table at the bottom lists individual transactions with columns for Date, Merchant, Category (with colored badges), Amount, and Card. The table header has sort icons. A search bar and an "Export CSV" button are visible in the table's header.
+
+### Screenshot 2: Dashboard in Dark Mode
+
+*   This screenshot shows the same layout as the first one, but with the Dark Mode activated.
+*   **Overall Theme**: The background is a dark charcoal gray (`#121212`), and the text is light gray/white.
+*   **Components**: All components, including the navbar, cards, and tables, have dark backgrounds (`#1e1e1e`). The charts automatically adjust their text and line colors to be visible on a dark background.
+*   **Header Toggle**: The dark mode toggle in the navbar now shows a sun icon, indicating that clicking it will switch back to light mode.
+
+### Screenshot 3: Transaction Detail Modal
+
+*   **Overlay**: The main dashboard is visible but dimmed in the background.
+*   **Modal Popup**: A centered Bootstrap modal is displayed on top. The modal has a header reading "Transaction Details".
+*   **Content**: The body of the modal shows detailed information for a selected transaction, including:
+    *   Transaction ID
+    *   Full Date (e.g., "Friday, October 27, 2023")
+    *   Merchant Name
+    *   Amount (in bold and larger font)
+    *   Category
+    *   Card Used (including name and masked number)
+    *   A brief description.
+*   **Footer**: The modal has a "Close" button in the footer.

@@ -1,0 +1,33 @@
+## Architecture and Design Decisions
+
+This application follows a classic client-side Model-View-Controller (MVC) pattern, which is a cornerstone of AngularJS development.
+
+### 1. Model-View-Controller (MVC)
+
+*   **Model:** The data and business logic. In this application, the **`dataService.js`** service acts as the Model. It encapsulates the mock data (credit cards, transactions) and provides a clean API (`getCreditCards`, `getTransactions`) to access it. By simulating asynchronous calls with `$q` and `$timeout`, we mimic a real-world scenario where data would be fetched from a backend API, making the application scalable and easy to connect to a live backend in the future.
+
+*   **View:** The user interface (UI). The **`index.html`** file is the View. It is responsible for presenting the data to the user. It contains all the HTML structure, Bootstrap components, and AngularJS directives (`ng-repeat`, `ng-click`, `{{ }}` bindings). It is declarative and does not contain any application logic.
+
+*   **Controller:** The intermediary between the Model and the View. The **`dashboardController.js`** is the Controller. It retrieves data from the `dataService` (Model), processes it, and exposes it to the `index.html` (View) via the `$scope` object. It also handles user interactions, such as sorting, searching, and opening modals, by defining functions that are called from the View.
+
+### 2. Modularity
+
+The application is built using AngularJS modules. 
+
+-   **`creditCardDashboardApp`**: The root module defined in `app.js`. It serves as the container for all other components (controllers, services).
+-   **Dependency Injection (DI)**: AngularJS's DI mechanism is used throughout. For example, the `dashboardController` injects the `dataService` to fetch data. This decouples the components, making them easier to test, maintain, and reuse.
+
+### 3. Technology Choices
+
+*   **AngularJS 1.8.x**: Chosen as per the requirements. It's a robust and mature framework for building single-page applications.
+*   **Bootstrap 5**: Used for its responsive grid system and pre-styled components (Cards, Modals, Navbar). This allows for rapid development of a clean, responsive, and mobile-friendly UI.
+*   **Chart.js with angular-chart.js**: Selected for data visualization. `Chart.js` is a powerful and easy-to-use charting library. The `angular-chart.js` wrapper provides directives (`chart-line`, `chart-doughnut`) that allow for seamless integration with the AngularJS data-binding model, making chart creation and updates trivial.
+*   **Font Awesome**: Included for a rich set of icons, enhancing the user experience and visual appeal of UI elements like buttons and titles.
+
+### 4. Design Decisions & Best Practices
+
+*   **Separation of Concerns**: Each file has a distinct responsibility (data, presentation, logic), which is a core principle of clean code.
+*   **Asynchronous Operations**: Data fetching is designed to be asynchronous to simulate real-world API calls and prevent the UI from freezing.
+*   **Dynamic Calculations**: Metrics for the dashboard (e.g., monthly spend, category totals) are calculated dynamically in the controller. This ensures that the UI always reflects the current state of the data.
+*   **Clean Code**: The code includes comments, consistent naming conventions, and logical grouping of functions to improve readability and maintainability.
+*   **PCI-DSS Compliance Mindset**: While this is a mock front-end application, the design avoids storing or displaying full card numbers (`XXXX-XXXX-XXXX-4567`) and other sensitive data that would be subject to PCI-DSS regulations in a real-world scenario. The architecture with a `dataService` abstracts data access, which in a real system would connect to a secure, compliant backend API.

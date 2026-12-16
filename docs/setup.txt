@@ -1,0 +1,23 @@
+## Setup Instructions
+
+This AngularJS application is designed to run without any backend or build process. All data is mocked and embedded within the application's JavaScript files.
+
+**Prerequisites:**
+- A modern web browser (e.g., Chrome, Firefox, Edge, Safari).
+- An active internet connection to load external libraries (Bootstrap, AngularJS, Font Awesome, Chart.js).
+
+**Running the Application:**
+
+1.  **Extract the Project:** Unzip the provided project files into a folder on your local machine.
+
+2.  **Open the `index.html` file:**
+    -   Navigate to the `src` directory.
+    -   Right-click on the `index.html` file and choose "Open with" your preferred web browser.
+
+That's it! The application will load and display the Credit Card Expenditure Dashboard.
+
+**Note:** Due to browser security policies (CORS), some features might not work as expected if you open the file directly from the filesystem (e.g., using a `file:///` URL). For full functionality, it's recommended to serve the files from a local web server. You can easily do this with Python:
+
+1.  Open a terminal or command prompt in the `src` directory.
+2.  Run the command: `python -m http.server` (for Python 3) or `python -m SimpleHTTPServer` (for Python 2).
+3.  Open your browser and navigate to `http://localhost:8000`.
