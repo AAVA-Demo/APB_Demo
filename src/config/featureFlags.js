@@ -1,38 +1,21 @@
 /**
- * Feature Flag Configuration
+ * Feature Flags Configuration
  * 
- * Manages feature flag checks for conditional feature availability.
- * 
- * @module featureFlags
- * @implements FR-008: Feature flag control
+ * Centralized feature flag management.
  */
 
-const FEATURE_FLAGS = {
-  password_reset_self_service: process.env.REACT_APP_FEATURE_FLAG_PASSWORD_RESET === 'true'
+const featureFlags = {
+  // Password Reset Self-Service Feature
+  // Default: OFF in production until Security review complete
+  password_reset_self_service: process.env.REACT_APP_FEATURE_PASSWORD_RESET_SELF_SERVICE === 'true',
 };
 
-/**
- * Get feature flag status
- * 
- * @param {string} flagName - Name of the feature flag
- * @returns {Promise<boolean>} Feature flag status
- */
-export const getFeatureFlag = async (flagName) => {
-  // In a real implementation, this might call an API or feature flag service
-  // For now, we'll use environment variables
-  return FEATURE_FLAGS[flagName] || false;
+export const getFeatureFlag = (flagName) => {
+  return featureFlags[flagName] || false;
 };
 
-/**
- * Check if password reset feature is enabled
- * 
- * @returns {boolean}
- */
-export const isPasswordResetEnabled = () => {
-  return FEATURE_FLAGS.password_reset_self_service;
+export const getAllFeatureFlags = () => {
+  return { ...featureFlags };
 };
 
-export default {
-  getFeatureFlag,
-  isPasswordResetEnabled
-};
+export default featureFlags;

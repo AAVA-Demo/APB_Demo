@@ -1,48 +1,22 @@
-import React, { useEffect, useState } from 'react';
-import { validateEmail } from '../../utils/validation';
-
 /**
- * EmailInput Component
+ * Email Input Component
  * 
- * Reusable email input component with real-time validation.
- * 
- * @component
- * @implements FR-002: Inline validation for email format
- * @implements AC-6: Inline validation
+ * Reusable email input field with validation and error display.
  */
+
+import React from 'react';
+import '../../styles/auth/passwordReset.css';
+
 const EmailInput = ({ 
   value, 
   onChange, 
+  onBlur,
   error, 
-  disabled = false, 
+  touched,
+  disabled = false,
   autoFocus = false 
 }) => {
-  const [touched, setTouched] = useState(false);
-  const [localError, setLocalError] = useState('');
-
-  useEffect(() => {
-    if (touched && value) {
-      const validationError = validateEmail(value);
-      setLocalError(validationError);
-      onChange(value, validationError);
-    } else if (!value && touched) {
-      setLocalError('Email address is required');
-      onChange(value, 'Email address is required');
-    } else {
-      setLocalError('');
-      onChange(value, '');
-    }
-  }, [value, touched]);
-
-  const handleBlur = () => {
-    setTouched(true);
-  };
-
-  const handleChange = (e) => {
-    onChange(e.target.value, localError);
-  };
-
-  const displayError = error || localError;
+  const hasError = touched && error;
 
   return (
     <div className="form-group">
@@ -50,21 +24,22 @@ const EmailInput = ({
         Email Address
       </label>
       <input
-        id="email"
         type="email"
+        id="email"
+        name="email"
+        className={`form-input ${hasError ? 'form-input-error' : ''}`}
         value={value}
-        onChange={handleChange}
-        onBlur={handleBlur}
-        placeholder="you@example.com"
+        onChange={onChange}
+        onBlur={onBlur}
         disabled={disabled}
         autoFocus={autoFocus}
-        className={`form-input ${displayError && touched ? 'form-input-error' : ''}`}
-        aria-invalid={!!displayError && touched}
-        aria-describedby={displayError && touched ? 'email-error' : undefined}
+        placeholder="Enter your email address"
+        aria-invalid={hasError ? 'true' : 'false'}
+        aria-describedby={hasError ? 'email-error' : undefined}
       />
-      {displayError && touched && (
+      {hasError && (
         <span id="email-error" className="form-error" role="alert">
-          {displayError}
+          {error}
         </span>
       )}
     </div>

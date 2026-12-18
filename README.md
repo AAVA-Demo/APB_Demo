@@ -2,256 +2,301 @@
 
 ## Overview
 
-Self-service password reset functionality for registered customers.
-
-**Jira Story:** WFTES-2 - Allow registered customers to request a password reset link by email
+Self-service password recovery system for registered customers (Jira Story: WFTES-2).
 
 ## Features
 
-- ✅ Password reset request page with email input
-- ✅ Secure token generation (30-minute expiration)
-- ✅ Email delivery with reset link
-- ✅ Rate limiting (5 requests per hour per email)
-- ✅ GDPR-compliant audit logging
-- ✅ Feature flag control
-- ✅ Generic responses (prevents email enumeration)
+- **Password Reset Request Flow**: Users can request a password reset link via email
+- **Secure Token Generation**: Cryptographically secure single-use tokens with 30-minute expiry
+- **Rate Limiting**: 5 requests per hour per email address
+- **Privacy-First Design**: Generic responses to prevent email enumeration
+- **GDPR-Compliant Audit Logging**: Hashed identifiers, no PII in logs
+- **Feature Flag Control**: `password_reset_self_service` flag for controlled rollout
 
 ## Technology Stack
 
 ### Frontend
-- React.js 18.x
-- Axios (HTTP client)
-- React Router (routing)
+- React 18
+- React Router v6
+- CSS3 (responsive design)
 
 ### Backend
-- Python 3.11+
+- Python 3.9+
 - Flask 3.0
-- PostgreSQL (database)
-- SQLAlchemy (ORM)
-- Bcrypt (password hashing)
+- SQLAlchemy 2.0
+- PostgreSQL
 
 ## Project Structure
 
 ```
 .
-├── frontend/
-│   ├── src/
-│   │   ├── pages/auth/
-│   │   ├── components/
-│   │   ├── services/
-│   │   ├── hooks/
-│   │   ├── validation/
-│   │   ├── constants/
-│   │   └── utils/
-│   └── public/
-├── backend/
-│   ├── app/
-│   │   ├── controllers/
-│   │   ├── services/
-│   │   ├── repositories/
-│   │   ├── models/
-│   │   ├── validators/
-│   │   ├── middleware/
-│   │   ├── routes/
-│   │   └── utils/
+├── src/                          # Frontend React application
+│   ├── components/
+│   │   └── auth/
+│   │       ├── ForgotPasswordLink.jsx
+│   │       ├── PasswordResetRequestForm.jsx
+│   │       ├── EmailInput.jsx
+│   │       └── ConfirmationMessage.jsx
+│   ├── pages/
+│   │   └── auth/
+│   │       ├── LoginPage.jsx
+│   │       └── ForgotPasswordPage.jsx
+│   ├── services/
+│   │   └── auth/
+│   │       └── passwordResetService.js
+│   ├── hooks/
+│   │   ├── useFeatureFlag.js
+│   │   └── usePasswordResetRequest.js
+│   ├── utils/
+│   │   └── validation/
+│   │       └── emailValidator.js
+│   ├── config/
+│   │   └── featureFlags.js
+│   └── styles/
+│       └── auth/
+│           └── passwordReset.css
+│
+├── backend/                      # Flask backend application
+│   ├── controllers/
+│   │   └── password_reset_controller.py
+│   ├── services/
+│   │   ├── password_reset_service.py
+│   │   ├── token_service.py
+│   │   ├── rate_limit_service.py
+│   │   ├── audit_log_service.py
+│   │   └── email_service.py
+│   ├── repositories/
+│   │   ├── password_reset_token_repository.py
+│   │   ├── user_repository.py
+│   │   ├── rate_limit_repository.py
+│   │   └── audit_log_repository.py
+│   ├── models/
+│   │   ├── user.py
+│   │   ├── password_reset_token.py
+│   │   ├── rate_limit.py
+│   │   └── audit_log.py
+│   ├── validators/
+│   │   └── password_reset_validator.py
+│   ├── middleware/
+│   │   └── feature_flag_middleware.py
+│   ├── utils/
+│   │   └── token_generator.py
+│   ├── config/
+│   │   └── feature_flags.py
 │   ├── migrations/
-│   └── run.py
+│   │   ├── 001_create_users_table.sql
+│   │   ├── 002_create_password_reset_tokens_table.sql
+│   │   ├── 003_create_rate_limits_table.sql
+│   │   └── 004_create_audit_logs_table.sql
+│   ├── app.py
+│   ├── database.py
+│   └── requirements.txt
+│
 └── README.md
 ```
 
 ## Setup Instructions
 
+### Prerequisites
+
+- Node.js 16+ and npm
+- Python 3.9+
+- PostgreSQL 12+
+
 ### Backend Setup
 
-1. **Create virtual environment:**
+1. **Create virtual environment**:
    ```bash
    cd backend
    python -m venv venv
    source venv/bin/activate  # On Windows: venv\Scripts\activate
    ```
 
-2. **Install dependencies:**
+2. **Install dependencies**:
    ```bash
    pip install -r requirements.txt
    ```
 
-3. **Configure environment:**
+3. **Configure environment**:
    ```bash
    cp .env.example .env
    # Edit .env with your configuration
    ```
 
-4. **Create database:**
+4. **Set up database**:
    ```bash
+   # Create PostgreSQL database
    createdb password_reset_db
+   
+   # Run migrations
+   psql -d password_reset_db -f migrations/001_create_users_table.sql
+   psql -d password_reset_db -f migrations/002_create_password_reset_tokens_table.sql
+   psql -d password_reset_db -f migrations/003_create_rate_limits_table.sql
+   psql -d password_reset_db -f migrations/004_create_audit_logs_table.sql
    ```
 
-5. **Run migrations:**
+5. **Run backend server**:
    ```bash
-   flask db upgrade
+   python app.py
    ```
 
-6. **Start server:**
-   ```bash
-   python run.py
-   ```
+   Server will start on `http://localhost:5000`
 
 ### Frontend Setup
 
-1. **Install dependencies:**
+1. **Install dependencies**:
    ```bash
-   cd frontend
    npm install
    ```
 
-2. **Configure environment:**
+2. **Configure environment**:
    ```bash
-   cp .env.example .env
-   # Edit .env with API URL
+   # Create .env file
+   echo "REACT_APP_API_BASE_URL=http://localhost:5000" > .env
+   echo "REACT_APP_FEATURE_PASSWORD_RESET_SELF_SERVICE=true" >> .env
    ```
 
-3. **Start development server:**
+3. **Run development server**:
    ```bash
    npm start
    ```
 
-## API Endpoints
+   Application will open at `http://localhost:3000`
 
-### Password Reset Request
-```
-POST /api/v1/auth/password-reset/request
-Content-Type: application/json
+## API Documentation
 
-Request:
+### POST /api/v1/auth/password-reset/request
+
+Request a password reset link.
+
+**Request Body**:
+```json
 {
   "email": "user@example.com"
 }
+```
 
-Response (200 OK):
+**Success Response (200)**:
+```json
 {
   "success": true,
   "message": "If an account exists for this email, a reset link has been sent."
 }
 ```
 
-### Verify Token
-```
-GET /api/v1/auth/password-reset/verify?token=<token>
-
-Response (200 OK):
-{
-  "success": true,
-  "message": "Token is valid"
-}
-```
-
-### Complete Reset
-```
-POST /api/v1/auth/password-reset/complete
-Content-Type: application/json
-
-Request:
-{
-  "token": "<reset-token>",
-  "newPassword": "NewSecurePassword123!"
-}
-
-Response (200 OK):
-{
-  "success": true,
-  "message": "Password has been successfully reset"
-}
-```
-
-## Security Features
-
-- **Cryptographically secure token generation** (32 bytes)
-- **Token hashing** (SHA-256) before storage
-- **Single-use tokens** with expiration tracking
-- **Rate limiting** (5 requests/hour per email)
-- **Generic responses** (prevents email enumeration)
-- **HTTPS-only** endpoints (production)
-- **GDPR-compliant audit logging** with hashed identifiers
+**Error Responses**:
+- `400 Bad Request`: Invalid email format
+- `404 Not Found`: Feature flag disabled
+- `429 Too Many Requests`: Rate limit exceeded (returns generic 200 for security)
 
 ## Configuration
 
-### Feature Flag
+### Feature Flags
 
-Password reset is controlled by feature flag:
-```
-FEATURE_PASSWORD_RESET_SELF_SERVICE=true
-```
-
-### Token Expiration
-
-Default: 30 minutes
-```
-PASSWORD_RESET_TOKEN_EXPIRY_MINUTES=30
+**Backend** (`.env`):
+```bash
+FEATURE_PASSWORD_RESET_SELF_SERVICE=false  # Default: OFF
 ```
 
-### Rate Limiting
+**Frontend** (`.env`):
+```bash
+REACT_APP_FEATURE_PASSWORD_RESET_SELF_SERVICE=true
+```
 
-Default: 5 requests per hour
-```
-PASSWORD_RESET_RATE_LIMIT_MAX=5
-PASSWORD_RESET_RATE_LIMIT_WINDOW_HOURS=1
-```
+### Security Settings
+
+- **Token Expiry**: 30 minutes (configurable via `PASSWORD_RESET_TOKEN_EXPIRY_MINUTES`)
+- **Token Length**: 32 characters (configurable via `PASSWORD_RESET_TOKEN_LENGTH`)
+- **Rate Limit**: 5 requests/hour (configurable via `PASSWORD_RESET_RATE_LIMIT_REQUESTS`)
+
+## Security Features
+
+1. **Privacy Protection**: Generic responses prevent email enumeration
+2. **Cryptographically Secure Tokens**: Using Python's `secrets` module
+3. **Single-Use Tokens**: Automatically invalidated after use
+4. **Time-Based Expiration**: 30-minute token validity
+5. **Rate Limiting**: Per-email request throttling
+6. **GDPR Compliance**: Hashed identifiers in audit logs
+7. **No PII in Logs**: Email addresses are hashed (SHA-256)
 
 ## Testing
 
 ### Backend Tests
 ```bash
 cd backend
-pytest
+pytest tests/ --cov=backend
 ```
 
 ### Frontend Tests
 ```bash
-cd frontend
 npm test
 ```
 
+## Dependencies
+
+### External Services
+
+1. **Email Service (AUTH-103)** - Required for production
+   - Transactional email delivery
+   - Template management
+   - SPF/DKIM/DMARC validation
+
+2. **Audit Log Service (AUTH-104)** - Required for compliance
+   - GDPR-compliant log retention
+   - Structured logging
+
+### Related Stories
+
+- **WFTES-1**: Epic - Enable self-service password recovery
+- **WFTES-2**: This implementation - Request password reset link
+- **AUTH-102**: Future - Complete password reset flow
+- **AUTH-105**: Future - Password change notifications
+
 ## Deployment
 
-### Environment Variables (Production)
+### Pre-Production Checklist
 
-```bash
-FLASK_ENV=production
-SECRET_KEY=<strong-secret-key>
-DATABASE_URL=<production-database-url>
-EMAIL_SERVICE_API_KEY=<email-service-api-key>
-FEATURE_PASSWORD_RESET_SELF_SERVICE=true
-```
+- [ ] Security review completed (InfoSec)
+- [ ] Email service integration (AUTH-103)
+- [ ] Audit log configuration (AUTH-104)
+- [ ] Feature flag set to OFF in production
+- [ ] Monitoring and alerting configured
+- [ ] Load testing completed
+- [ ] Legal & Privacy sign-off
 
-### Database Migrations
+### Production Deployment
 
-```bash
-flask db upgrade
-```
+1. Deploy with feature flag OFF
+2. Verify monitoring and alerting
+3. Enable feature flag for internal testing
+4. Gradual rollout to customers
+5. Monitor metrics and error rates
 
 ## Monitoring
 
-- **Email delivery rate:** 95% within 60 seconds
-- **API response time:** < 500ms
-- **Rate limit violations:** Logged in audit logs
-- **Token expiration cleanup:** Run daily
+### Key Metrics
 
-## Compliance
+- Password reset request rate
+- Email delivery success rate
+- Token validation success rate
+- Rate limit trigger frequency
+- Error rates by type
 
-- **GDPR:** Audit logs use hashed identifiers
-- **Data retention:** 90 days (EU), 365 days (India)
-- **Right to erasure:** Supported via audit log cleanup
+### Success Criteria
+
+- **Target**: 70% reduction in password-reset support tickets
+- **Baseline**: 1,400 tickets/month
+- **Goal**: ≤420 tickets/month
+- **Completion Rate**: ≥80% (reset link requested → password set)
 
 ## Support
 
-For issues or questions, please contact the development team.
+For issues or questions:
+- Jira: WFTES-2
+- Documentation: Confluence (see story links)
+- Security: InfoSec Manager
+- Platform Team: Email service integration
 
 ## License
 
-Proprietary - All rights reserved
-
----
-
-**Implementation Date:** January 2027  
-**Version:** 1.0.0  
-**Status:** ✅ Complete
+Internal use only - Proprietary
