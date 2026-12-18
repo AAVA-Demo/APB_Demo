@@ -1,0 +1,44 @@
+.validation-message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 1.4;
+  margin-top: 8px;
+}
+
+.validation-icon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.validation-text {
+  flex: 1;
+}
+
+.validation-message-error {
+  background-color: #fff5f5;
+  color: #c53030;
+  border: 1px solid #feb2b2;
+}
+
+.validation-message-success {
+  background-color: #f0fff4;
+  color: #2f855a;
+  border: 1px solid #9ae6b4;
+}
+
+.validation-message-warning {
+  background-color: #fffaf0;
+  color: #c05621;
+  border: 1px solid #fbd38d;
+}
+
+.validation-message-info {
+  background-color: #ebf8ff;
+  color: #2c5282;
+  border: 1px solid #90cdf4;
+}
